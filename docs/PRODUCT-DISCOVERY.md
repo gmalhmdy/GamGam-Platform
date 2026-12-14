@@ -22,7 +22,15 @@ A GAMGAM-owned search experience and product identity for websites, information,
 
 Help users find places and services, explore locations, and get directions. Show map-data and routing-provider attribution and disclose coverage or accuracy limits. Location sharing must be opt-in, with clear controls; do not expose a user's live location publicly by default.
 
-### 4. Digital Help
+### 4. GAMGAM Video
+
+An independent GAMGAM video platform where users and approved publishers can publish, discover, watch, and share video content under GAMGAM's own product identity and rules. The product direction may include creator channels, subscriptions or follows, search and discovery, and viewer interaction. Before implementation, define copyright handling, content rules, reporting and moderation, child-safety protections, privacy controls, accessibility, and a sustainable video storage and delivery model. Any infrastructure provider must remain a disclosed, replaceable supplier—not the owner of GAMGAM's product identity.
+
+### 5. GAMGAM Share
+
+An independent GAMGAM social-sharing platform where people can publish updates and media, follow people or topics, discover public content, and manage how they interact and share. Define privacy defaults, audience controls, blocking, reporting, moderation, impersonation and spam handling, and user data controls before implementation. GAMGAM owns the product experience and community rules; external infrastructure, if used, must be replaceable and must not turn the product into a branded wrapper for another social network.
+
+### 6. Digital Help
 
 Help everyday users understand and solve common internet and smartphone-app problems in simple Arabic:
 - Internet access and Wi-Fi troubleshooting.
@@ -32,11 +40,11 @@ Help everyday users understand and solve common internet and smartphone-app prob
 - Sign-in troubleshooting and official account-recovery guidance.
 - Step-by-step digital literacy for people less comfortable with smartphones.
 
-### 5. Apps and Digital Services Directory
+### 7. Apps and Digital Services Directory
 
 Help users discover useful apps and online services with clear descriptions, supported devices, official download links, publisher identity where available, and safety notes. Do not host or distribute modified, cracked, pirated, or untrusted app packages.
 
-### 6. Clear Projects
+### 8. Clear Projects
 
 Give organizations, businesses, and individuals a way to publish well-defined projects and give users a way to apply or offer their skills.
 
@@ -49,7 +57,7 @@ Every project listing should state:
 - Selection criteria, application steps, and contact/support route.
 - Any costs, tools, equipment, or prerequisites the worker must provide.
 
-### 7. Work and Opportunities
+### 9. Work and Opportunities
 
 Separate opportunity types:
 - Permanent or temporary employment.
@@ -60,7 +68,7 @@ Separate opportunity types:
 
 Each listing must show its type, eligibility, location/remote status, compensation if known, duration, requirements, deadline, and source. Distinguish verified facts from publisher-supplied information.
 
-### 8. User Profiles and Applications
+### 10. User Profiles and Applications
 
 Let users describe skills, experience, portfolio, preferred work type, and availability. Keep profiles private by default and let users control what is shared with a project publisher or employer.
 
@@ -83,7 +91,7 @@ Show application states only when the responsible publisher reports them. Never 
 
 The first pilot is **GAMGAM Digital Help only**: a limited, Arabic-first set of reviewed guides for common smartphone, app, Wi-Fi, and internet-use problems in Egypt. This matches the phased delivery plan in [the implementation roadmap](IMPLEMENTATION-ROADMAP.md) and the acceptance criteria in [the Digital Help acceptance document](DIGITAL-HELP-ACCEPTANCE.md).
 
-Do not treat the other product pillars as part of this first pilot. Browser, Search, Maps, the apps directory, projects, and work opportunities remain strategic product directions for later phases. Each requires its own validated user need, acceptance criteria, licensing and provider review, cost assessment, privacy and security review, and operational support plan before implementation.
+Do not treat the other product pillars as part of this first pilot. Browser, Search, Maps, Video, Share, the apps directory, projects, work opportunities, and profiles remain strategic product directions for later phases. Each requires its own validated user need, acceptance criteria, licensing and provider review, cost assessment, privacy and security review, and operational support plan before implementation.
 
 References to Google Search, YouTube, Chrome, or other external products in Digital Help are examples of third-party services users may ask for help with. They are not GAMGAM products, required infrastructure, or the definition of GAMGAM. Any future external provider use must be disclosed, legally permitted, cost-reviewed, and replaceable; it must not define GAMGAM's identity.
 
@@ -105,7 +113,7 @@ Score each pilot component from 1 (weak) to 5 (strong) after user research:
 
 1. Identify the first user group and priority use cases.
 2. Validate the Digital Help pilot as the first release; approve any later product pillar separately after its own requirements and readiness checks.
-3. Define the capabilities GAMGAM must own versus those that may temporarily use external providers; document licensing, attribution, cost, privacy, and provider-replacement requirements for search, browser, and maps.
+3. Define the capabilities GAMGAM must own versus those that may temporarily use external providers; document ownership boundaries, licensing, attribution, cost, privacy, moderation, safety, and provider-replacement requirements for search, browser, maps, video, and social sharing.
 4. Define publisher verification and listing moderation.
 5. Define application handling and user privacy controls.
 6. Set measurable pilot success and stop criteria.
@@ -124,4 +132,4 @@ Score each pilot component from 1 (weak) to 5 (strong) after user research:
 
 ## Current decision
 
-GAMGAM's intended direction includes Browser, Search, Maps, Digital Help, an Apps and Digital Services Directory, Clear Projects, and Work Opportunities. This is a product vision, not a claim that these services are already built or operational. The first release, technology stack, providers, costs, and launch date remain unapproved.
+GAMGAM's intended direction includes Browser, Search, Maps, Video, Share, Digital Help, an Apps and Digital Services Directory, Clear Projects, Work Opportunities, and User Profiles and Applications. This is a product vision, not a claim that these services are already built or operational. The first release, technology stack, providers, costs, and launch date remain unapproved.
