@@ -79,9 +79,9 @@ Show application states only when the responsible publisher reports them. Never 
 - Location sharing must be opt-in and purpose-limited.
 - Respect intellectual property, website terms, map licensing, and third-party search/API requirements.
 
-## Proposed first pilot
+## First limited pilot scope
 
-The first pilot is **GAMGAM Digital Help only**: a limited, Arabic-first set of reviewed guides for common smartphone, app, Wi-Fi, and internet-use problems in Egypt. This matches the phased delivery plan in `docs/IMPLEMENTATION-ROADMAP.md` and the acceptance criteria in `docs/DIGITAL-HELP-ACCEPTANCE.md`.
+The first pilot is **GAMGAM Digital Help only**: a limited, Arabic-first set of reviewed guides for common smartphone, app, Wi-Fi, and internet-use problems in Egypt. This matches the phased delivery plan in [the implementation roadmap](IMPLEMENTATION-ROADMAP.md) and the acceptance criteria in [the Digital Help acceptance document](DIGITAL-HELP-ACCEPTANCE.md).
 
 Do not treat the other product pillars as part of this first pilot. Browser, Search, Maps, the apps directory, projects, and work opportunities remain strategic product directions for later phases. Each requires its own validated user need, acceptance criteria, licensing and provider review, cost assessment, privacy and security review, and operational support plan before implementation.
 
@@ -114,7 +114,7 @@ Score each pilot component from 1 (weak) to 5 (strong) after user research:
 
 ## Delivery sequence
 
-1. Validate user needs and recruit legitimate pilot publishers.
+1. Validate user needs and recruit a small, representative group of pilot users in Egypt to test the Digital Help guides.
 2. Write testable acceptance criteria and trust policies.
 3. Choose the smallest suitable architecture and technology stack.
 4. Implement one working vertical slice.
