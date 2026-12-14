@@ -81,13 +81,11 @@ Show application states only when the responsible publisher reports them. Never 
 
 ## Proposed first pilot
 
-Do not launch every pillar at once. Validate demand with a limited pilot:
-1. Arabic Digital Help for a small set of frequent internet and app issues.
-2. A GAMGAM-branded browser/search entry experience with transparent disclosure of any external provider used; provider use must remain replaceable and must not define GAMGAM's identity.
-3. A limited maps experience using properly licensed map and routing data.
-4. A small number of manually reviewed project and work listings with transparent details.
+The first pilot is **GAMGAM Digital Help only**: a limited, Arabic-first set of reviewed guides for common smartphone, app, Wi-Fi, and internet-use problems in Egypt. This matches the phased delivery plan in `docs/IMPLEMENTATION-ROADMAP.md` and the acceptance criteria in `docs/DIGITAL-HELP-ACCEPTANCE.md`.
 
-The apps directory and full-featured browser, independent search index, advanced maps, and large-scale jobs marketplace can follow after requirements, costs, licensing, and operational capacity are validated.
+Do not treat the other product pillars as part of this first pilot. Browser, Search, Maps, the apps directory, projects, and work opportunities remain strategic product directions for later phases. Each requires its own validated user need, acceptance criteria, licensing and provider review, cost assessment, privacy and security review, and operational support plan before implementation.
+
+References to Google Search, YouTube, Chrome, or other external products in Digital Help are examples of third-party services users may ask for help with. They are not GAMGAM products, required infrastructure, or the definition of GAMGAM. Any future external provider use must be disclosed, legally permitted, cost-reviewed, and replaceable; it must not define GAMGAM's identity.
 
 ## Candidate assessment
 
@@ -106,7 +104,7 @@ Score each pilot component from 1 (weak) to 5 (strong) after user research:
 ## Decisions still required
 
 1. Identify the first user group and priority use cases.
-2. Decide which feature is the first release, and which follow later.
+2. Validate the Digital Help pilot as the first release; approve any later product pillar separately after its own requirements and readiness checks.
 3. Define the capabilities GAMGAM must own versus those that may temporarily use external providers; document licensing, attribution, cost, privacy, and provider-replacement requirements for search, browser, and maps.
 4. Define publisher verification and listing moderation.
 5. Define application handling and user privacy controls.
