@@ -28,7 +28,7 @@ GAMGAM must build its own product identity, user experience, service boundaries,
 - Define clear module boundaries for capabilities such as browser, search, maps, digital help, directory, projects, and opportunities. Start modularly without introducing microservices before they are justified.
 - Keep external providers replaceable behind documented interfaces. Review licensing, terms, cost, privacy, and data location before adopting any provider.
 - Review data protection, data residency, consumer rules, and other applicable legal requirements before launching in each country.
-- Design for growth and resilience: stateless-friendly components where practical, horizontal scaling when justified, safe caching, service-health monitoring, and tested backup/recovery for important data.
+- Design for growth and resilience: prefer components that do not depend on server-side session state (stateless components) where practical; support horizontal scaling when justified, safe caching, service-health monitoring, and tested backup/recovery for important data.
 - Represent money with exact decimal or integer minor-unit handling—not binary floating-point calculations. Store currency explicitly and format amounts by locale.
 - Do not launch a new country, language, currency, or critical provider integration until its behavior, content, legal/privacy needs, and operational support have been reviewed and tested.
 - These are design constraints, not approval to purchase infrastructure, APIs, subscriptions, or paid services.
