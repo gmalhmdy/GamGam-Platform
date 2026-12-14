@@ -18,6 +18,7 @@ GAMGAM must build its own product identity, user experience, service boundaries,
 - External providers may be used selectively when they offer a lawful, safe, cost-effective capability. Their use must be transparent and must not prevent GAMGAM from replacing them.
 - Do not imply that GAMGAM owns, operates, or independently indexes third-party content or services when it does not.
 - For strategic capabilities such as browsing, search, and maps, document what GAMGAM controls itself, what is supplied by a provider, and what remains a future capability.
+- Apply the same ownership discipline to GAMGAM Video and GAMGAM Share: GAMGAM owns their product identity, user experience, policies, and service boundaries; any hosting, media delivery, or infrastructure supplier is replaceable and must not define the products.
 - Avoid single-provider lock-in through documented interfaces, portable data formats where practical, and an exit/replacement plan.
 - Do not build a full independent search index, browser engine, or global map database prematurely. Independence is a product and architecture direction, not permission to ignore cost, safety, licensing, or feasibility.
 
@@ -25,7 +26,7 @@ GAMGAM must build its own product identity, user experience, service boundaries,
 
 - Design internationalization (i18n) and localization (l10n) from the start. Do not hard-code one language, country, currency, time zone, date format, or number format into core logic.
 - Keep country-specific rules and configuration explicit and separable; avoid deeply nested country-specific conditionals.
-- Define clear module boundaries for capabilities such as browser, search, maps, digital help, directory, projects, and opportunities. Start modularly without introducing microservices before they are justified.
+- Define clear module boundaries for capabilities such as browser, search, maps, video, social sharing, digital help, directory, projects, and opportunities. Start modularly without introducing microservices before they are justified.
 - Keep external providers replaceable behind documented interfaces. Review licensing, terms, cost, privacy, and data location before adopting any provider.
 - Review data protection, data residency, consumer rules, and other applicable legal requirements before launching in each country.
 - Design for growth and resilience: prefer components that do not depend on server-side session state (stateless components) where practical; support horizontal scaling when justified, safe caching, service-health monitoring, and tested backup/recovery for important data.
