@@ -1,48 +1,61 @@
 # GAMGAM First Service Discovery
 
-**Status:** Discovery required — no first service has been approved.
+**Status:** Candidate identified — scope and delivery model still need validation.
 
 ## Objective
 
-Select one small, useful service to launch in Egypt first, while keeping the product boundaries and interfaces suitable for future international expansion.
+Start in Egypt with a useful digital-help service, while keeping product boundaries and interfaces suitable for future international expansion.
 
-## Decision rules
+## First service candidate: GAMGAM Digital Help
 
-A candidate service must:
-- Solve a clear, recurring problem for an identifiable group of users.
-- Be testable with a small pilot before broad launch.
-- Have a realistic operating and support model.
-- Collect only the minimum personal data needed.
-- Have a measurable outcome and clear acceptance criteria.
-- Be affordable to build, operate, monitor, and maintain.
+Help everyday users understand and solve common internet and smartphone-app problems in simple Arabic, with a path to add other languages later.
+
+### Initial problem areas
+
+- Internet access and Wi-Fi troubleshooting.
+- Finding, downloading, installing, and updating apps through official and trusted sources.
+- Google Search, YouTube, and Chrome usage and common troubleshooting.
+- App setup, permissions, settings, and common errors.
+- Sign-in troubleshooting and official account-recovery guidance.
+- Step-by-step digital literacy for people who are less comfortable with smartphones.
+
+### Safety and trust boundaries
+
+- Never ask users to share passwords, one-time codes, recovery codes, or payment-card details.
+- Never distribute modified, cracked, pirated, or untrusted app packages.
+- Prefer official app stores and official service support/recovery pages.
+- Do not promise to repair an internet provider's network or bypass provider restrictions; explain what the user can check and when to contact the provider.
+- Explain risks before suggesting a settings change that could affect connectivity, privacy, or account access.
+- Collect the minimum information needed; do not request screenshots containing private information unless essential and redacted.
+
+## First pilot proposal
+
+Begin with a small help experience in Arabic that covers a limited set of frequent problems, gives clear step-by-step instructions, and tells users when an issue requires their internet provider or the app's official support.
+
+Do not attempt to solve every possible internet or app problem in the first release.
 
 ## Candidate assessment
 
-Score each candidate from 1 (weak) to 5 (strong):
+Score the candidate from 1 (weak) to 5 (strong) after user research:
 
 | Criterion | What to verify |
 |---|---|
-| User need | Evidence that people have this problem and want a solution |
+| User need | Which problems people encounter most often |
 | Reachability | Ability to recruit and support initial users |
-| Pilot simplicity | Ability to test a narrow version safely |
-| Operational feasibility | Ability to deliver the service consistently |
+| Pilot simplicity | Ability to test a narrow set of help guides safely |
+| Operational feasibility | Ability to keep instructions accurate and support users |
 | Cost | Build and ongoing operating cost |
-| Risk | Legal, privacy, security, fraud, and safety exposure |
-| Expansion | Ability to localize and expand without redesigning the core |
+| Risk | Privacy, account security, malware, fraud, and consumer risks |
+| Expansion | Ability to add services, languages, and countries |
 
-Do not select a service based only on technical novelty or assumed market size.
+## Decisions still required
 
-## Required decision record
-
-Before implementation, record:
-1. The first user group and the problem being solved.
-2. The single primary user journey.
-3. Included features and explicit exclusions.
-4. Data collected, purpose, retention, and access.
-5. How the service will operate and handle support or disputes.
-6. Pilot success measures and stop conditions.
-7. Estimated build and monthly operating costs.
-8. Technical options and the reason for the selected stack.
+1. Confirm the first audience and the most frequent problems.
+2. Choose the first support channel: self-service guides, chat-based help, or human-assisted support.
+3. Define the first small set of supported problems and acceptance criteria.
+4. Define data collection, retention, and access.
+5. Estimate operating costs and support capacity.
+6. Select technology only after the service requirements are clear.
 
 ## Delivery sequence after approval
 
@@ -55,4 +68,4 @@ Before implementation, record:
 
 ## Current decision
 
-No service, technology stack, database, hosting provider, or launch date is approved yet. These remain open until a candidate has been evaluated against the criteria above.
+GAMGAM Digital Help is the leading candidate, not yet an approved production service. No technology stack, database, hosting provider, or launch date is approved.
