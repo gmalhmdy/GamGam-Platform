@@ -16,7 +16,7 @@ A simple, secure browsing experience for opening websites and using online servi
 
 ### 2. GAMGAM Search
 
-A search experience for websites, information, services, apps, and useful resources. Search results must distinguish ads or sponsored placements from organic results, show sources clearly, and provide reporting for harmful or misleading content. Do not claim to operate a full independent web index until one actually exists; initial versions may rely on licensed or third-party search infrastructure with transparent attribution.
+A GAMGAM-owned search experience and product identity for websites, information, services, apps, and useful resources. Search results must distinguish ads or sponsored placements from organic results, show sources clearly, and provide reporting for harmful or misleading content. GAMGAM must not be defined as a Google search shortcut or as a wrapper for one provider. A first release may use a clearly disclosed, licensed external search source while GAMGAM validates demand and its independent capabilities; document provider dependence, attribution, limits, and a replacement path. Do not claim to operate a full independent web index until one actually exists.
 
 ### 3. GAMGAM Maps
 
@@ -83,7 +83,7 @@ Show application states only when the responsible publisher reports them. Never 
 
 Do not launch every pillar at once. Validate demand with a limited pilot:
 1. Arabic Digital Help for a small set of frequent internet and app issues.
-2. A useful browser/search entry experience using a clearly identified provider where applicable.
+2. A GAMGAM-branded browser/search entry experience with transparent disclosure of any external provider used; provider use must remain replaceable and must not define GAMGAM's identity.
 3. A limited maps experience using properly licensed map and routing data.
 4. A small number of manually reviewed project and work listings with transparent details.
 
@@ -107,7 +107,7 @@ Score each pilot component from 1 (weak) to 5 (strong) after user research:
 
 1. Identify the first user group and priority use cases.
 2. Decide which feature is the first release, and which follow later.
-3. Define search, browser, and map provider requirements, licensing, and attribution.
+3. Define the capabilities GAMGAM must own versus those that may temporarily use external providers; document licensing, attribution, cost, privacy, and provider-replacement requirements for search, browser, and maps.
 4. Define publisher verification and listing moderation.
 5. Define application handling and user privacy controls.
 6. Set measurable pilot success and stop criteria.
