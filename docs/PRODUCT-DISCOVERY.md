@@ -1,71 +1,129 @@
-# GAMGAM First Service Discovery
+# GAMGAM Product Discovery
 
-**Status:** Candidate identified — scope and delivery model still need validation.
+**Status:** Product direction identified — first release scope and operating model still require validation.
 
-## Objective
+## Vision
 
-Start in Egypt with a useful digital-help service, while keeping product boundaries and interfaces suitable for future international expansion.
+Build GAMGAM as an accessible digital platform that helps people access the internet, find information and places, use digital tools, and discover legitimate projects and work opportunities.
 
-## First service candidate: GAMGAM Digital Help
+Start in Egypt, with product boundaries and interfaces suitable for future international expansion.
 
-Help everyday users understand and solve common internet and smartphone-app problems in simple Arabic, with a path to add other languages later.
+## Product pillars
 
-### Initial problem areas
+### 1. GAMGAM Browser
 
+A simple, secure browsing experience for opening websites and using online services. Priorities include speed on mobile connections, Arabic usability, privacy controls, safe browsing guidance, and accessible design.
+
+### 2. GAMGAM Search
+
+A search experience for websites, information, services, apps, and useful resources. Search results must distinguish ads or sponsored placements from organic results, show sources clearly, and provide reporting for harmful or misleading content. Do not claim to operate a full independent web index until one actually exists; initial versions may rely on licensed or third-party search infrastructure with transparent attribution.
+
+### 3. GAMGAM Maps
+
+Help users find places and services, explore locations, and get directions. Show map-data and routing-provider attribution and disclose coverage or accuracy limits. Location sharing must be opt-in, with clear controls; do not expose a user's live location publicly by default.
+
+### 4. Digital Help
+
+Help everyday users understand and solve common internet and smartphone-app problems in simple Arabic:
 - Internet access and Wi-Fi troubleshooting.
 - Finding, downloading, installing, and updating apps through official and trusted sources.
-- Google Search, YouTube, and Chrome usage and common troubleshooting.
+- Google Search, YouTube, browser, and app usage and common troubleshooting.
 - App setup, permissions, settings, and common errors.
 - Sign-in troubleshooting and official account-recovery guidance.
-- Step-by-step digital literacy for people who are less comfortable with smartphones.
+- Step-by-step digital literacy for people less comfortable with smartphones.
 
-### Safety and trust boundaries
+### 5. Apps and Digital Services Directory
+
+Help users discover useful apps and online services with clear descriptions, supported devices, official download links, publisher identity where available, and safety notes. Do not host or distribute modified, cracked, pirated, or untrusted app packages.
+
+### 6. Clear Projects
+
+Give organizations, businesses, and individuals a way to publish well-defined projects and give users a way to apply or offer their skills.
+
+Every project listing should state:
+- Who is publishing it and whether the publisher's identity has been checked.
+- Actual work, deliverables, and required skills.
+- Location and whether it is remote, on-site, or hybrid.
+- Budget or payment range, currency, and milestones where applicable.
+- Expected start date, deadline, and estimated duration.
+- Selection criteria, application steps, and contact/support route.
+- Any costs, tools, equipment, or prerequisites the worker must provide.
+
+### 7. Work and Opportunities
+
+Separate opportunity types:
+- Permanent or temporary employment.
+- Freelance assignments and paid gigs.
+- Contract or project-based work.
+- Internships and apprenticeships.
+- Training and skills-development opportunities.
+
+Each listing must show its type, eligibility, location/remote status, compensation if known, duration, requirements, deadline, and source. Distinguish verified facts from publisher-supplied information.
+
+### 8. User Profiles and Applications
+
+Let users describe skills, experience, portfolio, preferred work type, and availability. Keep profiles private by default and let users control what is shared with a project publisher or employer.
+
+Show application states only when the responsible publisher reports them. Never imply GAMGAM guarantees selection or employment.
+
+## Trust, safety, and fairness
 
 - Never ask users to share passwords, one-time codes, recovery codes, or payment-card details.
-- Never distribute modified, cracked, pirated, or untrusted app packages.
 - Prefer official app stores and official service support/recovery pages.
-- Do not promise to repair an internet provider's network or bypass provider restrictions; explain what the user can check and when to contact the provider.
-- Explain risks before suggesting a settings change that could affect connectivity, privacy, or account access.
-- Collect the minimum information needed; do not request screenshots containing private information unless essential and redacted.
+- Do not promise to repair an internet provider's network or bypass provider restrictions.
+- Screen publishers and provide reporting and dispute channels; describe exactly what each verification check means.
+- Clearly label unverified listings and remove fraudulent, misleading, discriminatory, or prohibited listings.
+- Never charge applicants an undisclosed fee to access a job or promise guaranteed employment.
+- Explain payment terms before a user accepts paid work; do not claim payment protection or escrow unless a real, tested mechanism exists.
+- Collect minimum personal data, restrict access, and define retention and deletion rules.
+- Location sharing must be opt-in and purpose-limited.
+- Respect intellectual property, website terms, map licensing, and third-party search/API requirements.
 
-## First pilot proposal
+## Proposed first pilot
 
-Begin with a small help experience in Arabic that covers a limited set of frequent problems, gives clear step-by-step instructions, and tells users when an issue requires their internet provider or the app's official support.
+Do not launch every pillar at once. Validate demand with a limited pilot:
+1. Arabic Digital Help for a small set of frequent internet and app issues.
+2. A useful browser/search entry experience using a clearly identified provider where applicable.
+3. A limited maps experience using properly licensed map and routing data.
+4. A small number of manually reviewed project and work listings with transparent details.
 
-Do not attempt to solve every possible internet or app problem in the first release.
+The apps directory and full-featured browser, independent search index, advanced maps, and large-scale jobs marketplace can follow after requirements, costs, licensing, and operational capacity are validated.
 
 ## Candidate assessment
 
-Score the candidate from 1 (weak) to 5 (strong) after user research:
+Score each pilot component from 1 (weak) to 5 (strong) after user research:
 
 | Criterion | What to verify |
 |---|---|
-| User need | Which problems people encounter most often |
-| Reachability | Ability to recruit and support initial users |
-| Pilot simplicity | Ability to test a narrow set of help guides safely |
-| Operational feasibility | Ability to keep instructions accurate and support users |
-| Cost | Build and ongoing operating cost |
-| Risk | Privacy, account security, malware, fraud, and consumer risks |
-| Expansion | Ability to add services, languages, and countries |
+| User need | Evidence of recurring need and demand |
+| Reachability | Ability to recruit users and legitimate publishers |
+| Pilot simplicity | Ability to test a narrow service safely |
+| Operational feasibility | Ability to keep content, listings, and support accurate |
+| Cost | Build, API/licensing, and ongoing operating cost |
+| Risk | Privacy, security, scams, fraud, location, and legal risks |
+| Expansion | Ability to add categories, languages, and countries |
 
 ## Decisions still required
 
-1. Confirm the first audience and the most frequent problems.
-2. Choose the first support channel: self-service guides, chat-based help, or human-assisted support.
-3. Define the first small set of supported problems and acceptance criteria.
-4. Define data collection, retention, and access.
-5. Estimate operating costs and support capacity.
-6. Select technology only after the service requirements are clear.
+1. Identify the first user group and priority use cases.
+2. Decide which feature is the first release, and which follow later.
+3. Define search, browser, and map provider requirements, licensing, and attribution.
+4. Define publisher verification and listing moderation.
+5. Define application handling and user privacy controls.
+6. Set measurable pilot success and stop criteria.
+7. Estimate operating costs and support capacity.
+8. Select technology only after requirements are clear.
 
-## Delivery sequence after approval
+## Delivery sequence
 
-1. Write testable acceptance criteria.
-2. Choose the smallest suitable architecture and technology stack.
-3. Implement a working vertical slice.
-4. Add automated tests, security checks, logging, and recovery procedures.
-5. Run a limited pilot with clear limitations.
-6. Verify the deployed release before calling it production-ready.
+1. Validate user needs and recruit legitimate pilot publishers.
+2. Write testable acceptance criteria and trust policies.
+3. Choose the smallest suitable architecture and technology stack.
+4. Implement one working vertical slice.
+5. Add automated tests, security checks, logging, moderation, and recovery procedures.
+6. Run a limited pilot with clear limitations.
+7. Verify the deployed release before calling it production-ready.
 
 ## Current decision
 
-GAMGAM Digital Help is the leading candidate, not yet an approved production service. No technology stack, database, hosting provider, or launch date is approved.
+GAMGAM's intended direction includes Browser, Search, Maps, Digital Help, an Apps and Digital Services Directory, Clear Projects, and Work Opportunities. This is a product vision, not a claim that these services are already built or operational. The first release, technology stack, providers, costs, and launch date remain unapproved.
