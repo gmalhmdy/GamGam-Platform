@@ -137,4 +137,6 @@ A pilot is not ready for public release until:
 
 **Current status:** Foundation and product planning. This roadmap is proposed; no pilot feature is claimed as implemented or production-ready.
 
-**Next action:** Confirm the first pilot's target users and the initial list of problems to solve. Then turn those into testable acceptance criteria before choosing the technology or writing application code.
+**Completed:** The first pilot audience is Android users in Egypt; the initial six guide topics and testable acceptance criteria are recorded in `docs/DIGITAL-HELP-ACCEPTANCE.md`.
+
+**Next action:** Draft and verify the Wi-Fi guide against current official Android/device and router/provider support sources. Technology selection and application code remain on hold until the guide and pilot requirements are validated.
