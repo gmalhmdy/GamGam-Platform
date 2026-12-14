@@ -60,10 +60,10 @@ Do not publish device-specific menu paths as universal. Identify Android/version
 - Uses official store guidance for store-specific errors.
 - Does not promise that an update will be available for every device.
 
-### Guide 5 — Chrome, Google Search, and YouTube
+### Guide 5 — Browsers, search, and video services
 - Identifies whether the problem is in one app, one website/video, or the wider connection.
 - Uses safe, reversible checks before suggesting clearing data, reinstalling, or changing account settings.
-- Links to official Google/YouTube help pages for service-specific errors.
+- Links to the relevant service's official help pages for service-specific errors. Google, YouTube, and Chrome may be used as examples when relevant, but must not be treated as the only supported services.
 - Does not suggest unofficial modified clients or bypass methods.
 
 ### Guide 6 — Safe sign-in and account recovery
@@ -120,4 +120,4 @@ Do not claim success based only on page views or a passing build. Record user fe
 
 **Not yet completed:** The actual six how-to guides, official-source verification for each guide, user testing, application code, feedback handling, and deployment.
 
-**Next action:** Revise the guide set so it teaches service-neutral digital skills and treats Google products as optional examples; then draft and verify Guide 1 (Wi-Fi connection) against current official Android/device and router/provider support sources.
+**Next action:** Draft and verify Guide 1 (Wi-Fi connection) against current official Android/device and router/provider support sources. Keep all guides service-neutral where possible, and use named third-party products only as clearly labeled examples when a guide requires them.
