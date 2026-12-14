@@ -13,9 +13,9 @@ Help a user identify a common phone, app, Wi-Fi, or internet-use problem and fol
 
 1. **Wi-Fi connection:** The phone cannot find a network, connect, or stay connected.
 2. **Mobile data and internet checks:** Mobile data appears enabled but websites or apps do not load.
-3. **Official app downloads:** Find the official store listing and avoid fake apps and unknown APK files.
+3. **Official app downloads:** Find the app's official store listing or publisher website and avoid fake apps and unknown APK files; do not assume one app store is available or suitable for every device or country.
 4. **App update problems:** An app will not update or the store reports an error.
-5. **Chrome, Google Search, and YouTube:** Common loading, search, browser, and playback problems.
+5. **Browsers, search engines, and video platforms:** Common loading, searching, browsing, and playback problems across services. Google Chrome, Google Search, and YouTube may appear as examples, not as the only supported services or the foundation of GAMGAM.
 6. **Safe sign-in and account recovery:** Basic sign-in checks and directions to the service's official recovery process.
 
 These are topic boundaries, not a claim that every possible device or error has already been diagnosed.
@@ -49,7 +49,7 @@ Do not publish device-specific menu paths as universal. Identify Android/version
 - Directs suspected account, package, SIM, coverage, or outage issues to the mobile operator.
 
 ### Guide 3 — Official app downloads
-- Directs users to Google Play or the app publisher's official website/store listing.
+- Directs users to the relevant official app store or the app publisher's official website/store listing, based on the device and region.
 - Gives users a way to verify the app publisher before installing.
 - Warns against modified/cracked apps, unsolicited download links, and unknown APK files.
 - Never hosts or distributes app installation packages in this pilot.
@@ -120,4 +120,4 @@ Do not claim success based only on page views or a passing build. Record user fe
 
 **Not yet completed:** The actual six how-to guides, official-source verification for each guide, user testing, application code, feedback handling, and deployment.
 
-**Next action:** Draft and verify Guide 1 (Wi-Fi connection) against current official Android/device and router/provider support sources.
+**Next action:** Revise the guide set so it teaches service-neutral digital skills and treats Google products as optional examples; then draft and verify Guide 1 (Wi-Fi connection) against current official Android/device and router/provider support sources.
