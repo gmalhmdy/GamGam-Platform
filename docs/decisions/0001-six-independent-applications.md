@@ -1,29 +1,35 @@
 # ADR 0001: Six independent GAMGAM applications
 
-- **Status:** Proposed — pending review
+- **Status:** Accepted in principle by the project owner; implementation and technical choices remain separately gated.
 - **Date:** 2026-12-15
 - **Related architecture:** [GAMGAM Six Applications Architecture](../GAMGAM-SIX-APPLICATIONS-ARCHITECTURE.md)
 
 ## Context
 
-GAMGAM's agreed product direction is one ecosystem made of six independent applications, rather than six sections of a single application. Existing repository documents describe overlapping product groupings and must be reconciled without losing existing work or falsely claiming that planned products are implemented.
+GAMGAM is one ecosystem with six distinct product applications, not six sections of one application. Earlier repository documents described overlapping product groupings and candidate services. Those ideas must be reconciled without losing useful work, silently adding more top-level applications, or falsely claiming that planned products are implemented.
 
-## Proposed decision
+## Decision
 
-Adopt six top-level applications:
+The top-level GAMGAM product taxonomy is:
 
-1. GAMGAM Search
-2. GAMGAM Help
-3. GAMGAM Share
-4. GAMGAM Video
-5. GAMGAM AI
-6. GAMGAM Account
+1. **GAMGAM Search** — discovery of websites, information, services, and useful resources.
+2. **GAMGAM Help** — practical digital guidance, troubleshooting, and learning.
+3. **GAMGAM Share** — GAMGAM-owned social publishing, discovery, and community interaction.
+4. **GAMGAM Video** — GAMGAM-owned video publishing, discovery, and viewing.
+5. **GAMGAM AI** — AI-assisted experiences and task-focused tools under GAMGAM's product identity.
+6. **GAMGAM Account** — user identity, profile, security, preferences, and connected-app controls.
 
-Each application has its own product charter, user journeys, domain rules, data ownership, tests, operational responsibilities, and release readiness. GAMGAM Account is the user-facing account application and owns the identity lifecycle boundary; other applications consume documented identity and authorization contracts and still enforce their own permissions.
+Each application has its own product charter, user journeys, domain rules, data ownership, tests, release readiness, and operational responsibilities. They integrate through documented contracts and a common GAMGAM ecosystem.
+
+GAMGAM Account owns the user-facing identity lifecycle and account-control experience. Authentication and authorization are platform capabilities exposed through documented interfaces. Every consuming application remains responsible for enforcing authorization within its own domain.
 
 Common capabilities may be shared through explicit contracts. The architecture begins modularly; six microservices, databases, repositories, or hosting products are not required unless justified by evidence.
 
-The current `apps/digital-help` directory is preserved as the starting implementation for GAMGAM Help. This proposal does not move or rename it.
+The existing `apps/digital-help` directory is preserved as the starting implementation for GAMGAM Help. This decision does not move, rename, or delete it.
+
+## Treatment of previously proposed services
+
+Browser, Mail, Cloud, Maps, Store, Play, Security, apps directories, projects, and work opportunities are not additional top-level applications under this decision. They may be evaluated as product features, shared platform capabilities, or future proposals. Their placement must be documented; any change to the six-app top-level taxonomy requires a new explicit architecture decision.
 
 ## Consequences
 
@@ -42,13 +48,18 @@ The current `apps/digital-help` directory is preserved as the starting implement
 
 ## Non-decisions
 
-This ADR does not select programming languages, frameworks, databases, hosting, identity vendors, search providers, AI models, video infrastructure, monetization, budgets, or launch dates. It does not authorize paid services or immediate implementation of all six applications.
+This ADR does not select programming languages, frameworks, databases, hosting, identity vendors, search providers, AI models, video infrastructure, monetization, budgets, or launch dates. It does not authorize paid services or immediate implementation or launch of all six applications. The first implementation slice and each later product release require separate acceptance and readiness decisions.
 
-## Review checklist
+## Implementation status
 
-- [ ] Confirm six application names and boundaries.
-- [ ] Confirm GAMGAM Account's identity responsibility and the other apps' authorization duties.
-- [ ] Approve shared-platform capabilities and data ownership rules.
-- [ ] Map existing repository assets without destructive moves.
-- [ ] Reconcile older product documents.
-- [ ] Approve the first implementation slice separately.
+The six-app product direction is accepted in principle. This is not proof that six applications exist in working form. GAMGAM Help is the first limited pilot candidate; its current code and draft guides still require content review, acceptance testing, real-device testing, and verified deployment.
+
+## Review and follow-through
+
+- [x] Record the six application names and top-level boundaries.
+- [x] Record GAMGAM Account's identity responsibility and consuming applications' authorization duties.
+- [x] Define the rule that shared platform capabilities do not become extra top-level applications by implication.
+- [x] Preserve existing repository assets without destructive moves.
+- [ ] Map all existing repository assets to the six applications and shared platform foundations.
+- [ ] Reconcile remaining product and roadmap documents with this decision.
+- [ ] Approve the first implementation slice separately after its acceptance criteria are met.
