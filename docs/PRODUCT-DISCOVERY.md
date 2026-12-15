@@ -87,6 +87,22 @@ Show application states only when the responsible publisher reports them. Never 
 - Location sharing must be opt-in and purpose-limited.
 - Respect intellectual property, website terms, map licensing, and third-party search/API requirements.
 
+## Independent product readiness gates for Video and Share
+
+GAMGAM Video and GAMGAM Share are future GAMGAM-owned products, not services that have been built, launched, or approved for implementation. They are not part of the first Digital Help pilot.
+
+Before either product is approved for implementation, complete and document all of the following:
+- Copyright ownership, licensing, takedown handling, and rights-holder dispute procedures.
+- Clear content policies, user terms, reporting channels, moderation staffing, escalation, and appeals.
+- Child-safety protections and age-appropriate access controls.
+- Privacy defaults, audience controls, data minimization, retention, and deletion.
+- Account security, abuse prevention, impersonation and fraud response.
+- Storage, bandwidth, video processing and delivery requirements, expected scale, and a realistic operating-cost model.
+- Operational ownership, incident response, and sustainable user-support capacity.
+- Local legal review in Egypt before launch, plus jurisdiction-specific legal review before entering other countries.
+
+No video host, CDN, storage vendor, social platform, or paid infrastructure provider is selected or authorized by this product vision. Any future supplier must be assessed for licensing, privacy, security, total cost, portability, and a credible exit path, with explicit approval before paid commitments.
+ 
 ## First limited pilot scope
 
 The first pilot is **GAMGAM Digital Help only**: a limited, Arabic-first set of reviewed guides for common smartphone, app, Wi-Fi, and internet-use problems in Egypt. This matches the phased delivery plan in [the implementation roadmap](IMPLEMENTATION-ROADMAP.md) and the acceptance criteria in [the Digital Help acceptance document](DIGITAL-HELP-ACCEPTANCE.md).
