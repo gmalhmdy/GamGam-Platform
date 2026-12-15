@@ -37,6 +37,7 @@ This document turns the product vision into an ordered, evidence-led delivery pl
 **Explicitly out of scope for this pilot**
 - Claiming to repair an ISP network, bypass restrictions, or recover accounts on a user's behalf.
 - Asking for passwords, verification codes, recovery codes, or payment details.
+- GAMGAM Video or GAMGAM Share; both are later independent products and require their own readiness approval.
 - A full browser, independent web search index, advanced maps, public profiles, job marketplace, or payment system.
 - Mandatory registration or paid subscriptions.
 
