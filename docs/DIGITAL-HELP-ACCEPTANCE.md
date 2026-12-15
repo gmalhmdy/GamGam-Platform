@@ -1,6 +1,6 @@
 # GAMGAM Digital Help — Pilot Acceptance Criteria
 
-**Status:** Drafted for the approved pilot scope; guide content and implementation are not yet complete.
+**Status:** Drafted for the proposed first-pilot scope; guide content, final pilot validation, and implementation are not yet complete.
 **Audience:** Android phone users in Egypt, especially people who need clear, beginner-friendly Arabic instructions.
 **Language and layout:** Arabic first, Egyptian-friendly wording, right-to-left, mobile first.
 **Cost boundary:** No paid provider, subscription, or recurring service is approved by this document.
