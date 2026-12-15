@@ -8,17 +8,32 @@ Build GAMGAM as an accessible digital platform that helps people access the inte
 
 Start in Egypt, with product boundaries and interfaces suitable for future international expansion.
 
-## Product pillars
+## The six-application product model
 
-### 1. GAMGAM Browser
+GAMGAM has six top-level applications: **Search, Help, Share, Video, AI, and Account**. This is the product taxonomy; the discovery areas below are not ten separate applications. They are candidate capabilities and user journeys to be assigned to one of the six products, shared platform foundations, or deferred proposals. An item must not become a seventh application without an explicit architecture decision.
+
+| Top-level application | Primary responsibility | Candidate discovery areas |
+|---|---|---|
+| GAMGAM Search | Find and evaluate information and resources | Search, maps/location discovery where justified, apps/services directory, discovery of projects and opportunities |
+| GAMGAM Help | Practical digital guidance and troubleshooting | Digital Help guides, digital literacy, safe app and service instructions |
+| GAMGAM Share | GAMGAM-owned social publishing and community | Posts, feeds, following, comments, audience and privacy controls |
+| GAMGAM Video | GAMGAM-owned video publishing and viewing | Creator channels, video discovery, playback, captions and rights workflows |
+| GAMGAM AI | AI assistance and task-focused tools | Conversational assistance, drafting, summarization, analysis and task tools |
+| GAMGAM Account | Identity and user account controls | GAMGAM ID, profiles, sign-in, recovery, sessions, preferences and connected-app permissions |
+
+Cross-cutting capabilities such as security, privacy, notifications, localization, media processing, storage, and audit are shared platform responsibilities with explicit ownership and contracts. They are not additional top-level applications. Mail, Cloud, Browser, Store, and Play remain exploratory concepts until their user journeys and placement are explicitly decided.
+
+## Discovery areas and candidate user journeys
+
+### Candidate capability: Browser
 
 A simple, secure browsing experience for opening websites and using online services. Priorities include speed on mobile connections, Arabic usability, privacy controls, safe browsing guidance, and accessible design.
 
-### 2. GAMGAM Search
+### 1. GAMGAM Search
 
 A GAMGAM-owned search experience and product identity for websites, information, services, apps, and useful resources. Search results must distinguish ads or sponsored placements from organic results, show sources clearly, and provide reporting for harmful or misleading content. GAMGAM must not be defined as a Google search shortcut or as a wrapper for one provider. A first release may use a clearly disclosed, licensed external search source while GAMGAM validates demand and its independent capabilities; document provider dependence, attribution, limits, and a replacement path. Do not claim to operate a full independent web index until one actually exists.
 
-### 3. GAMGAM Maps
+### Candidate capability: Maps and location
 
 Help users find places and services, explore locations, and get directions. Show map-data and routing-provider attribution and disclose coverage or accuracy limits. Location sharing must be opt-in, with clear controls; do not expose a user's live location publicly by default.
 
@@ -26,11 +41,11 @@ Help users find places and services, explore locations, and get directions. Show
 
 An independent GAMGAM video platform where users and approved publishers can publish, discover, watch, and share video content under GAMGAM's own product identity and rules. The product direction may include creator channels, subscriptions or follows, search and discovery, and viewer interaction. Before implementation, define copyright handling, content rules, reporting and moderation, child-safety protections, privacy controls, accessibility, and a sustainable video storage and delivery model. Any infrastructure provider must remain a disclosed, replaceable supplier—not the owner of GAMGAM's product identity.
 
-### 5. GAMGAM Share
+### 3. GAMGAM Share
 
 An independent GAMGAM social-sharing platform where people can publish updates and media, follow people or topics, discover public content, and manage how they interact and share. Define privacy defaults, audience controls, blocking, reporting, moderation, impersonation and spam handling, and user data controls before implementation. GAMGAM owns the product experience and community rules; external infrastructure, if used, must be replaceable and must not turn the product into a branded wrapper for another social network.
 
-### 6. Digital Help
+### 2. GAMGAM Help — Digital Help
 
 Help everyday users understand and solve common internet and smartphone-app problems in simple Arabic:
 - Internet access and Wi-Fi troubleshooting.
@@ -40,11 +55,11 @@ Help everyday users understand and solve common internet and smartphone-app prob
 - Sign-in troubleshooting and official account-recovery guidance.
 - Step-by-step digital literacy for people less comfortable with smartphones.
 
-### 7. Apps and Digital Services Directory
+### Candidate capability: Apps and Digital Services Directory
 
 Help users discover useful apps and online services with clear descriptions, supported devices, official download links, publisher identity where available, and safety notes. Do not host or distribute modified, cracked, pirated, or untrusted app packages.
 
-### 8. Clear Projects
+### Candidate journey: Clear Projects
 
 Give organizations, businesses, and individuals a way to publish well-defined projects and give users a way to apply or offer their skills.
 
@@ -57,7 +72,7 @@ Every project listing should state:
 - Selection criteria, application steps, and contact/support route.
 - Any costs, tools, equipment, or prerequisites the worker must provide.
 
-### 9. Work and Opportunities
+### Candidate journey: Work and Opportunities
 
 Separate opportunity types:
 - Permanent or temporary employment.
@@ -68,7 +83,7 @@ Separate opportunity types:
 
 Each listing must show its type, eligibility, location/remote status, compensation if known, duration, requirements, deadline, and source. Distinguish verified facts from publisher-supplied information.
 
-### 10. User Profiles and Applications
+### 6. GAMGAM Account — User Profiles and Applications
 
 Let users describe skills, experience, portfolio, preferred work type, and availability. Keep profiles private by default and let users control what is shared with a project publisher or employer.
 
@@ -148,4 +163,6 @@ Score each pilot component from 1 (weak) to 5 (strong) after user research:
 
 ## Current decision
 
-GAMGAM's intended direction includes Browser, Search, Maps, Video, Share, Digital Help, an Apps and Digital Services Directory, Clear Projects, Work Opportunities, and User Profiles and Applications. This is a product vision, not a claim that these services are already built or operational. The first release, technology stack, providers, costs, and launch date remain unapproved.
+The six top-level applications are **GAMGAM Search, GAMGAM Help, GAMGAM Share, GAMGAM Video, GAMGAM AI, and GAMGAM Account**. The discovery areas above are capabilities or candidate user journeys mapped to those products; they do not create additional top-level applications. Browser, Mail, Cloud, Maps, Store, Play, projects, and work opportunities remain candidate capabilities or proposals whose ownership and feasibility require explicit decisions.
+
+The first limited release remains GAMGAM Help only. The existing repository contains an initial implementation and draft guide content, but the pilot has not passed its acceptance, device-testing, and deployment gates. Search, Share, Video, AI, and Account each require their own product charter, risk review, acceptance criteria, and implementation approval. This document does not claim any of the six applications is production-ready, nor does it approve providers, paid services, costs, or launch dates.
