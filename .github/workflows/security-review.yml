@@ -1,6 +1,8 @@
 name: Security baseline checks
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   schedule:
@@ -26,5 +28,18 @@ jobs:
             bash -n "$file"
           done < <(find . -path './.git' -prune -o -type f -name '*.sh' -print0)
           echo "Shell syntax checks passed."
-      - name: Check whitespace errors
-        run: git diff --check
+      - name: Check whitespace errors in the tested change
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            base="$(git rev-parse HEAD^)"
+          elif [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            base="$GITHUB_EVENT_BEFORE"
+            if [[ "$base" =~ ^0+$ ]]; then
+              base="$(git rev-list --max-parents=0 HEAD)"
+            fi
+          else
+            base="$(git rev-parse HEAD^)"
+          fi
+          git diff --check "$base" "$GITHUB_SHA"
