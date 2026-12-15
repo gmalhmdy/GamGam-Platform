@@ -29,7 +29,7 @@ Cross-cutting capabilities such as security, privacy, notifications, localizatio
 
 A simple, secure browsing experience for opening websites and using online services. Priorities include speed on mobile connections, Arabic usability, privacy controls, safe browsing guidance, and accessible design.
 
-### 1. GAMGAM Search
+### GAMGAM Search
 
 A GAMGAM-owned search experience and product identity for websites, information, services, apps, and useful resources. Search results must distinguish ads or sponsored placements from organic results, show sources clearly, and provide reporting for harmful or misleading content. GAMGAM must not be defined as a Google search shortcut or as a wrapper for one provider. A first release may use a clearly disclosed, licensed external search source while GAMGAM validates demand and its independent capabilities; document provider dependence, attribution, limits, and a replacement path. Do not claim to operate a full independent web index until one actually exists.
 
@@ -37,15 +37,15 @@ A GAMGAM-owned search experience and product identity for websites, information,
 
 Help users find places and services, explore locations, and get directions. Show map-data and routing-provider attribution and disclose coverage or accuracy limits. Location sharing must be opt-in, with clear controls; do not expose a user's live location publicly by default.
 
-### 4. GAMGAM Video
+### GAMGAM Video
 
 An independent GAMGAM video platform where users and approved publishers can publish, discover, watch, and share video content under GAMGAM's own product identity and rules. The product direction may include creator channels, subscriptions or follows, search and discovery, and viewer interaction. Before implementation, define copyright handling, content rules, reporting and moderation, child-safety protections, privacy controls, accessibility, and a sustainable video storage and delivery model. Any infrastructure provider must remain a disclosed, replaceable supplier—not the owner of GAMGAM's product identity.
 
-### 3. GAMGAM Share
+### GAMGAM Share
 
 An independent GAMGAM social-sharing platform where people can publish updates and media, follow people or topics, discover public content, and manage how they interact and share. Define privacy defaults, audience controls, blocking, reporting, moderation, impersonation and spam handling, and user data controls before implementation. GAMGAM owns the product experience and community rules; external infrastructure, if used, must be replaceable and must not turn the product into a branded wrapper for another social network.
 
-### 2. GAMGAM Help — Digital Help
+### GAMGAM Help — Digital Help
 
 Help everyday users understand and solve common internet and smartphone-app problems in simple Arabic:
 - Internet access and Wi-Fi troubleshooting.
@@ -83,7 +83,7 @@ Separate opportunity types:
 
 Each listing must show its type, eligibility, location/remote status, compensation if known, duration, requirements, deadline, and source. Distinguish verified facts from publisher-supplied information.
 
-### 6. GAMGAM Account — User Profiles and Applications
+### GAMGAM Account — User Profiles and Applications
 
 Let users describe skills, experience, portfolio, preferred work type, and availability. Keep profiles private by default and let users control what is shared with a project publisher or employer.
 
