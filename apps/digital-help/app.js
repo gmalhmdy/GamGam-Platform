@@ -170,6 +170,48 @@ const downloadsGuide = `
   <p><small>حالة المحتوى: مسودة للمراجعة. يلزم اختبار أسماء القوائم وخطوات المتجر على أجهزة Android بإصدارات مختلفة قبل اعتماد الدليل للنشر.</small></p>
 `;
 
+
+const updatesGuide = `
+  <h2>تحديث التطبيقات وحل مشكلات التحديث</h2>
+  <p>استخدم متجر Google Play الرسمي لتحديث تطبيقات Android. قد تختلف أسماء القوائم حسب إصدار المتجر والهاتف.</p>
+  <div class="pending-box"><strong>تنبيه:</strong> لا تثبّت تحديثًا من رابط مجهول أو ملف APK مرسل في رسالة، ولا تعطّل Play Protect لتجاوز تحذير أمني.</div>
+  <h3>١. تحديث تطبيق واحد</h3>
+  <ol>
+    <li>افتح متجر Google Play وابحث عن اسم التطبيق.</li>
+    <li>افتح صفحة التطبيق، ثم اضغط «تحديث» إذا ظهر الزر.</li>
+    <li>إذا ظهر «فتح» بدلًا من «تحديث»، فلا يوجد تحديث متاح لهذا التطبيق من المتجر في الوقت الحالي.</li>
+  </ol>
+  <h3>٢. تحديث عدة تطبيقات</h3>
+  <ol>
+    <li>اضغط صورة الحساب في متجر Google Play.</li>
+    <li>اختر «إدارة التطبيقات والجهاز» ثم افتح التحديثات المتاحة.</li>
+    <li>حدّث التطبيقات واحدًا تلو الآخر أو اختر «تحديث الكل» إذا كان متاحًا.</li>
+  </ol>
+  <h3>٣. إذا توقف التنزيل أو التحديث</h3>
+  <ol>
+    <li>تأكد من اتصال الإنترنت، وجرّب شبكة موثوقة أخرى عند الإمكان.</li>
+    <li>تحقق من وجود مساحة تخزين كافية.</li>
+    <li>انتظر انتهاء التنزيلات الأخرى، ثم أغلق متجر Play وافتحه مجددًا.</li>
+    <li>إذا استمرت المشكلة، أعد تشغيل الهاتف وجرب مرة أخرى.</li>
+  </ol>
+  <h3>٤. إذا كانت مساحة التخزين غير كافية</h3>
+  <ol>
+    <li>افتح إعدادات الهاتف ثم «التخزين» لمعرفة المساحة المتاحة.</li>
+    <li>احذف فقط الملفات التي تعرف أنك لم تعد تحتاج إليها، أو انقل ملفاتك المهمة إلى مكان آمن.</li>
+    <li>لا تحذف بيانات التطبيقات أو ملفات النظام عشوائيًا لتوفير مساحة.</li>
+  </ol>
+  <h3>٥. إعداد التحديث التلقائي</h3>
+  <p>من إعدادات متجر Play، راجع خيار «تحديث التطبيقات تلقائيًا». يمكنك اختيار Wi‑Fi فقط لتقليل استهلاك باقة الهاتف، إذا كان الخيار متاحًا.</p>
+  <h3>٦. إذا استمرت المشكلة</h3>
+  <p>تأكد من ضبط التاريخ والوقت تلقائيًا، ثم راجع خطوات Google الرسمية. لا تبدأ بمسح بيانات المتجر أو إزالة حساب Google؛ فقد يؤثر ذلك في إعداداتك وبياناتك.</p>
+  <h3>مصادر الدعم الرسمية</h3>
+  <ul class="source-list">
+    <li><a href="https://support.google.com/googleplay/answer/113412" target="_blank" rel="noopener noreferrer">مساعدة Google Play: تحديث التطبيقات على Android</a></li>
+    <li><a href="https://support.google.com/googleplay/answer/7513003" target="_blank" rel="noopener noreferrer">مساعدة Google Play: إصلاح مشكلات تنزيل التطبيقات</a></li>
+  </ul>
+  <p><small>حالة المحتوى: مسودة للمراجعة. يلزم اختبار الخطوات على أجهزة Android فعلية وبإصدارات مختلفة قبل اعتماد الدليل للنشر.</small></p>
+`;
+
 const topicList = document.querySelector("#topic-list");
 const guidePanel = document.querySelector("#guide-panel");
 const guideContent = document.querySelector("#guide-content");
@@ -188,6 +230,10 @@ function openTopic(topic) {
     guideContent.innerHTML = wifiGuide;
   } else if (item.id === "mobile-data") {
     guideContent.innerHTML = mobileDataGuide;
+  } else if (item.id === "downloads") {
+    guideContent.innerHTML = downloadsGuide;
+  } else if (item.id === "updates") {
+    guideContent.innerHTML = updatesGuide;
   } else {
     guideContent.innerHTML = `
       <h2>${item.title}</h2>
