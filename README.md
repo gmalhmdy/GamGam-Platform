@@ -29,11 +29,13 @@ The following are areas for exploration, not claims that services are already im
 - GAMGAM CLOUD — storage and cloud tools
 - GAMGAM MAPS — maps and location experiences
 - GAMGAM STORE — digital marketplace
-- GAMGAM PLAY — media and entertainment
+- GAMGAM VIDEO — video publishing, discovery, viewing, and sharing
+- GAMGAM SHARE — social publishing, sharing, and community interaction
+- GAMGAM PLAY — broader media and entertainment experiences
 - GAMGAM BROWSER — web access
 - GAMGAM SECURITY — security and privacy tools
 
-Names, scope, priorities, and feasibility will be validated before implementation.
+These are exploratory long-term service areas, not a finalized delivery commitment. GAMGAM Video and GAMGAM Share are intended as independent GAMGAM products, not wrappers for YouTube or another social network. Names, scope, priorities, ownership boundaries, and feasibility will be validated before implementation.
 
 ## Development approach
 
