@@ -15,7 +15,13 @@ This document turns the product vision into an ordered, evidence-led delivery pl
 - Label provider-supplied information, sponsored results, limitations, and unverified listings honestly.
 - A successful commit or workflow is not proof of a working production service.
 
-## 2. Recommended first release
+## 2. Relationship to the six applications
+
+The GAMGAM ecosystem has six independent top-level applications: **Search, Help, Share, Video, AI, and Account**. This roadmap delivers only the first limited **GAMGAM Help** pilot. The other five are separate products and are not implicitly approved for simultaneous implementation.
+
+The older roadmap ideas — Browser, Maps, apps directory, projects, jobs, and profiles — are candidate capabilities or user journeys, not additional top-level applications. Their placement must follow the product boundaries in [the six-app architecture](GAMGAM-SIX-APPLICATIONS-ARCHITECTURE.md) and [ADR 0001](decisions/0001-six-independent-applications.md). Security, identity, notifications, localization, and media handling are shared capabilities with explicit ownership, not extra apps. GAMGAM Account is the user-facing identity application; each consuming application must still enforce its own authorization rules.
+
+## 3. Recommended first release
 
 ### GAMGAM Digital Help — Arabic pilot
 
@@ -41,7 +47,7 @@ This document turns the product vision into an ordered, evidence-led delivery pl
 - A full browser, independent web search index, advanced maps, public profiles, job marketplace, or payment system.
 - Mandatory registration or paid subscriptions.
 
-## 3. Phases and exit checks
+## 4. Phases and exit checks
 
 ### Phase A — Confirm the pilot
 
@@ -101,7 +107,7 @@ Only after the help pilot is useful and supportable:
 4. Evaluate projects and work listings only after publisher checks, moderation, application privacy, and scam-reporting processes are defined.
 5. Consider a fuller browser experience only after a separate technical, security, and maintenance review.
 
-## 4. Other product pillars — sequencing
+## 5. Other product pillars — sequencing
 
 | Capability | Planned approach | Gate before implementation |
 |---|---|---|
@@ -116,7 +122,7 @@ Only after the help pilot is useful and supportable:
 
 GAMGAM Video and GAMGAM Share require separate product discovery, risk assessment, acceptance criteria, and readiness approval after the Digital Help pilot has been evaluated. This roadmap does not select a video host, CDN, storage provider, social-network infrastructure, or paid service for either product. Compare licensing, privacy, security, moderation capability, portability, total operating cost, and exit options, and obtain explicit approval before any paid commitment.
 
-## 5. Technology and cost decisions
+## 6. Technology and cost decisions
 
 No framework, hosting provider, database, authentication service, analytics vendor, map provider, or search provider is selected by this plan.
 
@@ -126,7 +132,7 @@ Before selecting any provider:
 - Confirm whether the service can work acceptably on mobile data and slower devices.
 - Obtain explicit approval before enabling a paid plan or creating a recurring commitment.
 
-## 6. Release quality checklist
+## 7. Release quality checklist
 
 A pilot is not ready for public release until:
 - Scope and acceptance checks are documented.
@@ -138,7 +144,7 @@ A pilot is not ready for public release until:
 - Deployment is verified and known limitations are visible.
 - A support and update process exists.
 
-## 7. Current status and next action
+## 8. Current status and next action
 
 **Current status:** Foundation and product planning. This roadmap is proposed; no pilot feature is claimed as implemented or production-ready.
 
