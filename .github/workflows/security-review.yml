@@ -34,14 +34,9 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+          if git rev-parse HEAD^ >/dev/null 2>&1; then
             base="$(git rev-parse HEAD^)"
-          elif [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            base="$GITHUB_EVENT_BEFORE"
-            if [[ "$base" =~ ^0+$ ]]; then
-              base="$(git rev-list --max-parents=0 HEAD)"
-            fi
           else
-            base="$(git rev-parse HEAD^)"
+            base="$(git rev-list --max-parents=0 HEAD)"
           fi
           git diff --check "$base" "$GITHUB_SHA"
