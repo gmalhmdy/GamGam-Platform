@@ -1,7 +1,7 @@
 # GAMGAM — Architecture Baseline for the Six Applications
 
-**Status:** Proposed architecture baseline for review  
-**Scope:** Product boundaries and platform foundations only. This document does not select a framework, database, cloud provider, hosting vendor, or paid service.  
+**Status:** Proposed architecture baseline for review
+**Scope:** Product boundaries and platform foundations only. This document does not select a framework, database, cloud provider, hosting vendor, or paid service.
 **Strategic direction:** Six independent applications, one coherent GAMGAM ecosystem — Egypt first, global-ready.
 
 ## 1. The product decision
