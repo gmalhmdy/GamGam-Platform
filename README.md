@@ -4,53 +4,66 @@
 
 **من مصر إلى العالم.**
 
-GAMGAM is an independent digital-platform initiative under JAMALCO. It is being designed to begin in Egypt while keeping its architecture, product standards, and long-term direction ready for international growth.
+GAMGAM is an independent digital-platform initiative under JAMALCO. It is designed to begin in Egypt while keeping its product boundaries, architecture, and operating standards ready for international growth. GAMGAM is independent from NAKLA.
 
 ## Vision
 
-Build a trusted, connected ecosystem of useful digital services with a consistent user experience, strong security, privacy-conscious design, and room to scale across markets and languages.
+Build a trusted ecosystem of useful digital services with a consistent experience, strong security, privacy-conscious design, and room to scale across markets and languages.
+
+## The six independent applications
+
+The top-level GAMGAM product model consists of exactly six applications:
+
+1. **GAMGAM Search** — discovery of websites, information, services, and useful resources.
+2. **GAMGAM Help** — practical digital guidance, troubleshooting, and learning.
+3. **GAMGAM Share** — GAMGAM-owned social publishing, discovery, and community interaction.
+4. **GAMGAM Video** — GAMGAM-owned video publishing, discovery, and viewing.
+5. **GAMGAM AI** — AI-assisted experiences and task-focused tools under GAMGAM's product identity.
+6. **GAMGAM Account** — user identity, profile, security, preferences, and connected-app controls.
+
+These are independent product boundaries, not six sections of one application. Each needs its own charter, user journeys, domain rules, data ownership, tests, release criteria, and operational responsibility. They share carefully defined platform capabilities and contracts. Independence does not require six databases, repositories, or microservices on day one.
+
+## Where other planned services belong
+
+Older planning material mentions GAMGAM ID, Mail, Cloud, Maps, Store, Play, Browser, Security, apps directories, projects, and work opportunities. These names do **not** add applications to the six-app model and are not approved as separate top-level products.
+
+Their possible placement is:
+
+- **GAMGAM ID** becomes the identity and account capability owned by **GAMGAM Account**; other applications consume its documented identity and authorization contracts.
+- **Mail and notifications** may be evaluated as communication capabilities shared across applications, with a separate product proposal required if they become a user-facing standalone service.
+- **Cloud and media storage** are infrastructure/platform capabilities, not automatically a consumer cloud application.
+- **Maps and location** may be capabilities within Search or another validated user journey; their ownership requires an explicit product decision.
+- **Store and apps directory** may be discovery features within Search or Help, subject to official-source and safety review.
+- **Play** is an exploratory media/entertainment concept. It is not a seventh application and needs a clear user problem and product decision.
+- **Browser** may be a Search-adjacent capability or a separate future proposal; it is not a current top-level application.
+- **Security** is a cross-platform engineering and user-protection responsibility, with account controls in Account; it is not a separate top-level application.
+- **Projects, jobs, and opportunities** remain discovery candidates. Their placement and ownership are undecided and require product discovery, publisher verification, privacy, moderation, and fraud controls.
+
+This mapping preserves useful ideas without silently changing the approved application count. Any proposal to add or split a top-level application must be recorded as an explicit architecture decision.
 
 ## Principles
 
-- **Independent foundation:** GAMGAM is a separate technology ecosystem from NAKLA.
+- **Independent foundation:** GAMGAM is separate from NAKLA and its infrastructure, accounts, and credentials.
 - **Global-ready, Egypt-first:** start with real needs in Egypt and design for future international expansion.
 - **Trust and security:** protect accounts and data; apply secure development practices from the beginning.
-- **Useful before broad:** release focused services only when they are implemented and tested.
-- **Transparent progress:** distinguish planned capabilities from working, verified features.
-
-## Long-term service areas
-
-The following are areas for exploration, not claims that services are already implemented:
-
-- GAMGAM ID — account and identity
-- GAMGAM SEARCH — discovery and search
-- GAMGAM MAIL — communication
-- GAMGAM AI — AI-assisted experiences
-- GAMGAM CLOUD — storage and cloud tools
-- GAMGAM MAPS — maps and location experiences
-- GAMGAM STORE — digital marketplace
-- GAMGAM VIDEO — video publishing, discovery, viewing, and sharing
-- GAMGAM SHARE — social publishing, sharing, and community interaction
-- GAMGAM PLAY — broader media and entertainment experiences
-- GAMGAM BROWSER — web access
-- GAMGAM SECURITY — security and privacy tools
-
-These are exploratory long-term service areas, not a finalized delivery commitment. GAMGAM Video and GAMGAM Share are intended as independent GAMGAM products, not wrappers for YouTube or another social network. Names, scope, priorities, ownership boundaries, and feasibility will be validated before implementation.
+- **Useful before broad:** release focused services only when implemented and tested.
+- **Transparent progress:** distinguish planned capabilities, prototypes, reviewed content, and verified live features.
+- **Mobile and access first:** prioritize Arabic, right-to-left layouts, accessible interfaces, and low-bandwidth use.
 
 ## Development approach
 
-1. Establish the repository structure, documentation, and contribution standards.
+1. Maintain the six-app product boundaries and map existing repository assets without destructive moves.
 2. Define product scope, architecture, security, privacy, and operational requirements.
-3. Build a small, useful first release and verify it with tests.
-4. Expand gradually based on evidence, user needs, and sustainable operations.
+3. Build and verify one useful first release: the limited GAMGAM Help pilot.
+4. Expand the other applications independently after their own discovery, risk, cost, and readiness gates.
 
-No service should be described as production-ready until it has been implemented, tested, and its deployment verified.
+No service should be described as production-ready until it has been implemented, tested, and its deployment verified. A successful GitHub workflow alone does not prove live service readiness.
 
 ## Project status
 
-**Stage:** Foundation and planning.
+**Stage:** Foundation and product planning.
 
-This repository is the starting point for GAMGAM. It does not yet represent a deployed product or a set of live services.
+The repository contains an initial GAMGAM Help implementation and draft guide content; these are not evidence of an approved, tested, or production-ready public service. The six applications have not all been implemented or deployed.
 
 ## Ownership
 
