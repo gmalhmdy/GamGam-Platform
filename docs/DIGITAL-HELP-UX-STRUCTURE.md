@@ -1,8 +1,8 @@
 # GAMGAM Digital Help — Mobile UX Structure
 
-**Status:** Design specification for review; no application code or deployment is included.  
-**Pilot:** Arabic-first Digital Help for Android users in Egypt.  
-**Direction:** Mobile first, right-to-left, lightweight, usable on slow mobile connections.  
+**Status:** Design specification for review; no application code or deployment is included.
+**Pilot:** Arabic-first Digital Help for Android users in Egypt.
+**Direction:** Mobile first, right-to-left, lightweight, usable on slow mobile connections.
 **Technology boundary:** This document does not select a framework, hosting provider, database, analytics service, or paid product.
 
 ## 1. Experience goal
