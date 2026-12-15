@@ -110,6 +110,10 @@ Only after the help pilot is useful and supportable:
 | Projects and jobs | Small manually reviewed listings | Publisher verification, moderation, fraud response |
 | Profiles and applications | Private by default, minimum data | Data lifecycle, access controls, deletion process |
 | Full browser | Separate product and security workstream | Threat model, maintenance capacity, safe browsing design |
+| GAMGAM Video | Future independent GAMGAM video product; not part of the first pilot | Copyright and licensing, content policy, reporting and moderation, child safety, privacy, account security, storage/bandwidth/delivery cost, operational capacity, and Egyptian legal review before launch; additional legal review before entering other countries |
+| GAMGAM Share | Future independent GAMGAM social-sharing product; not part of the first pilot | Privacy and audience controls, content policy, reporting and moderation, child safety, anti-harassment and anti-fraud controls, account security, operational capacity, and Egyptian legal review before launch; additional legal review before entering other countries |
+
+GAMGAM Video and GAMGAM Share require separate product discovery, risk assessment, acceptance criteria, and readiness approval after the Digital Help pilot has been evaluated. This roadmap does not select a video host, CDN, storage provider, social-network infrastructure, or paid service for either product. Compare licensing, privacy, security, moderation capability, portability, total operating cost, and exit options, and obtain explicit approval before any paid commitment.
 
 ## 5. Technology and cost decisions
 
