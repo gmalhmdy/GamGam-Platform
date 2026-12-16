@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<meta name="description" content="ألعاب ويب أصلية مجانية من GAMGAM Play تعمل مباشرة في المتصفح.">
+<title>ألعاب GAMGAM Play</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="games.css">
+<script defer src="games.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">تخطي إلى الألعاب</a>
+<header class="topbar"><a class="brand" href="../"><span class="mark">G</span><span>GAMGAM <b>Play</b><small>منطقة الألعاب</small></span></a><a class="back-link" href="../">العودة إلى المتجر ←</a></header>
+<main id="main" class="games-main">
+<section class="intro games-intro"><p class="eyebrow">ألعاب أصلية من GAMGAM</p><h1>العب الآن.</h1><p>ألعاب خفيفة تعمل داخل المتصفح دون تنزيل أو إنشاء حساب. مجانية في هذه النسخة التجريبية.</p></section>
+<nav class="game-tabs" aria-label="اختيار اللعبة"><button type="button" class="game-tab active" data-game="xo" aria-pressed="true">إكس أو</button><button type="button" class="game-tab" data-game="memory" aria-pressed="false">لعبة الذاكرة</button></nav>
+<section class="game-panel" id="xo-panel"><h2>إكس أو — تحدي لاعبَين</h2><p class="game-help">يتناوب لاعبان على وضع X و O. أول من يصنع ثلاثة رموز متتالية يفوز.</p><p class="game-status" id="xo-status" role="status" aria-live="polite">الدور على X</p><div class="xo-board" id="xo-board" role="group" aria-label="لوحة إكس أو"><button class="xo-cell" type="button" data-cell="0" aria-label="المربع 1"></button><button class="xo-cell" type="button" data-cell="1" aria-label="المربع 2"></button><button class="xo-cell" type="button" data-cell="2" aria-label="المربع 3"></button><button class="xo-cell" type="button" data-cell="3" aria-label="المربع 4"></button><button class="xo-cell" type="button" data-cell="4" aria-label="المربع 5"></button><button class="xo-cell" type="button" data-cell="5" aria-label="المربع 6"></button><button class="xo-cell" type="button" data-cell="6" aria-label="المربع 7"></button><button class="xo-cell" type="button" data-cell="7" aria-label="المربع 8"></button><button class="xo-cell" type="button" data-cell="8" aria-label="المربع 9"></button></div><button class="game-reset" id="xo-reset" type="button">لعبة جديدة</button></section>
+<section class="game-panel" id="memory-panel" hidden><h2>لعبة الذاكرة</h2><p class="game-help">اقلب البطاقات واعثر على الأزواج المتطابقة. حاول إنهاء اللعبة بأقل عدد من المحاولات.</p><p class="game-status" id="memory-status" role="status" aria-live="polite">الأزواج: 0 من 6 — المحاولات: 0</p><div class="memory-board" id="memory-board" aria-label="بطاقات الذاكرة"></div><button class="game-reset" id="memory-reset" type="button">إعادة اللعب</button></section>
+</main>
+<footer><span>GAMGAM Play</span><span>ألعاب ويب أصلية — لا تحتاج تنزيلًا</span></footer>
+</body></html>
