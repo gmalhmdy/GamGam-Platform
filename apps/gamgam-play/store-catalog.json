@@ -54,7 +54,7 @@
       "languages": ["multi"],
       "officialPage": "https://www.videolan.org/vlc/",
       "source": "https://www.videolan.org/vlc/",
-      "sourceHost": "videolan.org",
+      "sourceHost": "www.videolan.org",
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
