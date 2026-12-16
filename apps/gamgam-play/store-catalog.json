@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "catalogName": "GAMGAM Play trusted external software",
+  "policy": {
+    "onlyOfficialPublisherPages": true,
+    "hostedInstallers": false,
+    "apkMirrors": false,
+    "directBinaryClaims": false,
+    "lastReviewed": "2026-12-16"
+  },
+  "entries": [
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "summary": "تطبيق مراسلة للهواتف وأجهزة الكمبيوتر والويب. اختر نظام جهازك من صفحة Telegram الرسمية.",
+      "kind": "app",
+      "category": "communication",
+      "publisher": "Telegram",
+      "platforms": ["android", "ios", "windows", "macos", "linux", "web"],
+      "languages": ["ar", "multi"],
+      "officialPage": "https://telegram.org/apps/download",
+      "source": "https://telegram.org/apps/download",
+      "sourceHost": "telegram.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "زر GAMGAM يفتح صفحة الناشر الرسمية لا ملف APK مستضافًا لدى GAMGAM."
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "summary": "تطبيق مراسلة يركز على الخصوصية، مع إصدارات للهاتف والكمبيوتر من الموقع الرسمي.",
+      "kind": "app",
+      "category": "communication",
+      "publisher": "Signal Messenger, LLC",
+      "platforms": ["android", "ios", "windows", "macos", "linux"],
+      "languages": ["ar", "multi"],
+      "officialPage": "https://signal.org/ar/download/",
+      "source": "https://signal.org/ar/download/",
+      "sourceHost": "signal.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تطبيق سطح المكتب يحتاج ربطه بتطبيق الهاتف وفق تعليمات Signal."
+    },
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "summary": "مشغل وسائط مجاني ومفتوح المصدر للكمبيوتر والهواتف. اختر نظامك من موقع VideoLAN.",
+      "kind": "app",
+      "category": "media",
+      "publisher": "VideoLAN",
+      "platforms": ["android", "ios", "windows", "macos", "linux"],
+      "languages": ["multi"],
+      "officialPage": "https://www.videolan.org/vlc/",
+      "source": "https://www.videolan.org/vlc/",
+      "sourceHost": "videolan.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "يفتح مركز التنزيل الرسمي متعدد الأنظمة؛ لا نستضيف ملفات التثبيت."
+    },
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "summary": "متصفح ويب من Mozilla. صفحة التنزيل الرسمية تعرض إصدارات وأنظمة تشغيل مختلفة.",
+      "kind": "app",
+      "category": "browsers",
+      "publisher": "Mozilla",
+      "platforms": ["android", "ios", "windows", "macos", "linux"],
+      "languages": ["ar", "multi"],
+      "officialPage": "https://www.firefox.com/en-US/download/windows/",
+      "source": "https://www.firefox.com/en-US/download/windows/",
+      "sourceHost": "firefox.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة Mozilla تتيح اختيار أنظمة أخرى؛ تحقق من توافق الإصدار مع جهازك."
+    }
+  ]
+}
