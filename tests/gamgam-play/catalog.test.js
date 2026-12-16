@@ -205,3 +205,42 @@ test("Microsoft Hub is linked from Play and validates Microsoft destinations bef
   assert.match(script, /url\.protocol === "https:"/);
   assert.match(script, /noopener noreferrer/);
 });
+
+const arcadeCatalogPath = path.join(__dirname, "../../apps/gamgam-play/games/arcade-catalog.json");
+const arcadePagePath = path.join(__dirname, "../../apps/gamgam-play/games/index.html");
+const arcadeScriptPath = path.join(__dirname, "../../apps/gamgam-play/games/arcade.js");
+const arcadeStylePath = path.join(__dirname, "../../apps/gamgam-play/games/arcade.css");
+
+test("GAMGAM Arcade contains ten categories with at least three playable games each", () => {
+  const arcade = JSON.parse(fs.readFileSync(arcadeCatalogPath, "utf8"));
+  assert.equal(arcade.minimumGames, 30);
+  assert.equal(arcade.categories.length, 10);
+  assert.ok(arcade.games.length >= 30);
+  const ids = new Set();
+  for (const category of arcade.categories) {
+    const games = arcade.games.filter((game) => game.category === category.id);
+    assert.ok(games.length >= 3, category.id);
+    for (const game of games) {
+      assert.ok(!ids.has(game.id), "duplicate arcade game id: " + game.id);
+      ids.add(game.id);
+      assert.equal(game.playable, true, game.id);
+      assert.ok(game.name && game.description && game.type, game.id);
+    }
+  }
+  assert.equal(ids.size, arcade.games.length);
+});
+
+test("Arcade page loads its catalog, game engine, and responsive styles", () => {
+  const html = fs.readFileSync(arcadePagePath, "utf8");
+  const script = fs.readFileSync(arcadeScriptPath, "utf8");
+  const style = fs.readFileSync(arcadeStylePath, "utf8");
+  assert.match(html, /arcade-catalog\.json/);
+  assert.match(html, /src="arcade\.js"/);
+  assert.match(html, /href="arcade\.css"/);
+  assert.match(html, /id="arcade-games"/);
+  assert.match(script, /function startGame/);
+  assert.match(script, /function render/);
+  assert.match(script, /fetch\(catalogUrl\)/);
+  assert.match(style, /\.arcade-grid/);
+  assert.match(style, /@media\(max-width:480px\)/);
+});
