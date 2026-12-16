@@ -4,14 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101d35">
 <meta name="description" content="ألعاب ويب أصلية مجانية من GAMGAM Play تعمل مباشرة في المتصفح.">
-<title>ألعاب GAMGAM Play</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="games.css">
-<script defer src="games.js"></script>
+<title>ألعاب GAMGAM Play</title><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="games.css"><link rel="stylesheet" href="arcade.css">
+<script defer src="games.js"></script><script defer src="arcade.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">تخطي إلى الألعاب</a>
 <header class="topbar"><a class="brand" href="../"><span class="mark">G</span><span>GAMGAM <b>Play</b><small>منطقة الألعاب</small></span></a><a class="back-link" href="../">العودة إلى المتجر ←</a></header>
 <main id="main" class="games-main">
 <section class="intro games-intro"><p class="eyebrow">ألعاب أصلية من GAMGAM</p><h1>العب الآن.</h1><p>ألعاب خفيفة تعمل داخل المتصفح دون تنزيل أو إنشاء حساب. مجانية في هذه النسخة التجريبية.</p></section>
+
+<section class="arcade-catalog" id="classic-games-note" aria-labelledby="arcade-title"><div class="arcade-head"><div><p class="eyebrow">توسعة GAMGAM Arcade</p><h2 id="arcade-title">مكتبة الألعاب — 30 لعبة</h2><p>اختر لعبة لتبدأ مباشرة. الألعاب الأصلية تعمل داخل المتصفح.</p></div><label>القسم <select id="arcade-category" class="arcade-filter"><option value="all">كل الأقسام</option></select></label></div><p id="arcade-count" class="game-status" role="status">جارٍ تحميل الألعاب…</p><div id="arcade-games" class="arcade-grid"></div><div class="arcade-play-area"><p id="arcade-round" class="arcade-round">اختر لعبة من المكتبة</p><p id="arcade-status" role="status" aria-live="polite">ابدأ باختيار إحدى الألعاب.</p><div id="arcade-stage"></div><button type="button" id="arcade-restart" class="game-reset">إعادة اللعبة الحالية</button></div></section>
 <nav class="game-tabs" aria-label="اختيار اللعبة">
 <button type="button" class="game-tab active" data-game="xo" aria-pressed="true">إكس أو</button>
 <button type="button" class="game-tab" data-game="memory" aria-pressed="false">الذاكرة</button>
