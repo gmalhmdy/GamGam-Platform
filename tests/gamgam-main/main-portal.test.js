@@ -69,10 +69,16 @@ test("category filtering updates visibility and accessible pressed state", () =>
   assert.match(js, /setAttribute\("aria-pressed"/);
 });
 
-test("six application entry points remain represented", () => {
-  for (const name of ["Search", "Help", "Share", "Video", "AI", "Account"]) {
+test("seven application entry points remain represented", () => {
+  for (const name of ["Search", "Help", "Share", "Video", "AI", "Account", "Play"]) {
     assert.ok(html.includes(name), "missing app entry: " + name);
   }
-  assert.match(html, /قيد البناء/);
+  assert.match(html, /قريبًا/);
   assert.match(html, /href="help\//);
+});
+
+
+test("Main portal links to the independent GAMGAM Play route", () => {
+  assert.match(html, /تطبيقات GAMGAM السبعة/);
+  assert.ok(html.includes('href="play/"'));
 });

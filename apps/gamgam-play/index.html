@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="GAMGAM Play — اكتشف تطبيقات منظومة GAMGAM من مصادرها الرسمية.">
+  <title>GAMGAM Play — تطبيقات المنظومة</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="العودة إلى GAMGAM الرئيسية"><span class="mark">G</span><span>GAMGAM <b>Play</b><small>اكتشف تطبيقات المنظومة</small></span></a>
+    <a class="back-link" href="../">العودة إلى GAMGAM الرئيسية ←</a>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <p class="eyebrow">متجر اكتشاف تطبيقات GAMGAM</p>
+      <h1>كل تطبيق له مكانه.</h1>
+      <p>اكتشف تطبيقات منظومة GAMGAM، واعرف وظيفة كل تطبيق والجهة الناشرة وحالة إتاحته قبل الانتقال إلى وجهته الرسمية.</p>
+      <div class="trust-note"><span aria-hidden="true">✓</span><span>نعرض المتاح بعد التحقق فقط. لا روابط تنزيل مجهولة، ولا تقييمات أو أعداد غير موثقة.</span></div>
+    </section>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div><p class="eyebrow">كتالوج التطبيقات</p><h2 id="catalog-title">تطبيقات GAMGAM</h2></div>
+        <span id="catalog-count" class="count" role="status">جارٍ تحميل الكتالوج…</span>
+      </div>
+      <div class="controls">
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">ابحث في تطبيقات GAMGAM</span><input id="catalog-search" type="search" placeholder="ابحث عن تطبيق…" autocomplete="off"></label>
+        <label class="filter-label" for="availability-filter">حالة التطبيق</label>
+        <select id="availability-filter">
+          <option value="all">كل الحالات</option>
+          <option value="preview">معاينة</option>
+          <option value="coming_soon">قريبًا</option>
+          <option value="available">متاح</option>
+        </select>
+      </div>
+      <p id="catalog-message" class="message" role="status" aria-live="polite">جارٍ تحميل بيانات التطبيقات…</p>
+      <div id="app-grid" class="app-grid" aria-live="polite" aria-busy="true"></div>
+      <noscript><p class="message">يلزم تفعيل JavaScript لعرض كتالوج التطبيقات.</p></noscript>
+    </section>
+    <section class="about">
+      <h2>كيف نعرض التطبيقات؟</h2>
+      <p>حالة «معاينة» تعني أن هناك عملًا يمكن استكشافه لكنه لم يجتز التحقق النهائي. «قريبًا» تعني أن التطبيق لم يصبح متاحًا بعد. لن يظهر زر فتح أو تنزيل إلا بعد توثيق الوجهة الرسمية والتحقق منها.</p>
+    </section>
+  </main>
+  <footer><span>GAMGAM Play</span><span>الثقة تبدأ من المصدر.</span></footer>
+</body>
+</html>
