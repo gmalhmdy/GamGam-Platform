@@ -85,7 +85,7 @@ const gamesPagePath = path.join(__dirname, "../../apps/gamgam-play/games/index.h
 const gamesScriptPath = path.join(__dirname, "../../apps/gamgam-play/games/games.js");
 const gamesStylePath = path.join(__dirname, "../../apps/gamgam-play/games/games.css");
 
-test("Play provides a directly playable games area with two original games", () => {
+test("Play provides four directly playable original games", () => {
   const html = fs.readFileSync(gamesPagePath, "utf8");
   const script = fs.readFileSync(gamesScriptPath, "utf8");
   const style = fs.readFileSync(gamesStylePath, "utf8");
@@ -93,9 +93,17 @@ test("Play provides a directly playable games area with two original games", () 
   assert.match(store, /href="games\/"/);
   assert.match(html, /data-game="xo"/);
   assert.match(html, /data-game="memory"/);
+  assert.match(html, /data-game="snake"/);
+  assert.match(html, /data-game="2048"/);
+  assert.match(html, /id="snake-board"/);
+  assert.match(html, /id="number-board"/);
   assert.match(script, /function resetXO/);
   assert.match(script, /function resetMemory/);
   assert.match(script, /function flip/);
+  assert.match(script, /function tickSnake/);
+  assert.match(script, /function move2048/);
+  assert.match(script, /data-direction/);
+  assert.match(script, /data-move/);
   assert.match(style, /\.xo-board/);
   assert.match(style, /\.memory-board/);
 });
@@ -107,7 +115,9 @@ test("trusted software store lists publisher download pages only", () => {
   assert.equal(store.policy.onlyOfficialPublisherPages, true);
   assert.equal(store.policy.hostedInstallers, false);
   assert.equal(store.policy.apkMirrors, false);
-  assert.ok(store.entries.length >= 4);
+  assert.ok(store.entries.length >= 11);
+  const ids = new Set(store.entries.map((entry) => entry.id));
+  for (const id of ["whatsapp", "chatgpt", "canva", "discord", "chrome", "spotify", "zoom"]) assert.ok(ids.has(id), id);
   for (const entry of store.entries) {
     assert.equal(entry.availability, "available");
     assert.equal(entry.verificationStatus, "verified_official_publisher_page");
@@ -125,6 +135,9 @@ test("store UI exposes search, availability, category, and device filters", () =
   const html = fs.readFileSync(playPagePath, "utf8");
   const script = fs.readFileSync(playScriptPath, "utf8");
   assert.match(html, /id="category-filter"/);
+  assert.match(html, /value="design"/);
+  assert.match(html, /value="music"/);
+  assert.match(html, /value="video-conferencing"/);
   assert.match(html, /id="platform-filter"/);
   assert.match(script, /store-catalog\.json/);
   assert.match(script, /verifiedPublisherPage/);

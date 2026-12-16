@@ -16,8 +16,18 @@
       "kind": "app",
       "category": "communication",
       "publisher": "Telegram",
-      "platforms": ["android", "ios", "windows", "macos", "linux", "web"],
-      "languages": ["ar", "multi"],
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
       "officialPage": "https://telegram.org/apps/download",
       "source": "https://telegram.org/apps/download",
       "sourceHost": "telegram.org",
@@ -33,8 +43,17 @@
       "kind": "app",
       "category": "communication",
       "publisher": "Signal Messenger, LLC",
-      "platforms": ["android", "ios", "windows", "macos", "linux"],
-      "languages": ["ar", "multi"],
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
       "officialPage": "https://signal.org/ar/download/",
       "source": "https://signal.org/ar/download/",
       "sourceHost": "signal.org",
@@ -50,8 +69,16 @@
       "kind": "app",
       "category": "media",
       "publisher": "VideoLAN",
-      "platforms": ["android", "ios", "windows", "macos", "linux"],
-      "languages": ["multi"],
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "multi"
+      ],
       "officialPage": "https://www.videolan.org/vlc/",
       "source": "https://www.videolan.org/vlc/",
       "sourceHost": "www.videolan.org",
@@ -67,8 +94,17 @@
       "kind": "app",
       "category": "browsers",
       "publisher": "Mozilla",
-      "platforms": ["android", "ios", "windows", "macos", "linux"],
-      "languages": ["ar", "multi"],
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
       "officialPage": "https://www.firefox.com/en-US/download/windows/",
       "source": "https://www.firefox.com/en-US/download/windows/",
       "sourceHost": "www.firefox.com",
@@ -76,6 +112,188 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة Mozilla تتيح اختيار أنظمة أخرى؛ تحقق من توافق الإصدار مع جهازك."
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "summary": "مراسلة ومكالمات صوتية ومرئية ومشاركة الملفات على الهاتف والكمبيوتر والويب.",
+      "kind": "app",
+      "category": "communication",
+      "publisher": "WhatsApp LLC",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.whatsapp.com/download/",
+      "source": "https://www.whatsapp.com/download/",
+      "sourceHost": "www.whatsapp.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة WhatsApp الرسمية تعرض خيارات الهاتف والكمبيوتر والويب."
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "summary": "مساعد ذكي للمحادثة والكتابة والتعلم والعمل وإنشاء الصور.",
+      "kind": "app",
+      "category": "artificial-intelligence",
+      "publisher": "OpenAI",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://chatgpt.com/ar/download/",
+      "source": "https://chatgpt.com/ar/download/",
+      "sourceHost": "chatgpt.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة OpenAI الرسمية تربط تطبيقات Android وiOS وتنزيلات سطح المكتب."
+    },
+    {
+      "id": "canva",
+      "name": "Canva",
+      "summary": "تصميم الصور والمنشورات والعروض التقديمية وتحرير الفيديو بسهولة.",
+      "kind": "app",
+      "category": "design",
+      "publisher": "Canva",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.canva.com/download/android/",
+      "source": "https://www.canva.com/download/android/",
+      "sourceHost": "www.canva.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة Canva الرسمية تعرض تطبيق Android وروابط منصات أخرى."
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "summary": "تواصل صوتي ومرئي وكتابي ومجتمعات للأصدقاء واللاعبين.",
+      "kind": "app",
+      "category": "communication",
+      "publisher": "Discord Inc.",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "multi"
+      ],
+      "officialPage": "https://discord.com/download",
+      "source": "https://discord.com/download",
+      "sourceHost": "discord.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة Discord الرسمية تعرض تنزيلات الكمبيوتر وروابط متاجر الهاتف."
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "summary": "متصفح للإنترنت مع مزامنة بين الأجهزة وأدوات أمان وتصفح.",
+      "kind": "app",
+      "category": "browsers",
+      "publisher": "Google",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.google.com/chrome/",
+      "source": "https://www.google.com/chrome/",
+      "sourceHost": "www.google.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة Google الرسمية تعرض Chrome للكمبيوتر والهاتف."
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "summary": "استمع إلى الموسيقى والبودكاست عبر الهاتف والكمبيوتر والويب.",
+      "kind": "app",
+      "category": "music",
+      "publisher": "Spotify AB",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "languages": [
+        "multi"
+      ],
+      "officialPage": "https://www.spotify.com/download/",
+      "source": "https://www.spotify.com/download/",
+      "sourceHost": "www.spotify.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "مركز تنزيل Spotify الرسمي يعرض إصدارات Mac وWindows وiOS وAndroid وLinux."
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom Workplace",
+      "summary": "اجتماعات ومكالمات فيديو ومشاركة شاشة للعمل والتعلم.",
+      "kind": "app",
+      "category": "video-conferencing",
+      "publisher": "Zoom Communications, Inc.",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://zoom.us/download",
+      "source": "https://zoom.us/download",
+      "sourceHost": "zoom.us",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "مركز تنزيل Zoom الرسمي؛ اختر إصدار جهازك من الصفحة."
     }
   ]
 }
