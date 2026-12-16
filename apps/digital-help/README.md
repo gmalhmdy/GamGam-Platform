@@ -20,9 +20,21 @@ Then open `http://localhost:8000/apps/digital-help/`.
 - Five topic guides currently contain draft content in the application: Wi-Fi, mobile data, official app downloads, app updates, and browser/search/video troubleshooting.
 - The sixth topic, safe sign-in and account recovery, is a placeholder and remains in preparation.
 - All five existing guides are explicitly marked as drafts for review, not approved instructions.
-- The Wi-Fi guide also exists as a separate document at `docs/DIGITAL-HELP-WIFI-GUIDE.md`; the embedded application copy and document must be reconciled before either is treated as the maintained source of truth.
+- The Wi-Fi guide has one maintained runtime source: `wifi-guide.js`. It is loaded as a classic deferred script before `app.js`, so the app remains dependency-free and can still be opened directly from `index.html`.
 - No sign-in, feedback collection, analytics, cookies, backend, or personal-data collection.
 - Official support links open separately from GAMGAM.
+
+## Automated checks
+
+Run the built-in Node.js tests from the repository root:
+
+```bash
+node --test tests/digital-help/*.test.js
+node --check apps/digital-help/wifi-guide.js
+node --check apps/digital-help/app.js
+```
+
+These checks validate source structure and safe external-link attributes; they are not browser, device, usability, or content-approval tests.
 
 ## Verification limits
 
