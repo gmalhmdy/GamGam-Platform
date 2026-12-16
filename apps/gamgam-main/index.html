@@ -20,11 +20,33 @@
   </header>
 
   <main id="main">
+    <section class="section news-section" id="news">
+      <div class="section-heading"><div><p class="eyebrow">متابعة واعية</p><h2>الأخبار والمستجدات</h2></div><span class="live-label"><i></i> لا توجد تغطية حية بعد</span></div>
+      <div class="filter-row" role="group" aria-label="تصفية أقسام الأخبار">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">الكل</button>
+        <button class="filter-chip" type="button" data-filter="egypt" aria-pressed="false">مصر</button>
+        <button class="filter-chip" type="button" data-filter="gold" aria-pressed="false">الذهب</button>
+        <button class="filter-chip" type="button" data-filter="dollar" aria-pressed="false">الدولار</button>
+        <button class="filter-chip" type="button" data-filter="world" aria-pressed="false">العالم</button>
+        <button class="filter-chip" type="button" data-filter="accidents" aria-pressed="false">الحوادث</button>
+        <button class="filter-chip" type="button" data-filter="love" aria-pressed="false">الحب والعلاقات</button>
+      </div>
+      <div class="news-grid" id="news-grid">
+        <article class="news-placeholder" data-category="egypt"><span class="placeholder-icon">✦</span><h3>أهم أخبار مصر</h3><p>سيظهر هنا الخبر بعد ربط مصدر موثوق والتحقق من وقت نشره.</p><small>المصدر والتوقيت سيظهران مع كل خبر</small></article>
+        <article class="news-placeholder" data-category="gold"><span class="placeholder-icon">◈</span><h3>الذهب</h3><p>لن نعرض سعرًا إلا مع تحديد العيار، والبيع أو الشراء، ومصدر السعر.</p><small>لا توجد أسعار لحظية متصلة حاليًا</small></article>
+        <article class="news-placeholder" data-category="dollar"><span class="placeholder-icon">$</span><h3>الدولار</h3><p>سيتم الفصل بين أسعار البنوك وسعر الصرف الرسمي مع توقيت التحديث.</p><small>لا توجد أسعار لحظية متصلة حاليًا</small></article>
+        <article class="news-placeholder" data-category="world"><span class="placeholder-icon">◎</span><h3>الأخبار العالمية</h3><p>روابط مباشرة للمصادر الأصلية، مع اسم الناشر وتاريخ النشر.</p><small>مصادر الأخبار قيد المراجعة</small></article>
+        <article class="news-placeholder" data-category="accidents"><span class="placeholder-icon">!</span><h3>الحوادث والطرق</h3><p>تنبيهات موثقة عن الحوادث والطرق والمرور، مع مراعاة خصوصية المتضررين.</p><small>لن ننشر بلاغًا غير مؤكد</small></article>
+        <article class="news-placeholder" data-category="love"><span class="placeholder-icon">♡</span><h3>الحب والعلاقات</h3><p>قصص إنسانية ومحتوى علاقات مسؤول، بعيدًا عن الشائعات والتشهير.</p><small>المحتوى والمصادر قيد الإعداد</small></article>
+      </div>
+      <p class="integrity-note"><strong>مهم:</strong> هذه نسخة تأسيسية للواجهة. لا تحتوي على أخبار أو أسعار مباشرة حتى الآن، ولن نعرض بيانات تجريبية على أنها حقائق.</p>
+    </section>
+
     <section class="hero" id="top">
       <div class="hero-copy">
         <p class="eyebrow">منصة واحدة… آفاق بلا حدود</p>
         <h1>المعلومة الصح<br><em>تبدأ من هنا.</em></h1>
-        <p class="hero-text">ابحث واكتشف وتابع أهم ما يحدث في مصر والعالم، مع وضوح المصدر ووقت النشر.</p>
+        <p class="hero-text">ابحث واكتشف وتابع أهم ما يحدث في مصر والعالم، بعد متابعة موجز الأخبار مباشرة عند فتح التطبيق.</p>
         <form class="search-form" id="search-form" role="search">
           <label class="visually-hidden" for="site-search">اكتب ما تريد البحث عنه</label>
           <span aria-hidden="true">⌕</span>
@@ -52,27 +74,7 @@
       </div>
     </section>
 
-    <section class="section news-section" id="news">
-      <div class="section-heading"><div><p class="eyebrow">متابعة واعية</p><h2>الأخبار والمستجدات</h2></div><span class="live-label"><i></i> لا توجد تغطية حية بعد</span></div>
-      <div class="filter-row" role="group" aria-label="تصفية أقسام الأخبار">
-        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">الكل</button>
-        <button class="filter-chip" type="button" data-filter="egypt" aria-pressed="false">مصر</button>
-        <button class="filter-chip" type="button" data-filter="gold" aria-pressed="false">الذهب</button>
-        <button class="filter-chip" type="button" data-filter="dollar" aria-pressed="false">الدولار</button>
-        <button class="filter-chip" type="button" data-filter="world" aria-pressed="false">العالم</button>
-        <button class="filter-chip" type="button" data-filter="accidents" aria-pressed="false">الحوادث</button>
-        <button class="filter-chip" type="button" data-filter="love" aria-pressed="false">الحب والعلاقات</button>
-      </div>
-      <div class="news-grid" id="news-grid">
-        <article class="news-placeholder" data-category="egypt"><span class="placeholder-icon">✦</span><h3>أهم أخبار مصر</h3><p>سيظهر هنا الخبر بعد ربط مصدر موثوق والتحقق من وقت نشره.</p><small>المصدر والتوقيت سيظهران مع كل خبر</small></article>
-        <article class="news-placeholder" data-category="gold"><span class="placeholder-icon">◈</span><h3>الذهب</h3><p>لن نعرض سعرًا إلا مع تحديد العيار، والبيع أو الشراء، ومصدر السعر.</p><small>لا توجد أسعار لحظية متصلة حاليًا</small></article>
-        <article class="news-placeholder" data-category="dollar"><span class="placeholder-icon">$</span><h3>الدولار</h3><p>سيتم الفصل بين أسعار البنوك وسعر الصرف الرسمي مع توقيت التحديث.</p><small>لا توجد أسعار لحظية متصلة حاليًا</small></article>
-        <article class="news-placeholder" data-category="world"><span class="placeholder-icon">◎</span><h3>الأخبار العالمية</h3><p>روابط مباشرة للمصادر الأصلية، مع اسم الناشر وتاريخ النشر.</p><small>مصادر الأخبار قيد المراجعة</small></article>
-        <article class="news-placeholder" data-category="accidents"><span class="placeholder-icon">!</span><h3>الحوادث والطرق</h3><p>تنبيهات موثقة عن الحوادث والطرق والمرور، مع مراعاة خصوصية المتضررين.</p><small>لن ننشر بلاغًا غير مؤكد</small></article>
-        <article class="news-placeholder" data-category="love"><span class="placeholder-icon">♡</span><h3>الحب والعلاقات</h3><p>قصص إنسانية ومحتوى علاقات مسؤول، بعيدًا عن الشائعات والتشهير.</p><small>المحتوى والمصادر قيد الإعداد</small></article>
-      </div>
-      <p class="integrity-note"><strong>مهم:</strong> هذه نسخة تأسيسية للواجهة. لا تحتوي على أخبار أو أسعار مباشرة حتى الآن، ولن نعرض بيانات تجريبية على أنها حقائق.</p>
-    </section>
+
 
     <section class="apps-section section" id="apps">
       <div class="section-heading"><div><p class="eyebrow">منظومة واحدة</p><h2>تطبيقات GAMGAM الستة</h2></div><p>كل تطبيق مستقل، والبوابة تجمع طرق الوصول إليه.</p></div>
