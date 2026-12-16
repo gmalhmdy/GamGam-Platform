@@ -13,7 +13,8 @@ from pathlib import Path
 FEEDS = [
     ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
     ("accidents", "اليوم السابع - حوادث", "https://www.youm7.com/rss/SectionRss?SectionID=203"),
-    ("world", "Ahram Online", "https://english.ahram.org.eg/News/RSSFeed.aspx"),
+    ("egypt", "Ahram Online - Egypt", "https://english.ahram.org.eg/Portal/1/RSS.aspx"),
+    ("world", "Ahram Online - World", "https://english.ahram.org.eg/Portal/2/RSS.aspx"),
     ("world", "الجزيرة", "https://www.aljazeera.net/aljazeera/rss/ar"),
 ]
 MAX_ITEMS = 60
@@ -21,7 +22,7 @@ TIMEOUT = 15
 
 def clean(value):
     value = unescape(re.sub(r"<[^>]+>", " ", value or ""))
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 def first_text(element, names):
     for name in names:
@@ -84,7 +85,7 @@ def main():
                "items": collected[:MAX_ITEMS], "source_failures": failures}
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(payload['items'])} news items; {len(failures)} source(s) unavailable.")
 
 if __name__ == "__main__":
