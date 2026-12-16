@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "minimumGames": 30,
+  "categories": [
+    {
+      "id": "puzzles",
+      "name": "الألغاز والذكاء",
+      "games": [
+        "2048",
+        "number-merge",
+        "quick-math"
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "الذاكرة والتركيز",
+      "games": [
+        "memory",
+        "symbol-sequence",
+        "pair-rush"
+      ]
+    },
+    {
+      "id": "arcade",
+      "name": "الأركيد والحركة",
+      "games": [
+        "snake",
+        "tap-rush",
+        "target-hit"
+      ]
+    },
+    {
+      "id": "classic",
+      "name": "الألعاب الكلاسيكية",
+      "games": [
+        "xo",
+        "number-guess",
+        "rock-paper-scissors"
+      ]
+    },
+    {
+      "id": "observation",
+      "name": "الملاحظة والانتباه",
+      "games": [
+        "odd-one",
+        "count-it",
+        "color-match"
+      ]
+    },
+    {
+      "id": "words",
+      "name": "الكلمات والحروف",
+      "games": [
+        "word-scramble",
+        "letter-hunt",
+        "fast-spelling"
+      ]
+    },
+    {
+      "id": "math",
+      "name": "الحساب والأرقام",
+      "games": [
+        "sum-race",
+        "biggest-number",
+        "missing-number"
+      ]
+    },
+    {
+      "id": "directions",
+      "name": "الاتجاهات والسرعة",
+      "games": [
+        "arrow-flash",
+        "direction-memory",
+        "left-right"
+      ]
+    },
+    {
+      "id": "family",
+      "name": "الأطفال والعائلة",
+      "games": [
+        "xo-family",
+        "color-tap",
+        "animal-count"
+      ]
+    },
+    {
+      "id": "challenge",
+      "name": "التحدي والوقت",
+      "games": [
+        "reaction-test",
+        "time-challenge",
+        "sequence-challenge"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "2048",
+      "name": "2048",
+      "category": "puzzles",
+      "type": "classic",
+      "description": "لعبة الدمج الأصلية للوصول إلى 2048.",
+      "playable": true
+    },
+    {
+      "id": "number-merge",
+      "name": "دمج الأرقام",
+      "category": "puzzles",
+      "type": "math",
+      "description": "أجب عن عمليات دمج وجمع سريعة.",
+      "playable": true
+    },
+    {
+      "id": "quick-math",
+      "name": "الحساب السريع",
+      "category": "puzzles",
+      "type": "math",
+      "description": "حل أكبر عدد من المسائل في جولات متتابعة.",
+      "playable": true
+    },
+    {
+      "id": "memory",
+      "name": "الذاكرة",
+      "category": "memory",
+      "type": "classic",
+      "description": "اكشف البطاقات واعثر على الأزواج المتطابقة.",
+      "playable": true
+    },
+    {
+      "id": "symbol-sequence",
+      "name": "تتابع الرموز",
+      "category": "memory",
+      "type": "sequence",
+      "description": "احفظ ترتيب الرموز ثم أعد اختياره.",
+      "playable": true
+    },
+    {
+      "id": "pair-rush",
+      "name": "صيد الأزواج",
+      "category": "memory",
+      "type": "pair",
+      "description": "اعثر على العنصر المطابق للرمز المطلوب.",
+      "playable": true
+    },
+    {
+      "id": "snake",
+      "name": "الثعبان",
+      "category": "arcade",
+      "type": "classic",
+      "description": "اجمع الطعام وتجنب الاصطدام.",
+      "playable": true
+    },
+    {
+      "id": "tap-rush",
+      "name": "سرعة النقر",
+      "category": "arcade",
+      "type": "reaction",
+      "description": "اضغط الهدف فور ظهوره.",
+      "playable": true
+    },
+    {
+      "id": "target-hit",
+      "name": "اصطياد الهدف",
+      "category": "arcade",
+      "type": "reaction",
+      "description": "اختبر سرعة استجابتك للهدف.",
+      "playable": true
+    },
+    {
+      "id": "xo",
+      "name": "إكس أو",
+      "category": "classic",
+      "type": "classic",
+      "description": "تحدي إكس أو بين لاعبين.",
+      "playable": true
+    },
+    {
+      "id": "number-guess",
+      "name": "خمن الرقم",
+      "category": "classic",
+      "type": "guess",
+      "description": "اكتشف الرقم المخفي بأقل عدد من المحاولات.",
+      "playable": true
+    },
+    {
+      "id": "rock-paper-scissors",
+      "name": "حجر ورقة مقص",
+      "category": "classic",
+      "type": "rps",
+      "description": "العب جولات سريعة ضد الكمبيوتر.",
+      "playable": true
+    },
+    {
+      "id": "odd-one",
+      "name": "اكتشف المختلف",
+      "category": "observation",
+      "type": "odd",
+      "description": "اختر الرمز المختلف بين الخيارات.",
+      "playable": true
+    },
+    {
+      "id": "count-it",
+      "name": "عدّ الرموز",
+      "category": "observation",
+      "type": "count",
+      "description": "احسب عدد الرموز الظاهرة بدقة.",
+      "playable": true
+    },
+    {
+      "id": "color-match",
+      "name": "تطابق الألوان",
+      "category": "observation",
+      "type": "color",
+      "description": "اختر اللون المطلوب من بين الألوان.",
+      "playable": true
+    },
+    {
+      "id": "word-scramble",
+      "name": "رتب الحروف",
+      "category": "words",
+      "type": "word",
+      "description": "أعد ترتيب الحروف لتكوين الكلمة.",
+      "playable": true
+    },
+    {
+      "id": "letter-hunt",
+      "name": "صيد الحروف",
+      "category": "words",
+      "type": "letter",
+      "description": "اختر الحرف المطلوب بسرعة.",
+      "playable": true
+    },
+    {
+      "id": "fast-spelling",
+      "name": "تهجئة سريعة",
+      "category": "words",
+      "type": "word",
+      "description": "اكتب الكلمة الصحيحة من الحروف المعروضة.",
+      "playable": true
+    },
+    {
+      "id": "sum-race",
+      "name": "سباق الجمع",
+      "category": "math",
+      "type": "math",
+      "description": "حل مسائل الجمع المتتابعة.",
+      "playable": true
+    },
+    {
+      "id": "biggest-number",
+      "name": "الرقم الأكبر",
+      "category": "math",
+      "type": "compare",
+      "description": "اختر أكبر رقم في كل جولة.",
+      "playable": true
+    },
+    {
+      "id": "missing-number",
+      "name": "الرقم الناقص",
+      "category": "math",
+      "type": "missing",
+      "description": "أكمل المتتالية بالرقم الصحيح.",
+      "playable": true
+    },
+    {
+      "id": "arrow-flash",
+      "name": "وميض الاتجاه",
+      "category": "directions",
+      "type": "direction",
+      "description": "اتبع اتجاه السهم الظاهر.",
+      "playable": true
+    },
+    {
+      "id": "direction-memory",
+      "name": "ذاكرة الاتجاهات",
+      "category": "directions",
+      "type": "sequence",
+      "description": "احفظ تسلسل الاتجاهات وأعده.",
+      "playable": true
+    },
+    {
+      "id": "left-right",
+      "name": "يمين أم يسار",
+      "category": "directions",
+      "type": "direction",
+      "description": "استجب بسرعة لاتجاه السهم.",
+      "playable": true
+    },
+    {
+      "id": "xo-family",
+      "name": "إكس أو العائلة",
+      "category": "family",
+      "type": "classic",
+      "description": "نسخة عائلية من إكس أو.",
+      "playable": true
+    },
+    {
+      "id": "color-tap",
+      "name": "لمس اللون",
+      "category": "family",
+      "type": "color",
+      "description": "المس اللون المطلوب من الخيارات.",
+      "playable": true
+    },
+    {
+      "id": "animal-count",
+      "name": "عدّ الحيوانات",
+      "category": "family",
+      "type": "count",
+      "description": "عدّ الحيوانات الظاهرة.",
+      "playable": true
+    },
+    {
+      "id": "reaction-test",
+      "name": "اختبار رد الفعل",
+      "category": "challenge",
+      "type": "reaction",
+      "description": "قِس سرعة استجابتك.",
+      "playable": true
+    },
+    {
+      "id": "time-challenge",
+      "name": "تحدي الوقت",
+      "category": "challenge",
+      "type": "math",
+      "description": "أنجز المسائل قبل انتهاء الوقت.",
+      "playable": true
+    },
+    {
+      "id": "sequence-challenge",
+      "name": "تحدي التسلسل",
+      "category": "challenge",
+      "type": "sequence",
+      "description": "تذكر التسلسل وكرره دون خطأ.",
+      "playable": true
+    }
+  ]
+}
