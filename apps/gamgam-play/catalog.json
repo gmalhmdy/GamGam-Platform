@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "catalogOwner": "GAMGAM",
+  "catalogScope": "GAMGAM-owned applications excluding GAMGAM Play itself",
+  "lastAuditedAgainst": "main repository source",
+  "entries": [
+    {
+      "id": "gamgam-search",
+      "name": "GAMGAM Search",
+      "summary": "بوابة الأخبار والاكتشاف والبحث في GAMGAM. مزود نتائج البحث العام المباشر لم يُربط بعد.",
+      "category": "search-discovery",
+      "publisher": "GAMGAM / JAMALCO",
+      "appType": "web",
+      "platforms": ["web"],
+      "languages": ["ar"],
+      "destinations": [
+        {
+          "platform": "web",
+          "url": "../",
+          "verificationStatus": "pending_live_verification",
+          "actionable": false
+        }
+      ],
+      "availability": "preview",
+      "verification": {
+        "status": "repository_confirmed_live_unverified",
+        "checkedAt": null,
+        "source": "apps/gamgam-main/ and Pages workflow",
+        "reviewer": null
+      },
+      "limitations": ["Not a full web search engine; live search provider is not connected."]
+    },
+    {
+      "id": "gamgam-help",
+      "name": "GAMGAM Help",
+      "summary": "مساعدة رقمية باللغة العربية؛ الأدلة الحالية مسودات للمراجعة وليست إرشادات معتمدة.",
+      "category": "help-learning",
+      "publisher": "GAMGAM / JAMALCO",
+      "appType": "web",
+      "platforms": ["web"],
+      "languages": ["ar"],
+      "destinations": [
+        {
+          "platform": "web",
+          "url": "../help/",
+          "verificationStatus": "pending_live_verification",
+          "actionable": false
+        }
+      ],
+      "availability": "preview",
+      "verification": {
+        "status": "repository_confirmed_live_unverified",
+        "checkedAt": null,
+        "source": "apps/digital-help/ and Pages workflow",
+        "reviewer": null
+      },
+      "limitations": ["Five guides are drafts; the sixth topic is a placeholder; device and content acceptance are incomplete."]
+    },
+    {
+      "id": "gamgam-share",
+      "name": "GAMGAM Share",
+      "summary": "تطبيق المشاركة والمجتمع ضمن منظومة GAMGAM.",
+      "category": "social-community",
+      "publisher": "GAMGAM / JAMALCO",
+      "appType": "web",
+      "platforms": [],
+      "languages": [],
+      "destinations": [],
+      "availability": "coming_soon",
+      "verification": {
+        "status": "not_implemented_in_repository",
+        "checkedAt": null,
+        "source": "repository tree audit",
+        "reviewer": null
+      }
+    },
+    {
+      "id": "gamgam-video",
+      "name": "GAMGAM Video",
+      "summary": "تطبيق الفيديو والنشر والمشاهدة ضمن منظومة GAMGAM.",
+      "category": "video",
+      "publisher": "GAMGAM / JAMALCO",
+      "appType": "web",
+      "platforms": [],
+      "languages": [],
+      "destinations": [],
+      "availability": "coming_soon",
+      "verification": {
+        "status": "not_implemented_in_repository",
+        "checkedAt": null,
+        "source": "repository tree audit",
+        "reviewer": null
+      }
+    },
+    {
+      "id": "gamgam-ai",
+      "name": "GAMGAM AI",
+      "summary": "تجارب وأدوات مساعدة بالذكاء الاصطناعي ضمن منظومة GAMGAM.",
+      "category": "artificial-intelligence",
+      "publisher": "GAMGAM / JAMALCO",
+      "appType": "web",
+      "platforms": [],
+      "languages": [],
+      "destinations": [],
+      "availability": "coming_soon",
+      "verification": {
+        "status": "not_implemented_in_repository",
+        "checkedAt": null,
+        "source": "repository tree audit",
+        "reviewer": null
+      }
+    },
+    {
+      "id": "gamgam-account",
+      "name": "GAMGAM Account",
+      "summary": "الهوية والحساب وإعدادات الأمان والتفضيلات لتطبيقات GAMGAM.",
+      "category": "account-identity",
+      "publisher": "GAMGAM / JAMALCO",
+      "appType": "web",
+      "platforms": [],
+      "languages": [],
+      "destinations": [],
+      "availability": "coming_soon",
+      "verification": {
+        "status": "not_implemented_in_repository",
+        "checkedAt": null,
+        "source": "repository tree audit",
+        "reviewer": null
+      }
+    }
+  ]
+}
