@@ -34,13 +34,13 @@ resetMemory();
 
 // Snake — touch controls and keyboard arrows
 const snakeBoard=document.getElementById("snake-board"),snakeStatus=document.getElementById("snake-status"),snakeStart=document.getElementById("snake-start");
-const snakeSize=12;let snake=[],food={x:6,y:6},snakeDirection="right",nextDirection="right",snakeTimer=null,snakeScore=0,snakeRunning=false;
+const snakeSize=12;let snake=[],food={x:6,y:6},snakeDirection="up",nextDirection="up",snakeTimer=null,snakeScore=0,snakeRunning=false;
 function paintSnake(){snakeBoard.replaceChildren();for(let y=0;y<snakeSize;y++)for(let x=0;x<snakeSize;x++){const cell=document.createElement("span");cell.className="snake-cell";if(snake.some(part=>part.x===x&&part.y===y))cell.classList.add("snake-part");if(food.x===x&&food.y===y)cell.classList.add("snake-food");snakeBoard.append(cell);}}
 function placeFood(){const free=[];for(let y=0;y<snakeSize;y++)for(let x=0;x<snakeSize;x++)if(!snake.some(part=>part.x===x&&part.y===y))free.push({x,y});if(!free.length)return false;food=free[Math.floor(Math.random()*free.length)];return true;}
 function stopSnake(message){snakeRunning=false;if(snakeTimer)window.clearInterval(snakeTimer);snakeTimer=null;snakeStatus.textContent=message+" — النقاط: "+snakeScore;snakeStart.textContent="العب مرة أخرى";}
 function tickSnake(){snakeDirection=nextDirection;const vector={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[snakeDirection];const head={x:snake[0].x+vector.x,y:snake[0].y+vector.y};const eating=head.x===food.x&&head.y===food.y;const body=eating?snake:snake.slice(0,-1);if(head.x<0||head.y<0||head.x>=snakeSize||head.y>=snakeSize||body.some(part=>part.x===head.x&&part.y===head.y)){stopSnake("انتهت اللعبة!");return;}snake.unshift(head);if(eating){snakeScore+=10;if(!placeFood()){stopSnake("فزت!");return;}}else snake.pop();snakeStatus.textContent="النقاط: "+snakeScore;paintSnake();}
-function setSnakeDirection(direction){const opposite={up:"down",down:"up",left:"right",right:"left"};if(direction!==opposite[snakeDirection])nextDirection=direction;}
-function resetSnake(){if(snakeTimer)window.clearInterval(snakeTimer);snake=[{x:5,y:6},{x:4,y:6},{x:3,y:6}];snakeDirection="right";nextDirection="right";snakeScore=0;placeFood();snakeRunning=true;snakeStatus.textContent="النقاط: 0";snakeStart.textContent="إعادة بدء اللعبة";paintSnake();snakeTimer=window.setInterval(tickSnake,220);}
+function setSnakeDirection(direction){if(!snakeRunning)return;const opposite={up:"down",down:"up",left:"right",right:"left"};if(direction!==opposite[nextDirection])nextDirection=direction;}
+function resetSnake(){if(snakeTimer)window.clearInterval(snakeTimer);snake=[{x:6,y:7},{x:6,y:8},{x:6,y:9}];snakeDirection="up";nextDirection="up";snakeScore=0;placeFood();snakeRunning=true;snakeStatus.textContent="النقاط: 0";snakeStart.textContent="إعادة بدء اللعبة";paintSnake();snakeTimer=window.setInterval(tickSnake,220);}
 snakeStart.addEventListener("click",resetSnake);
 document.querySelectorAll("[data-direction]").forEach(button=>button.addEventListener("click",()=>setSnakeDirection(button.dataset.direction)));
 
