@@ -25,5 +25,5 @@ test("Help exposes six unique topics with five draft guides and one preparation 
   assert.equal(new Set(ids).size, 6);
   assert.equal((topicsBlock[1].match(/ready:\s*true/g) || []).length, 5);
   assert.equal((topicsBlock[1].match(/ready:\s*false/g) || []).length, 1);
-  assert.match(app, /const wifiGuide = window\.GAMGAM_WIFI_GUIDE;/);
+  assert.match(app, /const wifiGuide = window\.GAMGAM_WIFI_GUIDE;/);\n  assert.match(app, /مسودة للمراجعة/);\n  assert.match(app, /أوقف Wi‑Fi مؤقتًا حتى تتحقق من ظهور مؤشر بيانات الهاتف/);\n  const styles = read("apps/digital-help/styles.css");\n  assert.match(styles, /\.status-pill \\{[^}]*background: #eef2f8;/);\n  assert.doesNotMatch(styles, /\.status-pill \\{[^}]*background: #e8f4ec;/);
 });
