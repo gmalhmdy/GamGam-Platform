@@ -26,3 +26,16 @@ jobs:
       - name: Validate required foundation files
         shell: bash
         run: bash scripts/ci/validate-foundation.sh
+
+      - name: Set up Node.js for dependency-free application checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Digital Help JavaScript syntax
+        run: |
+          node --check apps/digital-help/wifi-guide.js
+          node --check apps/digital-help/app.js
+
+      - name: Run Digital Help tests
+        run: node --test tests/digital-help/*.test.js

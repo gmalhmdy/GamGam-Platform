@@ -1,6 +1,6 @@
 # GAMGAM Repository Inventory and Ownership Map
 
-**Audited ref:** `main` at `e8a00d6498f3ebc9159ef33e8734f6b744190510`.
+**Audited ref:** `main` at `4a28d4775c2bea9bc133c94a58b9c54875f9441d` (PR #13 merge).
 **Audit type:** Read-only repository tree and source inspection.
 **Scope:** Tracked repository paths at the audited commit; this document does not claim that external hosting, accounts, or services are configured.
 **Change policy:** Inventory only. No application code, files, or directory locations were moved or deleted to produce this audit.
@@ -10,7 +10,7 @@
 - The repository contains 38 tracked paths at the audited commit.
 - Exactly one application directory exists: `apps/digital-help`.
 - GAMGAM Help has a static Arabic RTL interface with six topic entry points. Five topics contain embedded draft guide content; safe sign-in/account recovery is a placeholder.
-- The Wi-Fi guide also exists as a separate document in `docs/DIGITAL-HELP-WIFI-GUIDE.md`, creating two maintained-looking copies that must be reconciled.
+- The Wi-Fi guide is maintained in `apps/digital-help/wifi-guide.js`; `docs/DIGITAL-HELP-WIFI-GUIDE.md` is a review record, not a second content copy.
 - GAMGAM Search, Share, Video, AI, and Account have product definitions or architecture descriptions, but no application directories or application source files in this repository snapshot.
 - `infra`, `ops`, `security`, and `tests` currently contain README-level documentation only. There are no test source files in the current tree.
 - Three GitHub Actions workflows exist: repository foundation checks, repository hygiene checks, and a manually triggered GitHub Pages preview deployment for Digital Help.
@@ -51,7 +51,8 @@ The following is the complete path inventory for the audited tree, including dir
 - `apps/`
 - `apps/digital-help/`
 - `apps/digital-help/README.md` — local run instructions and implementation limitations.
-- `apps/digital-help/app.js` — topic list, five embedded draft guide bodies, and one placeholder state.
+- `apps/digital-help/app.js` — topic list, four embedded draft guide bodies, and one placeholder state.
+- `apps/digital-help/wifi-guide.js` — canonical standalone Wi-Fi guide HTML string, loaded before `app.js`.
 - `apps/digital-help/index.html` — Arabic RTL landing page and guide containers.
 - `apps/digital-help/styles.css` — responsive visual styling.
 
@@ -61,7 +62,7 @@ The following is the complete path inventory for the audited tree, including dir
 - `docs/ARCHITECTURE-PRINCIPLES.md` — architecture principles.
 - `docs/DIGITAL-HELP-ACCEPTANCE.md` — pilot scope and guide acceptance requirements.
 - `docs/DIGITAL-HELP-UX-STRUCTURE.md` — Help experience design specification, not application code.
-- `docs/DIGITAL-HELP-WIFI-GUIDE.md` — separate Wi-Fi guide draft; currently overlaps the embedded guide in `app.js`.
+- `docs/DIGITAL-HELP-WIFI-GUIDE.md` — Wi-Fi guide review record and acceptance checklist; not a content source.
 - `docs/GAMGAM-SIX-APPLICATIONS-ARCHITECTURE.md` — proposed logical architecture for the six products and shared foundations.
 - `docs/IMPLEMENTATION-ROADMAP.md` — phased delivery plan.
 - `docs/INFRASTRUCTURE-BASELINE.md` — infrastructure planning baseline; not proof of provisioned infrastructure.
@@ -84,7 +85,8 @@ The following is the complete path inventory for the audited tree, including dir
 - `security/`
 - `security/README.md` — security area description only.
 - `tests/`
-- `tests/README.md` — test strategy placeholder; no automated application test files are present in this snapshot.
+- `tests/README.md` — test strategy and local test commands.
+- `tests/digital-help/` — dependency-free Node.js checks for the Help shell, topic states, Wi-Fi guide source, and external-link safety.
 
 ## 4. Shared platform ownership — design only
 
@@ -115,13 +117,13 @@ The repository snapshot does not provide evidence of:
 - A shared login, identity provider, account database, or authorization service.
 - Backend APIs or persistent application databases for GAMGAM.
 - Feedback collection or user-report processing.
-- Automated application unit, integration, browser, or end-to-end tests.
+- Automated browser, device, usability, or end-to-end tests. (Dependency-free source-level Node tests are present.)
 - Real-device or user testing.
 - A verified live production deployment, monitoring, support rota, or tested recovery process.
 
 ## 6. Findings and recommended order
 
-1. **Resolve the duplicate Wi-Fi guide.** Compare the embedded copy in `apps/digital-help/app.js` with `docs/DIGITAL-HELP-WIFI-GUIDE.md`, select one maintained source, and prevent silent drift.
+1. **Review the canonical Wi-Fi guide.** The runtime source is `apps/digital-help/wifi-guide.js`; complete device/router checks and source revalidation before approval.
 2. **Complete guide review.** Verify all external links and instructions against current official sources, record content ownership and review dates, and test on representative Android devices.
 3. **Add meaningful Help tests.** Start with automated checks for topic states, safe external links, required guide sections, and basic accessibility; add browser/device checks only when they can actually be run and evidenced.
 4. **Define feedback operations before implementation.** Agree destination, access control, reviewer, privacy notice, retention, and deletion before collecting any user report.

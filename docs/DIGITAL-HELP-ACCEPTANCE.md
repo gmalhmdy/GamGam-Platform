@@ -118,8 +118,8 @@ Do not claim success based only on page views or a passing build. Record user fe
 
 **Completed in this document:** Pilot audience, six topic boundaries, guide structure, safety rules, feedback constraints, and testable review criteria.
 
-**Existing implementation evidence:** The repository contains a static Arabic Help interface with six topic entry points. Five topics have embedded draft guide content; the account-recovery topic is a placeholder. A separate Wi-Fi guide document also exists. These assets establish that an initial code scaffold exists, not that the guides or pilot have passed acceptance.
+**Existing implementation evidence:** The repository contains a static Arabic Help interface with six topic entry points. Five topics have embedded draft guide content; the account-recovery topic is a placeholder. The Wi-Fi guide has a single runtime source in `apps/digital-help/wifi-guide.js`; its companion Markdown file is a review record, not a duplicate guide. These assets establish that an initial code scaffold exists, not that the guides or pilot have passed acceptance.
 
 **Not yet completed:** Final source/link verification and content approval for all draft guides, real-device testing, router testing for the Wi-Fi guide, accessibility review, user testing, feedback handling, operational ownership, and verified deployment.
 
-**Next action:** Reconcile the duplicate Wi-Fi guide content and designate a maintained source of truth. Then validate the first guide against current official Android/device and router/provider sources and complete the documented hands-on checks before approving publication. Keep all guides service-neutral where possible, and use named third-party products only as clearly labeled examples when a guide requires them.
+**Next action:** Revalidate the canonical Wi-Fi guide against current official Android/device and router/provider sources, then complete the documented hands-on checks before approving publication. Keep all guides service-neutral where possible, and use named third-party products only as clearly labeled examples when a guide requires them.
