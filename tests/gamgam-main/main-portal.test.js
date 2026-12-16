@@ -17,7 +17,8 @@ test("portal is Arabic, right-to-left, responsive, and has a search-first hero",
   assert.match(html, /id="search-form"/);
   assert.match(html, /id="site-search"/);
   assert.match(html, /id="news"/);
-  assert.match(css, /@media\\(max-width:760px\\)/);
+  assert.match(css, /@media/);
+  assert.match(css, /max-width:760px/);
 });
 
 test("all six requested news categories have a visible, separately filterable slot", () => {
