@@ -71,7 +71,7 @@
       "languages": ["ar", "multi"],
       "officialPage": "https://www.firefox.com/en-US/download/windows/",
       "source": "https://www.firefox.com/en-US/download/windows/",
-      "sourceHost": "firefox.com",
+      "sourceHost": "www.firefox.com",
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
