@@ -12,15 +12,15 @@ Build a trusted ecosystem of useful digital services with a consistent experienc
 
 ## GAMGAM Main — the entry portal
 
-GAMGAM Main is the ecosystem's shared entry portal, **not a seventh application**. The home experience opens on the news feed and provides navigation into the six independent applications below; it does not merge their product boundaries. News discovery belongs to GAMGAM Search.
+GAMGAM Main is the ecosystem's shared entry portal, **not a seventh application**. The home experience opens on the news feed and provides navigation into the independent GAMGAM applications below; it does not merge their product boundaries. News discovery belongs to GAMGAM Search.
 
 The initial Search release displays publisher-attributed news items with publisher-provided summaries and images when available, and links to the original publisher. It is not yet a full independent web search engine. Live web search and some news categories still need verified providers. Feed classification, timestamp availability, summary relevance, and story-specific image matching remain quality improvements.
 
 News must retain publisher identity, publication time when supplied, and a link to the original source. Never invent missing publication times, summaries, prices, or images. Live aggregation requires permitted/licensed sources, attribution, copyright and privacy review, provider-failure handling, and an explicit cost review. No paid provider is approved by this statement. See [ADR 0002](docs/decisions/0002-gamgam-main-search-news-portal.md).
 
-## The six independent applications
+## The seven independent applications
 
-The top-level GAMGAM product model consists of exactly six applications:
+The top-level GAMGAM product model currently defines seven independent applications:
 
 1. **GAMGAM Search** — discovery of websites, information, services, and useful resources.
 2. **GAMGAM Help** — practical digital guidance, troubleshooting, and learning.
@@ -28,12 +28,13 @@ The top-level GAMGAM product model consists of exactly six applications:
 4. **GAMGAM Video** — GAMGAM-owned video publishing, discovery, and viewing.
 5. **GAMGAM AI** — AI-assisted experiences and task-focused tools under GAMGAM's product identity.
 6. **GAMGAM Account** — user identity, profile, security, preferences, and connected-app controls.
+7. **GAMGAM Play** — a curated catalog and trusted discovery/launch entry point for GAMGAM-owned applications. Its initial scope is defined in [the GAMGAM Play product charter](docs/GAMGAM-PLAY-PRODUCT-CHARTER.md).
 
 These are independent product boundaries, not six sections of one application. Each needs its own charter, user journeys, domain rules, data ownership, tests, release criteria, and operational responsibility. They share carefully defined platform capabilities and contracts. Independence does not require six databases, repositories, or microservices on day one.
 
 ## Where other planned services belong
 
-Older planning material mentions GAMGAM ID, Mail, Cloud, Maps, Store, Play, Browser, Security, apps directories, projects, and work opportunities. These names do **not** add applications to the six-app model and are not approved as separate top-level products.
+Older planning material mentions GAMGAM ID, Mail, Cloud, Maps, Store, Browser, Security, apps directories, projects, and work opportunities. These names do **not** add applications to the seven-app model and are not approved as separate top-level products.
 
 Their possible placement is:
 
@@ -42,7 +43,7 @@ Their possible placement is:
 - **Cloud and media storage** are infrastructure/platform capabilities, not automatically a consumer cloud application.
 - **Maps and location** may be capabilities within Search or another validated user journey; their ownership requires an explicit product decision.
 - **Store and apps directory** may be discovery features within Search or Help, subject to official-source and safety review.
-- **Play** is an exploratory media/entertainment concept. It is not a seventh application and needs a clear user problem and product decision.
+- **GAMGAM Play** is now an approved seventh independent application with a separate product charter. Its first release is a curated catalog for verified GAMGAM-owned apps, not a public third-party marketplace or replacement for Google Play / Apple App Store.
 - **Browser** may be a Search-adjacent capability or a separate future proposal; it is not a current top-level application.
 - **Security** is a cross-platform engineering and user-protection responsibility, with account controls in Account; it is not a separate top-level application.
 - **Projects, jobs, and opportunities** remain discovery candidates. Their placement and ownership are undecided and require product discovery, publisher verification, privacy, moderation, and fraud controls.
@@ -71,7 +72,7 @@ No service should be described as production-ready until it has been implemented
 
 **Stage:** Search initial release deployed; Help audit and pilot preparation next.
 
-GAMGAM Main is published with an initial Search news experience. The live web-search provider and some news categories are not connected, and news quality improvements remain. GAMGAM Help has an existing static interface and draft guide content; it is not yet approved, device-tested, or production-ready. The other four applications remain future independent workstreams.
+GAMGAM Main is published with an initial Search news experience. The live web-search provider and some news categories are not connected, and news quality improvements remain. GAMGAM Help has an existing static interface and draft guide content; it is not yet approved, device-tested, or production-ready. GAMGAM Share, Video, AI, Account, and Play remain future independent workstreams.
 
 ## Ownership
 
