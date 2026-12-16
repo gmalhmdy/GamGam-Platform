@@ -36,27 +36,76 @@ function safeDate(value) {
     : "وقت النشر غير متاح لدى المصدر";
 }
 
+function safePublisherUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 function renderNews(items) {
   newsGrid.replaceChildren();
   for (const item of items) {
-    if (!item || !item.title || !item.url || !/^https?:\/\//i.test(item.url)) continue;
+    const articleUrl = safePublisherUrl(item && item.url);
+    if (!item || !item.title || !articleUrl) continue;
     const card = document.createElement("article");
     card.className = "news-card";
     card.dataset.category = item.category || "egypt";
+
     const category = document.createElement("span");
     category.className = "news-card-category";
     category.textContent = ({ egypt: "مصر", world: "العالم", accidents: "حوادث وطرق" })[card.dataset.category] || "أخبار";
+
     const title = document.createElement("h3");
     const link = document.createElement("a");
-    link.href = item.url;
+    link.href = articleUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = item.title;
     title.append(link);
+
     const meta = document.createElement("p");
     meta.className = "news-card-meta";
-    meta.textContent = (item.source || "المصدر الأصلي") + " · " + safeDate(item.published_at);
-    card.append(category, title, meta);
+    const source = document.createElement("strong");
+    source.textContent = item.source || "المصدر الأصلي";
+    meta.append(source, document.createTextNode(" · " + safeDate(item.published_at)));
+
+    const summaryText = typeof item.summary === "string" ? item.summary.trim() : "";
+    let summary = null;
+    if (summaryText) {
+      summary = document.createElement("p");
+      summary.className = "news-card-summary";
+      summary.textContent = summaryText.slice(0, 650);
+    }
+
+    const imageUrl = safePublisherUrl(item.image_url);
+    if (imageUrl) {
+      const figure = document.createElement("figure");
+      figure.className = "news-card-figure";
+      const image = document.createElement("img");
+      image.src = imageUrl;
+      image.alt = "صورة مرفقة بالخبر من " + (item.image_source || item.source || "الناشر الأصلي");
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.referrerPolicy = "no-referrer";
+      const caption = document.createElement("figcaption");
+      caption.textContent = "الصورة: " + (item.image_source || item.source || "المصدر الأصلي");
+      figure.append(image, caption);
+      card.append(category, figure, title, meta);
+    } else {
+      card.append(category, title, meta);
+    }
+    if (summary) card.append(summary);
+
+    const readMore = document.createElement("a");
+    readMore.className = "news-card-readmore";
+    readMore.href = articleUrl;
+    readMore.target = "_blank";
+    readMore.rel = "noopener noreferrer";
+    readMore.textContent = "اقرأ التفاصيل لدى المصدر الأصلي ←";
+    card.append(readMore);
     newsGrid.append(card);
   }
   newsGrid.dataset.loaded = "true";
