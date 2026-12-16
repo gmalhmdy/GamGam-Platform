@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const root = document.getElementById("arcade-catalog");
+  const root = document.getElementById("classic-games-note");
   if (!root) return;
   const $ = (selector) => root.querySelector(selector);
   const list = $("#arcade-games");
