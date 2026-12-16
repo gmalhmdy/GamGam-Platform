@@ -61,7 +61,7 @@ const mobileDataGuide = `
 
 const downloadsGuide = `
   <h2>تنزيل التطبيقات الرسمية بأمان</h2>
-  <p>أفضل نقطة بداية على هاتف Android هي متجر Google Play. اتبع الخطوات التالية قبل تثبيت أي تطبيق.</p>
+  <p>أفضل نقطة بداية على هاتف Android هي متجر Google Play. إذا لم يتوفر على جهازك، استخدم متجر الشركة المصنّعة الموثوق أو اتبع رابط التطبيق المنشور على الموقع الرسمي للجهة المطوّرة. لا تثبّت ملف APK من مصدر غير موثوق.</p>
   <div class="pending-box"><strong>تحذير أمني:</strong> لا تثبّت ملف APK وصلك في رسالة أو إعلان أو رابط مجهول، ولا توقف Google Play Protect لتجاوز تحذير أمني.</div>
   <h3>١. افتح المتجر الرسمي</h3>
   <ol>
@@ -148,7 +148,7 @@ const updatesGuide = `
   <h3>مصادر الدعم الرسمية</h3>
   <ul class="source-list">
     <li><a href="https://support.google.com/googleplay/answer/113412" target="_blank" rel="noopener noreferrer">مساعدة Google Play: تحديث التطبيقات على Android</a></li>
-    <li><a href="https://support.google.com/googleplay/answer/7513003" target="_blank" rel="noopener noreferrer">مساعدة Google Play: إصلاح مشكلات تنزيل التطبيقات</a></li>
+    <li><a href="https://support.google.com/googleplay/answer/14122894" target="_blank" rel="noopener noreferrer">مساعدة Google Play: إصلاح مشكلات تنزيل التطبيقات</a></li>
   </ul>
   <p><small>حالة المحتوى: مسودة للمراجعة. يلزم اختبار الخطوات على أجهزة Android فعلية وبإصدارات مختلفة قبل اعتماد الدليل للنشر.</small></p>
 `;
