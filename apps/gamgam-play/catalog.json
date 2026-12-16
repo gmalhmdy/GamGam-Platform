@@ -16,7 +16,7 @@
       "destinations": [
         {
           "platform": "web",
-          "url": "/",
+          "url": "../",
           "verificationStatus": "pending_live_verification",
           "actionable": false
         }
@@ -42,7 +42,7 @@
       "destinations": [
         {
           "platform": "web",
-          "url": "/help/",
+          "url": "../help/",
           "verificationStatus": "pending_live_verification",
           "actionable": false
         }
