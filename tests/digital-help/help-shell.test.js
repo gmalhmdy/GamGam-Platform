@@ -28,6 +28,9 @@ test("Help exposes six unique topics with five draft guides and one preparation 
   assert.match(app, /const wifiGuide = window\.GAMGAM_WIFI_GUIDE;/);
   assert.match(app, /مسودة للمراجعة/);
   assert.match(app, /أوقف Wi‑Fi مؤقتًا حتى تتحقق من ظهور مؤشر بيانات الهاتف/);
+  assert.match(app, /متجر الشركة المصنّعة الموثوق/);
+  assert.match(app, /support\.google\.com\/googleplay\/answer\/14122894/);
+  assert.doesNotMatch(app, /support\.google\.com\/googleplay\/answer\/7513003/);
   const styles = read("apps/digital-help/styles.css");
   assert.ok(styles.includes(".status-pill { display: inline-block; padding: 3px 10px; border-radius: 30px; background: #eef2f8;"));
   assert.ok(!styles.includes(".status-pill { display: inline-block; padding: 3px 10px; border-radius: 30px; background: #e8f4ec;"));
