@@ -1,12 +1,12 @@
-# GAMGAM — Architecture Baseline for the Six Applications
+# GAMGAM — Historical Architecture Baseline for the Original Six Applications
 
-**Status:** Proposed architecture baseline for review
-**Scope:** Product boundaries and platform foundations only. This document does not select a framework, database, cloud provider, hosting vendor, or paid service.
-**Strategic direction:** Six independent applications, one coherent GAMGAM ecosystem — Egypt first, global-ready.
+**Status:** Historical proposal; superseded for product count by the approved GAMGAM Play charter
+**Scope:** Product boundaries and platform foundations only. This document records the original six-app baseline and must be read with the later [GAMGAM Play Product Charter](GAMGAM-PLAY-PRODUCT-CHARTER.md), which adds Play as the seventh independent application. This document does not select a framework, database, cloud provider, hosting vendor, or paid service.
+**Strategic direction:** Seven independent applications, one coherent GAMGAM ecosystem — Egypt first, global-ready. The six original application descriptions below remain valid; the seventh is GAMGAM Play.
 
 ## 1. The product decision
 
-GAMGAM is a technology ecosystem made of **six distinct applications**:
+GAMGAM's original product baseline described **six distinct applications**; GAMGAM Play was subsequently approved as the seventh independent application:
 
 1. **GAMGAM Search** — discover websites, information, services, and useful resources.
 2. **GAMGAM Help** — practical digital guidance, troubleshooting, and learning.
@@ -21,15 +21,15 @@ They share a common GAMGAM identity and a deliberately small set of platform cap
 
 ### Product taxonomy rule
 
-The six applications above are the approved top-level product taxonomy for this architecture. Capabilities mentioned in older planning documents — such as maps, a browser experience, app directories, projects, or opportunities — are **not additional top-level applications under this six-app decision**. They may later be evaluated as features, modules, or separate proposals, but must not silently expand the top-level count. Their placement requires an explicit product decision.
+The six applications above are the original baseline taxonomy. The current approved taxonomy includes GAMGAM Play as a seventh application; see its product charter. Capabilities mentioned in older planning documents — such as maps, a browser experience, app directories, projects, or opportunities — are **not additional top-level applications under the original six-app decision**. They may later be evaluated as features, modules, or separate proposals, but must not silently expand the top-level count. Their placement requires an explicit product decision.
 
 ## 1.1 GAMGAM Main entry portal and news placement
 
-GAMGAM Main is the shared entry portal for the ecosystem, not a seventh application. Its home experience is Search-led, with a prominent search interaction and local/international news discovery. The portal shell owns cross-app navigation and shared presentation only; it must not absorb the domain logic or data ownership of the six products.
+GAMGAM Main is the shared entry portal for the ecosystem, not a standalone application. Its home experience is Search-led, with a prominent search interaction and local/international news discovery. The portal shell owns cross-app navigation and shared presentation only; it must not absorb the domain logic or data ownership of the original six products.
 
 Local and international news discovery belongs to **GAMGAM Search**. Search may present source-attributed news feeds alongside web/resource results. Each item must retain publisher identity, original URL, publication timestamp, and clear sponsored-content labeling where applicable. Use licensed feeds/APIs or other permitted sources; do not scrape or republish full articles by default. Provider selection requires a licensing, attribution, coverage, freshness, privacy, reliability, and cost review. Egypt is the initial market, while local filtering must not require precise location.
 
-This portal/news direction is governed by [ADR 0002](decisions/0002-gamgam-main-search-news-portal.md). It does not change the six application charters or the separate GAMGAM Help release gate.
+This portal/news direction is governed by [ADR 0002](decisions/0002-gamgam-main-search-news-portal.md). It does not change the original six application charters or the separate GAMGAM Help release gate. GAMGAM Play is governed by its own product charter.
 
 ## 2. The six application charters
 
@@ -115,7 +115,7 @@ Potential capabilities:
 
 ## 3. Reference architecture
 
-The target is **six independently releasable product applications over shared platform foundations**.
+The original target was six independently releasable product applications; the current target is **seven independently releasable product applications over shared platform foundations**, including GAMGAM Play.
 
 ```text
                          GAMGAM ECOSYSTEM
@@ -306,4 +306,9 @@ Before this baseline is treated as approved:
 - [ ] No technology or paid provider is implied to have been selected.
 - [ ] The first implementation slice and its measurable acceptance criteria are separately approved.
 
-**Current implementation status:** This document is a proposal. It does not mean the six applications have been implemented, deployed, or tested.
+**Current implementation status:** This document is a proposal. It does not mean the six original applications have been implemented, deployed, or tested.
+
+
+## Historical baseline note — GAMGAM Play
+
+GAMGAM Play was approved after this original six-application baseline was written. It is the seventh independent top-level application, not a feature of Video or Search. Its scope, trust boundaries, catalog model, and release gates are defined in [GAMGAM Play Product Charter](GAMGAM-PLAY-PRODUCT-CHARTER.md). Where this historical document says “six applications” as a count, read it as “the six original applications”; it does not exclude Play from the current ecosystem. Shared platform principles continue to apply to Play without collapsing its product independence.
