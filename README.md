@@ -12,7 +12,7 @@ Build a trusted ecosystem of useful digital services with a consistent experienc
 
 ## GAMGAM Main — the entry portal
 
-GAMGAM Main is the ecosystem's shared entry portal, **not a seventh application**. The home experience opens on the news feed and provides navigation into the independent GAMGAM applications below; it does not merge their product boundaries. News discovery belongs to GAMGAM Search.
+GAMGAM Main is the ecosystem's shared entry portal, **not a standalone application**. The home experience opens on the news feed and provides navigation into the independent GAMGAM applications below; it does not merge their product boundaries. News discovery belongs to GAMGAM Search.
 
 The initial Search release displays publisher-attributed news items with publisher-provided summaries and images when available, and links to the original publisher. It is not yet a full independent web search engine. Live web search and some news categories still need verified providers. Feed classification, timestamp availability, summary relevance, and story-specific image matching remain quality improvements.
 
@@ -30,7 +30,7 @@ The top-level GAMGAM product model currently defines seven independent applicati
 6. **GAMGAM Account** — user identity, profile, security, preferences, and connected-app controls.
 7. **GAMGAM Play** — a curated catalog and trusted discovery/launch entry point for GAMGAM-owned applications. Its initial scope is defined in [the GAMGAM Play product charter](docs/GAMGAM-PLAY-PRODUCT-CHARTER.md).
 
-These are independent product boundaries, not six sections of one application. Each needs its own charter, user journeys, domain rules, data ownership, tests, release criteria, and operational responsibility. They share carefully defined platform capabilities and contracts. Independence does not require six databases, repositories, or microservices on day one.
+These are independent product boundaries, not sections of one application. Each needs its own charter, user journeys, domain rules, data ownership, tests, release criteria, and operational responsibility. They share carefully defined platform capabilities and contracts. Independence does not require seven databases, repositories, or microservices on day one.
 
 ## Where other planned services belong
 
@@ -61,10 +61,10 @@ This mapping preserves useful ideas without silently changing the approved appli
 
 ## Development approach
 
-1. Maintain the six-app product boundaries and map existing repository assets without destructive moves.
+1. Maintain the seven-app product boundaries and map existing repository assets without destructive moves.
 2. GAMGAM Search v1 is deployed; maintain its known limitations and improve it through separately reviewed iterations.
 3. Continue with the GAMGAM Help pilot: audit its draft guides, verify official sources, and complete content, safety, accessibility, and device acceptance checks.
-4. Expand the remaining applications independently after their own discovery, risk, cost, and readiness gates.
+4. Expand each remaining application independently after their own discovery, risk, cost, and readiness gates.
 
 No service should be described as production-ready until it has been implemented, tested, and its deployment verified. A successful GitHub workflow alone does not prove live service readiness.
 
