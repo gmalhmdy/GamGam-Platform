@@ -80,5 +80,5 @@ test("seven application entry points remain represented", () => {
 
 test("Main portal links to the independent GAMGAM Play route", () => {
   assert.match(html, /تطبيقات GAMGAM السبعة/);
-  assert.match(html, /href="play\\/"/);
+  assert.ok(html.includes('href="play/"'));
 });
