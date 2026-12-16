@@ -10,6 +10,12 @@ GAMGAM is an independent digital-platform initiative under JAMALCO. It is design
 
 Build a trusted ecosystem of useful digital services with a consistent experience, strong security, privacy-conscious design, and room to scale across markets and languages.
 
+## GAMGAM Main — the entry portal
+
+GAMGAM Main is the ecosystem's shared entry portal, **not a seventh application**. The home experience is Search-led: the search field is the primary action, with local Egypt news and international news integrated into the discovery experience. News discovery belongs to GAMGAM Search. The portal provides navigation into the six independent applications below; it does not merge their product boundaries.
+
+News must retain publisher identity, publication time, and a link to the original source. Live aggregation requires permitted/licensed sources, attribution, copyright and privacy review, provider-failure handling, and an explicit cost review. No paid provider is approved by this statement. See [ADR 0002](docs/decisions/0002-gamgam-main-search-news-portal.md).
+
 ## The six independent applications
 
 The top-level GAMGAM product model consists of exactly six applications:

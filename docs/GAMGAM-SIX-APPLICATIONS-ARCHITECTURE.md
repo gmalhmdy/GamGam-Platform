@@ -23,6 +23,14 @@ They share a common GAMGAM identity and a deliberately small set of platform cap
 
 The six applications above are the approved top-level product taxonomy for this architecture. Capabilities mentioned in older planning documents — such as maps, a browser experience, app directories, projects, or opportunities — are **not additional top-level applications under this six-app decision**. They may later be evaluated as features, modules, or separate proposals, but must not silently expand the top-level count. Their placement requires an explicit product decision.
 
+## 1.1 GAMGAM Main entry portal and news placement
+
+GAMGAM Main is the shared entry portal for the ecosystem, not a seventh application. Its home experience is Search-led, with a prominent search interaction and local/international news discovery. The portal shell owns cross-app navigation and shared presentation only; it must not absorb the domain logic or data ownership of the six products.
+
+Local and international news discovery belongs to **GAMGAM Search**. Search may present source-attributed news feeds alongside web/resource results. Each item must retain publisher identity, original URL, publication timestamp, and clear sponsored-content labeling where applicable. Use licensed feeds/APIs or other permitted sources; do not scrape or republish full articles by default. Provider selection requires a licensing, attribution, coverage, freshness, privacy, reliability, and cost review. Egypt is the initial market, while local filtering must not require precise location.
+
+This portal/news direction is governed by [ADR 0002](decisions/0002-gamgam-main-search-news-portal.md). It does not change the six application charters or the separate GAMGAM Help release gate.
+
 ## 2. The six application charters
 
 ### 2.1 GAMGAM Search

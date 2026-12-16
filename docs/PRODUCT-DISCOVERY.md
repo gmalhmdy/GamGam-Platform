@@ -31,6 +31,12 @@ A simple, secure browsing experience for opening websites and using online servi
 
 ### GAMGAM Search
 
+**Primary home role:** GAMGAM Main opens with the Search experience as its primary interaction. The shared Main portal is an entry shell, not a seventh product; it links to the six independent applications.
+
+**Integrated news discovery:** Search also owns local and international news discovery. The initial market is Egypt, with an Egypt-wide feed and optional governorate/city filtering, plus a separate international feed. News cards must identify the publisher, show the publication date/time, and open the original article. Use permitted/licensed feeds or publisher APIs, preserve attribution, avoid republishing full articles by default, and label sponsored content. Do not require precise location or registration for the basic experience. Provider licensing, coverage, freshness, privacy, reliability, rate limits, and cost must be reviewed before integration. No paid provider is pre-approved.
+
+The portal and news direction is recorded in [ADR 0002](decisions/0002-gamgam-main-search-news-portal.md).
+
 A GAMGAM-owned search experience and product identity for websites, information, services, apps, and useful resources. Search results must distinguish ads or sponsored placements from organic results, show sources clearly, and provide reporting for harmful or misleading content. GAMGAM must not be defined as a Google search shortcut or as a wrapper for one provider. A first release may use a clearly disclosed, licensed external search source while GAMGAM validates demand and its independent capabilities; document provider dependence, attribution, limits, and a replacement path. Do not claim to operate a full independent web index until one actually exists.
 
 ### Candidate capability: Maps and location
