@@ -85,7 +85,7 @@ const gamesPagePath = path.join(__dirname, "../../apps/gamgam-play/games/index.h
 const gamesScriptPath = path.join(__dirname, "../../apps/gamgam-play/games/games.js");
 const gamesStylePath = path.join(__dirname, "../../apps/gamgam-play/games/games.css");
 
-test("Play provides a directly playable games area with two original games", () => {
+test("Play provides four directly playable original games", () => {
   const html = fs.readFileSync(gamesPagePath, "utf8");
   const script = fs.readFileSync(gamesScriptPath, "utf8");
   const style = fs.readFileSync(gamesStylePath, "utf8");
@@ -93,9 +93,17 @@ test("Play provides a directly playable games area with two original games", () 
   assert.match(store, /href="games\/"/);
   assert.match(html, /data-game="xo"/);
   assert.match(html, /data-game="memory"/);
+  assert.match(html, /data-game="snake"/);
+  assert.match(html, /data-game="2048"/);
+  assert.match(html, /id="snake-board"/);
+  assert.match(html, /id="number-board"/);
   assert.match(script, /function resetXO/);
   assert.match(script, /function resetMemory/);
   assert.match(script, /function flip/);
+  assert.match(script, /function tickSnake/);
+  assert.match(script, /function move2048/);
+  assert.match(script, /data-direction/);
+  assert.match(script, /data-move/);
   assert.match(style, /\.xo-board/);
   assert.match(style, /\.memory-board/);
 });
