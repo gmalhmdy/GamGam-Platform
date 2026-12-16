@@ -17,6 +17,9 @@ This document turns the product vision into an ordered, evidence-led delivery pl
 
 ## 2. Relationship to the six applications
 
+
+GAMGAM Main is the shared entry portal, not a seventh application. Its intended home experience is Search-led, with local and international news discovery owned by GAMGAM Search; Help, Share, Video, AI, and Account retain their independent product boundaries. The portal/news direction is documented in [ADR 0002](decisions/0002-gamgam-main-search-news-portal.md). Defining this target does not claim live search/news integrations exist or authorize a paid provider.
+
 The GAMGAM ecosystem has six independent top-level applications: **Search, Help, Share, Video, AI, and Account**. This roadmap sequences the first limited **GAMGAM Help** pilot. The other five are separate products and are not implicitly approved for simultaneous implementation.
 
 The older roadmap ideas — Browser, Maps, apps directory, projects, jobs, and profiles — are candidate capabilities or user journeys, not additional top-level applications. Their placement must follow the product boundaries in [the six-app architecture](GAMGAM-SIX-APPLICATIONS-ARCHITECTURE.md) and [ADR 0001](decisions/0001-six-independent-applications.md). Security, identity, notifications, localization, and media handling are shared capabilities with explicit ownership, not extra apps. GAMGAM Account is the user-facing identity application; each consuming application must still enforce its own authorization rules.
