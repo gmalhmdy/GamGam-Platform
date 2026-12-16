@@ -12,8 +12,9 @@ const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 
 const categories = ["egypt", "gold", "dollar", "world", "accidents", "love"];
 
-test("portal is Arabic, right-to-left, responsive, and has a search-first hero", () => {
+test("portal opens on the news feed before discovery and search", () => {
   assert.match(html, /<html lang="ar" dir="rtl">/);
+  assert.ok(html.indexOf('id="news"') < html.indexOf('class="hero"'));
   assert.match(html, /id="search-form"/);
   assert.match(html, /id="site-search"/);
   assert.match(html, /id="news"/);
