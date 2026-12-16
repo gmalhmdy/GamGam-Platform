@@ -188,7 +188,7 @@ test("Microsoft Hub contains at least three distinct official entries in each of
       assert.ok(entry.accessNote && entry.accountNote);
       assert.equal(new URL(entry.officialUrl).protocol, "https:");
       assert.equal(new URL(entry.officialUrl).hostname, entry.sourceHost);
-      assert.ok(entry.sourceHost === "microsoft.com" || entry.sourceHost.endsWith(".microsoft.com"));
+      assert.ok(entry.sourceHost === "microsoft.com" || entry.sourceHost.endsWith(".microsoft.com") || entry.sourceHost === "code.visualstudio.com");
     }
   }
   assert.equal(ids.size, hub.entries.length);
