@@ -138,7 +138,7 @@
       "id": "pair-rush",
       "name": "صيد الأزواج",
       "category": "memory",
-      "type": "odd",
+      "type": "pair",
       "description": "اعثر على العنصر المطابق للرمز المطلوب.",
       "playable": true
     },
