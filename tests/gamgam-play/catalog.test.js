@@ -144,3 +144,24 @@ test("store UI exposes search, availability, category, and device filters", () =
   assert.match(script, /entry\.source !== entry\.officialPage/);
   assert.match(script, /noopener noreferrer/);
 });
+
+test("social apps and Egyptian bank apps use verified official publisher pages", () => {
+  const store = JSON.parse(fs.readFileSync(storeCatalogPath, "utf8"));
+  const byId = new Map(store.entries.map((entry) => [entry.id, entry]));
+  for (const id of ["facebook", "tiktok", "instagram", "cib-mobile", "bm-online", "nbe-mobile", "nbk-egypt-mobile", "alexbank-mobile"]) {
+    assert.ok(byId.has(id), id);
+    const entry = byId.get(id);
+    assert.equal(entry.availability, "available", id);
+    assert.equal(entry.verificationStatus, "verified_official_publisher_page", id);
+    assert.equal(entry.downloadMode, "publisher_page", id);
+    assert.equal(entry.category, id.endsWith("-mobile") || id === "bm-online" ? "banking" : "social-community", id);
+    assert.equal(entry.source, entry.officialPage, id);
+    const url = new URL(entry.officialPage);
+    assert.equal(url.protocol, "https:", id);
+    assert.equal(url.hostname, entry.sourceHost, id);
+    assert.ok(entry.publisher, id);
+  }
+  const html = fs.readFileSync(playPagePath, "utf8");
+  assert.match(html, /value="social-community"/);
+  assert.match(html, /value="banking"/);
+});
