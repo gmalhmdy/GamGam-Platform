@@ -1,6 +1,6 @@
 # GAMGAM Digital Help — Pilot Acceptance Criteria
 
-**Status:** Drafted for the proposed first-pilot scope; guide content, final pilot validation, and implementation are not yet complete.
+**Status:** Pilot scope and acceptance criteria are drafted. An initial static application scaffold and five draft guides exist, but guide approval, complete pilot validation, and production readiness are not complete.
 **Audience:** Android phone users in Egypt, especially people who need clear, beginner-friendly Arabic instructions.
 **Language and layout:** Arabic first, Egyptian-friendly wording, right-to-left, mobile first.
 **Cost boundary:** No paid provider, subscription, or recurring service is approved by this document.
@@ -118,6 +118,8 @@ Do not claim success based only on page views or a passing build. Record user fe
 
 **Completed in this document:** Pilot audience, six topic boundaries, guide structure, safety rules, feedback constraints, and testable review criteria.
 
-**Not yet completed:** The actual six how-to guides, official-source verification for each guide, user testing, application code, feedback handling, and deployment.
+**Existing implementation evidence:** The repository contains a static Arabic Help interface with six topic entry points. Five topics have embedded draft guide content; the account-recovery topic is a placeholder. A separate Wi-Fi guide document also exists. These assets establish that an initial code scaffold exists, not that the guides or pilot have passed acceptance.
 
-**Next action:** Draft and verify Guide 1 (Wi-Fi connection) against current official Android/device and router/provider support sources. Keep all guides service-neutral where possible, and use named third-party products only as clearly labeled examples when a guide requires them.
+**Not yet completed:** Final source/link verification and content approval for all draft guides, real-device testing, router testing for the Wi-Fi guide, accessibility review, user testing, feedback handling, operational ownership, and verified deployment.
+
+**Next action:** Reconcile the duplicate Wi-Fi guide content and designate a maintained source of truth. Then validate the first guide against current official Android/device and router/provider sources and complete the documented hands-on checks before approving publication. Keep all guides service-neutral where possible, and use named third-party products only as clearly labeled examples when a guide requires them.
