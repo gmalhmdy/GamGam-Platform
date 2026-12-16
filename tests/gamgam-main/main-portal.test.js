@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, "../../apps/gamgam-main");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+const feedBuilder = fs.readFileSync(path.resolve(__dirname, "../../scripts/build_news_feed.py"), "utf8");
 
 const categories = ["egypt", "gold", "dollar", "world", "accidents", "love"];
 
@@ -33,12 +34,23 @@ test("all six requested categories have a separately filterable entry", () => {
   }
 });
 
-test("news loads on opening and only publisher links are rendered", () => {
+test("news cards show publisher attribution, publisher summary, and original link", () => {
   assert.match(html, /الأخبار المعروضة روابط وعناوين من ناشريها الأصليين/);
-  assert.match(js, /fetch\("data\/news\.json"/);
-  assert.match(js, /loadNews\(\);/);
+  assert.match(js, /item\.summary/);
+  assert.match(js, /item\.source/);
+  assert.match(js, /اقرأ التفاصيل لدى المصدر الأصلي/);
   assert.match(js, /noopener noreferrer/);
   assert.match(js, /textContent = item\.title/);
+});
+
+test("news images are rendered only when the publisher feed supplies an image URL", () => {
+  assert.match(feedBuilder, /image_from_entry/);
+  assert.match(feedBuilder, /MEDIA/);
+  assert.match(feedBuilder, /image_url/);
+  assert.match(js, /safePublisherUrl\(item\.image_url\)/);
+  assert.match(js, /item\.image_source/);
+  assert.match(js, /loading = "lazy"/);
+  assert.match(css, /news-card-figure img/);
 });
 
 test("price sections do not fabricate values", () => {
