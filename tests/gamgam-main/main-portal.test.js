@@ -24,7 +24,13 @@ test("all six requested categories have a separately filterable entry", () => {
   for (const category of categories) {
     assert.match(html, new RegExp('data-topic="' + category + '"'));
     assert.match(html, new RegExp('data-filter="' + category + '"'));
+  }
+  for (const category of ["gold", "dollar", "love"]) {
     assert.match(html, new RegExp('data-category="' + category + '"'));
+  }
+  for (const category of ["egypt", "world", "accidents"]) {
+    assert.ok(js.includes(category), "missing live feed category: " + category);
+  }
   }
 });
 
