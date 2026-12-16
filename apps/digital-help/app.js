@@ -1,10 +1,10 @@
 const topics = [
-  { id: "wifi", icon: "⌁", title: "مشكلة اتصال Wi‑Fi", summary: "الشبكة لا تظهر أو الهاتف لا يتصل أو الإنترنت منقطع.", ready: true },
-  { id: "mobile-data", icon: "▥", title: "بيانات الهاتف والإنترنت", summary: "البيانات تعمل لكن المواقع أو التطبيقات لا تفتح.", ready: true },
-  { id: "downloads", icon: "↓", title: "تنزيل التطبيقات الرسمية", summary: "اعثر على التطبيق الأصلي وتجنب الملفات المزيفة.", ready: true },
-  { id: "updates", icon: "↻", title: "تحديث التطبيقات", summary: "حل مشكلات التحديث والتنزيل من المتجر الرسمي.", ready: true },
-  { id: "browser", icon: "◎", title: "المتصفح والبحث والفيديو", summary: "مشكلات فتح المواقع والبحث وتشغيل الفيديو.", ready: true },
-  { id: "accounts", icon: "♙", title: "تسجيل الدخول واسترداد الحساب", summary: "خطوات آمنة قبل الرجوع إلى دعم الخدمة الرسمي.", ready: false }
+  { id: "wifi", icon: "⌁", title: "مشكلة اتصال Wi‑Fi", summary: "الشبكة لا تظهر أو الهاتف لا يتصل أو الإنترنت منقطع.", hasDraft: true },
+  { id: "mobile-data", icon: "▥", title: "بيانات الهاتف والإنترنت", summary: "البيانات تعمل لكن المواقع أو التطبيقات لا تفتح.", hasDraft: true },
+  { id: "downloads", icon: "↓", title: "تنزيل التطبيقات الرسمية", summary: "اعثر على التطبيق الأصلي وتجنب الملفات المزيفة.", hasDraft: true },
+  { id: "updates", icon: "↻", title: "تحديث التطبيقات", summary: "حل مشكلات التحديث والتنزيل من المتجر الرسمي.", hasDraft: true },
+  { id: "browser", icon: "◎", title: "المتصفح والبحث والفيديو", summary: "مشكلات فتح المواقع والبحث وتشغيل الفيديو.", hasDraft: true },
+  { id: "accounts", icon: "♙", title: "تسجيل الدخول واسترداد الحساب", summary: "خطوات آمنة قبل الرجوع إلى دعم الخدمة الرسمي.", hasDraft: false }
 ];
 
 const wifiGuide = window.GAMGAM_WIFI_GUIDE;
@@ -219,8 +219,8 @@ function openTopic(topic) {
   if (!item) return;
   topicList.closest(".topics-section").hidden = true;
   guidePanel.hidden = false;
-  guideStatus.textContent = item.ready ? "مسودة للمراجعة" : "قيد الإعداد";
-  guideStatus.classList.toggle("pending", !item.ready);
+  guideStatus.textContent = item.hasDraft ? "مسودة للمراجعة" : "قيد الإعداد";
+  guideStatus.classList.toggle("pending", !item.hasDraft);
 
   if (item.id === "wifi") {
     guideContent.innerHTML = wifiGuide;
