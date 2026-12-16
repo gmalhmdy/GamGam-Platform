@@ -165,3 +165,43 @@ test("social apps and Egyptian bank apps use verified official publisher pages",
   assert.match(html, /value="social-community"/);
   assert.match(html, /value="banking"/);
 });
+
+
+const microsoftHubPath = path.join(__dirname, "../../apps/gamgam-play/microsoft/microsoft-hub.json");
+const microsoftHubPagePath = path.join(__dirname, "../../apps/gamgam-play/microsoft/index.html");
+const microsoftHubScriptPath = path.join(__dirname, "../../apps/gamgam-play/microsoft/hub.js");
+
+test("Microsoft Hub contains at least three distinct official entries in each of seven shelves", () => {
+  const hub = JSON.parse(fs.readFileSync(microsoftHubPath, "utf8"));
+  assert.equal(hub.categories.length, 7);
+  assert.equal(hub.minimumPerCategory, 3);
+  const ids = new Set();
+  for (const category of hub.categories) {
+    const entries = hub.entries.filter((entry) => entry.category === category.id);
+    assert.ok(entries.length >= 3, category.id);
+    for (const entry of entries) {
+      assert.ok(!ids.has(entry.id), "duplicate Microsoft Hub id: " + entry.id);
+      ids.add(entry.id);
+      assert.ok(entry.name && entry.summary && entry.publisher === "Microsoft");
+      assert.ok(["product_page", "web_service", "download_page"].includes(entry.destinationType));
+      assert.ok(Array.isArray(entry.platforms) && entry.platforms.length > 0);
+      assert.ok(entry.accessNote && entry.accountNote);
+      assert.equal(new URL(entry.officialUrl).protocol, "https:");
+      assert.equal(new URL(entry.officialUrl).hostname, entry.sourceHost);
+      assert.ok(entry.sourceHost === "microsoft.com" || entry.sourceHost.endsWith(".microsoft.com"));
+    }
+  }
+  assert.equal(ids.size, hub.entries.length);
+});
+
+test("Microsoft Hub is linked from Play and validates Microsoft destinations before opening", () => {
+  const store = fs.readFileSync(playPagePath, "utf8");
+  const html = fs.readFileSync(microsoftHubPagePath, "utf8");
+  const script = fs.readFileSync(microsoftHubScriptPath, "utf8");
+  assert.match(store, /href="microsoft\/"/);
+  assert.match(html, /id="hub-grid"/);
+  assert.match(html, /id="hub-search"/);
+  assert.match(script, /function officialUrl/);
+  assert.match(script, /url\.protocol === "https:"/);
+  assert.match(script, /noopener noreferrer/);
+});
