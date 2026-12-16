@@ -235,12 +235,12 @@ test("Arcade page loads its catalog, game engine, and responsive styles", () => 
   const script = fs.readFileSync(arcadeScriptPath, "utf8");
   const style = fs.readFileSync(arcadeStylePath, "utf8");
   assert.match(script, /arcade-catalog\.json/);
-  assert.match(html, /src="arcade\.js"/);
+  assert.match(html, /src="arcade\.js(?:\?[^"]*)?"/);
   assert.match(html, /href="arcade\.css"/);
   assert.match(html, /id="arcade-games"/);
   assert.match(script, /function startGame/);
   assert.match(script, /function render/);
-  assert.match(script, /fetch\(catalogUrl\)/);
+  assert.match(script, /fetch\(catalogUrl\.href/);
   assert.match(style, /\.arcade-grid/);
   assert.match(style, /@media\(max-width:480px\)/);
 });
