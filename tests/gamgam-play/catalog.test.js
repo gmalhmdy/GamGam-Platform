@@ -260,7 +260,7 @@ test("every advertised Arcade game type is connected to a real game-engine handl
   const classicRoutes = ["2048", "memory", "snake", "xo", "xo-family"];
   for (const id of classicRoutes) {
     assert.ok(arcade.games.some((game) => game.id === id && game.type === "classic"), id);
-    assert.match(script, new RegExp('(?:' + id.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + ')'), id);
+    assert.ok(script.includes('"' + id + '"'), "missing classic game route: " + id);
   }
   assert.equal(arcade.games.length, 30);
 });
