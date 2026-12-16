@@ -246,3 +246,21 @@ test("Arcade page loads its catalog, game engine, and responsive styles", () => 
   assert.match(style, /\.arcade-grid/);
   assert.match(style, /@media\(max-width:480px\)/);
 });
+
+test("every advertised Arcade game type is connected to a real game-engine handler", () => {
+  const arcade = JSON.parse(fs.readFileSync(arcadeCatalogPath, "utf8"));
+  const script = fs.readFileSync(arcadeScriptPath, "utf8");
+  const handledTypes = [
+    "math", "missing", "compare", "count", "pair", "odd", "color",
+    "direction", "sequence", "word", "letter", "guess", "rps", "reaction",
+  ];
+  for (const type of handledTypes) {
+    assert.match(script, new RegExp('current\\.type === "' + type + '"'), type);
+  }
+  const classicRoutes = ["2048", "memory", "snake", "xo", "xo-family"];
+  for (const id of classicRoutes) {
+    assert.ok(arcade.games.some((game) => game.id === id && game.type === "classic"), id);
+    assert.ok(script.includes('"' + id + '"'), "missing classic game route: " + id);
+  }
+  assert.equal(arcade.games.length, 30);
+});
