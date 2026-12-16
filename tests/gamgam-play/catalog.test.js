@@ -235,6 +235,8 @@ test("Arcade page loads its catalog, game engine, and responsive styles", () => 
   const script = fs.readFileSync(arcadeScriptPath, "utf8");
   const style = fs.readFileSync(arcadeStylePath, "utf8");
   assert.match(script, /arcade-catalog\.json/);
+  assert.match(html, /id="classic-games-note"/);
+  assert.match(script, /getElementById\("classic-games-note"\)/);
   assert.match(html, /src="arcade\.js(?:\?[^"]*)?"/);
   assert.match(html, /href="arcade\.css"/);
   assert.match(html, /id="arcade-games"/);
