@@ -31,15 +31,15 @@ test("all six requested news categories have a visible, separately filterable sl
 });
 
 test("the portal does not invent headlines, prices, rates, or publication times", () => {
-  assert.match(html, /لا تحتوي على أخبار أو أسعار مباشرة/);
+  assert.match(html, /الأخبار المعروضة روابط وعناوين من ناشريها الأصليين/);
   assert.match(html, /لا توجد أسعار لحظية متصلة حاليًا/);
-  assert.match(html, /لا توجد تغطية حية بعد/);
+  assert.match(html, /id="news-status"/);
   assert.doesNotMatch(html, /عيار 21.{0,30}\d{3}/);
   assert.doesNotMatch(html, /الدولار.{0,30}\d{2}\.\d{2}/);
 });
 
 test("search submission explicitly reports that live search is not connected", () => {
-  assert.match(js, /ربط مزود نتائج البحث/);
+  assert.match(js, /ربط مزود نتائج البحث/);\n  assert.match(js, /fetch\\("data\\/news\\.json"/);\n  assert.match(js, /loadNews\\(\\);/);
   assert.match(js, /addEventListener\("submit"/);
 });
 
