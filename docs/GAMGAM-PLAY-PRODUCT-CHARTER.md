@@ -1,7 +1,7 @@
 # GAMGAM Play — Product Charter
 
-**Status:** Approved direction for product discovery and foundation planning; not a production release authorization.  
-**Product family:** GAMGAM, a JAMALCO initiative.  
+**Status:** Approved direction for product discovery and foundation planning; not a production release authorization.
+**Product family:** GAMGAM, a JAMALCO initiative.
 **Positioning:** From Egypt to the world.
 
 ## 1. Product decision
