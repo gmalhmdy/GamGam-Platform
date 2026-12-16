@@ -13,7 +13,7 @@ Do not maintain a second copy of the Wi-Fi guide in this document. The applicati
 - [x] Separate Wi-Fi guide source file used by the application.
 - [x] Arabic content and right-to-left page shell retained.
 - [x] External support links in the guide open in a new tab with `noopener noreferrer`.
-- [ ] Re-open every official support link and confirm it still describes the linked issue.
+- [x] Re-open every official support link and confirm it still describes the linked issue (checked 16 December 2026).
 - [ ] Follow the steps on at least one physical Android phone; record manufacturer and Android version.
 - [ ] Test router restart instructions on at least one router model, without using factory reset.
 - [ ] Confirm menu names and expected results with the device test.
@@ -26,6 +26,10 @@ Do not maintain a second copy of the Wi-Fi guide in this document. The applicati
 - Do not recommend factory reset as an early troubleshooting step.
 - Distinguish a phone-side problem from a router or internet-provider outage.
 - Escalate unresolved router/provider issues to the network owner or internet provider.
+
+## Source recheck evidence — 16 December 2026
+
+The four linked publisher pages were reopened and their subjects matched the guide: Android general internet troubleshooting, Android Wi-Fi connection help, Pixel Wi-Fi troubleshooting, and Xiaomi Wi-Fi connectivity troubleshooting. These sources support general checks and escalation, but do not replace testing on other manufacturers' devices. The guide's hands-on Android and router checks remain incomplete.
 
 ## Automated verification limits
 
