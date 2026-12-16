@@ -1,25 +1,23 @@
-# GAMGAM Main — initial portal shell
+# GAMGAM Main — news-first portal
 
-This is the first static, Arabic RTL portal shell for GAMGAM. It is deliberately dependency-free and designed for mobile-first use and low-bandwidth delivery.
+Arabic RTL, mobile-first portal. The news feed is the first section shown when the site opens; search and discovery follow it.
 
-## Included
-- Search-first landing experience (the search provider is not connected).
-- Six discovery categories: Egypt headlines, gold, USD/EGP, world news, accidents/road updates, and love/relationships.
-- Category filtering and clear empty/source-readiness states.
-- Entry links for the six independent GAMGAM applications; only the existing Digital Help route is linked as an implemented application.
-- No fabricated headlines, quotes, exchange rates, gold prices, timestamps, or live-news claims.
+## Live news feed
+- GitHub Actions fetches publisher RSS feeds every 30 minutes and during manual publishing.
+- Sources currently configured: Youm7 general news and accidents feeds, Ahram Online Egypt and World feeds, and Al Jazeera Arabic.
+- The build creates `data/news.json`; the page loads it on opening and links directly to each publisher's original article.
+- Each card displays the publisher and publication time when supplied by the feed. If a publisher does not provide a date, the page says so rather than inventing one.
+- Failed sources are recorded in the generated payload. The page shows a clear empty/error state rather than fabricating stories.
+- Only headlines and links are shown; full articles remain on publisher sites.
 
-## Not included
-- No live search engine, news/RSS/API integration, gold or currency quote feed, backend, analytics, or user tracking.
-- The category cards are content slots, not news reports.
-- Live sources require terms/licensing, attribution, privacy, reliability, freshness, rate-limit, and cost review before integration. No paid provider is authorized.
-
-## Local preview
-Open `index.html` directly in a browser. The page uses local CSS and JavaScript only.
+## Not yet connected
+- Live gold quotes, USD/EGP bank rates, a dedicated verified traffic-alert source, and relationship/human-interest editorial feed.
+- Search provider.
+- No paid service or subscription is used or authorized.
 
 ## Verification
-Run:
 ```sh
+python3 -m py_compile scripts/build_news_feed.py
 node --check apps/gamgam-main/app.js
 node --test tests/gamgam-main/*.test.js
 ```

@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Build an attributed news index from publisher-provided RSS feeds."""
+import argparse
+import email.utils
+import datetime
+import json
+import re
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from html import unescape
+from pathlib import Path
+
+FEEDS = [
+    ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
+    ("accidents", "اليوم السابع - حوادث", "https://www.youm7.com/rss/SectionRss?SectionID=203"),
+    ("egypt", "Ahram Online - Egypt", "https://english.ahram.org.eg/Portal/1/RSS.aspx"),
+    ("world", "Ahram Online - World", "https://english.ahram.org.eg/Portal/2/RSS.aspx"),
+    ("world", "الجزيرة", "https://www.aljazeera.net/aljazeera/rss/ar"),
+]
+MAX_ITEMS = 60
+TIMEOUT = 15
+
+def clean(value):
+    value = unescape(re.sub(r"<[^>]+>", " ", value or ""))
+    return re.sub(r"\s+", " ", value).strip()
+
+def first_text(element, names):
+    for name in names:
+        node = element.find(name)
+        if node is not None and node.text:
+            return clean(node.text)
+    return ""
+
+def parse_date(value):
+    if not value:
+        return None
+    try:
+        return email.utils.parsedate_to_datetime(value).isoformat()
+    except (TypeError, ValueError, OverflowError):
+        try:
+            return datetime.datetime.fromisoformat(value.replace('Z', '+00:00')).isoformat()
+        except (TypeError, ValueError):
+            return None
+
+def read_feed(category, source, url):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "GAMGAM-News/1.0 (+https://gmalhmdy.github.io/GamGam-Platform/)",
+        "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml",
+    })
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        root = ET.fromstring(response.read())
+    entries = root.findall(".//item")
+    atom = False
+    if not entries:
+        entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
+        atom = True
+    output = []
+    for entry in entries[:25]:
+        title = first_text(entry, ["title", "{http://www.w3.org/2005/Atom}title"])
+        link = first_text(entry, ["link"])
+        if atom:
+            link_node = entry.find("{http://www.w3.org/2005/Atom}link")
+            link = link_node.attrib.get("href", "") if link_node is not None else link
+        if not title or not link.startswith(("https://", "http://")):
+            continue
+        date = first_text(entry, ["pubDate", "published", "updated",
+            "{http://www.w3.org/2005/Atom}published",
+            "{http://www.w3.org/2005/Atom}updated"])
+        output.append({"category": category, "title": title[:240], "url": link,
+                       "source": source, "published_at": parse_date(date)})
+    return output
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    collected, failures, seen = [], [], set()
+    for category, source, url in FEEDS:
+        try:
+            for item in read_feed(category, source, url):
+                if item["url"] not in seen:
+                    seen.add(item["url"])
+                    collected.append(item)
+        except Exception as exc:
+            failures.append({"source": source, "reason": type(exc).__name__})
+    if len(failures) == len(FEEDS):
+        raise SystemExit("All publisher feeds failed; refusing to publish an empty replacement feed.")
+    collected.sort(key=lambda item: item["published_at"] or "", reverse=True)
+    payload = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+               "items": collected[:MAX_ITEMS], "source_failures": failures}
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Generated {len(payload['items'])} news items; {len(failures)} source(s) unavailable.")
+
+if __name__ == "__main__":
+    main()
