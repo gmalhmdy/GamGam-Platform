@@ -18,8 +18,7 @@ test("Help shell remains Arabic RTL and loads Wi-Fi source before the app", () =
 
 test("Help exposes six unique topics with five draft guides and one preparation state", () => {
   const app = read("apps/digital-help/app.js");
-  const topicsBlock = app.match(/const topics = \[([\s\S]*?)
-\];/);
+  const topicsBlock = app.match(/const topics = \[([\s\S]*?)\n\];/);
   assert.ok(topicsBlock, "topics declaration exists");
   const ids = [...topicsBlock[1].matchAll(/\bid:\s*"([^"]+)"/g)].map((match) => match[1]);
   assert.equal(ids.length, 6);
@@ -30,6 +29,6 @@ test("Help exposes six unique topics with five draft guides and one preparation 
   assert.match(app, /مسودة للمراجعة/);
   assert.match(app, /أوقف Wi‑Fi مؤقتًا حتى تتحقق من ظهور مؤشر بيانات الهاتف/);
   const styles = read("apps/digital-help/styles.css");
-  assert.match(styles, /\.status-pill \\{[^}]*background: #eef2f8;/);
-  assert.doesNotMatch(styles, /\.status-pill \\{[^}]*background: #e8f4ec;/);
+  assert.ok(styles.includes(".status-pill { display: inline-block; padding: 3px 10px; border-radius: 30px; background: #eef2f8;"));
+  assert.ok(!styles.includes(".status-pill { display: inline-block; padding: 3px 10px; border-radius: 30px; background: #e8f4ec;"));
 });
