@@ -1,4 +1,4 @@
-name: Publish GAMGAM Digital Help preview
+name: Publish GAMGAM Main and Digital Help preview
 
 on:
   workflow_dispatch:
@@ -9,12 +9,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: gamgam-digital-help-pages
+  group: gamgam-pages-preview
   cancel-in-progress: true
 
 jobs:
   build-and-deploy:
-    name: Publish preview
+    name: Publish combined portal preview
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -26,10 +26,20 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload Digital Help site
+      - name: Assemble portal and Help under separate routes
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/help
+          cp -R apps/gamgam-main/. _site/
+          cp -R apps/digital-help/. _site/help/
+          test -s _site/index.html
+          test -s _site/help/index.html
+
+      - name: Upload combined site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/digital-help
+          path: _site
 
       - name: Deploy preview
         id: deployment
