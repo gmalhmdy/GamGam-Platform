@@ -64,7 +64,8 @@
       "officialUrl": "https://www.microsoft.com/microsoft-365/word",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تختلف الميزات حسب الحساب وخطة Microsoft 365؛ راجع صفحة Microsoft.",
-      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات."
+      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-excel",
@@ -82,7 +83,8 @@
       "officialUrl": "https://www.microsoft.com/microsoft-365/excel",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تختلف الميزات حسب الحساب وخطة Microsoft 365؛ راجع صفحة Microsoft.",
-      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات."
+      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-powerpoint",
@@ -100,7 +102,8 @@
       "officialUrl": "https://www.microsoft.com/microsoft-365/powerpoint",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تختلف الميزات حسب الحساب وخطة Microsoft 365؛ راجع صفحة Microsoft.",
-      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات."
+      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-azure",
@@ -114,7 +117,8 @@
       "officialUrl": "https://azure.microsoft.com/",
       "sourceHost": "azure.microsoft.com",
       "accessNote": "تُحاسب خدمات كثيرة حسب الاستخدام؛ راجع الأسعار قبل إنشاء الموارد.",
-      "accountNote": "يتطلب حساب Azure لبعض الخدمات."
+      "accountNote": "يتطلب حساب Azure لبعض الخدمات.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-entra",
@@ -128,7 +132,8 @@
       "officialUrl": "https://www.microsoft.com/security/business/identity-access/microsoft-entra-id",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تتوفر مستويات وخطط مختلفة؛ راجع تفاصيل الترخيص.",
-      "accountNote": "قد يتطلب حساب عمل أو مؤسسة وصلاحيات مسؤول."
+      "accountNote": "قد يتطلب حساب عمل أو مؤسسة وصلاحيات مسؤول.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-azure-storage",
@@ -142,7 +147,8 @@
       "officialUrl": "https://azure.microsoft.com/products/storage/",
       "sourceHost": "azure.microsoft.com",
       "accessNote": "التكلفة تعتمد على نوع التخزين والاستخدام والمنطقة.",
-      "accountNote": "يتطلب اشتراك Azure لإعداد موارد فعلية."
+      "accountNote": "يتطلب اشتراك Azure لإعداد موارد فعلية.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-visual-studio",
@@ -156,7 +162,8 @@
       "officialUrl": "https://visualstudio.microsoft.com/downloads/",
       "sourceHost": "visualstudio.microsoft.com",
       "accessNote": "توجد إصدارات وشروط ترخيص مختلفة؛ راجع مقارنة الإصدارات.",
-      "accountNote": "قد تتطلب بعض الاستخدامات التجارية أو المؤسسية ترخيصًا مناسبًا."
+      "accountNote": "قد تتطلب بعض الاستخدامات التجارية أو المؤسسية ترخيصًا مناسبًا.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-vscode",
@@ -173,7 +180,8 @@
       "officialUrl": "https://code.visualstudio.com/Download",
       "sourceHost": "code.visualstudio.com",
       "accessNote": "محرر مجاني؛ راجع شروط المنتجات والإضافات المتصلة.",
-      "accountNote": "لا يلزم حساب للاستخدام الأساسي."
+      "accountNote": "لا يلزم حساب للاستخدام الأساسي.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-dotnet",
@@ -189,7 +197,8 @@
       "officialUrl": "https://dotnet.microsoft.com/download",
       "sourceHost": "dotnet.microsoft.com",
       "accessNote": "المنصة مفتوحة المصدر؛ راجع شروط كل مكوّن.",
-      "accountNote": "لا يلزم حساب للتنزيل الأساسي."
+      "accountNote": "لا يلزم حساب للتنزيل الأساسي.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-teams",
@@ -207,7 +216,8 @@
       "officialUrl": "https://www.microsoft.com/microsoft-teams/group-chat-software",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تتوفر خطط مجانية ومدفوعة حسب نوع الاستخدام والمنطقة؛ تحقق من التفاصيل.",
-      "accountNote": "يلزم حساب مناسب لبعض الميزات والاجتماعات."
+      "accountNote": "يلزم حساب مناسب لبعض الميزات والاجتماعات.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-onedrive",
@@ -225,7 +235,8 @@
       "officialUrl": "https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تختلف السعة والميزات حسب الخطة.",
-      "accountNote": "يلزم حساب Microsoft لاستخدام التخزين الشخصي."
+      "accountNote": "يلزم حساب Microsoft لاستخدام التخزين الشخصي.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-sharepoint",
@@ -239,7 +250,8 @@
       "officialUrl": "https://www.microsoft.com/microsoft-365/sharepoint/collaboration",
       "sourceHost": "www.microsoft.com",
       "accessNote": "عادةً يتطلب خطة عمل أو مؤسسة مناسبة.",
-      "accountNote": "يتطلب حساب مؤسسة وصلاحيات وصول."
+      "accountNote": "يتطلب حساب مؤسسة وصلاحيات وصول.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-power-bi",
@@ -256,7 +268,8 @@
       "officialUrl": "https://www.microsoft.com/power-platform/products/power-bi",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تختلف إمكانات المشاركة والتعاون حسب الترخيص.",
-      "accountNote": "قد يلزم حساب عمل أو مؤسسة لنشر المحتوى."
+      "accountNote": "قد يلزم حساب عمل أو مؤسسة لنشر المحتوى.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-power-apps",
@@ -272,7 +285,8 @@
       "officialUrl": "https://www.microsoft.com/power-platform/products/power-apps",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تختلف الخطط والتراخيص حسب الموصلات والميزات.",
-      "accountNote": "يتطلب عادةً حساب عمل أو مؤسسة."
+      "accountNote": "يتطلب عادةً حساب عمل أو مؤسسة.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-power-automate",
@@ -289,7 +303,8 @@
       "officialUrl": "https://www.microsoft.com/power-platform/products/power-automate",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تختلف التراخيص حسب التدفقات والموصلات والميزات.",
-      "accountNote": "قد يتطلب حساب عمل أو مؤسسة."
+      "accountNote": "قد يتطلب حساب عمل أو مؤسسة.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-copilot",
@@ -306,7 +321,8 @@
       "officialUrl": "https://copilot.microsoft.com/",
       "sourceHost": "copilot.microsoft.com",
       "accessNote": "تختلف الميزات والحدود حسب الحساب والخطة والمنطقة.",
-      "accountNote": "قد تتطلب بعض الميزات تسجيل الدخول."
+      "accountNote": "قد تتطلب بعض الميزات تسجيل الدخول.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-copilot-studio",
@@ -320,7 +336,8 @@
       "officialUrl": "https://www.microsoft.com/microsoft-copilot/microsoft-copilot-studio",
       "sourceHost": "www.microsoft.com",
       "accessNote": "منتج بخطط وتراخيص؛ راجع صفحة الخطط والأسعار.",
-      "accountNote": "يتطلب عادةً حساب عمل أو مؤسسة."
+      "accountNote": "يتطلب عادةً حساب عمل أو مؤسسة.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-azure-ai",
@@ -334,7 +351,8 @@
       "officialUrl": "https://azure.microsoft.com/products/ai-foundry/",
       "sourceHost": "azure.microsoft.com",
       "accessNote": "التكلفة تعتمد على الخدمات والاستهلاك والمنطقة.",
-      "accountNote": "يتطلب حساب Azure لبعض الخدمات."
+      "accountNote": "يتطلب حساب Azure لبعض الخدمات.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-windows",
@@ -348,7 +366,8 @@
       "officialUrl": "https://www.microsoft.com/windows/windows-11",
       "sourceHost": "www.microsoft.com",
       "accessNote": "تختلف أهلية الترقية والتكلفة حسب الجهاز والإصدار.",
-      "accountNote": "قد تتطلب بعض الخدمات حساب Microsoft."
+      "accountNote": "قد تتطلب بعض الخدمات حساب Microsoft.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-powertoys",
@@ -362,7 +381,8 @@
       "officialUrl": "https://learn.microsoft.com/windows/powertoys/install",
       "sourceHost": "learn.microsoft.com",
       "accessNote": "مجاني ومفتوح المصدر؛ يتطلب Windows 10 إصدار 2004 أو أحدث أو Windows 11، ومعالج x64 أو ARM64.",
-      "accountNote": "لا يلزم حساب Microsoft للتثبيت المعتاد."
+      "accountNote": "لا يلزم حساب Microsoft للتثبيت المعتاد.",
+      "publisher": "Microsoft"
     },
     {
       "id": "ms-defender",
@@ -380,7 +400,8 @@
       "officialUrl": "https://www.microsoft.com/microsoft-365/microsoft-defender-for-individuals",
       "sourceHost": "www.microsoft.com",
       "accessNote": "هذا المنتج قد يتطلب اشتراك Microsoft 365 مؤهلًا؛ راجع شروط التوفر.",
-      "accountNote": "يتطلب تسجيل الدخول بحساب Microsoft مؤهل."
+      "accountNote": "يتطلب تسجيل الدخول بحساب Microsoft مؤهل.",
+      "publisher": "Microsoft"
     }
   ]
 }
