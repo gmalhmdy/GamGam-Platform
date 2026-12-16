@@ -2,6 +2,7 @@
 """Build an attributed news index from publisher-provided RSS feeds."""
 import argparse
 import email.utils
+import datetime
 import json
 import re
 import time
@@ -37,7 +38,10 @@ def parse_date(value):
     try:
         return email.utils.parsedate_to_datetime(value).isoformat()
     except (TypeError, ValueError, OverflowError):
-        return None
+        try:
+            return datetime.datetime.fromisoformat(value.replace('Z', '+00:00')).isoformat()
+        except (TypeError, ValueError):
+            return None
 
 def read_feed(category, source, url):
     request = urllib.request.Request(url, headers={
@@ -80,6 +84,8 @@ def main():
                     collected.append(item)
         except Exception as exc:
             failures.append({"source": source, "reason": type(exc).__name__})
+    if len(failures) == len(FEEDS):
+        raise SystemExit("All publisher feeds failed; refusing to publish an empty replacement feed.")
     collected.sort(key=lambda item: item["published_at"] or "", reverse=True)
     payload = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                "items": collected[:MAX_ITEMS], "source_failures": failures}
