@@ -107,7 +107,9 @@ test("trusted software store lists publisher download pages only", () => {
   assert.equal(store.policy.onlyOfficialPublisherPages, true);
   assert.equal(store.policy.hostedInstallers, false);
   assert.equal(store.policy.apkMirrors, false);
-  assert.ok(store.entries.length >= 4);
+  assert.ok(store.entries.length >= 11);
+  const ids = new Set(store.entries.map((entry) => entry.id));
+  for (const id of ["whatsapp", "chatgpt", "canva", "discord", "chrome", "spotify", "zoom"]) assert.ok(ids.has(id), id);
   for (const entry of store.entries) {
     assert.equal(entry.availability, "available");
     assert.equal(entry.verificationStatus, "verified_official_publisher_page");
@@ -125,6 +127,9 @@ test("store UI exposes search, availability, category, and device filters", () =
   const html = fs.readFileSync(playPagePath, "utf8");
   const script = fs.readFileSync(playScriptPath, "utf8");
   assert.match(html, /id="category-filter"/);
+  assert.match(html, /value="design"/);
+  assert.match(html, /value="music"/);
+  assert.match(html, /value="video-conferencing"/);
   assert.match(html, /id="platform-filter"/);
   assert.match(script, /store-catalog\.json/);
   assert.match(script, /verifiedPublisherPage/);
