@@ -18,12 +18,18 @@ test("Help shell remains Arabic RTL and loads Wi-Fi source before the app", () =
 
 test("Help exposes six unique topics with five draft guides and one preparation state", () => {
   const app = read("apps/digital-help/app.js");
-  const topicsBlock = app.match(/const topics = \[([\s\S]*?)\n\];/);
+  const topicsBlock = app.match(/const topics = \[([\s\S]*?)
+\];/);
   assert.ok(topicsBlock, "topics declaration exists");
   const ids = [...topicsBlock[1].matchAll(/\bid:\s*"([^"]+)"/g)].map((match) => match[1]);
   assert.equal(ids.length, 6);
   assert.equal(new Set(ids).size, 6);
   assert.equal((topicsBlock[1].match(/ready:\s*true/g) || []).length, 5);
   assert.equal((topicsBlock[1].match(/ready:\s*false/g) || []).length, 1);
-  assert.match(app, /const wifiGuide = window\.GAMGAM_WIFI_GUIDE;/);\n  assert.match(app, /مسودة للمراجعة/);\n  assert.match(app, /أوقف Wi‑Fi مؤقتًا حتى تتحقق من ظهور مؤشر بيانات الهاتف/);\n  const styles = read("apps/digital-help/styles.css");\n  assert.match(styles, /\.status-pill \\{[^}]*background: #eef2f8;/);\n  assert.doesNotMatch(styles, /\.status-pill \\{[^}]*background: #e8f4ec;/);
+  assert.match(app, /const wifiGuide = window\.GAMGAM_WIFI_GUIDE;/);
+  assert.match(app, /مسودة للمراجعة/);
+  assert.match(app, /أوقف Wi‑Fi مؤقتًا حتى تتحقق من ظهور مؤشر بيانات الهاتف/);
+  const styles = read("apps/digital-help/styles.css");
+  assert.match(styles, /\.status-pill \\{[^}]*background: #eef2f8;/);
+  assert.doesNotMatch(styles, /\.status-pill \\{[^}]*background: #e8f4ec;/);
 });
