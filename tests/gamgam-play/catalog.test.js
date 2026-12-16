@@ -99,3 +99,35 @@ test("Play provides a directly playable games area with two original games", () 
   assert.match(style, /\.xo-board/);
   assert.match(style, /\.memory-board/);
 });
+
+const storeCatalogPath = path.join(__dirname, "../../apps/gamgam-play/store-catalog.json");
+
+test("trusted software store lists publisher download pages only", () => {
+  const store = JSON.parse(fs.readFileSync(storeCatalogPath, "utf8"));
+  assert.equal(store.policy.onlyOfficialPublisherPages, true);
+  assert.equal(store.policy.hostedInstallers, false);
+  assert.equal(store.policy.apkMirrors, false);
+  assert.ok(store.entries.length >= 4);
+  for (const entry of store.entries) {
+    assert.equal(entry.availability, "available");
+    assert.equal(entry.verificationStatus, "verified_official_publisher_page");
+    assert.equal(entry.downloadMode, "publisher_page");
+    assert.equal(entry.source, entry.officialPage);
+    const url = new URL(entry.officialPage);
+    assert.equal(url.protocol, "https:");
+    assert.equal(url.hostname, entry.sourceHost);
+    assert.ok(entry.platforms.length > 0);
+    assert.ok(entry.publisher);
+  }
+});
+
+test("store UI exposes search, availability, category, and device filters", () => {
+  const html = fs.readFileSync(playPagePath, "utf8");
+  const script = fs.readFileSync(playScriptPath, "utf8");
+  assert.match(html, /id="category-filter"/);
+  assert.match(html, /id="platform-filter"/);
+  assert.match(script, /store-catalog\.json/);
+  assert.match(script, /verifiedPublisherPage/);
+  assert.match(script, /entry\.source !== entry\.officialPage/);
+  assert.match(script, /noopener noreferrer/);
+});
