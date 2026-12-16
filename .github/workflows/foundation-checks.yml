@@ -39,3 +39,9 @@ jobs:
 
       - name: Run Digital Help tests
         run: node --test tests/digital-help/*.test.js
+
+      - name: Check GAMGAM Main JavaScript syntax
+        run: node --check apps/gamgam-main/app.js
+
+      - name: Run GAMGAM Main tests
+        run: node --test tests/gamgam-main/*.test.js
