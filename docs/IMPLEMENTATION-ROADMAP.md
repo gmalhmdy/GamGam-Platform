@@ -1,6 +1,6 @@
 # GAMGAM Implementation Roadmap
 
-**Status:** Proposed execution plan — implementation has not started.
+**Status:** Initial GAMGAM Help web scaffold and five draft guides exist; the first pilot has not passed its acceptance, device-testing, or release gates.
 **Direction:** Egypt first, global-ready. From Egypt to the world.
 
 This document turns the product vision into an ordered, evidence-led delivery plan. It does not authorize paid services, select a technology stack, or claim that any feature is live.
@@ -17,7 +17,7 @@ This document turns the product vision into an ordered, evidence-led delivery pl
 
 ## 2. Relationship to the six applications
 
-The GAMGAM ecosystem has six independent top-level applications: **Search, Help, Share, Video, AI, and Account**. This roadmap delivers only the first limited **GAMGAM Help** pilot. The other five are separate products and are not implicitly approved for simultaneous implementation.
+The GAMGAM ecosystem has six independent top-level applications: **Search, Help, Share, Video, AI, and Account**. This roadmap sequences the first limited **GAMGAM Help** pilot. The other five are separate products and are not implicitly approved for simultaneous implementation.
 
 The older roadmap ideas — Browser, Maps, apps directory, projects, jobs, and profiles — are candidate capabilities or user journeys, not additional top-level applications. Their placement must follow the product boundaries in [the six-app architecture](GAMGAM-SIX-APPLICATIONS-ARCHITECTURE.md) and [ADR 0001](decisions/0001-six-independent-applications.md). Security, identity, notifications, localization, and media handling are shared capabilities with explicit ownership, not extra apps. GAMGAM Account is the user-facing identity application; each consuming application must still enforce its own authorization rules.
 
@@ -49,41 +49,45 @@ The older roadmap ideas — Browser, Maps, apps directory, projects, jobs, and p
 
 ## 4. Phases and exit checks
 
-### Phase A — Confirm the pilot
+### Phase A — Reconcile and validate the existing Help scaffold
 
 Deliverables:
-- Agree on the first audience and the most frequent problems to support.
-- Select a small initial guide list based on real user needs.
-- Write acceptance checks for each guide and the feedback route.
-- Define content review, update ownership, privacy notice, and safety wording.
+- Maintain an evidence-based inventory of repository files and their product/shared ownership.
+- Reconcile the embedded Wi-Fi guide with its separate documentation copy and designate one maintained source of truth.
+- Verify the official links and safety wording in each existing draft guide.
+- Confirm content ownership, review dates, and device/version limitations.
+
+Exit checks:
+- The repository inventory matches the actual tracked files.
+- Each draft guide has one maintained source of truth.
+- No guide is described as approved before its source and device checks pass.
+
+### Phase B — Complete the pilot definition and experience
+
+Deliverables:
+- Confirm the first audience and the most frequent problems to support.
+- Finalize acceptance checks for all six topics and the feedback route.
+- Complete the Arabic mobile-first navigation, accessibility, and error/help states.
+- Define content review, privacy notice, feedback destination, retention, and operational ownership.
 
 Exit checks:
 - Every guide has a clear purpose, prerequisites, numbered steps, expected result, and safe escalation path.
 - Instructions are checked against current official support sources.
+- Feedback remains disabled until its privacy and operational requirements are approved.
 - No guide requests secrets or promises an outcome it cannot guarantee.
 
-### Phase B — Design the experience
+### Phase C — Verify and improve one vertical slice
 
 Deliverables:
-- Mobile-first Arabic page structure and navigation.
-- Accessible typography, readable steps, and clear error/help states.
-- Lightweight content format that can be reviewed and updated safely.
-
-Exit checks:
-- A user can find a relevant guide quickly on a phone.
-- Pages remain usable on a slow connection.
-- No account or sensitive data is required for the pilot.
-
-### Phase C — Build one vertical slice
-
-Deliverables:
-- Implement the agreed help landing page and a small set of reviewed guides.
-- Add the feedback/report route.
+- Test the existing Help interface and approved guide on representative Android devices and browsers.
+- Fix usability, accessibility, content, and navigation defects found during testing.
 - Add automated checks for links, content structure, and basic accessibility where practical.
+- Keep the implementation lightweight and compatible with slow connections.
 
 Exit checks:
 - The build passes its automated checks.
 - The guides and official links are manually reviewed.
+- The agreed device and accessibility checks are recorded.
 - No secrets or unnecessary personal data are present in the repository or logs.
 
 ### Phase D — Limited pilot
@@ -146,8 +150,8 @@ A pilot is not ready for public release until:
 
 ## 8. Current status and next action
 
-**Current status:** Foundation and product planning. This roadmap is proposed; no pilot feature is claimed as implemented or production-ready.
+**Current status:** The repository contains an initial static GAMGAM Help interface and five embedded draft guides. The sixth guide is a placeholder. The other five top-level applications have no implementation folders or application source files in the current repository tree. No GAMGAM pilot is approved as production-ready.
 
-**Completed:** The first pilot audience is Android users in Egypt; the initial six guide topics and testable acceptance criteria are recorded in `docs/DIGITAL-HELP-ACCEPTANCE.md`.
+**Completed:** Six-app product boundaries are recorded; the initial Help interface and draft guide content exist; pilot acceptance criteria and the repository inventory are documented.
 
-**Next action:** Draft and verify the Wi-Fi guide against current official Android/device and router/provider support sources. Technology selection and application code remain on hold until the guide and pilot requirements are validated.
+**Next action:** Reconcile the duplicated Wi-Fi content, establish the maintained guide source, then verify and test the first guide on representative devices. Do not begin the other five applications until their separate product and readiness gates are defined.

@@ -16,12 +16,14 @@ Then open `http://localhost:8000/apps/digital-help/`.
 
 ## Current implementation
 
-- Responsive Arabic landing page and six topic entry points.
-- A first Wi-Fi troubleshooting guide adapted from `docs/DIGITAL-HELP-WIFI-GUIDE.md`.
-- The other five topics are explicitly marked as in preparation; they do not pretend to be complete guides.
+- Responsive Arabic landing page with six topic entry points.
+- Five topic guides currently contain draft content in the application: Wi-Fi, mobile data, official app downloads, app updates, and browser/search/video troubleshooting.
+- The sixth topic, safe sign-in and account recovery, is a placeholder and remains in preparation.
+- All five existing guides are explicitly marked as drafts for review, not approved instructions.
+- The Wi-Fi guide also exists as a separate document at `docs/DIGITAL-HELP-WIFI-GUIDE.md`; the embedded application copy and document must be reconciled before either is treated as the maintained source of truth.
 - No sign-in, feedback collection, analytics, cookies, backend, or personal-data collection.
 - Official support links open separately from GAMGAM.
 
 ## Verification limits
 
-This is an initial implementation, not a public production release. It still needs browser/device testing on representative Android phones, content review, accessibility checks, and a verified hosting/deployment decision. The Wi-Fi guide remains a draft until the real-device and router checks in the source document are completed.
+This is an initial implementation, not a public production release. The guides still need source/link revalidation and representative Android device testing; the Wi-Fi guide also needs the documented router check. Accessibility review, feedback handling, operational ownership, and verified deployment are not complete.
