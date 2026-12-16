@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="GAMGAM — بوابتك للبحث ومتابعة الأخبار والمعلومات الموثوقة من مصر والعالم.">
+  <title>GAMGAM — من مصر إلى العالم</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="GAMGAM الرئيسية"><span class="brand-mark">G</span><span>GAMGAM<small>من مصر إلى العالم</small></span></a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="#discover">اكتشف</a><a href="#news">الأخبار</a><a href="#apps">التطبيقات</a>
+    </nav>
+    <span class="header-note">بوابتك الرقمية</span>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">منصة واحدة… آفاق بلا حدود</p>
+        <h1>المعلومة الصح<br><em>تبدأ من هنا.</em></h1>
+        <p class="hero-text">ابحث واكتشف وتابع أهم ما يحدث في مصر والعالم، مع وضوح المصدر ووقت النشر.</p>
+        <form class="search-form" id="search-form" role="search">
+          <label class="visually-hidden" for="site-search">اكتب ما تريد البحث عنه</label>
+          <span aria-hidden="true">⌕</span>
+          <input id="site-search" name="q" type="search" placeholder="بتدور على إيه؟" autocomplete="off">
+          <button type="submit">ابحث</button>
+        </form>
+        <p class="search-note" id="search-status" role="status" aria-live="polite">واجهة البحث جاهزة — توصيل نتائج البحث الحية قيد الإعداد.</p>
+      </div>
+      <div class="hero-side" aria-label="مبادئ GAMGAM">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-seal"><span>G</span><small>TRUST<br>DISCOVER<br>CONNECT</small></div>
+        <div class="hero-tag">مصدر واضح<br><b>ومعلومة موثوقة</b></div>
+      </div>
+    </section>
+
+    <section class="section quick-section" id="discover">
+      <div class="section-heading"><div><p class="eyebrow">اكتشف بسهولة</p><h2>اختار اللي يهمك</h2></div><p>أقسام واضحة، ومصادر معلنة، من غير شائعات.</p></div>
+      <div class="topic-grid" id="topic-grid">
+        <a class="topic-card topic-main" href="#news" data-topic="egypt"><span class="topic-icon">✦</span><span class="topic-name">أهم أخبار مصر</span><span class="topic-desc">قرارات وأحداث وخدمات تهم الناس</span><span class="topic-arrow">←</span></a>
+        <a class="topic-card" href="#news" data-topic="gold"><span class="topic-icon">◈</span><span class="topic-name">أخبار الذهب</span><span class="topic-desc">العيارات والأسعار وحركة السوق</span><span class="topic-arrow">←</span></a>
+        <a class="topic-card" href="#news" data-topic="dollar"><span class="topic-icon">$</span><span class="topic-name">أخبار الدولار</span><span class="topic-desc">سعر الصرف والبنوك والاقتصاد</span><span class="topic-arrow">←</span></a>
+        <a class="topic-card" href="#news" data-topic="world"><span class="topic-icon">◎</span><span class="topic-name">الأخبار العالمية</span><span class="topic-desc">أبرز التطورات حول العالم</span><span class="topic-arrow">←</span></a>
+        <a class="topic-card" href="#news" data-topic="accidents"><span class="topic-icon">!</span><span class="topic-name">أخبار الحوادث</span><span class="topic-desc">الطرق والمرور والإنقاذ والتنبيهات</span><span class="topic-arrow">←</span></a>
+        <a class="topic-card" href="#news" data-topic="love"><span class="topic-icon">♡</span><span class="topic-name">الحب والعلاقات</span><span class="topic-desc">قصص إنسانية وزواج وتفاهم</span><span class="topic-arrow">←</span></a>
+      </div>
+    </section>
+
+    <section class="section news-section" id="news">
+      <div class="section-heading"><div><p class="eyebrow">متابعة واعية</p><h2>الأخبار والمستجدات</h2></div><span class="live-label"><i></i> لا توجد تغطية حية بعد</span></div>
+      <div class="filter-row" role="group" aria-label="تصفية أقسام الأخبار">
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">الكل</button>
+        <button class="filter-chip" type="button" data-filter="egypt" aria-pressed="false">مصر</button>
+        <button class="filter-chip" type="button" data-filter="gold" aria-pressed="false">الذهب</button>
+        <button class="filter-chip" type="button" data-filter="dollar" aria-pressed="false">الدولار</button>
+        <button class="filter-chip" type="button" data-filter="world" aria-pressed="false">العالم</button>
+        <button class="filter-chip" type="button" data-filter="accidents" aria-pressed="false">الحوادث</button>
+        <button class="filter-chip" type="button" data-filter="love" aria-pressed="false">الحب والعلاقات</button>
+      </div>
+      <div class="news-grid" id="news-grid">
+        <article class="news-placeholder" data-category="egypt"><span class="placeholder-icon">✦</span><h3>أهم أخبار مصر</h3><p>سيظهر هنا الخبر بعد ربط مصدر موثوق والتحقق من وقت نشره.</p><small>المصدر والتوقيت سيظهران مع كل خبر</small></article>
+        <article class="news-placeholder" data-category="gold"><span class="placeholder-icon">◈</span><h3>الذهب</h3><p>لن نعرض سعرًا إلا مع تحديد العيار، والبيع أو الشراء، ومصدر السعر.</p><small>لا توجد أسعار لحظية متصلة حاليًا</small></article>
+        <article class="news-placeholder" data-category="dollar"><span class="placeholder-icon">$</span><h3>الدولار</h3><p>سيتم الفصل بين أسعار البنوك وسعر الصرف الرسمي مع توقيت التحديث.</p><small>لا توجد أسعار لحظية متصلة حاليًا</small></article>
+        <article class="news-placeholder" data-category="world"><span class="placeholder-icon">◎</span><h3>الأخبار العالمية</h3><p>روابط مباشرة للمصادر الأصلية، مع اسم الناشر وتاريخ النشر.</p><small>مصادر الأخبار قيد المراجعة</small></article>
+        <article class="news-placeholder" data-category="accidents"><span class="placeholder-icon">!</span><h3>الحوادث والطرق</h3><p>تنبيهات موثقة عن الحوادث والطرق والمرور، مع مراعاة خصوصية المتضررين.</p><small>لن ننشر بلاغًا غير مؤكد</small></article>
+        <article class="news-placeholder" data-category="love"><span class="placeholder-icon">♡</span><h3>الحب والعلاقات</h3><p>قصص إنسانية ومحتوى علاقات مسؤول، بعيدًا عن الشائعات والتشهير.</p><small>المحتوى والمصادر قيد الإعداد</small></article>
+      </div>
+      <p class="integrity-note"><strong>مهم:</strong> هذه نسخة تأسيسية للواجهة. لا تحتوي على أخبار أو أسعار مباشرة حتى الآن، ولن نعرض بيانات تجريبية على أنها حقائق.</p>
+    </section>
+
+    <section class="apps-section section" id="apps">
+      <div class="section-heading"><div><p class="eyebrow">منظومة واحدة</p><h2>تطبيقات GAMGAM الستة</h2></div><p>كل تطبيق مستقل، والبوابة تجمع طرق الوصول إليه.</p></div>
+      <div class="app-links">
+        <a href="../search/" aria-current="page"><b>01</b><span>Search<small>البحث والاكتشاف والأخبار</small></span></a>
+        <a href="../digital-help/"><b>02</b><span>Help<small>المساعدة الرقمية</small></span></a>
+        <a href="#apps" data-coming="Share"><b>03</b><span>Share<small>المشاركة والمجتمع — قيد البناء</small></span></a>
+        <a href="#apps" data-coming="Video"><b>04</b><span>Video<small>الفيديو — قيد البناء</small></span></a>
+        <a href="#apps" data-coming="AI"><b>05</b><span>AI<small>الذكاء الاصطناعي — قيد البناء</small></span></a>
+        <a href="#apps" data-coming="Account"><b>06</b><span>Account<small>الحساب والهوية — قيد البناء</small></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand brand-footer" href="#top"><span class="brand-mark">G</span><span>GAMGAM<small>من مصر إلى العالم</small></span></a><p>المعلومة بمصدرها… والثقة أساسنا.</p><small>© GAMGAM — بوابة المنظومة الرقمية</small></footer>
+</body>
+</html>
