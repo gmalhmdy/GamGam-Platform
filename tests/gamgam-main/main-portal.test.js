@@ -31,7 +31,6 @@ test("all six requested categories have a separately filterable entry", () => {
   for (const category of ["egypt", "world", "accidents"]) {
     assert.ok(js.includes(category), "missing live feed category: " + category);
   }
-  }
 });
 
 test("news loads on opening and only publisher links are rendered", () => {
