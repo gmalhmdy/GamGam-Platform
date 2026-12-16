@@ -25,7 +25,7 @@ done
 
 # Fail on common private-key headers. This is a basic guard, not a complete secret scanner.
 if grep -R -n -E --exclude-dir=.git --exclude='*.md' \
-  '-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----' .; then
+  -- '-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----' .; then
   fail "A private-key header was found in a non-documentation file."
 fi
 
