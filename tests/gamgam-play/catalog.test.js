@@ -60,8 +60,8 @@ const playScriptPath = path.join(__dirname, "../../apps/gamgam-play/app.js");
 
 test("Play preview page and its catalog assets are present", () => {
   const html = fs.readFileSync(playPagePath, "utf8");
-  assert.match(html, /href="styles\\.css"/);
-  assert.match(html, /src="app\\.js"/);
+  assert.match(html, /href="styles\.css"/);
+  assert.match(html, /src="app\.js"/);
   assert.match(html, /id="app-grid"/);
   assert.match(html, /id="catalog-search"/);
 });
@@ -69,9 +69,9 @@ test("Play preview page and its catalog assets are present", () => {
 test("Play only creates an external action for verified actionable HTTPS destinations", () => {
   const script = fs.readFileSync(playScriptPath, "utf8");
   assert.match(script, /verificationStatus !== "verified"/);
-  assert.match(script, /item\\.actionable !== true/);
-  assert.match(script, /new URL\\(item\\.url\\)\\.protocol === "https:"/);
-  assert.match(script, /action\\.rel = "noopener noreferrer"/);
+  assert.match(script, /item\.actionable !== true/);
+  assert.match(script, /new URL\(item\.url\)\.protocol === "https:"/);
+  assert.match(script, /action\.rel = "noopener noreferrer"/);
 });
 
 test("Main portal exposes the seventh Play application", () => {
