@@ -80,3 +80,22 @@ test("Main portal exposes the seventh Play application", () => {
   assert.match(html, /تطبيقات GAMGAM السبعة/);
   assert.match(html, /href="play\/"/);
 });
+
+const gamesPagePath = path.join(__dirname, "../../apps/gamgam-play/games/index.html");
+const gamesScriptPath = path.join(__dirname, "../../apps/gamgam-play/games/games.js");
+const gamesStylePath = path.join(__dirname, "../../apps/gamgam-play/games/games.css");
+
+test("Play provides a directly playable games area with two original games", () => {
+  const html = fs.readFileSync(gamesPagePath, "utf8");
+  const script = fs.readFileSync(gamesScriptPath, "utf8");
+  const style = fs.readFileSync(gamesStylePath, "utf8");
+  const store = fs.readFileSync(playPagePath, "utf8");
+  assert.match(store, /href="games\/"/);
+  assert.match(html, /data-game="xo"/);
+  assert.match(html, /data-game="memory"/);
+  assert.match(script, /function resetXO/);
+  assert.match(script, /function resetMemory/);
+  assert.match(script, /function flip/);
+  assert.match(style, /\.xo-board/);
+  assert.match(style, /\.memory-board/);
+});
