@@ -51,4 +51,6 @@ test("all six application entry points are represented without claiming unfinish
   for (const name of ["Search", "Help", "Share", "Video", "AI", "Account"]) {
     assert.ok(html.includes(name), "missing app entry: " + name);
   }
-  assert.match(html, /قيد البناء/);\n  assert.match(html, /href="\\/help\\/"/);\n});
+  assert.match(html, /قيد البناء/);
+  assert.match(html, /href="\/help\/"/);
+});
