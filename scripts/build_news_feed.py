@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build an attributed news index from publisher-provided RSS feeds."""
 import argparse
-import email.utils
 import datetime
+import email.utils
 import json
 import re
 import time
@@ -10,6 +10,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from html import unescape
 from pathlib import Path
+from urllib.parse import urlparse
 
 FEEDS = [
     ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
@@ -20,6 +21,9 @@ FEEDS = [
 ]
 MAX_ITEMS = 60
 TIMEOUT = 15
+ATOM = "{http://www.w3.org/2005/Atom}"
+MEDIA = "{http://search.yahoo.com/mrss/}"
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}"
 
 def clean(value):
     value = unescape(re.sub(r"<[^>]+>", " ", value or ""))
@@ -39,9 +43,33 @@ def parse_date(value):
         return email.utils.parsedate_to_datetime(value).isoformat()
     except (TypeError, ValueError, OverflowError):
         try:
-            return datetime.datetime.fromisoformat(value.replace('Z', '+00:00')).isoformat()
+            return datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).isoformat()
         except (TypeError, ValueError):
             return None
+
+def valid_http_url(value):
+    parsed = urlparse(value or "")
+    return parsed.scheme in ("https", "http") and bool(parsed.netloc)
+
+def image_from_entry(entry):
+    # Use only image URLs explicitly supplied by the publisher's RSS/Atom entry.
+    candidates = []
+    for tag in (f"{MEDIA}content", f"{MEDIA}thumbnail", "enclosure"):
+        for node in entry.findall(tag):
+            url = node.attrib.get("url", "")
+            media_type = node.attrib.get("type", "")
+            if tag == "enclosure" and media_type and not media_type.startswith("image/"):
+                continue
+            if valid_http_url(url):
+                candidates.append(url)
+    for tag in (CONTENT + "encoded", "description", "summary", ATOM + "summary", ATOM + "content"):
+        node = entry.find(tag)
+        if node is not None:
+            markup = "".join(node.itertext()) if len(node) else (node.text or "")
+            match = re.search(r"""<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']""", markup, re.I)
+            if match and valid_http_url(match.group(1)):
+                candidates.append(match.group(1))
+    return candidates[0] if candidates else None
 
 def read_feed(category, source, url):
     request = urllib.request.Request(url, headers={
@@ -53,22 +81,32 @@ def read_feed(category, source, url):
     entries = root.findall(".//item")
     atom = False
     if not entries:
-        entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
+        entries = root.findall(".//" + ATOM + "entry")
         atom = True
     output = []
     for entry in entries[:25]:
-        title = first_text(entry, ["title", "{http://www.w3.org/2005/Atom}title"])
+        title = first_text(entry, ["title", ATOM + "title"])
         link = first_text(entry, ["link"])
         if atom:
-            link_node = entry.find("{http://www.w3.org/2005/Atom}link")
+            link_node = entry.find(ATOM + "link")
             link = link_node.attrib.get("href", "") if link_node is not None else link
-        if not title or not link.startswith(("https://", "http://")):
+        if not title or not valid_http_url(link):
             continue
         date = first_text(entry, ["pubDate", "published", "updated",
-            "{http://www.w3.org/2005/Atom}published",
-            "{http://www.w3.org/2005/Atom}updated"])
-        output.append({"category": category, "title": title[:240], "url": link,
-                       "source": source, "published_at": parse_date(date)})
+            ATOM + "published", ATOM + "updated"])
+        description = first_text(entry, ["description", "summary", CONTENT + "encoded",
+            ATOM + "summary", ATOM + "content"])
+        item = {
+            "category": category,
+            "title": title[:240],
+            "url": link,
+            "source": source,
+            "published_at": parse_date(date),
+            "summary": description[:650] if description else None,
+            "image_url": image_from_entry(entry),
+            "image_source": source if image_from_entry(entry) else None,
+        }
+        output.append(item)
     return output
 
 def main():
@@ -87,8 +125,11 @@ def main():
     if len(failures) == len(FEEDS):
         raise SystemExit("All publisher feeds failed; refusing to publish an empty replacement feed.")
     collected.sort(key=lambda item: item["published_at"] or "", reverse=True)
-    payload = {"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "items": collected[:MAX_ITEMS], "source_failures": failures}
+    payload = {
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "items": collected[:MAX_ITEMS],
+        "source_failures": failures,
+    }
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
