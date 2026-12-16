@@ -21,11 +21,11 @@ They share a common GAMGAM identity and a deliberately small set of platform cap
 
 ### Product taxonomy rule
 
-The six applications above are the original baseline taxonomy. The current approved taxonomy includes GAMGAM Play as a seventh application; see its product charter. Capabilities mentioned in older planning documents — such as maps, a browser experience, app directories, projects, or opportunities — are **not additional top-level applications under this six-app decision**. They may later be evaluated as features, modules, or separate proposals, but must not silently expand the top-level count. Their placement requires an explicit product decision.
+The six applications above are the original baseline taxonomy. The current approved taxonomy includes GAMGAM Play as a seventh application; see its product charter. Capabilities mentioned in older planning documents — such as maps, a browser experience, app directories, projects, or opportunities — are **not additional top-level applications under the original six-app decision**. They may later be evaluated as features, modules, or separate proposals, but must not silently expand the top-level count. Their placement requires an explicit product decision.
 
 ## 1.1 GAMGAM Main entry portal and news placement
 
-GAMGAM Main is the shared entry portal for the ecosystem, not a seventh application. Its home experience is Search-led, with a prominent search interaction and local/international news discovery. The portal shell owns cross-app navigation and shared presentation only; it must not absorb the domain logic or data ownership of the six products.
+GAMGAM Main is the shared entry portal for the ecosystem, not a standalone application. Its home experience is Search-led, with a prominent search interaction and local/international news discovery. The portal shell owns cross-app navigation and shared presentation only; it must not absorb the domain logic or data ownership of the original six products.
 
 Local and international news discovery belongs to **GAMGAM Search**. Search may present source-attributed news feeds alongside web/resource results. Each item must retain publisher identity, original URL, publication timestamp, and clear sponsored-content labeling where applicable. Use licensed feeds/APIs or other permitted sources; do not scrape or republish full articles by default. Provider selection requires a licensing, attribution, coverage, freshness, privacy, reliability, and cost review. Egypt is the initial market, while local filtering must not require precise location.
 
@@ -306,7 +306,7 @@ Before this baseline is treated as approved:
 - [ ] No technology or paid provider is implied to have been selected.
 - [ ] The first implementation slice and its measurable acceptance criteria are separately approved.
 
-**Current implementation status:** This document is a proposal. It does not mean the six applications have been implemented, deployed, or tested.
+**Current implementation status:** This document is a proposal. It does not mean the six original applications have been implemented, deployed, or tested.
 
 
 ## Historical baseline note — GAMGAM Play
