@@ -294,6 +294,193 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "مركز تنزيل Zoom الرسمي؛ اختر إصدار جهازك من الصفحة."
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "summary": "شبكة اجتماعية للتواصل ومتابعة الصفحات والمجموعات ومشاركة المحتوى.",
+      "kind": "app",
+      "category": "social-community",
+      "publisher": "Meta Platforms, Inc.",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.facebook.com/mobile/",
+      "source": "https://www.facebook.com/mobile/",
+      "sourceHost": "www.facebook.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة Meta الرسمية؛ اختر متجر جهازك عند توفر خيار التنزيل."
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "summary": "منصة فيديوهات قصيرة واكتشاف وصناعة المحتوى.",
+      "kind": "app",
+      "category": "social-community",
+      "publisher": "TikTok Pte. Ltd.",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.tiktok.com/download",
+      "source": "https://www.tiktok.com/download",
+      "sourceHost": "www.tiktok.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة TikTok الرسمية للتنزيل؛ خيارات التوفر قد تختلف حسب البلد والجهاز."
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "summary": "مشاركة الصور والفيديوهات والقصص والتواصل مع المجتمعات.",
+      "kind": "app",
+      "category": "social-community",
+      "publisher": "Instagram, LLC / Meta",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.instagram.com/",
+      "source": "https://www.instagram.com/",
+      "sourceHost": "www.instagram.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "الموقع الرسمي لخدمة Instagram؛ لا نستضيف ملفات تثبيت."
+    },
+    {
+      "id": "cib-mobile",
+      "name": "CIB Mobile Banking",
+      "summary": "الخدمات المصرفية للأفراد من البنك التجاري الدولي CIB؛ نزّل التطبيق من متجر جهازك وتأكد أن الناشر هو CIB.",
+      "kind": "app",
+      "category": "banking",
+      "publisher": "Commercial International Bank (Egypt)",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.cibeg.com/en/personal/faqs?search=cibc+mobile+app",
+      "source": "https://www.cibeg.com/en/personal/faqs?search=cibc+mobile+app",
+      "sourceHost": "www.cibeg.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "CIB يؤكد أن التطبيق متاح على Google Play وApp Store ويحذر من ضرورة مطابقة اسم الناشر CIB."
+    },
+    {
+      "id": "bm-online",
+      "name": "BM Online",
+      "summary": "الخدمات المصرفية عبر الهاتف من بنك مصر للأفراد.",
+      "kind": "app",
+      "category": "banking",
+      "publisher": "Banque Misr S.A.E.",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.banquemisr.com/ar-EG/Home/Pages/BM-Online---Internet-and-Mobile-banking?sc_lang=ar-EG",
+      "source": "https://www.banquemisr.com/ar-EG/Home/Pages/BM-Online---Internet-and-Mobile-banking?sc_lang=ar-EG",
+      "sourceHost": "www.banquemisr.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة بنك مصر الرسمية تعرض BM Online وBM Token وروابط متاجر التطبيقات."
+    },
+    {
+      "id": "nbe-mobile",
+      "name": "NBE Mobile",
+      "summary": "تطبيق الخدمات المصرفية للأفراد من البنك الأهلي المصري.",
+      "kind": "app",
+      "category": "banking",
+      "publisher": "National Bank of Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.nbe.com.eg/",
+      "source": "https://www.nbe.com.eg/",
+      "sourceHost": "www.nbe.com.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "الموقع الرسمي للبنك الأهلي؛ ابحث عن NBE Mobile وروابط المتاجر، وتأكد من اسم الناشر."
+    },
+    {
+      "id": "nbk-egypt-mobile",
+      "name": "NBK Egypt Mobile Banking",
+      "summary": "الخدمات المصرفية عبر الهاتف من بنك الكويت الوطني – مصر.",
+      "kind": "app",
+      "category": "banking",
+      "publisher": "National Bank of Kuwait – Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.nbk.com/ar/egypt/personal/ways-to-bank/mobile-banking-app.html",
+      "source": "https://www.nbk.com/ar/egypt/personal/ways-to-bank/mobile-banking-app.html",
+      "sourceHost": "www.nbk.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة NBK Egypt الرسمية تشرح التطبيق وتوافق الأجهزة وخدماته."
+    },
+    {
+      "id": "alexbank-mobile",
+      "name": "ALEXBANK Mobile Banking",
+      "summary": "إدارة الحسابات والتحويلات والخدمات المصرفية من بنك الإسكندرية.",
+      "kind": "app",
+      "category": "banking",
+      "publisher": "ALEXBANK",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.alexbank.com/en/premium/about/mobile-internet-banking.html",
+      "source": "https://www.alexbank.com/en/premium/about/mobile-internet-banking.html",
+      "sourceHost": "www.alexbank.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة ALEXBANK الرسمية تعرض تطبيق الموبايل البنكي للهواتف وأنظمة التشغيل المدعومة."
     }
   ]
 }

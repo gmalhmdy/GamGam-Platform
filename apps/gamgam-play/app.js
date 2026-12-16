@@ -9,7 +9,7 @@ const message = document.getElementById("catalog-message");
 const count = document.getElementById("catalog-count");
 
 const labels = { preview: "معاينة", coming_soon: "قريبًا", available: "متاح", unavailable: "غير متاح" };
-const symbols = { "gamgam-search": "⌕", "gamgam-help": "؟", "gamgam-share": "↗", "gamgam-video": "▶", "gamgam-ai": "✧", "gamgam-account": "◎", telegram: "➤", signal: "S", vlc: "▶", firefox: "◉", whatsapp: "W", chatgpt: "✧", canva: "C", discord: "D", chrome: "◉", spotify: "♫", zoom: "Z" };
+const symbols = { "gamgam-search": "⌕", "gamgam-help": "؟", "gamgam-share": "↗", "gamgam-video": "▶", "gamgam-ai": "✧", "gamgam-account": "◎", telegram: "➤", signal: "S", vlc: "▶", firefox: "◉", whatsapp: "W", chatgpt: "✧", canva: "C", discord: "D", chrome: "◉", spotify: "♫", zoom: "Z", facebook: "f", tiktok: "♪", instagram: "◎", "cib-mobile": "CIB", "bm-online": "BM", "nbe-mobile": "NBE", "nbk-egypt-mobile": "NBK", "alexbank-mobile": "ALEX" };
 const platformNames = { android: "Android", ios: "iPhone / iPad", windows: "Windows", macos: "macOS", linux: "Linux", web: "الويب", multi: "متعدد الأنظمة" };
 
 function verifiedDestination(entry) {
