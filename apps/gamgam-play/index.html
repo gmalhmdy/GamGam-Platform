@@ -4,49 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d35">
-  <meta name="description" content="GAMGAM Play — اكتشف تطبيقات منظومة GAMGAM من مصادرها الرسمية.">
-  <title>GAMGAM Play — تطبيقات المنظومة</title>
+  <meta name="description" content="GAMGAM Play — متجر لاكتشاف التطبيقات والألعاب والوصول إلى صفحات التنزيل الرسمية.">
+  <title>GAMGAM Play — متجر التطبيقات والألعاب</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
   <header class="topbar">
-    <a class="brand" href="../" aria-label="العودة إلى GAMGAM الرئيسية"><span class="mark">G</span><span>GAMGAM <b>Play</b><small>اكتشف تطبيقات المنظومة</small></span></a>
+    <a class="brand" href="../" aria-label="العودة إلى GAMGAM الرئيسية"><span class="mark">G</span><span>GAMGAM <b>Play</b><small>متجر التطبيقات والألعاب</small></span></a>
     <a class="back-link" href="../">العودة إلى GAMGAM الرئيسية ←</a>
   </header>
   <main id="main">
     <section class="intro">
-      <p class="eyebrow">متجر اكتشاف تطبيقات GAMGAM</p>
-      <h1>كل تطبيق له مكانه.</h1>
-      <p>اكتشف تطبيقات منظومة GAMGAM، واعرف وظيفة كل تطبيق والجهة الناشرة وحالة إتاحته قبل الانتقال إلى وجهته الرسمية.</p>
-      <div class="trust-note"><span aria-hidden="true">✓</span><span>نعرض المتاح بعد التحقق فقط. لا روابط تنزيل مجهولة، ولا تقييمات أو أعداد غير موثقة.</span></div>
+      <p class="eyebrow">متجر GAMGAM Play</p>
+      <h1>اكتشف. اختر. نزّل بأمان.</h1>
+      <p>تطبيقات GAMGAM وأدوات موثوقة من ناشريها الرسميين، مع ألعاب تعمل مباشرة داخل المتجر.</p>
+      <div class="trust-note"><span aria-hidden="true">✓</span><span>روابط التنزيل تذهب إلى مواقع الناشرين الرسمية. GAMGAM لا يستضيف ملفات APK أو مثبتات خارجية ولا يعيد توزيعها.</span></div>
     </section>
-    <section class="games-feature" aria-labelledby="games-title"><div><p class="eyebrow">تجربة فورية</p><h2 id="games-title">منطقة ألعاب GAMGAM</h2><p>ابدأ اللعب مباشرة من المتصفح. لعبتان أصليتان تعملان دون تنزيل أو حساب.</p></div><a class="games-link" href="games/">ادخل منطقة الألعاب ←</a></section>
+    <section class="games-feature" aria-labelledby="games-title"><div><p class="eyebrow">ألعاب تعمل فورًا</p><h2 id="games-title">منطقة ألعاب GAMGAM</h2><p>ابدأ اللعب مباشرة من المتصفح دون تنزيل أو إنشاء حساب.</p></div><a class="games-link" href="games/">العب الآن ←</a></section>
     <section class="catalog" aria-labelledby="catalog-title">
       <div class="section-head">
-        <div><p class="eyebrow">كتالوج التطبيقات</p><h2 id="catalog-title">تطبيقات GAMGAM</h2></div>
-        <span id="catalog-count" class="count" role="status">جارٍ تحميل الكتالوج…</span>
+        <div><p class="eyebrow">كتالوج موثوق</p><h2 id="catalog-title">التطبيقات والتنزيلات</h2></div>
+        <span id="catalog-count" class="count" role="status">جارٍ تحميل المتجر…</span>
       </div>
       <div class="controls">
-        <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">ابحث في تطبيقات GAMGAM</span><input id="catalog-search" type="search" placeholder="ابحث عن تطبيق…" autocomplete="off"></label>
-        <label class="filter-label" for="availability-filter">حالة التطبيق</label>
-        <select id="availability-filter">
-          <option value="all">كل الحالات</option>
-          <option value="preview">معاينة</option>
-          <option value="coming_soon">قريبًا</option>
-          <option value="available">متاح</option>
-        </select>
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">ابحث في المتجر</span><input id="catalog-search" type="search" placeholder="ابحث عن تطبيق أو ناشر…" autocomplete="off"></label>
+        <label class="filter-label" for="availability-filter">الإتاحة</label>
+        <select id="availability-filter"><option value="all">كل الحالات</option><option value="preview">معاينة</option><option value="coming_soon">قريبًا</option><option value="available">متاح</option></select>
+        <label class="filter-label" for="category-filter">القسم</label>
+        <select id="category-filter"><option value="all">كل الأقسام</option><option value="communication">تواصل</option><option value="media">وسائط</option><option value="browsers">متصفحات</option><option value="search-discovery">بحث واكتشاف</option><option value="help-learning">مساعدة وتعليم</option><option value="social-community">اجتماعي</option><option value="video">فيديو</option><option value="artificial-intelligence">ذكاء اصطناعي</option><option value="account-identity">حسابات</option></select>
+        <label class="filter-label" for="platform-filter">الجهاز</label>
+        <select id="platform-filter"><option value="all">كل الأجهزة</option><option value="android">Android</option><option value="ios">iPhone / iPad</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option><option value="web">الويب</option></select>
       </div>
-      <p id="catalog-message" class="message" role="status" aria-live="polite">جارٍ تحميل بيانات التطبيقات…</p>
+      <p id="catalog-message" class="message" role="status" aria-live="polite">جارٍ تحميل بيانات المتجر…</p>
       <div id="app-grid" class="app-grid" aria-live="polite" aria-busy="true"></div>
-      <noscript><p class="message">يلزم تفعيل JavaScript لعرض كتالوج التطبيقات.</p></noscript>
+      <noscript><p class="message">يلزم تفعيل JavaScript لعرض المتجر.</p></noscript>
     </section>
     <section class="about">
-      <h2>كيف نعرض التطبيقات؟</h2>
-      <p>حالة «معاينة» تعني أن هناك عملًا يمكن استكشافه لكنه لم يجتز التحقق النهائي. «قريبًا» تعني أن التطبيق لم يصبح متاحًا بعد. لن يظهر زر فتح أو تنزيل إلا بعد توثيق الوجهة الرسمية والتحقق منها.</p>
+      <h2>كيف تعمل التنزيلات؟</h2>
+      <p>عند اختيار «صفحة التنزيل الرسمية» تنتقل إلى موقع الناشر لتختار إصدار جهازك بنفسك. لا ننشئ روابط ملفات مباشرة أو نعد بحجم أو رقم إصدار قبل التحقق منهما. التوافق والتوفر قد يختلفان حسب الجهاز والبلد.</p>
     </section>
   </main>
-  <footer><span>GAMGAM Play</span><span>الثقة تبدأ من المصدر.</span></footer>
+  <footer><span>GAMGAM Play</span><span>كل مستخدم يختار التطبيق المناسب لجهازه.</span></footer>
 </body>
 </html>
