@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "title": "Microsoft Hub",
+  "publisher": "Microsoft",
+  "minimumPerCategory": 3,
+  "policy": {
+    "officialMicrosoftPagesOnly": true,
+    "hostedInstallers": false,
+    "credentialsCollectedByGamGam": false,
+    "pricingClaimsWithoutSource": false,
+    "lastReviewed": "2026-12-16"
+  },
+  "categories": [
+    {
+      "id": "microsoft-365",
+      "name": "Microsoft 365 والمكتب",
+      "description": "إنشاء المستندات والجداول والعروض وإدارة البريد."
+    },
+    {
+      "id": "cloud-identity",
+      "name": "السحابة والهوية",
+      "description": "الحوسبة السحابية وإدارة الهوية والتخزين."
+    },
+    {
+      "id": "development",
+      "name": "البرمجة والتطوير",
+      "description": "بيئات التطوير والأدوات والمنصات البرمجية."
+    },
+    {
+      "id": "collaboration",
+      "name": "التعاون وإدارة العمل",
+      "description": "الاجتماعات والملفات ومشاركة العمل."
+    },
+    {
+      "id": "data-automation",
+      "name": "البيانات والأتمتة",
+      "description": "تحليل البيانات وبناء التطبيقات وأتمتة المهام."
+    },
+    {
+      "id": "ai",
+      "name": "الذكاء الاصطناعي",
+      "description": "مساعدات الذكاء الاصطناعي وبناء الوكلاء والخدمات الذكية."
+    },
+    {
+      "id": "windows-security",
+      "name": "Windows والأمان",
+      "description": "نظام التشغيل وأدوات الإنتاجية والحماية."
+    }
+  ],
+  "entries": [
+    {
+      "id": "ms-word",
+      "name": "Microsoft Word",
+      "category": "microsoft-365",
+      "summary": "إنشاء المستندات وتحريرها والتعاون عليها عبر الويب والأجهزة.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web",
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "officialUrl": "https://www.microsoft.com/microsoft-365/word",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تختلف الميزات حسب الحساب وخطة Microsoft 365؛ راجع صفحة Microsoft.",
+      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-excel",
+      "name": "Microsoft Excel",
+      "category": "microsoft-365",
+      "summary": "جداول البيانات والتحليل والصيغ والمخططات.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web",
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "officialUrl": "https://www.microsoft.com/microsoft-365/excel",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تختلف الميزات حسب الحساب وخطة Microsoft 365؛ راجع صفحة Microsoft.",
+      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-powerpoint",
+      "name": "Microsoft PowerPoint",
+      "category": "microsoft-365",
+      "summary": "إنشاء العروض التقديمية وتصميمها ومشاركتها.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web",
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "officialUrl": "https://www.microsoft.com/microsoft-365/powerpoint",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تختلف الميزات حسب الحساب وخطة Microsoft 365؛ راجع صفحة Microsoft.",
+      "accountNote": "قد يلزم تسجيل الدخول لبعض الميزات.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-azure",
+      "name": "Microsoft Azure",
+      "category": "cloud-identity",
+      "summary": "منصة خدمات سحابية للحوسبة والتخزين والشبكات والبيانات.",
+      "destinationType": "web_service",
+      "platforms": [
+        "web"
+      ],
+      "officialUrl": "https://azure.microsoft.com/",
+      "sourceHost": "azure.microsoft.com",
+      "accessNote": "تُحاسب خدمات كثيرة حسب الاستخدام؛ راجع الأسعار قبل إنشاء الموارد.",
+      "accountNote": "يتطلب حساب Azure لبعض الخدمات.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-entra",
+      "name": "Microsoft Entra",
+      "category": "cloud-identity",
+      "summary": "حلول الهوية والوصول وإدارة هويات المستخدمين والتطبيقات.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web"
+      ],
+      "officialUrl": "https://www.microsoft.com/security/business/identity-access/microsoft-entra-id",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تتوفر مستويات وخطط مختلفة؛ راجع تفاصيل الترخيص.",
+      "accountNote": "قد يتطلب حساب عمل أو مؤسسة وصلاحيات مسؤول.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-azure-storage",
+      "name": "Azure Storage",
+      "category": "cloud-identity",
+      "summary": "خدمات تخزين سحابي للبيانات والملفات والتطبيقات.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web"
+      ],
+      "officialUrl": "https://azure.microsoft.com/products/storage/",
+      "sourceHost": "azure.microsoft.com",
+      "accessNote": "التكلفة تعتمد على نوع التخزين والاستخدام والمنطقة.",
+      "accountNote": "يتطلب اشتراك Azure لإعداد موارد فعلية.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-visual-studio",
+      "name": "Visual Studio",
+      "category": "development",
+      "summary": "بيئة تطوير متكاملة لبناء تطبيقات الويب وسطح المكتب والخدمات والألعاب.",
+      "destinationType": "download_page",
+      "platforms": [
+        "windows"
+      ],
+      "officialUrl": "https://visualstudio.microsoft.com/downloads/",
+      "sourceHost": "visualstudio.microsoft.com",
+      "accessNote": "توجد إصدارات وشروط ترخيص مختلفة؛ راجع مقارنة الإصدارات.",
+      "accountNote": "قد تتطلب بعض الاستخدامات التجارية أو المؤسسية ترخيصًا مناسبًا.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-vscode",
+      "name": "Visual Studio Code",
+      "category": "development",
+      "summary": "محرر أكواد خفيف ومتعدد المنصات لتطوير التطبيقات والويب.",
+      "destinationType": "download_page",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "officialUrl": "https://code.visualstudio.com/Download",
+      "sourceHost": "code.visualstudio.com",
+      "accessNote": "محرر مجاني؛ راجع شروط المنتجات والإضافات المتصلة.",
+      "accountNote": "لا يلزم حساب للاستخدام الأساسي.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-dotnet",
+      "name": ".NET",
+      "category": "development",
+      "summary": "منصة وأدوات مفتوحة المصدر لبناء تطبيقات الويب والهواتف وسطح المكتب.",
+      "destinationType": "download_page",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "officialUrl": "https://dotnet.microsoft.com/download",
+      "sourceHost": "dotnet.microsoft.com",
+      "accessNote": "المنصة مفتوحة المصدر؛ راجع شروط كل مكوّن.",
+      "accountNote": "لا يلزم حساب للتنزيل الأساسي.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-teams",
+      "name": "Microsoft Teams",
+      "category": "collaboration",
+      "summary": "اجتماعات ومحادثات ومكالمات وتعاون بين الأفراد والفرق.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web",
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "officialUrl": "https://www.microsoft.com/microsoft-teams/group-chat-software",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تتوفر خطط مجانية ومدفوعة حسب نوع الاستخدام والمنطقة؛ تحقق من التفاصيل.",
+      "accountNote": "يلزم حساب مناسب لبعض الميزات والاجتماعات.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-onedrive",
+      "name": "OneDrive",
+      "category": "collaboration",
+      "summary": "تخزين الملفات ومزامنتها ومشاركتها عبر الأجهزة.",
+      "destinationType": "web_service",
+      "platforms": [
+        "web",
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "officialUrl": "https://www.microsoft.com/microsoft-365/onedrive/online-cloud-storage",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تختلف السعة والميزات حسب الخطة.",
+      "accountNote": "يلزم حساب Microsoft لاستخدام التخزين الشخصي.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-sharepoint",
+      "name": "SharePoint",
+      "category": "collaboration",
+      "summary": "مواقع داخلية ومكتبات مستندات وتعاون مؤسسي.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web"
+      ],
+      "officialUrl": "https://www.microsoft.com/microsoft-365/sharepoint/collaboration",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "عادةً يتطلب خطة عمل أو مؤسسة مناسبة.",
+      "accountNote": "يتطلب حساب مؤسسة وصلاحيات وصول.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-power-bi",
+      "name": "Power BI",
+      "category": "data-automation",
+      "summary": "تحليل البيانات وإنشاء التقارير ولوحات المعلومات التفاعلية.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web",
+        "windows",
+        "ios",
+        "android"
+      ],
+      "officialUrl": "https://www.microsoft.com/power-platform/products/power-bi",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تختلف إمكانات المشاركة والتعاون حسب الترخيص.",
+      "accountNote": "قد يلزم حساب عمل أو مؤسسة لنشر المحتوى.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-power-apps",
+      "name": "Power Apps",
+      "category": "data-automation",
+      "summary": "إنشاء تطبيقات أعمال مخصصة بأدوات منخفضة البرمجة.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "officialUrl": "https://www.microsoft.com/power-platform/products/power-apps",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تختلف الخطط والتراخيص حسب الموصلات والميزات.",
+      "accountNote": "يتطلب عادةً حساب عمل أو مؤسسة.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-power-automate",
+      "name": "Power Automate",
+      "category": "data-automation",
+      "summary": "أتمتة المهام المتكررة وسير العمل بين الخدمات والتطبيقات.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web",
+        "windows",
+        "android",
+        "ios"
+      ],
+      "officialUrl": "https://www.microsoft.com/power-platform/products/power-automate",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تختلف التراخيص حسب التدفقات والموصلات والميزات.",
+      "accountNote": "قد يتطلب حساب عمل أو مؤسسة.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-copilot",
+      "name": "Microsoft Copilot",
+      "category": "ai",
+      "summary": "مساعد ذكاء اصطناعي للمحادثة والبحث والإنجاز عبر خدمات Microsoft.",
+      "destinationType": "web_service",
+      "platforms": [
+        "web",
+        "windows",
+        "android",
+        "ios"
+      ],
+      "officialUrl": "https://copilot.microsoft.com/",
+      "sourceHost": "copilot.microsoft.com",
+      "accessNote": "تختلف الميزات والحدود حسب الحساب والخطة والمنطقة.",
+      "accountNote": "قد تتطلب بعض الميزات تسجيل الدخول.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-copilot-studio",
+      "name": "Copilot Studio",
+      "category": "ai",
+      "summary": "إنشاء وإدارة وكلاء ذكاء اصطناعي وتدفقات عمل للمؤسسات.",
+      "destinationType": "web_service",
+      "platforms": [
+        "web"
+      ],
+      "officialUrl": "https://www.microsoft.com/microsoft-copilot/microsoft-copilot-studio",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "منتج بخطط وتراخيص؛ راجع صفحة الخطط والأسعار.",
+      "accountNote": "يتطلب عادةً حساب عمل أو مؤسسة.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-azure-ai",
+      "name": "Azure AI",
+      "category": "ai",
+      "summary": "خدمات وأدوات لبناء تطبيقات وحلول ذكاء اصطناعي على Azure.",
+      "destinationType": "product_page",
+      "platforms": [
+        "web"
+      ],
+      "officialUrl": "https://azure.microsoft.com/products/ai-foundry/",
+      "sourceHost": "azure.microsoft.com",
+      "accessNote": "التكلفة تعتمد على الخدمات والاستهلاك والمنطقة.",
+      "accountNote": "يتطلب حساب Azure لبعض الخدمات.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-windows",
+      "name": "Windows 11",
+      "category": "windows-security",
+      "summary": "نظام تشغيل Microsoft لأجهزة الكمبيوتر الشخصية.",
+      "destinationType": "product_page",
+      "platforms": [
+        "windows"
+      ],
+      "officialUrl": "https://www.microsoft.com/windows/windows-11",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "تختلف أهلية الترقية والتكلفة حسب الجهاز والإصدار.",
+      "accountNote": "قد تتطلب بعض الخدمات حساب Microsoft.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-powertoys",
+      "name": "Microsoft PowerToys",
+      "category": "windows-security",
+      "summary": "مجموعة أدوات مجانية لتخصيص Windows وتحسين الإنتاجية.",
+      "destinationType": "download_page",
+      "platforms": [
+        "windows"
+      ],
+      "officialUrl": "https://learn.microsoft.com/windows/powertoys/install",
+      "sourceHost": "learn.microsoft.com",
+      "accessNote": "مجاني ومفتوح المصدر؛ يتطلب Windows 10 إصدار 2004 أو أحدث أو Windows 11، ومعالج x64 أو ARM64.",
+      "accountNote": "لا يلزم حساب Microsoft للتثبيت المعتاد.",
+      "publisher": "Microsoft"
+    },
+    {
+      "id": "ms-defender",
+      "name": "Microsoft Defender",
+      "category": "windows-security",
+      "summary": "حلول حماية وأمان للأجهزة والهوية والبيانات بحسب المنتج والخطة.",
+      "destinationType": "product_page",
+      "platforms": [
+        "windows",
+        "macos",
+        "android",
+        "ios",
+        "web"
+      ],
+      "officialUrl": "https://www.microsoft.com/microsoft-365/microsoft-defender-for-individuals",
+      "sourceHost": "www.microsoft.com",
+      "accessNote": "هذا المنتج قد يتطلب اشتراك Microsoft 365 مؤهلًا؛ راجع شروط التوفر.",
+      "accountNote": "يتطلب تسجيل الدخول بحساب Microsoft مؤهل.",
+      "publisher": "Microsoft"
+    }
+  ]
+}
