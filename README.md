@@ -12,9 +12,11 @@ Build a trusted ecosystem of useful digital services with a consistent experienc
 
 ## GAMGAM Main — the entry portal
 
-GAMGAM Main is the ecosystem's shared entry portal, **not a seventh application**. The home experience is Search-led: the search field is the primary action, with local Egypt news and international news integrated into the discovery experience. News discovery belongs to GAMGAM Search. The portal provides navigation into the six independent applications below; it does not merge their product boundaries.
+GAMGAM Main is the ecosystem's shared entry portal, **not a seventh application**. The home experience opens on the news feed and provides navigation into the six independent applications below; it does not merge their product boundaries. News discovery belongs to GAMGAM Search.
 
-News must retain publisher identity, publication time, and a link to the original source. Live aggregation requires permitted/licensed sources, attribution, copyright and privacy review, provider-failure handling, and an explicit cost review. No paid provider is approved by this statement. See [ADR 0002](docs/decisions/0002-gamgam-main-search-news-portal.md).
+The initial Search release displays publisher-attributed news items with publisher-provided summaries and images when available, and links to the original publisher. It is not yet a full independent web search engine. Live web search and some news categories still need verified providers. Feed classification, timestamp availability, summary relevance, and story-specific image matching remain quality improvements.
+
+News must retain publisher identity, publication time when supplied, and a link to the original source. Never invent missing publication times, summaries, prices, or images. Live aggregation requires permitted/licensed sources, attribution, copyright and privacy review, provider-failure handling, and an explicit cost review. No paid provider is approved by this statement. See [ADR 0002](docs/decisions/0002-gamgam-main-search-news-portal.md).
 
 ## The six independent applications
 
@@ -59,17 +61,17 @@ This mapping preserves useful ideas without silently changing the approved appli
 ## Development approach
 
 1. Maintain the six-app product boundaries and map existing repository assets without destructive moves.
-2. Define product scope, architecture, security, privacy, and operational requirements.
-3. Build and verify one useful first release: the limited GAMGAM Help pilot.
-4. Expand the other applications independently after their own discovery, risk, cost, and readiness gates.
+2. GAMGAM Search v1 is deployed; maintain its known limitations and improve it through separately reviewed iterations.
+3. Continue with the GAMGAM Help pilot: audit its draft guides, verify official sources, and complete content, safety, accessibility, and device acceptance checks.
+4. Expand the remaining applications independently after their own discovery, risk, cost, and readiness gates.
 
 No service should be described as production-ready until it has been implemented, tested, and its deployment verified. A successful GitHub workflow alone does not prove live service readiness.
 
 ## Project status
 
-**Stage:** Foundation and product planning.
+**Stage:** Search initial release deployed; Help audit and pilot preparation next.
 
-The repository contains an initial GAMGAM Help implementation and draft guide content; these are not evidence of an approved, tested, or production-ready public service. The six applications have not all been implemented or deployed.
+GAMGAM Main is published with an initial Search news experience. The live web-search provider and some news categories are not connected, and news quality improvements remain. GAMGAM Help has an existing static interface and draft guide content; it is not yet approved, device-tested, or production-ready. The other four applications remain future independent workstreams.
 
 ## Ownership
 
