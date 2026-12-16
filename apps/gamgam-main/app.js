@@ -1,23 +1,95 @@
 "use strict";
 
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
-const newsCards = [...document.querySelectorAll("[data-category]")];
+const newsGrid = document.getElementById("news-grid");
+const newsEmpty = document.getElementById("news-empty");
+const newsStatus = document.getElementById("news-status");
+let activeCategory = "all";
 
 function setFilter(category) {
+  activeCategory = category;
   for (const button of filterButtons) {
     const active = button.dataset.filter === category;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   }
-  for (const card of newsCards) {
+  for (const card of document.querySelectorAll("#news-grid [data-category], .news-secondary-grid [data-category]")) {
     card.hidden = category !== "all" && card.dataset.category !== category;
+  }
+  updateEmptyState();
+}
+
+function updateEmptyState() {
+  const visible = [...newsGrid.querySelectorAll("[data-category]")].some((card) => !card.hidden);
+  newsEmpty.hidden = visible;
+  if (!visible && newsGrid.dataset.loaded === "true") {
+    newsEmpty.textContent = activeCategory === "all"
+      ? "لم تصل أخبار من المصادر الآن. حاول التحديث بعد قليل."
+      : "لا توجد أخبار متاحة في هذا القسم حاليًا.";
+  }
+}
+
+function safeDate(value) {
+  const date = value ? new Date(value) : null;
+  return date && !Number.isNaN(date.getTime())
+    ? new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" }).format(date)
+    : "وقت النشر غير متاح لدى المصدر";
+}
+
+function renderNews(items) {
+  newsGrid.replaceChildren();
+  for (const item of items) {
+    if (!item || !item.title || !item.url || !/^https?:\/\//i.test(item.url)) continue;
+    const card = document.createElement("article");
+    card.className = "news-card";
+    card.dataset.category = item.category || "egypt";
+    const category = document.createElement("span");
+    category.className = "news-card-category";
+    category.textContent = ({ egypt: "مصر", world: "العالم", accidents: "حوادث وطرق" })[card.dataset.category] || "أخبار";
+    const title = document.createElement("h3");
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.title;
+    title.append(link);
+    const meta = document.createElement("p");
+    meta.className = "news-card-meta";
+    meta.textContent = (item.source || "المصدر الأصلي") + " · " + safeDate(item.published_at);
+    card.append(category, title, meta);
+    newsGrid.append(card);
+  }
+  newsGrid.dataset.loaded = "true";
+  newsGrid.setAttribute("aria-busy", "false");
+  setFilter(activeCategory);
+}
+
+async function loadNews() {
+  newsStatus.textContent = "جارٍ تحديث الأخبار";
+  newsGrid.setAttribute("aria-busy", "true");
+  try {
+    const response = await fetch("data/news.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("news feed unavailable");
+    const payload = await response.json();
+    if (!Array.isArray(payload.items)) throw new Error("invalid news payload");
+    renderNews(payload.items);
+    const updated = safeDate(payload.generated_at);
+    newsStatus.textContent = payload.items.length
+      ? "آخر تحديث: " + updated
+      : "المصادر لم ترسل أخبارًا حاليًا";
+    if (!payload.items.length) newsEmpty.textContent = "لا توجد أخبار متاحة الآن من المصادر المتصلة.";
+  } catch {
+    newsGrid.setAttribute("aria-busy", "false");
+    newsGrid.dataset.loaded = "true";
+    newsStatus.textContent = "تعذر تحديث الأخبار";
+    newsEmpty.textContent = "تعذر تحميل موجز الأخبار الآن. تحقق من اتصال الإنترنت وحاول لاحقًا.";
+    newsEmpty.hidden = false;
   }
 }
 
 for (const button of filterButtons) {
   button.addEventListener("click", () => setFilter(button.dataset.filter));
 }
-
 for (const link of document.querySelectorAll("[data-topic]")) {
   link.addEventListener("click", () => setFilter(link.dataset.topic));
 }
@@ -42,3 +114,4 @@ for (const link of document.querySelectorAll("[data-coming]")) {
 }
 
 setFilter("all");
+loadNews();
