@@ -6,7 +6,7 @@
 
 ## 1. Product experience
 
-GAMGAM Play is a focused catalog for discovering GAMGAM applications and opening their verified official destinations. It is not an APK repository, app installer, payment storefront, or public third-party marketplace.
+GAMGAM Play is a visual, curated directory for discovering GAMGAM applications and selected external applications from their official publishers. The first screen is an icon grid: users can scan all apps immediately, tap an icon for details, and choose an official destination when verified. It is not an APK repository, app installer, payment storefront, or open developer marketplace.
 
 The experience must answer four questions before a user leaves Play:
 1. What does this application do?
@@ -22,8 +22,11 @@ Browsing is available without sign-in. No account, profile, device fingerprint, 
 - GAMGAM Play identity and a short explanation of the catalog.
 - Search field that searches only the catalog's verified entries.
 - Simple category filters (e.g. Search & Discovery, Help & Learning, Social, Video, AI, Account, Utilities).
-- Application cards with name, short description, publisher, app type, supported platforms, and availability.
-- A clear action: **Open official app** when a destination is verified; otherwise **Not available yet**.
+- A responsive icon grid that shows all catalog entries immediately, with four columns on small phones and more columns on larger screens.
+- App icon/logo, app name, and a readable availability label on each tile.
+- Tapping a tile opens its concise details, publisher, supported platforms, current state, and verified official actions.
+- GAMGAM-owned products and external publisher apps are visually distinguishable by publisher identity.
+- A clear action: **Open official app** or official download page when verified; otherwise a non-actionable state.
 - A visible report-a-listing-problem route.
 
 ### Application detail
@@ -45,9 +48,9 @@ Browsing is available without sign-in. No account, profile, device fingerprint, 
 
 ## 3. Initial catalog population rule
 
-Do not populate the catalog by assuming that all planned applications have working public builds.
+Populate the catalog with the six other GAMGAM applications and a curated selection of useful third-party apps from verified official publishers. Do not assume that a planned GAMGAM application has a working public build.
 
-At the time of this design, the repository confirms a published Main portal and a Help route. The other application destinations must be checked against the actual repository and deployed site before being listed as available. Until verified, show a neutral **Coming soon / Not available yet** state without a download button.
+At the time of this design, the repository confirms a published Main portal and a Help route. The other application destinations must be checked against the actual repository and deployed site before being listed as available. Until verified, show a neutral **Preview** or **Within the execution plan** state without a launch or download button. Upcoming GAMGAM products must have an explicit delivery priority and next step in the owned-app execution queue.
 
 Initial verified candidates to validate before implementation:
 - GAMGAM Search — Main portal/search experience; describe its current limits honestly (not a full web index).
@@ -70,6 +73,7 @@ Each catalog record should use a stable, provider-neutral structure:
 | `platforms` | Only confirmed supported platforms |
 | `languages` | Only confirmed languages |
 | `destinations` | Zero or more platform-labeled official URLs |
+| `icon` | Official publisher/app icon when verified; otherwise a local branded fallback |
 | `version` | Optional; only verified |
 | `releasedAt` | Optional; only verified |
 | `releaseNotesUrl` | Optional official URL |
@@ -81,7 +85,8 @@ A destination must not be actionable unless its verification status is `verified
 
 ## 5. Card and detail behavior
 
-- Cards must show availability in text, not color alone.
+- Icon tiles must show availability in text, not color alone.
+- Use an icon/logo only from a verified official publisher or platform source; if unavailable, show a branded initials fallback rather than a guessed image.
 - Do not display star ratings, download counts, “most popular”, security badges, or ranking claims without a verified source and a separately approved policy.
 - Avoid promotional urgency, dark patterns, autoplay, and advertising.
 - External destinations open with an explicit indication that the user is leaving GAMGAM Play.
@@ -108,7 +113,7 @@ A destination must not be actionable unless its verification status is `verified
 
 ## 8. Proposed delivery slices
 
-1. **Catalog audit:** inventory real GAMGAM app destinations and classify each as verified, preview, coming soon, or unavailable.
+1. **Catalog audit:** inventory GAMGAM-owned products and curated external publisher apps; classify each as verified, preview, within the execution plan, or unavailable.
 2. **Content contract:** create a small checked-in catalog manifest and validation rules; avoid a database or paid content service until there is a demonstrated need.
 3. **Private preview UI:** build the catalog and detail views from verified records only; add responsive, RTL, accessibility, link-validation, and missing-metadata tests.
 4. **Acceptance review:** manually verify every outbound destination on Android and desktop, check slow-network behavior, and confirm Help's draft status is not overstated.
