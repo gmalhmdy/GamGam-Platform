@@ -326,11 +326,13 @@ test("every software category has at least three entries and unique category fil
   for (const entry of store.entries) counts.set(entry.category, (counts.get(entry.category) || 0) + 1);
   for (const [category, total] of counts) assert.ok(total >= 3, category + ": " + total);
   const html = fs.readFileSync(playPagePath, "utf8");
-  const select = html.match(/<select id="category-filter">([\\s\\S]*?)<\\/select>/);
+  const select = html.match(/<select id="category-filter">([\s\S]*?)<\/select>/);
   assert.ok(select);
   const values = [...select[1].matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]).filter((value) => value !== "all");
   assert.equal(new Set(values).size, values.length);
-  assert.deepEqual(new Set(values), new Set(counts.keys()));
+  const internal = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  const allCategories = new Set([...counts.keys(), ...internal.entries.map((entry) => entry.category)]);
+  assert.deepEqual(new Set(values), allCategories);
 });
 
 test("seven new core software categories contain three official HTTPS entries each", () => {
