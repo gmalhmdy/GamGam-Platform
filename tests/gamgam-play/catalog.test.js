@@ -350,3 +350,40 @@ test("seven new core software categories contain three official HTTPS entries ea
     }
   }
 });
+
+
+const updatePagePath = path.join(__dirname, "../../apps/gamgam-play/update/index.html");
+const updateScriptPath = path.join(__dirname, "../../apps/gamgam-play/update/update.js");
+const updateStylePath = path.join(__dirname, "../../apps/gamgam-play/update/update.css");
+
+test("GAMGAM Update is linked from Play and has responsive update sections", () => {
+  const storePage = fs.readFileSync(playPagePath, "utf8");
+  const html = fs.readFileSync(updatePagePath, "utf8");
+  const style = fs.readFileSync(updateStylePath, "utf8");
+  assert.match(storePage, /href="update\//);
+  assert.match(html, /id="owned-updates"/);
+  assert.match(html, /id="external-updates"/);
+  assert.match(html, /id="refresh-catalog"/);
+  assert.match(html, /id="update-search"/);
+  assert.match(style, /\.update-grid/);
+  assert.match(style, /@media\(max-width:520px\)/);
+});
+
+test("GAMGAM Update only links to verified official HTTPS publisher pages", () => {
+  const script = fs.readFileSync(updateScriptPath, "utf8");
+  assert.match(script, /function safeOfficialPage/);
+  assert.match(script, /entry\.verificationStatus !== "verified_official_publisher_page"/);
+  assert.match(script, /entry\.source !== entry\.officialPage/);
+  assert.match(script, /url\.protocol === "https:" && url\.hostname === entry\.sourceHost/);
+  assert.match(script, /noopener noreferrer/);
+  assert.match(script, /category === "software-updates"/);
+});
+
+test("GAMGAM Update does not claim automatic device scanning or invented versions", () => {
+  const html = fs.readFileSync(updatePagePath, "utf8");
+  const script = fs.readFileSync(updateScriptPath, "utf8");
+  assert.match(html, /لا نفحص البرامج المثبتة/);
+  assert.match(html, /ليست متاحة في هذه النسخة/);
+  assert.match(script, /الإصدار: غير معلن/);
+  assert.match(script, /آخر إصدار: راجع صفحة الناشر الرسمية/);
+});
