@@ -11,7 +11,7 @@ const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const feedBuilder = fs.readFileSync(path.resolve(__dirname, "../../scripts/build_news_feed.py"), "utf8");
 
-const categories = ["egypt", "gold", "dollar", "world", "accidents", "love"];
+const categories = ["egypt", "gold", "dollar", "world", "sports", "accidents", "love"];
 
 test("portal opens on the news feed before discovery and search", () => {
   assert.match(html, /<html lang="ar" dir="rtl">/);
@@ -29,9 +29,16 @@ test("all six requested categories have a separately filterable entry", () => {
   for (const category of ["gold", "dollar", "love"]) {
     assert.match(html, new RegExp('data-category="' + category + '"'));
   }
-  for (const category of ["egypt", "world", "accidents"]) {
+  for (const category of ["egypt", "world", "accidents", "sports"]) {
     assert.ok(js.includes(category), "missing live feed category: " + category);
   }
+});
+
+test("sports news uses an attributed publisher RSS feed", () => {
+  assert.ok(feedBuilder.includes('("sports", "اليوم السابع - الرياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298")'));
+  assert.match(html, /data-filter="sports"/);
+  assert.match(html, /data-topic="sports"/);
+  assert.match(js, /sports: "الرياضة"/);
 });
 
 test("news cards show publisher attribution, publisher summary, and original link", () => {

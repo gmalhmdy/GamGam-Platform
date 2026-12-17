@@ -18,6 +18,7 @@ FEEDS = [
     ("egypt", "Ahram Online - Egypt", "https://english.ahram.org.eg/Portal/1/RSS.aspx"),
     ("world", "Ahram Online - World", "https://english.ahram.org.eg/Portal/2/RSS.aspx"),
     ("world", "الجزيرة", "https://www.aljazeera.net/aljazeera/rss/ar"),
+    ("sports", "اليوم السابع - الرياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
 ]
 MAX_ITEMS = 60
 TIMEOUT = 15
