@@ -9,7 +9,7 @@ const message = document.getElementById("catalog-message");
 const count = document.getElementById("catalog-count");
 
 const labels = { preview: "نسخة معاينة", coming_soon: "ضمن خطة التنفيذ", available: "متاح", unavailable: "غير متاح" };
-const symbols = { "gamgam-search": "⌕", "gamgam-help": "؟", "gamgam-share": "↗", "gamgam-video": "▶", "gamgam-ai": "✧", "gamgam-account": "◎", telegram: "➤", signal: "S", vlc: "▶", firefox: "◉", whatsapp: "W", chatgpt: "✧", canva: "C", discord: "D", chrome: "◉", spotify: "♫", zoom: "Z", facebook: "f", tiktok: "♪", instagram: "◎", "cib-mobile": "C", "bm-online": "BM", "nbe-mobile": "N", "nbk-egypt-mobile": "N", "alexbank-mobile": "A", "patch-my-pc-updater": "P", unigetui: "U", "ninite-updater": "N", "microsoft-defender": "M", malwarebytes: "M", "avast-one": "A" };
+const symbols = { "gamgam-search": "⌕", "gamgam-help": "؟", "gamgam-share": "↗", "gamgam-video": "▶", "gamgam-ai": "✧", "gamgam-account": "◎", telegram: "➤", signal: "S", vlc: "▶", firefox: "◉", whatsapp: "W", chatgpt: "✧", canva: "C", discord: "D", chrome: "◉", spotify: "♫", zoom: "Z", facebook: "f", tiktok: "♪", instagram: "◎", "cib-mobile": "C", "bm-online": "BM", "nbe-mobile": "N", "nbk-egypt-mobile": "N", "alexbank-mobile": "A", "patch-my-pc-updater": "P", unigetui: "U", "ninite-updater": "N", "microsoft-defender": "M", malwarebytes: "M", "avast-one": "A", "vodafone-cash": "V", "orange-cash": "O", "etisalat-money": "e&", "we-pay": "WE", "instapay-egypt": "IP", myfawry: "F", meeza: "M", payby: "P" };
 const platformNames = { android: "Android", ios: "iPhone / iPad", windows: "Windows", macos: "macOS", linux: "Linux", web: "الويب", multi: "متعدد الأنظمة" };
 
 function verifiedDestination(entry) {
