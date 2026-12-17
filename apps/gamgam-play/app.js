@@ -15,7 +15,7 @@ const platformNames = { android: "Android", ios: "iPhone / iPad", windows: "Wind
 function verifiedDestination(entry) {
   const candidate = (entry.destinations || []).find((item) => {
     if (item.verificationStatus !== "verified" || item.actionable !== true) return false;
-    try { return new URL(item.url, window.location.href).protocol === "https:"; } catch { return false; }
+    try { return new URL(item.url).protocol === "https:"; } catch { return false; }
   });
   return candidate || null;
 }
