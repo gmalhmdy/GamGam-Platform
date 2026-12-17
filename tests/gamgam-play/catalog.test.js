@@ -289,3 +289,32 @@ test("every advertised Arcade game type is connected to a real game-engine handl
   }
   assert.equal(arcade.games.length, 30);
 });
+
+
+test("software updater and antivirus shelves each contain three verified official apps", () => {
+  const store = JSON.parse(fs.readFileSync(storeCatalogPath, "utf8"));
+  const expected = {
+    "software-updates": ["patch-my-pc-updater", "unigetui", "ninite-updater"],
+    antivirus: ["microsoft-defender", "malwarebytes", "avast-one"],
+  };
+  const byId = new Map(store.entries.map((entry) => [entry.id, entry]));
+  for (const [category, ids] of Object.entries(expected)) {
+    const entries = store.entries.filter((entry) => entry.category === category);
+    assert.equal(entries.length, 3, category);
+    for (const id of ids) {
+      const entry = byId.get(id);
+      assert.ok(entry, id);
+      assert.equal(entry.availability, "available", id);
+      assert.equal(entry.verificationStatus, "verified_official_publisher_page", id);
+      assert.equal(entry.downloadMode, "publisher_page", id);
+      assert.equal(entry.source, entry.officialPage, id);
+      const url = new URL(entry.officialPage);
+      assert.equal(url.protocol, "https:", id);
+      assert.equal(url.hostname, entry.sourceHost, id);
+      assert.ok(entry.platforms.length > 0, id);
+    }
+  }
+  const html = fs.readFileSync(playPagePath, "utf8");
+  assert.match(html, /value="software-updates"/);
+  assert.match(html, /value="antivirus"/);
+});
