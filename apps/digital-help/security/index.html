@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="مركز أمان GAMGAM: قائمة تحقق إرشادية لحماية الهاتف والحسابات.">
+  <title>مركز أمان GAMGAM</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./security.css">
+  <script src="./security.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="العودة إلى المساعدة الرقمية">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span><strong>GAMGAM</strong><small>من مصر إلى العالم</small></span>
+    </a>
+    <a class="header-label" href="../">العودة إلى المساعدة الرقمية ←</a>
+  </header>
+  <main id="main" class="page-shell security-shell">
+    <section class="intro">
+      <p class="eyebrow">حماية رقمية بخطوات واضحة</p>
+      <h1>مركز أمان GAMGAM</h1>
+      <p class="intro-copy">راجع إعدادات الحماية الأساسية على هاتفك وحساباتك، خطوة بخطوة وباللغة العربية.</p>
+      <div class="trust-note" role="note">
+        <span class="note-icon" aria-hidden="true">!</span>
+        <p><strong>بشفافية:</strong> هذه قائمة تحقق إرشادية وليست فحصًا تقنيًا للجهاز، ولا تكتشف الفيروسات أو تزيلها. لا ترفع بياناتك ولا تطلب كلمات مرور أو رموز تحقق.</p>
+      </div>
+    </section>
+
+    <section class="security-panel" aria-labelledby="progress-title">
+      <div class="security-heading">
+        <div><p class="eyebrow">مراجعتك الحالية</p><h2 id="progress-title">مؤشر إكمال قائمة الأمان</h2></div>
+        <strong id="progress-count" class="progress-count" aria-live="polite">0 من 8</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="إكمال قائمة الأمان" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+      <p id="progress-message" class="progress-message" aria-live="polite">ابدأ بمراجعة البنود التي تنطبق على جهازك.</p>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox" data-check="screen-lock"><span><strong>قفل الشاشة</strong><small>استخدم رمزًا أو كلمة مرور قوية أو بصمة، واضبط القفل التلقائي.</small></span></label>
+        <label class="check-item"><input type="checkbox" data-check="system-updates"><span><strong>تحديث نظام الهاتف</strong><small>راجع تحديثات Android من إعدادات الهاتف الرسمية وثبّت التحديثات المتاحة.</small></span></label>
+        <label class="check-item"><input type="checkbox" data-check="play-protect"><span><strong>حماية Google Play Protect</strong><small>افتح متجر Google Play ثم صورة الحساب ثم Play Protect، وتأكد من تفعيل الفحص.</small></span></label>
+        <label class="check-item"><input type="checkbox" data-check="official-apps"><span><strong>مصادر التطبيقات</strong><small>نزّل التطبيقات من Google Play أو موقع الناشر الرسمي، وتجنب ملفات APK المجهولة.</small></span></label>
+        <label class="check-item"><input type="checkbox" data-check="permissions"><span><strong>أذونات التطبيقات</strong><small>راجع الكاميرا والميكروفون والموقع والملفات، وأوقف ما لا تحتاجه.</small></span></label>
+        <label class="check-item"><input type="checkbox" data-check="account-security"><span><strong>حماية الحسابات</strong><small>فعّل التحقق بخطوتين للحسابات المهمة، ولا تشارك رموز التحقق مع أي شخص.</small></span></label>
+        <label class="check-item"><input type="checkbox" data-check="backup"><span><strong>نسخة احتياطية</strong><small>تأكد من وجود نسخة احتياطية حديثة للصور والملفات المهمة في مكان موثوق.</small></span></label>
+        <label class="check-item"><input type="checkbox" data-check="phishing"><span><strong>مقاومة الروابط والرسائل المزيفة</strong><small>تحقق من عنوان الموقع والمرسل، ولا تفتح المرفقات أو الروابط المشبوهة.</small></span></label>
+      </div>
+      <button id="reset-checklist" class="reset-button" type="button">إعادة ضبط القائمة</button>
+    </section>
+
+    <section class="security-panel" aria-labelledby="official-title">
+      <p class="eyebrow">مصادر موثوقة</p>
+      <h2 id="official-title">أدوات الحماية الرسمية</h2>
+      <ul class="official-links">
+        <li><a href="https://support.google.com/googleplay/answer/2812853" target="_blank" rel="noopener noreferrer">شرح Google Play Protect من Google</a></li>
+        <li><a href="https://support.google.com/android/answer/2812853" target="_blank" rel="noopener noreferrer">معلومات حماية Android من التطبيقات الضارة</a></li>
+        <li><a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer">مراجعة أمان حساب Google</a></li>
+      </ul>
+      <p class="security-footnote">لا تعتبر علامة الإكمال شهادة بأن الجهاز خالٍ من البرمجيات الضارة. عند ظهور تحذير أمني، لا تتجاهله؛ اتبع تعليمات نظام التشغيل أو تواصل مع الدعم الرسمي.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span class="footer-brand">GAMGAM</span><span>مركز أمان إرشادي — لا ينفذ فحصًا أو إزالة للفيروسات.</span></footer>
+</body>
+</html>
