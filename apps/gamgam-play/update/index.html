@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="GAMGAM Update — دليل موثوق لمتابعة إصدارات تطبيقات GAMGAM وصفحات تحديث البرامج الرسمية.">
+  <title>GAMGAM Update — مركز التحديثات</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="update.css">
+  <script defer src="update.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="العودة إلى GAMGAM Play"><span class="mark">G</span><span>GAMGAM <b>Update</b><small>مركز التحديثات</small></span></a>
+    <a class="back-link" href="../">العودة إلى GAMGAM Play ←</a>
+  </header>
+  <main id="main">
+    <section class="intro update-intro">
+      <p class="eyebrow">تحديثات موثوقة من GAMGAM</p>
+      <h1>خليك دايمًا على آخر إصدار.</h1>
+      <p>تابع إصدارات تطبيقات GAMGAM، وافتح صفحات التحديث الرسمية للبرامج الخارجية من مكان واحد.</p>
+      <div class="trust-note"><span aria-hidden="true">✓</span><span>لا نفحص البرامج المثبتة على جهازك، ولا ننزّل أو نثبّت تحديثات تلقائيًا. كل رابط خارجي يفتح موقع الناشر الرسمي.</span></div>
+    </section>
+    <section class="update-actions" aria-label="أدوات التحديث">
+      <div><strong>دليل التحديثات</strong><p id="refresh-status" role="status" aria-live="polite">جارٍ تحميل المصادر الموثوقة…</p></div>
+      <button id="refresh-catalog" type="button">تحديث الدليل ↻</button>
+    </section>
+    <section class="update-section" aria-labelledby="owned-title">
+      <div class="section-head"><div><p class="eyebrow">منتجاتنا الأصلية</p><h2 id="owned-title">تطبيقات GAMGAM</h2></div><span id="owned-count" class="count">—</span></div>
+      <p class="section-description">تظهر معلومات الإصدار فقط بعد نشر إصدار رسمي واعتماد بياناته. لا يوجد رقم إصدار أو تاريخ تحديث معلن هنا ما لم يتم توثيقه.</p>
+      <div id="owned-updates" class="update-grid" aria-live="polite" aria-busy="true"></div>
+    </section>
+    <section class="update-section external-section" aria-labelledby="external-title">
+      <div class="section-head"><div><p class="eyebrow">مصادر الناشرين</p><h2 id="external-title">برامج تساعدك على إدارة التحديثات</h2></div><span id="external-count" class="count">—</span></div>
+      <p class="section-description">هذه أدوات خارجية من ناشريها. افتح الصفحة الرسمية لمعرفة الإصدار المتاح لجهازك؛ GAMGAM لا يقرأ البرامج المثبتة ولا يؤكد وجود تحديث على جهازك.</p>
+      <label class="update-search"><span class="visually-hidden">ابحث عن برنامج</span><input id="update-search" type="search" placeholder="ابحث باسم البرنامج أو الناشر…" autocomplete="off"></label>
+      <div id="external-updates" class="update-grid" aria-live="polite" aria-busy="true"></div>
+    </section>
+    <section class="update-help">
+      <h2>كيف تستخدم GAMGAM Update؟</h2>
+      <ol>
+        <li>اختر التطبيق أو أداة التحديث التي تحتاجها.</li>
+        <li>راجع اسم الناشر ونظام التشغيل المدعوم.</li>
+        <li>افتح صفحة الناشر الرسمية، ثم اتبع تعليماته للتحقق من الإصدار وتنزيله.</li>
+        <li>لا تثبّت ملفًا من إعلان أو رابط غير معروف، ولا تشارك كلمات المرور أو رموز التحقق.</li>
+      </ol>
+      <p>ميزة فحص الإصدارات تلقائيًا أو تحديث تطبيقات الهاتف والكمبيوتر مباشرةً ليست متاحة في هذه النسخة.</p>
+    </section>
+  </main>
+  <footer><span>GAMGAM Update</span><span>من مصر إلى العالم</span></footer>
+</body>
+</html>
