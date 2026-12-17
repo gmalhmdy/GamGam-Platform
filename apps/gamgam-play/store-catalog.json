@@ -1473,6 +1473,258 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "vodafone-cash",
+      "name": "Vodafone Cash — فودافون كاش",
+      "summary": "محفظة فودافون الإلكترونية. تُدار خدمات المحفظة من خلال تطبيق Ana Vodafone الرسمي، مع ضرورة امتلاك محفظة مفعّلة.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Vodafone Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://web.vodafone.com.eg/ar/vodafone_cash_services",
+      "source": "https://web.vodafone.com.eg/ar/vodafone_cash_services",
+      "sourceHost": "web.vodafone.com.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.emeint.android.myservices",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/ana-vodafone/id437564823",
+          "sourceHost": "apps.apple.com"
+        }
+      ],
+      "notes": "Vodafone Cash خدمة محفظة داخل Ana Vodafone وليست تطبيقًا منفصلًا باسم Vodafone Cash."
+    },
+    {
+      "id": "orange-cash",
+      "name": "Orange Cash — أورنج كاش",
+      "summary": "محفظة أورنج الإلكترونية للتحويلات واستقبال الأموال وسداد الفواتير، وتتوفر خدماتها داخل تطبيق Orange Max it.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Orange Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.orange.eg/en/services/Orange-financial-services",
+      "source": "https://www.orange.eg/en/services/Orange-financial-services",
+      "sourceHost": "www.orange.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.orange.mobinilandme",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/orange-max-it-egypt/id942568333",
+          "sourceHost": "apps.apple.com"
+        }
+      ],
+      "notes": "الاسم الحالي Orange Cash؛ كان يُشار إلى الشركة سابقًا باسم موبينيل. المحفظة داخل Orange Max it وليست تطبيقًا منفصلًا."
+    },
+    {
+      "id": "etisalat-money",
+      "name": "e& money — اتصالات كاش",
+      "summary": "تطبيق المحفظة الإلكترونية من e& Egypt لإرسال واستقبال الأموال وسداد الفواتير وإجراء المدفوعات.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "e& Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.etisalat.eg/",
+      "source": "https://www.etisalat.eg/",
+      "sourceHost": "www.etisalat.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.etisalat.flous",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/etisalat-cash-%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D9%83%D8%A7%D8%B4/id1123428821",
+          "sourceHost": "apps.apple.com"
+        }
+      ],
+      "notes": "اسم التطبيق في المتاجر e& money، وهو تطبيق المحفظة المعروف سابقًا باتصالات كاش."
+    },
+    {
+      "id": "we-pay",
+      "name": "WE Pay — وي باي",
+      "summary": "محفظة WE لإرسال واستقبال الأموال والتحويل بين المحافظ وسداد الفواتير والمدفوعات.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Telecom Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.te.eg/en/personal/we-pay",
+      "source": "https://www.te.eg/en/personal/we-pay",
+      "sourceHost": "www.te.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.TE.WEWallet",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/we-pay-eg/id1485158275",
+          "sourceHost": "apps.apple.com"
+        }
+      ],
+      "notes": "يتطلب التسجيل في خدمة WE Pay وفق شروط الشركة."
+    },
+    {
+      "id": "instapay-egypt",
+      "name": "InstaPay — إنستا باي",
+      "summary": "تطبيق شبكة المدفوعات اللحظية في مصر لربط الحسابات البنكية والتحويل الفوري على مدار الساعة وسداد الفواتير.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Egyptian Banks Company (EBC)",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.instapay.eg/?lang=ar",
+      "source": "https://www.instapay.eg/?lang=ar",
+      "sourceHost": "www.instapay.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.egyptianbanks.instapay",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/instapay-egypt/id1592108795",
+          "sourceHost": "apps.apple.com"
+        }
+      ],
+      "notes": "التطبيق الرسمي من EBC؛ لا تطلب GAMGAM أرقام الحسابات أو كلمات المرور أو رموز التحقق."
+    },
+    {
+      "id": "myfawry",
+      "name": "myFawry — ماي فوري",
+      "summary": "تطبيق فوري الرسمي لسداد الفواتير والمدفوعات وشحن الرصيد ومجموعة واسعة من الخدمات المالية.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Fawry for Banking & Payment Technology Services",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.fawry.com/ar/consumer-2/myfawry-app/",
+      "source": "https://www.fawry.com/ar/consumer-2/myfawry-app/",
+      "sourceHost": "www.fawry.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.fawry.myfawry",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/myfawry/id1462911630",
+          "sourceHost": "apps.apple.com"
+        }
+      ],
+      "notes": "myFawry هو التطبيق الاستهلاكي؛ شبكة فوري ونقاط الدفع خدمات أوسع وليست تطبيقًا واحدًا."
+    },
+    {
+      "id": "meeza",
+      "name": "Meeza — ميزة",
+      "summary": "شبكة الدفع الوطنية المصرية وبطاقات ميزة مسبقة الدفع؛ ميزة ليست تطبيق محفظة مستقلًا بحد ذاتها. يمكن استخدام بطاقات ميزة المؤهلة مع InstaPay.",
+      "kind": "payment_network",
+      "category": "digital-payments",
+      "publisher": "Meeza Digital Network",
+      "platforms": [],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://managewallet.meeza.eg/Ar",
+      "source": "https://managewallet.meeza.eg/Ar",
+      "sourceHost": "managewallet.meeza.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "صفحة ميزة الرسمية هنا لإدارة/الاستعلام عن المحفظة؛ لا تعرضها GAMGAM على أنها تطبيق تنزيل."
+    },
+    {
+      "id": "payby",
+      "name": "PayBy — باي باي",
+      "summary": "تطبيق دفع إلكتروني تابع لشركة مقرها أبوظبي. لم نتحقق من إتاحة التسجيل والاستخدام للمقيمين في مصر؛ أُدرج للمراجعة فقط وليس كتوصية تنزيل محلية.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "PAYBY TECHNOLOGY PROJECTS L.L.C.",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "en"
+      ],
+      "officialPage": "https://www.botim.money/download",
+      "source": "https://www.botim.money/download",
+      "sourceHost": "www.botim.money",
+      "verificationStatus": "official_publisher_page_region_unverified",
+      "downloadMode": "publisher_page",
+      "availability": "unavailable",
+      "notes": "التوفر في مصر غير مؤكد. لا نعرض زر تنزيل محليًا قبل تأكيد دعم مصر من الناشر."
     }
   ]
 }
