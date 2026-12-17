@@ -1,6 +1,9 @@
 name: Publish GAMGAM Main, Play, and Digital Help preview
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
   schedule:
     - cron: '*/30 * * * *'
