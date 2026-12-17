@@ -119,8 +119,13 @@ test("trusted software store lists publisher download pages only", () => {
   const ids = new Set(store.entries.map((entry) => entry.id));
   for (const id of ["whatsapp", "chatgpt", "canva", "discord", "chrome", "spotify", "zoom"]) assert.ok(ids.has(id), id);
   for (const entry of store.entries) {
-    assert.equal(entry.availability, "available");
-    assert.equal(entry.verificationStatus, "verified_official_publisher_page");
+    assert.ok(["available", "unavailable"].includes(entry.availability));
+    if (entry.availability === "unavailable") {
+      assert.equal(entry.verificationStatus, "official_publisher_page_region_unverified");
+      assert.ok(!entry.officialDownloads || entry.officialDownloads.length === 0);
+    } else {
+      assert.equal(entry.verificationStatus, "verified_official_publisher_page");
+    }
     assert.equal(entry.downloadMode, "publisher_page");
     assert.equal(entry.source, entry.officialPage);
     const url = new URL(entry.officialPage);
