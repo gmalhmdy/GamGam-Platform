@@ -6,20 +6,36 @@ const path = require("node:path");
 const catalogPath = path.join(__dirname, "../../apps/gamgam-play/catalog.json");
 const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 
-test("catalog contains exactly the six GAMGAM apps listed by Play", () => {
+test("catalog contains the seven GAMGAM apps listed by Play", () => {
   assert.equal(catalog.schemaVersion, 1);
-  assert.equal(catalog.entries.length, 6);
+  assert.equal(catalog.entries.length, 7);
   assert.deepEqual(
     catalog.entries.map((entry) => entry.id).sort(),
     [
       "gamgam-account",
       "gamgam-ai",
       "gamgam-help",
+      "gamgam-main",
       "gamgam-search",
       "gamgam-share",
       "gamgam-video",
     ],
   );
+});
+
+
+test("GAMGAM main portal is a live, actionable first-class Play catalog entry", () => {
+  const main = catalog.entries.find((entry) => entry.id === "gamgam-main");
+  assert.ok(main);
+  assert.equal(main.name, "GAMGAM");
+  assert.equal(main.category, "portal");
+  assert.equal(main.availability, "available");
+  assert.equal(main.destinations.length, 1);
+  assert.equal(main.destinations[0].verificationStatus, "verified");
+  assert.equal(main.destinations[0].actionable, true);
+  assert.equal(main.destinations[0].url, "https://gmalhmdy.github.io/GamGam-Platform/");
+  const html = fs.readFileSync(playPagePath, "utf8");
+  assert.match(html, /value="portal">المنصة الرئيسية/);
 });
 
 test("every catalog entry has required factual metadata", () => {
