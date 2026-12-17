@@ -1,9 +1,34 @@
 {
   "schemaVersion": 1,
   "catalogOwner": "GAMGAM",
-  "catalogScope": "GAMGAM-owned applications excluding GAMGAM Play itself",
+  "catalogScope": "GAMGAM-owned applications including the main GAMGAM portal and excluding GAMGAM Play itself",
   "lastAuditedAgainst": "main repository source",
   "entries": [
+    {
+      "id": "gamgam-main",
+      "name": "GAMGAM",
+      "summary": "المنصة الرئيسية لمنظومة GAMGAM: اكتشف الأخبار والخدمات والتطبيقات من مكان واحد.",
+      "category": "portal",
+      "publisher": "GAMGAM / JAMALCO",
+      "appType": "web",
+      "platforms": ["web"],
+      "languages": ["ar"],
+      "destinations": [
+        {
+          "platform": "web",
+          "url": "https://gmalhmdy.github.io/GamGam-Platform/",
+          "verificationStatus": "verified",
+          "actionable": true
+        }
+      ],
+      "availability": "available",
+      "verification": {
+        "status": "live_page_confirmed_by_owner",
+        "checkedAt": "2026-12-17",
+        "source": "GAMGAM main portal page confirmed live by the owner",
+        "reviewer": "GAMGAM"
+      }
+    },
     {
       "id": "gamgam-search",
       "name": "GAMGAM Search",
