@@ -81,7 +81,7 @@ Do not collect user profiles, device identifiers, precise location, or usage his
 1. **Foundation:** approve this charter, map the current six application destinations, define the catalog schema and navigation.
 2. **Catalog experience:** show GAMGAM-owned products and selected external publisher listings in a mobile-first icon grid; add accessible details, filters, and tests for links, labels, icons, status, and missing metadata.
 3. **Initial public release:** verify all destinations, security and privacy notices, mobile usability, and deployment; publish only after acceptance checks pass.
-4. **Expansion study:** assess whether third-party listings are valuable and operationally supportable. This phase requires a new decision and must not be inferred from the initial approval.
+4. **Catalog expansion:** add further external publisher listings only after official-source verification, category review, link checks, and safety review. This does not authorize developer uploads or package hosting.
 
 ## 8. Acceptance criteria for the initial release
 
