@@ -318,3 +318,35 @@ test("software updater and antivirus shelves each contain three verified officia
   assert.match(html, /value="software-updates"/);
   assert.match(html, /value="antivirus"/);
 });
+
+
+test("every software category has at least three entries and unique category filters", () => {
+  const store = JSON.parse(fs.readFileSync(storeCatalogPath, "utf8"));
+  const counts = new Map();
+  for (const entry of store.entries) counts.set(entry.category, (counts.get(entry.category) || 0) + 1);
+  for (const [category, total] of counts) assert.ok(total >= 3, category + ": " + total);
+  const html = fs.readFileSync(playPagePath, "utf8");
+  const select = html.match(/<select id="category-filter">([\s\S]*?)<\/select>/);
+  assert.ok(select);
+  const values = [...select[1].matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]).filter((value) => value !== "all");
+  assert.equal(new Set(values).size, values.length);
+  const internal = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  const allCategories = new Set([...counts.keys(), ...internal.entries.map((entry) => entry.category)]);
+  assert.deepEqual(new Set(values), allCategories);
+});
+
+test("seven new core software categories contain three official HTTPS entries each", () => {
+  const store = JSON.parse(fs.readFileSync(storeCatalogPath, "utf8"));
+  for (const category of ["office-productivity","cloud-storage","creative-tools","education-learning","maps-navigation","developer-tools","password-privacy"]) {
+    const entries = store.entries.filter((entry) => entry.category === category);
+    assert.ok(entries.length >= 3, category);
+    for (const entry of entries) {
+      assert.equal(entry.availability, "available", entry.id);
+      assert.equal(entry.verificationStatus, "verified_official_publisher_page", entry.id);
+      assert.equal(entry.downloadMode, "publisher_page", entry.id);
+      assert.equal(entry.source, entry.officialPage, entry.id);
+      assert.match(entry.officialPage, /^https:\/\//, entry.id);
+      assert.equal(entry.officialPage.split("/")[2], entry.sourceHost, entry.id);
+    }
+  }
+});
