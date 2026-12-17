@@ -408,15 +408,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.cibeg.ddc1.digitalbanking.live",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/cib-mobile-banking-app/id6618151705",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
       ],
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "bm-online",
@@ -444,15 +449,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.BanqueMisr.MobileBanking",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/bm-online/id1462899730",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
       ],
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "nbe-mobile",
@@ -480,15 +490,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.ofss.obdx.and.nbe.com.eg",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/nbe-mobile/id1596302687",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
       ],
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "nbk-egypt-mobile",
@@ -516,15 +531,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.nbk.mobilegateway.egy",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/nbk-egypt-mobile-banking/id6752990919",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
       ],
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "alexbank-mobile",
@@ -552,15 +572,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=hr.asseco.android.intesa.isbd.mbanking.alex",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/alexbank-mobile-banking/id1246718290",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
       ],
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "patch-my-pc-updater",
