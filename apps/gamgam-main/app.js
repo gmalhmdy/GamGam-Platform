@@ -56,7 +56,7 @@ function renderNews(items) {
 
     const category = document.createElement("span");
     category.className = "news-card-category";
-    category.textContent = ({ egypt: "مصر", world: "العالم", accidents: "حوادث وطرق" })[card.dataset.category] || "أخبار";
+    category.textContent = ({ egypt: "مصر", world: "العالم", accidents: "حوادث وطرق", gold: "الذهب", dollar: "الدولار", sports: "الرياضة" })[card.dataset.category] || "أخبار";
 
     const title = document.createElement("h3");
     const link = document.createElement("a");

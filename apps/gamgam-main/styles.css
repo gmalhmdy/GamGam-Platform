@@ -31,3 +31,9 @@
 .news-secondary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:14px}
 @media(max-width:760px){.news-secondary-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){.news-secondary-grid{grid-template-columns:1fr}}
+
+/* Clearly attributed external source directory for gold and FX */
+.source-panel .source-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.source-panel .source-links a{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:8px;color:var(--gold2);font-size:.76rem;background:#101d35}
+.source-panel .source-links a:hover,.source-panel .source-links a:focus-visible{border-color:var(--gold);text-decoration:underline}
+.source-panel small{display:block;line-height:1.7}
