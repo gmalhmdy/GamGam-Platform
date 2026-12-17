@@ -26,6 +26,8 @@ function makeText(tag, className, value) {
   return node;
 }
 
+let cachedExternalEntries = [];
+
 function renderOwned(entries) {
   ownedGrid.replaceChildren();
   for (const entry of entries) {
@@ -48,8 +50,9 @@ function renderOwned(entries) {
 }
 
 function renderExternal(entries) {
+  const entriesToShow = entries || cachedExternalEntries;
   const query = search.value.trim().toLocaleLowerCase("ar");
-  const filtered = entries.filter((entry) =>
+  const filtered = entriesToShow.filter((entry) =>
     [entry.name, entry.publisher, entry.summary].join(" ").toLocaleLowerCase("ar").includes(query)
   );
   externalGrid.replaceChildren();
@@ -77,7 +80,7 @@ function renderExternal(entries) {
     }
     externalGrid.append(card);
   }
-  externalCount.textContent = filtered.length + " من " + entries.length;
+  externalCount.textContent = filtered.length + " من " + entriesToShow.length;
   externalGrid.setAttribute("aria-busy", "false");
   if (!filtered.length) externalGrid.append(makeText("p", "update-empty", "لا توجد نتائج مطابقة لبحثك."));
 }
@@ -100,8 +103,9 @@ async function loadCatalog() {
       entry.availability === "available" &&
       safeOfficialPage(entry)
     );
+    cachedExternalEntries = externalEntries;
     renderOwned(ownedCatalog.entries);
-    renderExternal(externalEntries);
+    renderExternal();
     status.textContent = "تم تحميل الدليل. هذا لا يعني فحص البرامج المثبتة على جهازك.";
   } catch {
     ownedGrid.replaceChildren(makeText("p", "update-empty", "تعذر تحميل قائمة تطبيقات GAMGAM."));
@@ -117,19 +121,6 @@ async function loadCatalog() {
 }
 
 refreshButton.addEventListener("click", loadCatalog);
-search.addEventListener("input", async () => {
-  try {
-    const response = await fetch("../store-catalog.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("catalog unavailable");
-    const catalog = await response.json();
-    renderExternal(catalog.entries.filter((entry) =>
-      entry.category === "software-updates" &&
-      entry.availability === "available" &&
-      safeOfficialPage(entry)
-    ));
-  } catch {
-    status.textContent = "تعذر تحديث نتائج البحث. أعد تحميل الدليل.";
-  }
-});
+search.addEventListener("input", () => renderExternal());
 
 loadCatalog();
