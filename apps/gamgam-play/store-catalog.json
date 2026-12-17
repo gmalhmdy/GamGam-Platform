@@ -1691,7 +1691,9 @@
       "kind": "payment_network",
       "category": "digital-payments",
       "publisher": "Meeza Digital Network",
-      "platforms": [],
+      "platforms": [
+        "web"
+      ],
       "languages": [
         "ar",
         "en"
@@ -1702,7 +1704,7 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة ميزة الرسمية هنا لإدارة/الاستعلام عن المحفظة؛ لا تعرضها GAMGAM على أنها تطبيق تنزيل."
+      "notes": "شبكة دفع وطنية وخدمة رقمية يمكن الوصول إلى معلوماتها عبر الويب؛ ليست تطبيق محفظة مستقلًا ولا تعرض GAMGAM زر تنزيل لها."
     },
     {
       "id": "payby",
