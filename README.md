@@ -28,7 +28,7 @@ The top-level GAMGAM product model currently defines seven independent applicati
 4. **GAMGAM Video** — GAMGAM-owned video publishing, discovery, and viewing.
 5. **GAMGAM AI** — AI-assisted experiences and task-focused tools under GAMGAM's product identity.
 6. **GAMGAM Account** — user identity, profile, security, preferences, and connected-app controls.
-7. **GAMGAM Play** — a curated catalog and trusted discovery/launch entry point for GAMGAM-owned applications. Its initial scope is defined in [the GAMGAM Play product charter](docs/GAMGAM-PLAY-PRODUCT-CHARTER.md).
+7. **GAMGAM Play** — a visual, curated app directory for GAMGAM-owned products and selected external apps from verified official publishers. Its scope is defined in [the GAMGAM Play product charter](docs/GAMGAM-PLAY-PRODUCT-CHARTER.md).
 
 These are independent product boundaries, not sections of one application. Each needs its own charter, user journeys, domain rules, data ownership, tests, release criteria, and operational responsibility. They share carefully defined platform capabilities and contracts. Independence does not require seven databases, repositories, or microservices on day one.
 
@@ -43,7 +43,7 @@ Their possible placement is:
 - **Cloud and media storage** are infrastructure/platform capabilities, not automatically a consumer cloud application.
 - **Maps and location** may be capabilities within Search or another validated user journey; their ownership requires an explicit product decision.
 - **Store and apps directory** may be discovery features within Search or Help, subject to official-source and safety review.
-- **GAMGAM Play** is now an approved seventh independent application with a separate product charter. Its first release is a curated catalog for verified GAMGAM-owned apps, not a public third-party marketplace or replacement for Google Play / Apple App Store.
+- **GAMGAM Play** is the seventh independent GAMGAM application. Its catalog displays GAMGAM products and selected external applications in an icon-first grid, linking only to verified official publisher pages or official platform stores. It is not an open developer marketplace, APK host, or replacement for Google Play / Apple App Store.
 - **Browser** may be a Search-adjacent capability or a separate future proposal; it is not a current top-level application.
 - **Security** is a cross-platform engineering and user-protection responsibility, with account controls in Account; it is not a separate top-level application.
 - **Projects, jobs, and opportunities** remain discovery candidates. Their placement and ownership are undecided and require product discovery, publisher verification, privacy, moderation, and fraud controls.
