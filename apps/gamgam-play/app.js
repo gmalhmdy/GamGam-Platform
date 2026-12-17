@@ -20,7 +20,8 @@ function verifiedDestination(entry) {
   return candidate || null;
 }
 
-function verifiedPublisherPages(entry) {
+function verifiedPublisherPages(entry, region) {
+  if (entry.regionalAvailability && entry.regionalAvailability[region] !== "available") return [];
   if (entry.verificationStatus !== "verified_official_publisher_page" ||
       entry.downloadMode !== "publisher_page") return [];
   if (Array.isArray(entry.officialDownloads) && entry.officialDownloads.length) {
@@ -28,7 +29,7 @@ function verifiedPublisherPages(entry) {
       try {
         const url = new URL(item.url);
         return url.protocol === "https:" && url.hostname === item.sourceHost &&
-          ["android", "ios"].includes(item.platform);
+          ["android", "ios"].includes(item.platform) && (!item.region || item.region === region);
       } catch { return false; }
     });
   }
@@ -74,7 +75,7 @@ function createIcon(entry) {
   return icon;
 }
 
-function createCard(entry) {
+function createCard(entry, region) {
   const card = document.createElement("details");
   card.className = "app-card";
   const tile = document.createElement("summary");
@@ -85,7 +86,7 @@ function createCard(entry) {
   title.textContent = entry.name;
   const status = document.createElement("span");
   status.className = "status " + (entry.availability === "available" ? "available" : entry.availability === "coming_soon" ? "planned" : entry.availability === "preview" ? "preview" : "");
-  status.textContent = labels[entry.availability] || "الحالة غير محددة";
+  status.textContent = entry.catalogVisibility === "global" ? "في الدليل العالمي" : (labels[entry.availability] || "الحالة غير محددة");
   tile.append(icon, title, status);
 
   const details = document.createElement("div");
@@ -105,6 +106,15 @@ function createCard(entry) {
 
   details.append(heading, summary, publisher, platform);
 
+  if (entry.regionalAvailability) {
+    const regional = document.createElement("p");
+    regional.className = "regional-status";
+    const regionState = entry.regionalAvailability[region] || "unknown";
+    const regionLabels = { available: "متاح حسب بيانات الناشر", unavailable: "غير متاح في هذه المنطقة", unverified: "التوفر في هذه المنطقة غير مؤكد", unknown: "لم يتم التحقق من التوفر في هذه المنطقة" };
+    regional.textContent = (region === "EG" ? "مصر: " : "المنطقة المختارة: ") + (regionLabels[regionState] || regionLabels.unknown);
+    details.append(regional);
+  }
+
   if (entry.availability === "coming_soon" && entry.publisher === "GAMGAM / JAMALCO") {
     const plan = document.createElement("p");
     plan.className = "development-note";
@@ -117,7 +127,7 @@ function createCard(entry) {
 
   const actions = document.createElement("div");
   actions.className = "card-actions";
-  const externalPages = verifiedPublisherPages(entry);
+  const externalPages = verifiedPublisherPages(entry, region);
   const internalUrl = verifiedDestination(entry);
   if (externalPages.length) {
     externalPages.forEach((destination) => {
@@ -130,7 +140,7 @@ function createCard(entry) {
         destination.platform === "ios" ? "تنزيل iPhone" : "صفحة الناشر الرسمية";
       actions.append(action);
     });
-  } else if (internalUrl) {
+  } else if (internalUrl && (!entry.regionalAvailability || entry.regionalAvailability[region] === "available")) {
     const action = document.createElement("a");
     action.className = "app-action verified";
     action.href = internalUrl.url;
@@ -141,7 +151,7 @@ function createCard(entry) {
   } else {
     const note = document.createElement("span");
     note.className = "app-action";
-    note.textContent = entry.availability === "preview" ? "الوجهة لم تُعتمد بعد" :
+    note.textContent = entry.regionalAvailability && entry.regionalAvailability[region] !== "available" ? "لا يوجد تنزيل رسمي مؤكد لهذه المنطقة" : entry.availability === "preview" ? "الوجهة لم تُعتمد بعد" :
       entry.availability === "coming_soon" ? "التطوير لم يكتمل بعد" : "لا يوجد رابط متاح";
     note.setAttribute("aria-label", entry.name + ": " + note.textContent);
     actions.append(note);
@@ -163,6 +173,7 @@ function render(entries) {
   const state = filter.value;
   const category = categoryFilter.value;
   const platform = platformFilter.value;
+  const region = document.getElementById("region-filter").value;
   const visible = entries.filter((entry) => {
     const matchesText = [entry.name, entry.summary, entry.category, entry.publisher].join(" ").toLocaleLowerCase("ar").includes(query);
     const matchesState = state === "all" || entry.availability === state;
@@ -170,7 +181,7 @@ function render(entries) {
     const matchesPlatform = platform === "all" || (entry.platforms || []).includes(platform);
     return matchesText && matchesState && matchesCategory && matchesPlatform;
   });
-  grid.replaceChildren(...visible.map(createCard));
+  grid.replaceChildren(...visible.map((entry) => createCard(entry, region)));
   count.textContent = visible.length + " من " + entries.length + " تطبيق";
   message.textContent = visible.length ? "" : "لا توجد تطبيقات تطابق البحث أو عوامل التصفية.";
   grid.setAttribute("aria-busy", "false");
@@ -188,7 +199,7 @@ async function start() {
     if (!Array.isArray(internalCatalog.entries) || !Array.isArray(externalCatalog.entries)) throw new Error("invalid catalog");
     const entries = [...internalCatalog.entries, ...externalCatalog.entries];
     render(entries);
-    [search, filter, categoryFilter, platformFilter].forEach((control) => {
+    [search, filter, categoryFilter, platformFilter, document.getElementById("region-filter")].forEach((control) => {
       control.addEventListener(control.tagName === "INPUT" ? "input" : "change", () => render(entries));
     });
   } catch {
