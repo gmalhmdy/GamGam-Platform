@@ -6,8 +6,12 @@
   <meta name="theme-color" content="#101d35">
   <meta name="description" content="GAMGAM Play — شبكة مرئية للتطبيقات والألعاب من GAMGAM والناشرين الرسميين.">
   <title>GAMGAM Play — متجر التطبيقات والألعاب</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pwa.css">
   <script defer src="app.js"></script>
+  <script defer src="pwa.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
@@ -21,6 +25,10 @@
       <h1>كل تطبيقاتك أمامك.</h1>
       <p>اختار التطبيق من أيقونته مباشرة. تطبيقات GAMGAM الأصلية وتطبيقات الناشرين الآخرين في مكان واحد.</p>
       <div class="trust-note"><span aria-hidden="true">✓</span><span>روابط التنزيل تذهب إلى صفحات الناشرين الرسمية أو متاجر التطبيقات المعتمدة. GAMGAM لا يستضيف ملفات APK أو مثبتات خارجية ولا يعيد توزيعها.</span></div>
+      <div class="install-panel">
+        <button id="install-app" class="install-button" type="button" hidden>تثبيت GAMGAM Play على الجهاز</button>
+        <p id="install-status" class="install-status" role="status" aria-live="polite">يمكنك تثبيت المتجر من قائمة المتصفح إذا كان جهازك يدعم ذلك.</p>
+      </div>
     </section>
     <section class="catalog" aria-labelledby="catalog-title">
       <div class="section-head">
