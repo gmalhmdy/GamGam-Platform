@@ -35,7 +35,7 @@ test("all six requested categories have a separately filterable entry", () => {
 });
 
 test("sports news uses an attributed publisher RSS feed", () => {
-  assert.match(py, /\("sports", "اليوم السابع - الرياضة", "https:\/\/www\\.youm7\\.com\/rss\/SectionRss\?SectionID=298"\)/);
+  assert.ok(py.includes('("sports", "اليوم السابع - الرياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298")'));
   assert.match(html, /data-filter="sports"/);
   assert.match(html, /data-topic="sports"/);
   assert.match(js, /sports: "الرياضة"/);
