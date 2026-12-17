@@ -8,14 +8,14 @@ const platformFilter = document.getElementById("platform-filter");
 const message = document.getElementById("catalog-message");
 const count = document.getElementById("catalog-count");
 
-const labels = { preview: "معاينة", coming_soon: "قريبًا", available: "متاح", unavailable: "غير متاح" };
-const symbols = { "gamgam-search": "⌕", "gamgam-help": "؟", "gamgam-share": "↗", "gamgam-video": "▶", "gamgam-ai": "✧", "gamgam-account": "◎", telegram: "➤", signal: "S", vlc: "▶", firefox: "◉", whatsapp: "W", chatgpt: "✧", canva: "C", discord: "D", chrome: "◉", spotify: "♫", zoom: "Z", facebook: "f", tiktok: "♪", instagram: "◎", "cib-mobile": "CIB", "bm-online": "BM", "nbe-mobile": "NBE", "nbk-egypt-mobile": "NBK", "alexbank-mobile": "ALEX", "patch-my-pc-updater": "P", unigetui: "U", "ninite-updater": "N", "microsoft-defender": "M", malwarebytes: "M", "avast-one": "A" };
+const labels = { preview: "نسخة معاينة", coming_soon: "ضمن خطة التنفيذ", available: "متاح", unavailable: "غير متاح" };
+const symbols = { "gamgam-search": "⌕", "gamgam-help": "؟", "gamgam-share": "↗", "gamgam-video": "▶", "gamgam-ai": "✧", "gamgam-account": "◎", telegram: "➤", signal: "S", vlc: "▶", firefox: "◉", whatsapp: "W", chatgpt: "✧", canva: "C", discord: "D", chrome: "◉", spotify: "♫", zoom: "Z", facebook: "f", tiktok: "♪", instagram: "◎", "cib-mobile": "C", "bm-online": "BM", "nbe-mobile": "N", "nbk-egypt-mobile": "N", "alexbank-mobile": "A", "patch-my-pc-updater": "P", unigetui: "U", "ninite-updater": "N", "microsoft-defender": "M", malwarebytes: "M", "avast-one": "A" };
 const platformNames = { android: "Android", ios: "iPhone / iPad", windows: "Windows", macos: "macOS", linux: "Linux", web: "الويب", multi: "متعدد الأنظمة" };
 
 function verifiedDestination(entry) {
   const candidate = (entry.destinations || []).find((item) => {
     if (item.verificationStatus !== "verified" || item.actionable !== true) return false;
-    try { return new URL(item.url).protocol === "https:"; } catch { return false; }
+    try { return new URL(item.url, window.location.href).protocol === "https:"; } catch { return false; }
   });
   return candidate || null;
 }
@@ -29,9 +29,7 @@ function verifiedPublisherPages(entry) {
         const url = new URL(item.url);
         return url.protocol === "https:" && url.hostname === item.sourceHost &&
           ["android", "ios"].includes(item.platform);
-      } catch {
-        return false;
-      }
+      } catch { return false; }
     });
   }
   if (!entry.officialPage || entry.source !== entry.officialPage) return [];
@@ -40,43 +38,87 @@ function verifiedPublisherPages(entry) {
     return url.protocol === "https:" && url.hostname === entry.sourceHost
       ? [{ platform: "publisher", url: url.href, sourceHost: entry.sourceHost }]
       : [];
-  } catch {
-    return [];
+  } catch { return []; }
+}
+
+function publisherIconUrl(entry) {
+  if (entry.verificationStatus !== "verified_official_publisher_page" ||
+      entry.downloadMode !== "publisher_page" || !entry.officialPage ||
+      entry.source !== entry.officialPage) return "";
+  try {
+    const page = new URL(entry.officialPage);
+    if (page.protocol !== "https:" || page.hostname !== entry.sourceHost) return "";
+    return new URL("/favicon.ico", page.origin).href;
+  } catch { return ""; }
+}
+
+function createIcon(entry) {
+  const icon = document.createElement("span");
+  icon.className = "app-icon";
+  icon.setAttribute("aria-hidden", "true");
+  const fallback = document.createElement("span");
+  fallback.className = "app-icon-fallback";
+  fallback.textContent = symbols[entry.id] || (entry.name || "G").trim().slice(0, 1).toUpperCase();
+  const url = publisherIconUrl(entry);
+  if (url) {
+    const image = document.createElement("img");
+    image.src = url;
+    image.alt = "";
+    image.loading = "lazy";
+    image.referrerPolicy = "no-referrer";
+    image.addEventListener("error", () => { image.remove(); icon.append(fallback); }, { once: true });
+    icon.append(image);
+  } else {
+    icon.append(fallback);
   }
+  return icon;
 }
 
 function createCard(entry) {
-  const card = document.createElement("article");
+  const card = document.createElement("details");
   card.className = "app-card";
-  const top = document.createElement("div");
-  top.className = "card-top";
-  const symbol = document.createElement("span");
-  symbol.className = "app-symbol";
-  symbol.setAttribute("aria-hidden", "true");
-  symbol.textContent = symbols[entry.id] || "G";
-  const status = document.createElement("span");
-  status.className = "status" + (entry.availability === "available" ? " available" : "");
-  status.textContent = labels[entry.availability] || "الحالة غير محددة";
-  top.append(symbol, status);
-
-  const title = document.createElement("h3");
+  const tile = document.createElement("summary");
+  tile.className = "app-tile";
+  const icon = createIcon(entry);
+  const title = document.createElement("span");
+  title.className = "app-name";
   title.textContent = entry.name;
+  const status = document.createElement("span");
+  status.className = "status " + (entry.availability === "available" ? "available" : entry.availability === "coming_soon" ? "planned" : entry.availability === "preview" ? "preview" : "");
+  status.textContent = labels[entry.availability] || "الحالة غير محددة";
+  tile.append(icon, title, status);
+
+  const details = document.createElement("div");
+  details.className = "app-details";
+  const heading = document.createElement("h3");
+  heading.textContent = entry.name;
   const summary = document.createElement("p");
-  summary.textContent = entry.summary;
+  summary.textContent = entry.summary || "لا يوجد وصف إضافي متاح حاليًا.";
   const publisher = document.createElement("div");
   publisher.className = "publisher";
   publisher.textContent = "الناشر: " + (entry.publisher || "غير محدد");
 
-  const bottom = document.createElement("div");
-  bottom.className = "card-bottom";
-  const platform = document.createElement("span");
+  const platform = document.createElement("div");
   platform.className = "platform";
   const supported = (entry.platforms || []).map((item) => platformNames[item] || item);
-  platform.textContent = supported.length ? supported.join(" · ") : "المنصات قيد التجهيز";
+  platform.textContent = supported.length ? "الأجهزة: " + supported.join(" · ") : "التوافق مع الأجهزة سيُحدد أثناء التطوير.";
 
+  details.append(heading, summary, publisher, platform);
+
+  if (entry.availability === "coming_soon" && entry.publisher === "GAMGAM / JAMALCO") {
+    const plan = document.createElement("p");
+    plan.className = "development-note";
+    const development = entry.development || {};
+    plan.textContent = development.priority
+      ? "ترتيب التنفيذ: " + development.priority + " — " + (development.nextStep || "سيتم تحديد الخطوة التالية في خطة التطوير.")
+      : "مدرج في خطة تنفيذ تطبيقات GAMGAM. لا يوجد تشغيل أو رابط تنزيل قبل اكتمال البناء والاختبار.";
+    details.append(plan);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
   const externalPages = verifiedPublisherPages(entry);
   const internalUrl = verifiedDestination(entry);
-  bottom.append(platform);
   if (externalPages.length) {
     externalPages.forEach((destination) => {
       const action = document.createElement("a");
@@ -86,7 +128,7 @@ function createCard(entry) {
       action.rel = "noopener noreferrer";
       action.textContent = destination.platform === "android" ? "تنزيل Android" :
         destination.platform === "ios" ? "تنزيل iPhone" : "صفحة الناشر الرسمية";
-      bottom.append(action);
+      actions.append(action);
     });
   } else if (internalUrl) {
     const action = document.createElement("a");
@@ -95,22 +137,24 @@ function createCard(entry) {
     action.target = "_blank";
     action.rel = "noopener noreferrer";
     action.textContent = "افتح التطبيق الرسمي";
-    bottom.append(action);
+    actions.append(action);
   } else {
-    const action = document.createElement("span");
-    action.className = "app-action";
-    action.textContent = entry.availability === "preview" ? "الوجهة لم تُعتمد بعد" : "غير متاح بعد";
-    action.setAttribute("aria-label", entry.name + ": " + action.textContent);
-    bottom.append(action);
+    const note = document.createElement("span");
+    note.className = "app-action";
+    note.textContent = entry.availability === "preview" ? "الوجهة لم تُعتمد بعد" :
+      entry.availability === "coming_soon" ? "التطوير لم يكتمل بعد" : "لا يوجد رابط متاح";
+    note.setAttribute("aria-label", entry.name + ": " + note.textContent);
+    actions.append(note);
   }
-  card.append(top, title, summary, publisher, bottom);
+  details.append(actions);
 
   if (externalPages.length) {
     const source = document.createElement("p");
     source.className = "source-note";
-    source.textContent = "روابط تنزيل رسمية من الناشر أو متجر التطبيقات المعتمد.";
-    card.append(source);
+    source.textContent = "روابط رسمية من الناشر أو متجر التطبيقات المعتمد.";
+    details.append(source);
   }
+  card.append(tile, details);
   return card;
 }
 
@@ -127,7 +171,7 @@ function render(entries) {
     return matchesText && matchesState && matchesCategory && matchesPlatform;
   });
   grid.replaceChildren(...visible.map(createCard));
-  count.textContent = visible.length + " من " + entries.length + " تطبيقات";
+  count.textContent = visible.length + " من " + entries.length + " تطبيق";
   message.textContent = visible.length ? "" : "لا توجد تطبيقات تطابق البحث أو عوامل التصفية.";
   grid.setAttribute("aria-busy", "false");
 }
