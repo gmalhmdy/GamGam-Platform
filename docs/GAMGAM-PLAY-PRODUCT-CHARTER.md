@@ -10,12 +10,14 @@ GAMGAM Play is a proposed **seventh independent top-level GAMGAM application**. 
 
 GAMGAM Main remains the shared entry portal; it is not counted as an application. GAMGAM Play is not a rename or sub-section of GAMGAM Video, and it is not intended to replace Google Play or Apple's App Store.
 
-The initial product is a curated GAMGAM application directory and distribution entry point for GAMGAM-owned applications. The architecture should leave room for a future, separately approved third-party developer catalog.
+The product is a curated application discovery directory for both GAMGAM-owned applications and selected external applications from established publishers. External entries link only to verified official publisher pages or official platform stores. This is not an open developer marketplace: third-party uploads, developer accounts, package hosting, and redistribution are not allowed.
 
 ## 2. Initial release boundary
 
 The first release should:
-- Present the GAMGAM applications with clear descriptions, supported platforms, version information, publisher identity, and official destinations.
+- Present all catalog entries in a visual, responsive icon grid so users see the applications immediately and choose by tapping an app icon; show concise details when an icon is opened.
+- Include the GAMGAM-owned application portfolio and a broad, curated selection of external applications (communication, social, banking, security, updates, productivity, education, media, maps, development, and other useful categories).
+- Show each app's publisher, supported platforms, availability, and official destination only when verified.
 - Link to verified official web applications and, where available, official platform-store listings.
 - Clearly distinguish a web app, a progressive web app, and a native mobile application.
 - Show release notes and the date/version of the latest verified update when that information is available.
@@ -24,19 +26,16 @@ The first release should:
 
 The first release is a catalog and trusted launch/discovery surface. It must not imply that GAMGAM operates an Android package repository, app-signing service, automatic updater, or iOS distribution channel unless those capabilities are separately implemented and verified.
 
-## 3. Future third-party catalog — not in initial scope
+## 3. External applications — curated listings only
 
-A public developer marketplace may be considered later, only after a separate product and security decision. Before accepting third-party apps, define:
-- Developer identity and publisher verification.
-- App ownership and distribution rights.
-- Malware and vulnerability scanning, review criteria, and re-review triggers.
-- Package signing, provenance, hashes, version history, and rollback procedures where applicable.
-- Privacy disclosures, permissions, data practices, age suitability, and content classification.
-- Abuse reporting, takedown, appeals, incident response, and a named operational owner.
-- Developer terms, user terms, legal review, and support responsibilities.
-- Sustainable operating costs and an explicit budget approval.
+GAMGAM Play may list selected third-party applications from their established publishers in the initial catalog. These are directory listings, not apps owned by GAMGAM and not a public developer marketplace. Before adding an external listing, verify:
+- Publisher identity and official domain/store destination.
+- HTTPS destination validation and a recheck process for broken or changed links.
+- Clear separation between GAMGAM-owned products and external publisher products.
+- No unsupported claims about malware scanning, ratings, popularity, downloads, versions, or security.
+- A way to report a broken or suspicious listing.
 
-No third-party uploads or public developer accounts are authorized by this charter.
+No third-party uploads, public developer accounts, package hosting, APK mirrors, or redistribution are authorized by this charter.
 
 ## 4. Relationship to other GAMGAM applications
 
@@ -80,7 +79,7 @@ Do not collect user profiles, device identifiers, precise location, or usage his
 ## 7. Delivery phases
 
 1. **Foundation:** approve this charter, map the current six application destinations, define the catalog schema and navigation.
-2. **Private/preview catalog:** implement the catalog interface with verified GAMGAM-owned destinations only; add tests for links, labels, accessibility, and missing metadata.
+2. **Catalog experience:** show GAMGAM-owned products and selected external publisher listings in a mobile-first icon grid; add accessible details, filters, and tests for links, labels, icons, status, and missing metadata.
 3. **Initial public release:** verify all destinations, security and privacy notices, mobile usability, and deployment; publish only after acceptance checks pass.
 4. **Expansion study:** assess whether third-party listings are valuable and operationally supportable. This phase requires a new decision and must not be inferred from the initial approval.
 
@@ -99,7 +98,7 @@ Do not collect user profiles, device identifiers, precise location, or usage his
 
 This charter records the agreed direction, not every implementation choice. The following remain open for evidence-based design:
 - Final public route and visual identity.
-- Whether the initial catalog is populated from a checked-in manifest or a lightweight content source.
+- How the curated external publisher list is expanded and periodically reverified.
 - Exact platform coverage based on which GAMGAM apps actually have distributable builds.
 - Support and incident-reporting ownership.
 - Any external service, analytics, storage, or recurring cost.
