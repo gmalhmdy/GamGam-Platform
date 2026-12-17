@@ -36,6 +36,7 @@ jobs:
         run: |
           node --check apps/digital-help/wifi-guide.js
           node --check apps/digital-help/app.js
+          node --check apps/digital-help/security/security.js
 
       - name: Run Digital Help tests
         run: node --test tests/digital-help/*.test.js
