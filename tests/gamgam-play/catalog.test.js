@@ -116,11 +116,27 @@ test("trusted software store lists publisher download pages only", () => {
   assert.equal(store.policy.hostedInstallers, false);
   assert.equal(store.policy.apkMirrors, false);
   assert.ok(store.entries.length >= 11);
+  assert.equal(store.schemaVersion, 2);
   const ids = new Set(store.entries.map((entry) => entry.id));
   for (const id of ["whatsapp", "chatgpt", "canva", "discord", "chrome", "spotify", "zoom"]) assert.ok(ids.has(id), id);
   for (const entry of store.entries) {
-    assert.equal(entry.availability, "available");
-    assert.equal(entry.verificationStatus, "verified_official_publisher_page");
+    assert.equal(entry.catalogVisibility, "global", entry.id);
+    assert.ok(["available", "unavailable"].includes(entry.availability));
+    if (entry.verificationStatus === "official_publisher_page_region_unverified") {
+      assert.equal(entry.regionalAvailability?.EG, "unverified");
+      assert.ok(!entry.officialDownloads || entry.officialDownloads.length === 0);
+    } else {
+      assert.equal(entry.verificationStatus, "verified_official_publisher_page");
+    }
+    if (entry.regionalAvailability) {
+      for (const [region, state] of Object.entries(entry.regionalAvailability)) {
+        assert.match(region, /^[A-Z]{2}$/);
+        assert.ok(["available", "unavailable", "unverified"].includes(state));
+      }
+      for (const item of entry.officialDownloads || []) {
+        assert.equal(item.region, "EG", entry.id);
+      }
+    }
     assert.equal(entry.downloadMode, "publisher_page");
     assert.equal(entry.source, entry.officialPage);
     const url = new URL(entry.officialPage);
@@ -438,4 +454,35 @@ test("upcoming GAMGAM-owned apps have an explicit execution order and next step"
   }
   const priorities = queued.map((entry) => entry.development.priority);
   assert.equal(new Set(priorities).size, priorities.length);
+});
+
+
+test("digital payment apps remain globally listed while regional availability controls local downloads", () => {
+  const store = JSON.parse(fs.readFileSync(storeCatalogPath, "utf8"));
+  const byId = new Map(store.entries.map((entry) => [entry.id, entry]));
+  for (const id of ["vodafone-cash", "orange-cash", "etisalat-money", "we-pay", "instapay-egypt", "myfawry", "meeza", "payby"]) {
+    const entry = byId.get(id);
+    assert.ok(entry, id);
+    assert.equal(entry.catalogVisibility, "global", id);
+    assert.equal(entry.availability, "available", id);
+    assert.ok(entry.regionalAvailability, id);
+  }
+  const payby = byId.get("payby");
+  assert.equal(payby.regionalAvailability.EG, "unverified");
+  assert.equal(payby.verificationStatus, "official_publisher_page_region_unverified");
+  assert.ok(!payby.officialDownloads || payby.officialDownloads.length === 0);
+  for (const id of ["vodafone-cash", "orange-cash", "etisalat-money", "we-pay", "instapay-egypt", "myfawry"]) {
+    const entry = byId.get(id);
+    assert.equal(entry.regionalAvailability.EG, "available", id);
+    assert.ok(entry.officialDownloads.every((item) => item.region === "EG"), id);
+  }
+});
+
+test("Play provides a country selector and does not treat global listing as local availability", () => {
+  const html = fs.readFileSync(playPagePath, "utf8");
+  const script = fs.readFileSync(playScriptPath, "utf8");
+  assert.match(html, /id="region-filter"/);
+  assert.match(html, /value="global"/);
+  assert.match(script, /entry\.regionalAvailability\[region\] !== "available"/);
+  assert.match(script, /لم يتم التحقق من التوفر في هذه المنطقة/);
 });

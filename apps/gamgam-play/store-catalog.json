@@ -1,12 +1,13 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "catalogName": "GAMGAM Play trusted external software",
   "policy": {
     "onlyOfficialPublisherPages": true,
     "hostedInstallers": false,
     "apkMirrors": false,
     "directBinaryClaims": false,
-    "lastReviewed": "2026-12-17"
+    "lastReviewed": "2026-12-17",
+    "regionalAvailability": "Explicit country-level availability; unknown regions are never inferred."
   },
   "entries": [
     {
@@ -34,7 +35,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "زر GAMGAM يفتح صفحة الناشر الرسمية لا ملف APK مستضافًا لدى GAMGAM."
+      "notes": "زر GAMGAM يفتح صفحة الناشر الرسمية لا ملف APK مستضافًا لدى GAMGAM.",
+      "catalogVisibility": "global"
     },
     {
       "id": "signal",
@@ -60,7 +62,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تطبيق سطح المكتب يحتاج ربطه بتطبيق الهاتف وفق تعليمات Signal."
+      "notes": "تطبيق سطح المكتب يحتاج ربطه بتطبيق الهاتف وفق تعليمات Signal.",
+      "catalogVisibility": "global"
     },
     {
       "id": "vlc",
@@ -85,7 +88,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "يفتح مركز التنزيل الرسمي متعدد الأنظمة؛ لا نستضيف ملفات التثبيت."
+      "notes": "يفتح مركز التنزيل الرسمي متعدد الأنظمة؛ لا نستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "firefox",
@@ -111,7 +115,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة Mozilla تتيح اختيار أنظمة أخرى؛ تحقق من توافق الإصدار مع جهازك."
+      "notes": "صفحة Mozilla تتيح اختيار أنظمة أخرى؛ تحقق من توافق الإصدار مع جهازك.",
+      "catalogVisibility": "global"
     },
     {
       "id": "whatsapp",
@@ -137,7 +142,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة WhatsApp الرسمية تعرض خيارات الهاتف والكمبيوتر والويب."
+      "notes": "صفحة WhatsApp الرسمية تعرض خيارات الهاتف والكمبيوتر والويب.",
+      "catalogVisibility": "global"
     },
     {
       "id": "chatgpt",
@@ -163,7 +169,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة OpenAI الرسمية تربط تطبيقات Android وiOS وتنزيلات سطح المكتب."
+      "notes": "صفحة OpenAI الرسمية تربط تطبيقات Android وiOS وتنزيلات سطح المكتب.",
+      "catalogVisibility": "global"
     },
     {
       "id": "canva",
@@ -189,7 +196,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة Canva الرسمية تعرض تطبيق Android وروابط منصات أخرى."
+      "notes": "صفحة Canva الرسمية تعرض تطبيق Android وروابط منصات أخرى.",
+      "catalogVisibility": "global"
     },
     {
       "id": "discord",
@@ -214,7 +222,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة Discord الرسمية تعرض تنزيلات الكمبيوتر وروابط متاجر الهاتف."
+      "notes": "صفحة Discord الرسمية تعرض تنزيلات الكمبيوتر وروابط متاجر الهاتف.",
+      "catalogVisibility": "global"
     },
     {
       "id": "chrome",
@@ -240,7 +249,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة Google الرسمية تعرض Chrome للكمبيوتر والهاتف."
+      "notes": "صفحة Google الرسمية تعرض Chrome للكمبيوتر والهاتف.",
+      "catalogVisibility": "global"
     },
     {
       "id": "spotify",
@@ -266,7 +276,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "مركز تنزيل Spotify الرسمي يعرض إصدارات Mac وWindows وiOS وAndroid وLinux."
+      "notes": "مركز تنزيل Spotify الرسمي يعرض إصدارات Mac وWindows وiOS وAndroid وLinux.",
+      "catalogVisibility": "global"
     },
     {
       "id": "zoom",
@@ -293,7 +304,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "مركز تنزيل Zoom الرسمي؛ اختر إصدار جهازك من الصفحة."
+      "notes": "مركز تنزيل Zoom الرسمي؛ اختر إصدار جهازك من الصفحة.",
+      "catalogVisibility": "global"
     },
     {
       "id": "facebook",
@@ -317,7 +329,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة Meta الرسمية؛ اختر متجر جهازك عند توفر خيار التنزيل."
+      "notes": "صفحة Meta الرسمية؛ اختر متجر جهازك عند توفر خيار التنزيل.",
+      "catalogVisibility": "global"
     },
     {
       "id": "tiktok",
@@ -341,7 +354,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة TikTok الرسمية للتنزيل؛ خيارات التوفر قد تختلف حسب البلد والجهاز."
+      "notes": "صفحة TikTok الرسمية للتنزيل؛ خيارات التوفر قد تختلف حسب البلد والجهاز.",
+      "catalogVisibility": "global"
     },
     {
       "id": "instagram",
@@ -365,7 +379,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "الموقع الرسمي لخدمة Instagram؛ لا نستضيف ملفات تثبيت."
+      "notes": "الموقع الرسمي لخدمة Instagram؛ لا نستضيف ملفات تثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "cib-mobile",
@@ -393,14 +408,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.cibeg.ddc1.digitalbanking.live",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/cib-mobile-banking-app/id6618151705",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
-      ]
+      ],
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "bm-online",
@@ -428,14 +449,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.BanqueMisr.MobileBanking",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/bm-online/id1462899730",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
-      ]
+      ],
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "nbe-mobile",
@@ -463,14 +490,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.ofss.obdx.and.nbe.com.eg",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/nbe-mobile/id1596302687",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
-      ]
+      ],
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "nbk-egypt-mobile",
@@ -498,14 +531,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.nbk.mobilegateway.egy",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/nbk-egypt-mobile-banking/id6752990919",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
-      ]
+      ],
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "alexbank-mobile",
@@ -533,14 +572,20 @@
         {
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=hr.asseco.android.intesa.isbd.mbanking.alex",
-          "sourceHost": "play.google.com"
+          "sourceHost": "play.google.com",
+          "region": "EG"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/alexbank-mobile-banking/id1246718290",
-          "sourceHost": "apps.apple.com"
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
         }
-      ]
+      ],
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
     },
     {
       "id": "patch-my-pc-updater",
@@ -561,7 +606,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "الإصدار المنزلي مجاني ومخصص للاستخدام غير التجاري؛ يدعم Windows 64-bit في الإصدار الحالي."
+      "notes": "الإصدار المنزلي مجاني ومخصص للاستخدام غير التجاري؛ يدعم Windows 64-bit في الإصدار الحالي.",
+      "catalogVisibility": "global"
     },
     {
       "id": "unigetui",
@@ -585,7 +631,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "يعرض تحديثات الحزم من مصادر متعددة؛ راجع اسم الناشر ومصدر كل حزمة قبل تثبيتها."
+      "notes": "يعرض تحديثات الحزم من مصادر متعددة؛ راجع اسم الناشر ومصدر كل حزمة قبل تثبيتها.",
+      "catalogVisibility": "global"
     },
     {
       "id": "ninite-updater",
@@ -606,7 +653,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تذكر صفحة Ninite أن Updater مجاني، ويغطي قائمة البرامج المدعومة فقط وليس كل برامج الكمبيوتر."
+      "notes": "تذكر صفحة Ninite أن Updater مجاني، ويغطي قائمة البرامج المدعومة فقط وليس كل برامج الكمبيوتر.",
+      "catalogVisibility": "global"
     },
     {
       "id": "microsoft-defender",
@@ -631,7 +679,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تطبيق Microsoft Defender المشار إليه هنا يتطلب Microsoft 365 Personal أو Family؛ لا تخلطه بحماية Microsoft Defender Antivirus المدمجة في Windows."
+      "notes": "تطبيق Microsoft Defender المشار إليه هنا يتطلب Microsoft 365 Personal أو Family؛ لا تخلطه بحماية Microsoft Defender Antivirus المدمجة في Windows.",
+      "catalogVisibility": "global"
     },
     {
       "id": "malwarebytes",
@@ -656,7 +705,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "الميزات تختلف حسب النظام والخطة؛ النسخة المجانية لا تعادل الحماية الفورية المدفوعة."
+      "notes": "الميزات تختلف حسب النظام والخطة؛ النسخة المجانية لا تعادل الحماية الفورية المدفوعة.",
+      "catalogVisibility": "global"
     },
     {
       "id": "avast-one",
@@ -680,7 +730,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تختلف المزايا والتوفر حسب النظام والبلد؛ على Android يتم الانتقال إلى تطبيق Avast One وفق صفحة الشركة."
+      "notes": "تختلف المزايا والتوفر حسب النظام والبلد؛ على Android يتم الانتقال إلى تطبيق Avast One وفق صفحة الشركة.",
+      "catalogVisibility": "global"
     },
     {
       "id": "potplayer",
@@ -702,7 +753,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "kodi",
@@ -727,7 +779,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "brave-browser",
@@ -753,7 +806,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "google-gemini",
@@ -777,7 +831,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "microsoft-copilot",
@@ -802,7 +857,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "gimp",
@@ -826,7 +882,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "inkscape",
@@ -850,7 +907,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "soundcloud",
@@ -874,7 +932,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "deezer",
@@ -900,7 +959,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "google-meet",
@@ -924,7 +984,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "microsoft-teams",
@@ -951,7 +1012,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "libreoffice",
@@ -975,7 +1037,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "onlyoffice",
@@ -1002,7 +1065,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "wps-office",
@@ -1029,7 +1093,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "google-drive",
@@ -1055,7 +1120,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "dropbox",
@@ -1082,7 +1148,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "onedrive",
@@ -1108,7 +1175,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "krita",
@@ -1132,7 +1200,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "shotcut",
@@ -1156,7 +1225,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "kdenlive",
@@ -1180,7 +1250,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "khan-academy",
@@ -1204,7 +1275,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "duolingo",
@@ -1228,7 +1300,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "coursera",
@@ -1252,7 +1325,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "google-maps",
@@ -1276,7 +1350,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "here-wego",
@@ -1300,7 +1375,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "osmand",
@@ -1323,7 +1399,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "visual-studio-code",
@@ -1347,7 +1424,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "github-desktop",
@@ -1370,7 +1448,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "git",
@@ -1394,7 +1473,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "bitwarden",
@@ -1421,7 +1501,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "keepassxc",
@@ -1445,7 +1526,8 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
     },
     {
       "id": "proton-pass",
@@ -1472,7 +1554,306 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
+      "catalogVisibility": "global"
+    },
+    {
+      "id": "vodafone-cash",
+      "name": "Vodafone Cash — فودافون كاش",
+      "summary": "محفظة فودافون الإلكترونية. تُدار خدمات المحفظة من خلال تطبيق Ana Vodafone الرسمي، مع ضرورة امتلاك محفظة مفعّلة.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Vodafone Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://web.vodafone.com.eg/ar/vodafone_cash_services",
+      "source": "https://web.vodafone.com.eg/ar/vodafone_cash_services",
+      "sourceHost": "web.vodafone.com.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.emeint.android.myservices",
+          "sourceHost": "play.google.com",
+          "region": "EG"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/ana-vodafone/id437564823",
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
+        }
+      ],
+      "notes": "Vodafone Cash خدمة محفظة داخل Ana Vodafone وليست تطبيقًا منفصلًا باسم Vodafone Cash.",
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
+    },
+    {
+      "id": "orange-cash",
+      "name": "Orange Cash — أورنج كاش",
+      "summary": "محفظة أورنج الإلكترونية للتحويلات واستقبال الأموال وسداد الفواتير، وتتوفر خدماتها داخل تطبيق Orange Max it.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Orange Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.orange.eg/en/services/Orange-financial-services",
+      "source": "https://www.orange.eg/en/services/Orange-financial-services",
+      "sourceHost": "www.orange.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.orange.mobinilandme",
+          "sourceHost": "play.google.com",
+          "region": "EG"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/orange-max-it-egypt/id942568333",
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
+        }
+      ],
+      "notes": "الاسم الحالي Orange Cash؛ كان يُشار إلى الشركة سابقًا باسم موبينيل. المحفظة داخل Orange Max it وليست تطبيقًا منفصلًا.",
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
+    },
+    {
+      "id": "etisalat-money",
+      "name": "e& money — اتصالات كاش",
+      "summary": "تطبيق المحفظة الإلكترونية من e& Egypt لإرسال واستقبال الأموال وسداد الفواتير وإجراء المدفوعات.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "e& Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.etisalat.eg/",
+      "source": "https://www.etisalat.eg/",
+      "sourceHost": "www.etisalat.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.etisalat.flous",
+          "sourceHost": "play.google.com",
+          "region": "EG"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/etisalat-cash-%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D9%83%D8%A7%D8%B4/id1123428821",
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
+        }
+      ],
+      "notes": "اسم التطبيق في المتاجر e& money، وهو تطبيق المحفظة المعروف سابقًا باتصالات كاش.",
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
+    },
+    {
+      "id": "we-pay",
+      "name": "WE Pay — وي باي",
+      "summary": "محفظة WE لإرسال واستقبال الأموال والتحويل بين المحافظ وسداد الفواتير والمدفوعات.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Telecom Egypt",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.te.eg/en/personal/we-pay",
+      "source": "https://www.te.eg/en/personal/we-pay",
+      "sourceHost": "www.te.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.TE.WEWallet",
+          "sourceHost": "play.google.com",
+          "region": "EG"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/we-pay-eg/id1485158275",
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
+        }
+      ],
+      "notes": "يتطلب التسجيل في خدمة WE Pay وفق شروط الشركة.",
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
+    },
+    {
+      "id": "instapay-egypt",
+      "name": "InstaPay — إنستا باي",
+      "summary": "تطبيق شبكة المدفوعات اللحظية في مصر لربط الحسابات البنكية والتحويل الفوري على مدار الساعة وسداد الفواتير.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Egyptian Banks Company (EBC)",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.instapay.eg/?lang=ar",
+      "source": "https://www.instapay.eg/?lang=ar",
+      "sourceHost": "www.instapay.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.egyptianbanks.instapay",
+          "sourceHost": "play.google.com",
+          "region": "EG"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/instapay-egypt/id1592108795",
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
+        }
+      ],
+      "notes": "التطبيق الرسمي من EBC؛ لا تطلب GAMGAM أرقام الحسابات أو كلمات المرور أو رموز التحقق.",
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
+    },
+    {
+      "id": "myfawry",
+      "name": "myFawry — ماي فوري",
+      "summary": "تطبيق فوري الرسمي لسداد الفواتير والمدفوعات وشحن الرصيد ومجموعة واسعة من الخدمات المالية.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "Fawry for Banking & Payment Technology Services",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://www.fawry.com/ar/consumer-2/myfawry-app/",
+      "source": "https://www.fawry.com/ar/consumer-2/myfawry-app/",
+      "sourceHost": "www.fawry.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.fawry.myfawry",
+          "sourceHost": "play.google.com",
+          "region": "EG"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/myfawry/id1462911630",
+          "sourceHost": "apps.apple.com",
+          "region": "EG"
+        }
+      ],
+      "notes": "myFawry هو التطبيق الاستهلاكي؛ شبكة فوري ونقاط الدفع خدمات أوسع وليست تطبيقًا واحدًا.",
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
+    },
+    {
+      "id": "meeza",
+      "name": "Meeza — ميزة",
+      "summary": "شبكة الدفع الوطنية المصرية وبطاقات ميزة مسبقة الدفع؛ ميزة ليست تطبيق محفظة مستقلًا بحد ذاتها. يمكن استخدام بطاقات ميزة المؤهلة مع InstaPay.",
+      "kind": "payment_network",
+      "category": "digital-payments",
+      "publisher": "Meeza Digital Network",
+      "platforms": [
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "officialPage": "https://managewallet.meeza.eg/Ar",
+      "source": "https://managewallet.meeza.eg/Ar",
+      "sourceHost": "managewallet.meeza.eg",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "شبكة دفع وطنية وخدمة رقمية يمكن الوصول إلى معلوماتها عبر الويب؛ ليست تطبيق محفظة مستقلًا ولا تعرض GAMGAM زر تنزيل لها.",
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "available"
+      }
+    },
+    {
+      "id": "payby",
+      "name": "PayBy — باي باي",
+      "summary": "تطبيق دفع إلكتروني تابع لشركة مقرها أبوظبي. لم نتحقق من إتاحة التسجيل والاستخدام للمقيمين في مصر؛ أُدرج للمراجعة فقط وليس كتوصية تنزيل محلية.",
+      "kind": "app",
+      "category": "digital-payments",
+      "publisher": "PAYBY TECHNOLOGY PROJECTS L.L.C.",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "en"
+      ],
+      "officialPage": "https://www.botim.money/download",
+      "source": "https://www.botim.money/download",
+      "sourceHost": "www.botim.money",
+      "verificationStatus": "official_publisher_page_region_unverified",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "التوفر في مصر غير مؤكد. لا نعرض زر تنزيل محليًا قبل تأكيد دعم مصر من الناشر.",
+      "catalogVisibility": "global",
+      "regionalAvailability": {
+        "EG": "unverified"
+      }
     }
   ]
 }
