@@ -403,3 +403,39 @@ test("GAMGAM Drive is discoverable from Play and clearly marked as not yet activ
   assert.match(drive, /GAMGAM Cloud/);
   assert.match(drive, /النسخ الاحتياطي واختبارات الاستعادة/);
 });
+
+
+test("Play opens on a responsive icon grid before secondary product sections", () => {
+  const html = fs.readFileSync(playPagePath, "utf8");
+  const style = fs.readFileSync(path.join(__dirname, "../../apps/gamgam-play/styles.css"), "utf8");
+  const catalogPosition = html.indexOf('id="app-grid"');
+  const arcadePosition = html.indexOf('href="games/"');
+  assert.ok(catalogPosition > -1 && arcadePosition > catalogPosition);
+  assert.match(html, /كل التطبيقات/);
+  assert.match(html, /ضمن خطة التنفيذ/);
+  assert.match(style, /grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
+  assert.match(style, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+});
+
+test("Play uses selectable icon tiles and opens details without fake launch actions", () => {
+  const script = fs.readFileSync(playScriptPath, "utf8");
+  assert.match(script, /document\.createElement\("details"\)/);
+  assert.match(script, /document\.createElement\("summary"\)/);
+  assert.match(script, /function publisherIconUrl/);
+  assert.match(script, /url\.hostname !== entry\.sourceHost/);
+  assert.match(script, /image\.addEventListener\("error"/);
+  assert.match(script, /التطوير لم يكتمل بعد/);
+  assert.match(script, /entry\.availability === "coming_soon"/);
+});
+
+test("upcoming GAMGAM-owned apps have an explicit execution order and next step", () => {
+  const internal = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
+  const queued = internal.entries.filter((entry) => entry.publisher === "GAMGAM / JAMALCO" && entry.availability === "coming_soon");
+  assert.ok(queued.length >= 4);
+  for (const entry of queued) {
+    assert.ok(Number.isInteger(entry.development?.priority), entry.id);
+    assert.ok(entry.development?.nextStep, entry.id);
+  }
+  const priorities = queued.map((entry) => entry.development.priority);
+  assert.equal(new Set(priorities).size, priorities.length);
+});
