@@ -541,6 +541,146 @@
           "sourceHost": "apps.apple.com"
         }
       ]
+    },
+    {
+      "id": "patch-my-pc-updater",
+      "name": "Patch My PC Home Updater",
+      "summary": "أداة مجانية لويندوز لتثبيت وتحديث مئات البرامج الشائعة، مع إمكانية جدولة التحديثات. للاستخدام المنزلي غير التجاري.",
+      "kind": "app",
+      "category": "software-updates",
+      "publisher": "Patch My PC",
+      "platforms": [
+        "windows"
+      ],
+      "languages": [
+        "en"
+      ],
+      "officialPage": "https://patchmypc.com/product/home-updater/",
+      "source": "https://patchmypc.com/product/home-updater/",
+      "sourceHost": "patchmypc.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "الإصدار المنزلي مجاني ومخصص للاستخدام غير التجاري؛ يدعم Windows 64-bit في الإصدار الحالي."
+    },
+    {
+      "id": "unigetui",
+      "name": "UniGetUI",
+      "summary": "واجهة رسومية لإدارة البرامج وتثبيتها وتحديثها من مديري الحزم على Windows، مع إصدارات لأنظمة أخرى.",
+      "kind": "app",
+      "category": "software-updates",
+      "publisher": "Devolutions",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://devolutions.net/unigetui/",
+      "source": "https://devolutions.net/unigetui/",
+      "sourceHost": "devolutions.net",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "يعرض تحديثات الحزم من مصادر متعددة؛ راجع اسم الناشر ومصدر كل حزمة قبل تثبيتها."
+    },
+    {
+      "id": "ninite-updater",
+      "name": "Ninite Updater",
+      "summary": "أداة لويندوز تكتشف البرامج المدعومة التي تحتاج تحديثًا وتساعد على تحديثها من مصادر الناشرين الرسمية.",
+      "kind": "app",
+      "category": "software-updates",
+      "publisher": "Ninite",
+      "platforms": [
+        "windows"
+      ],
+      "languages": [
+        "en"
+      ],
+      "officialPage": "https://ninite.com/updater/",
+      "source": "https://ninite.com/updater/",
+      "sourceHost": "ninite.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تذكر صفحة Ninite أن Updater مجاني، ويغطي قائمة البرامج المدعومة فقط وليس كل برامج الكمبيوتر."
+    },
+    {
+      "id": "microsoft-defender",
+      "name": "Microsoft Defender",
+      "summary": "تطبيق حماية من Microsoft لأجهزة Android وiPhone وMac وWindows ضمن اشتراكات Microsoft 365 Personal أو Family؛ حماية Windows المدمجة متاحة عبر Windows Security.",
+      "kind": "app",
+      "category": "antivirus",
+      "publisher": "Microsoft",
+      "platforms": [
+        "android",
+        "ios",
+        "macos",
+        "windows"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://support.microsoft.com/en-us/defender/installing-microsoft-defender",
+      "source": "https://support.microsoft.com/en-us/defender/installing-microsoft-defender",
+      "sourceHost": "support.microsoft.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تطبيق Microsoft Defender المشار إليه هنا يتطلب Microsoft 365 Personal أو Family؛ لا تخلطه بحماية Microsoft Defender Antivirus المدمجة في Windows."
+    },
+    {
+      "id": "malwarebytes",
+      "name": "Malwarebytes",
+      "summary": "أداة لفحص وإزالة البرمجيات الضارة؛ الفحص المجاني عند الطلب، بينما الحماية الفورية والميزات المتقدمة ضمن الخطط المدفوعة.",
+      "kind": "app",
+      "category": "antivirus",
+      "publisher": "Malwarebytes",
+      "platforms": [
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://www.malwarebytes.com/mwb-download",
+      "source": "https://www.malwarebytes.com/mwb-download",
+      "sourceHost": "www.malwarebytes.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "الميزات تختلف حسب النظام والخطة؛ النسخة المجانية لا تعادل الحماية الفورية المدفوعة."
+    },
+    {
+      "id": "avast-one",
+      "name": "Avast One",
+      "summary": "حزمة أمان للأجهزة تتضمن ميزات مجانية ومدفوعة، ومتاحة لأنظمة Windows وMac وAndroid وiOS.",
+      "kind": "app",
+      "category": "antivirus",
+      "publisher": "Avast",
+      "platforms": [
+        "windows",
+        "macos",
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "multi"
+      ],
+      "officialPage": "https://www.avast.com/avast-one",
+      "source": "https://www.avast.com/avast-one",
+      "sourceHost": "www.avast.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تختلف المزايا والتوفر حسب النظام والبلد؛ على Android يتم الانتقال إلى تطبيق Avast One وفق صفحة الشركة."
     }
   ]
 }
