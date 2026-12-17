@@ -387,3 +387,19 @@ test("GAMGAM Update does not claim automatic device scanning or invented version
   assert.match(script, /الإصدار: غير معلن/);
   assert.match(script, /آخر إصدار: راجع صفحة الناشر الرسمية/);
 });
+
+
+const drivePagePath = path.join(__dirname, "../../apps/gamgam-play/drive/index.html");
+test("GAMGAM Drive is discoverable from Play and clearly marked as not yet active", () => {
+  const store = fs.readFileSync(playPagePath, "utf8");
+  const drive = fs.readFileSync(drivePagePath, "utf8");
+  assert.match(store, /href="drive\//);
+  assert.match(store, /GAMGAM Drive/);
+  assert.match(store, /20 جيجابايت/);
+  assert.match(drive, /قريبًا — قيد التجهيز/);
+  assert.match(drive, /التخزين الفعلي لم يبدأ بعد/);
+  assert.match(drive, /لا يمكنك رفع الملفات أو حفظها الآن/);
+  assert.match(drive, /20 جيجابايت/);
+  assert.match(drive, /GAMGAM Cloud/);
+  assert.match(drive, /النسخ الاحتياطي واختبارات الاستعادة/);
+});
