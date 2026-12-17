@@ -122,6 +122,12 @@ test("trusted software store lists publisher download pages only", () => {
   for (const entry of store.entries) {
     assert.equal(entry.catalogVisibility, "global", entry.id);
     assert.ok(["available", "unavailable"].includes(entry.availability));
+    if (entry.verificationStatus === "official_publisher_page_region_unverified") {
+      assert.equal(entry.regionalAvailability?.EG, "unverified");
+      assert.ok(!entry.officialDownloads || entry.officialDownloads.length === 0);
+    } else {
+      assert.equal(entry.verificationStatus, "verified_official_publisher_page");
+    }
     if (entry.regionalAvailability) {
       for (const [region, state] of Object.entries(entry.regionalAvailability)) {
         assert.match(region, /^[A-Z]{2}$/);
