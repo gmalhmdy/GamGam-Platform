@@ -54,7 +54,12 @@ test("news images are rendered only when the publisher feed supplies an image UR
 });
 
 test("price sections do not fabricate values", () => {
-  assert.match(html, /لا نعرض سعرًا دون مصدر وتاريخ واضح/);
+  assert.match(html, /مصادر خارجية — الأسعار لم تُدمج تلقائيًا داخل GAMGAM بعد/);
+  assert.match(html, /مصادر خارجية — لا يوجد حتى الآن ربط آلي مباشر لأسعار البنوك/);
+  assert.match(html, /https:\/\/marsadaldahab\.com\//);
+  assert.match(html, /https:\/\/www\.arabfinance\.com\/en\/home\/prices/);
+  assert.match(html, /https:\/\/www\.cbe\.org\.eg\/en\/economic-research\/statistics\/exchange-rates/);
+  assert.match(js, /gold: "الذهب", dollar: "الدولار"/);
   assert.doesNotMatch(html, /عيار 21.{0,30}\d{3}/);
   assert.doesNotMatch(html, /الدولار.{0,30}\d{2}\.\d{2}/);
 });
