@@ -681,6 +681,798 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تختلف المزايا والتوفر حسب النظام والبلد؛ على Android يتم الانتقال إلى تطبيق Avast One وفق صفحة الشركة."
+    },
+    {
+      "id": "potplayer",
+      "name": "PotPlayer",
+      "summary": "مشغل وسائط للكمبيوتر يدعم صيغ فيديو وصوت متعددة.",
+      "kind": "app",
+      "category": "media",
+      "publisher": "Kakao",
+      "platforms": [
+        "windows"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://potplayer.daum.net/",
+      "source": "https://potplayer.daum.net/",
+      "sourceHost": "potplayer.daum.net",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "kodi",
+      "name": "Kodi",
+      "summary": "مركز وسائط مجاني ومفتوح المصدر لتنظيم وتشغيل مكتبة الفيديو والموسيقى.",
+      "kind": "app",
+      "category": "media",
+      "publisher": "Kodi Foundation",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://kodi.tv/download/",
+      "source": "https://kodi.tv/download/",
+      "sourceHost": "kodi.tv",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "brave-browser",
+      "name": "Brave Browser",
+      "summary": "متصفح يركز على الخصوصية مع أدوات لحظر الإعلانات والمتتبعات.",
+      "kind": "app",
+      "category": "browsers",
+      "publisher": "Brave Software",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://brave.com/download/",
+      "source": "https://brave.com/download/",
+      "sourceHost": "brave.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "google-gemini",
+      "name": "Google Gemini",
+      "summary": "مساعد ذكاء اصطناعي من Google للمحادثة والكتابة والتعلم والعمل.",
+      "kind": "app",
+      "category": "artificial-intelligence",
+      "publisher": "Google",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://gemini.google.com/app",
+      "source": "https://gemini.google.com/app",
+      "sourceHost": "gemini.google.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "microsoft-copilot",
+      "name": "Microsoft Copilot",
+      "summary": "مساعد ذكاء اصطناعي من Microsoft للبحث والكتابة وإنجاز المهام.",
+      "kind": "app",
+      "category": "artificial-intelligence",
+      "publisher": "Microsoft",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/",
+      "source": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/",
+      "sourceHost": "www.microsoft.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "summary": "برنامج مجاني ومفتوح المصدر لتحرير الصور ومعالجتها.",
+      "kind": "app",
+      "category": "design",
+      "publisher": "The GIMP Team",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://www.gimp.org/downloads/",
+      "source": "https://www.gimp.org/downloads/",
+      "sourceHost": "www.gimp.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "summary": "برنامج رسم وتصميم رسومات متجهية SVG مفتوح المصدر.",
+      "kind": "app",
+      "category": "design",
+      "publisher": "Inkscape Project",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://inkscape.org/release/",
+      "source": "https://inkscape.org/release/",
+      "sourceHost": "inkscape.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "soundcloud",
+      "name": "SoundCloud",
+      "summary": "منصة للاستماع إلى الموسيقى واكتشاف الفنانين والمقاطع الصوتية.",
+      "kind": "app",
+      "category": "music",
+      "publisher": "SoundCloud",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://soundcloud.com/",
+      "source": "https://soundcloud.com/",
+      "sourceHost": "soundcloud.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "deezer",
+      "name": "Deezer",
+      "summary": "خدمة للاستماع إلى الموسيقى والبودكاست عبر الأجهزة والويب.",
+      "kind": "app",
+      "category": "music",
+      "publisher": "Deezer",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.deezer.com/",
+      "source": "https://www.deezer.com/",
+      "sourceHost": "www.deezer.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "google-meet",
+      "name": "Google Meet",
+      "summary": "اجتماعات ومكالمات فيديو عبر الويب وتطبيقات الهواتف.",
+      "kind": "app",
+      "category": "video-conferencing",
+      "publisher": "Google",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://meet.google.com/",
+      "source": "https://meet.google.com/",
+      "sourceHost": "meet.google.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "microsoft-teams",
+      "name": "Microsoft Teams",
+      "summary": "تطبيق اجتماعات وتعاون ومحادثات للعمل والتعلم.",
+      "kind": "app",
+      "category": "video-conferencing",
+      "publisher": "Microsoft",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.microsoft.com/microsoft-teams/download-app",
+      "source": "https://www.microsoft.com/microsoft-teams/download-app",
+      "sourceHost": "www.microsoft.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "summary": "حزمة مكتبية مجانية للمستندات والجداول والعروض التقديمية.",
+      "kind": "app",
+      "category": "office-productivity",
+      "publisher": "The Document Foundation",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.libreoffice.org/download/",
+      "source": "https://www.libreoffice.org/download/",
+      "sourceHost": "www.libreoffice.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "onlyoffice",
+      "name": "ONLYOFFICE",
+      "summary": "حزمة مكتبية للمستندات والجداول والعروض وملفات PDF على الكمبيوتر والهاتف.",
+      "kind": "app",
+      "category": "office-productivity",
+      "publisher": "Ascensio System SIA",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.onlyoffice.com/download-desktop",
+      "source": "https://www.onlyoffice.com/download-desktop",
+      "sourceHost": "www.onlyoffice.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "wps-office",
+      "name": "WPS Office",
+      "summary": "حزمة مكتبية لإنشاء وتحرير المستندات والجداول والعروض وملفات PDF.",
+      "kind": "app",
+      "category": "office-productivity",
+      "publisher": "Kingsoft Office",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.wps.com/",
+      "source": "https://www.wps.com/",
+      "sourceHost": "www.wps.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "summary": "تخزين الملفات ومزامنتها ومشاركتها عبر الأجهزة والويب.",
+      "kind": "app",
+      "category": "cloud-storage",
+      "publisher": "Google",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.google.com/drive/download/",
+      "source": "https://www.google.com/drive/download/",
+      "sourceHost": "www.google.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "summary": "تخزين الملفات ومزامنتها ومشاركتها والنسخ الاحتياطي.",
+      "kind": "app",
+      "category": "cloud-storage",
+      "publisher": "Dropbox, Inc.",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.dropbox.com/install",
+      "source": "https://www.dropbox.com/install",
+      "sourceHost": "www.dropbox.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "onedrive",
+      "name": "Microsoft OneDrive",
+      "summary": "تخزين الملفات ومزامنتها ومشاركتها عبر أجهزة Microsoft والهواتف.",
+      "kind": "app",
+      "category": "cloud-storage",
+      "publisher": "Microsoft",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.microsoft.com/microsoft-365/onedrive/download",
+      "source": "https://www.microsoft.com/microsoft-365/onedrive/download",
+      "sourceHost": "www.microsoft.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "krita",
+      "name": "Krita",
+      "summary": "برنامج رسم رقمي مجاني ومفتوح المصدر للفنانين والرسامين.",
+      "kind": "app",
+      "category": "creative-tools",
+      "publisher": "Krita Foundation",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://krita.org/en/download/",
+      "source": "https://krita.org/en/download/",
+      "sourceHost": "krita.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "shotcut",
+      "name": "Shotcut",
+      "summary": "محرر فيديو مجاني ومفتوح المصدر للكمبيوتر.",
+      "kind": "app",
+      "category": "creative-tools",
+      "publisher": "Meltytech, LLC",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://shotcut.org/download/",
+      "source": "https://shotcut.org/download/",
+      "sourceHost": "shotcut.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "summary": "محرر فيديو مجاني ومفتوح المصدر بمسارات متعددة وأدوات مونتاج.",
+      "kind": "app",
+      "category": "creative-tools",
+      "publisher": "KDE",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://kdenlive.org/en/download/",
+      "source": "https://kdenlive.org/en/download/",
+      "sourceHost": "kdenlive.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "khan-academy",
+      "name": "Khan Academy",
+      "summary": "تعلم مجاني للرياضيات والعلوم والمواد الدراسية مع تدريبات تفاعلية.",
+      "kind": "app",
+      "category": "education-learning",
+      "publisher": "Khan Academy",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.khanacademy.org/downloads",
+      "source": "https://www.khanacademy.org/downloads",
+      "sourceHost": "www.khanacademy.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "duolingo",
+      "name": "Duolingo",
+      "summary": "تطبيق لتعلم اللغات من خلال دروس وتمارين قصيرة.",
+      "kind": "app",
+      "category": "education-learning",
+      "publisher": "Duolingo, Inc.",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.duolingo.com/",
+      "source": "https://www.duolingo.com/",
+      "sourceHost": "www.duolingo.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "coursera",
+      "name": "Coursera",
+      "summary": "منصة دورات تعليمية وتخصصات من جامعات ومؤسسات تعليمية.",
+      "kind": "app",
+      "category": "education-learning",
+      "publisher": "Coursera, Inc.",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.coursera.org/",
+      "source": "https://www.coursera.org/",
+      "sourceHost": "www.coursera.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "google-maps",
+      "name": "Google Maps",
+      "summary": "خرائط واتجاهات ومعلومات الأماكن والتنقل.",
+      "kind": "app",
+      "category": "maps-navigation",
+      "publisher": "Google",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://www.google.com/maps/about/",
+      "source": "https://www.google.com/maps/about/",
+      "sourceHost": "www.google.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "here-wego",
+      "name": "HERE WeGo",
+      "summary": "خرائط وملاحة وتخطيط للرحلات مع خيارات للاستخدام دون اتصال حسب المنطقة.",
+      "kind": "app",
+      "category": "maps-navigation",
+      "publisher": "HERE Technologies",
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://wego.here.com/",
+      "source": "https://wego.here.com/",
+      "sourceHost": "wego.here.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "osmand",
+      "name": "OsmAnd",
+      "summary": "خرائط وملاحة تعتمد على بيانات OpenStreetMap مع إمكانات للاستخدام دون اتصال.",
+      "kind": "app",
+      "category": "maps-navigation",
+      "publisher": "OsmAnd",
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://osmand.net/",
+      "source": "https://osmand.net/",
+      "sourceHost": "osmand.net",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "visual-studio-code",
+      "name": "Visual Studio Code",
+      "summary": "محرر أكواد مجاني مع إضافات وأدوات تطوير متعددة.",
+      "kind": "app",
+      "category": "developer-tools",
+      "publisher": "Microsoft",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://code.visualstudio.com/Download",
+      "source": "https://code.visualstudio.com/Download",
+      "sourceHost": "code.visualstudio.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "github-desktop",
+      "name": "GitHub Desktop",
+      "summary": "تطبيق رسومي لإدارة مستودعات Git والعمل مع GitHub.",
+      "kind": "app",
+      "category": "developer-tools",
+      "publisher": "GitHub, Inc.",
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://desktop.github.com/",
+      "source": "https://desktop.github.com/",
+      "sourceHost": "desktop.github.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "summary": "نظام تحكم في الإصدارات موزع لتتبع تغييرات المشاريع البرمجية.",
+      "kind": "app",
+      "category": "developer-tools",
+      "publisher": "The Git Project",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://git-scm.com/downloads",
+      "source": "https://git-scm.com/downloads",
+      "sourceHost": "git-scm.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "bitwarden",
+      "name": "Bitwarden",
+      "summary": "مدير كلمات مرور لحفظ بيانات الدخول ومزامنتها عبر الأجهزة والمتصفحات.",
+      "kind": "app",
+      "category": "password-privacy",
+      "publisher": "Bitwarden, Inc.",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://bitwarden.com/download/",
+      "source": "https://bitwarden.com/download/",
+      "sourceHost": "bitwarden.com",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "keepassxc",
+      "name": "KeePassXC",
+      "summary": "مدير كلمات مرور مجاني ومفتوح المصدر يحتفظ بقاعدة البيانات محليًا ومشفرة.",
+      "kind": "app",
+      "category": "password-privacy",
+      "publisher": "KeePassXC Team",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "languages": [
+        "en",
+        "multi"
+      ],
+      "officialPage": "https://keepassxc.org/download/",
+      "source": "https://keepassxc.org/download/",
+      "sourceHost": "keepassxc.org",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
+    },
+    {
+      "id": "proton-pass",
+      "name": "Proton Pass",
+      "summary": "مدير كلمات مرور من Proton لحفظ بيانات الدخول ومزامنتها بأمان.",
+      "kind": "app",
+      "category": "password-privacy",
+      "publisher": "Proton AG",
+      "platforms": [
+        "android",
+        "ios",
+        "windows",
+        "macos",
+        "linux",
+        "web"
+      ],
+      "languages": [
+        "ar",
+        "multi"
+      ],
+      "officialPage": "https://proton.me/pass/download",
+      "source": "https://proton.me/pass/download",
+      "sourceHost": "proton.me",
+      "verificationStatus": "verified_official_publisher_page",
+      "downloadMode": "publisher_page",
+      "availability": "available",
+      "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت."
     }
   ]
 }
