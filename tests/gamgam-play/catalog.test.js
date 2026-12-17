@@ -422,7 +422,7 @@ test("Play uses selectable icon tiles and opens details without fake launch acti
   assert.match(script, /document\.createElement\("details"\)/);
   assert.match(script, /document\.createElement\("summary"\)/);
   assert.match(script, /function publisherIconUrl/);
-  assert.match(script, /url\.hostname !== entry\.sourceHost/);
+  assert.match(script, /page\.hostname !== entry\.sourceHost/);
   assert.match(script, /image\.addEventListener\("error"/);
   assert.match(script, /التطوير لم يكتمل بعد/);
   assert.match(script, /entry\.availability === "coming_soon"/);
