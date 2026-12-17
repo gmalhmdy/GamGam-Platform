@@ -11,8 +11,12 @@
       "category": "search-discovery",
       "publisher": "GAMGAM / JAMALCO",
       "appType": "web",
-      "platforms": ["web"],
-      "languages": ["ar"],
+      "platforms": [
+        "web"
+      ],
+      "languages": [
+        "ar"
+      ],
       "destinations": [
         {
           "platform": "web",
@@ -28,7 +32,9 @@
         "source": "apps/gamgam-main/ and Pages workflow",
         "reviewer": null
       },
-      "limitations": ["Not a full web search engine; live search provider is not connected."]
+      "limitations": [
+        "Not a full web search engine; live search provider is not connected."
+      ]
     },
     {
       "id": "gamgam-help",
@@ -37,8 +43,12 @@
       "category": "help-learning",
       "publisher": "GAMGAM / JAMALCO",
       "appType": "web",
-      "platforms": ["web"],
-      "languages": ["ar"],
+      "platforms": [
+        "web"
+      ],
+      "languages": [
+        "ar"
+      ],
       "destinations": [
         {
           "platform": "web",
@@ -54,7 +64,9 @@
         "source": "apps/digital-help/ and Pages workflow",
         "reviewer": null
       },
-      "limitations": ["Five guides are drafts; the sixth topic is a placeholder; device and content acceptance are incomplete."]
+      "limitations": [
+        "Five guides are drafts; the sixth topic is a placeholder; device and content acceptance are incomplete."
+      ]
     },
     {
       "id": "gamgam-share",
@@ -72,6 +84,10 @@
         "checkedAt": null,
         "source": "repository tree audit",
         "reviewer": null
+      },
+      "development": {
+        "priority": 5,
+        "nextStep": "إعداد ميثاق النشر والتفاعل والخصوصية والإبلاغ والإشراف."
       }
     },
     {
@@ -90,6 +106,10 @@
         "checkedAt": null,
         "source": "repository tree audit",
         "reviewer": null
+      },
+      "development": {
+        "priority": 6,
+        "nextStep": "تحديد حقوق المحتوى والرفع والمعالجة والتخزين والتكاليف قبل بناء MVP."
       }
     },
     {
@@ -108,6 +128,10 @@
         "checkedAt": null,
         "source": "repository tree audit",
         "reviewer": null
+      },
+      "development": {
+        "priority": 7,
+        "nextStep": "تحديد حالات الاستخدام وحماية البيانات وحدود الاستخدام وتكلفة مزود الذكاء الاصطناعي."
       }
     },
     {
@@ -126,7 +150,15 @@
         "checkedAt": null,
         "source": "repository tree audit",
         "reviewer": null
+      },
+      "development": {
+        "priority": 4,
+        "nextStep": "تصميم الهوية والجلسات والاسترداد والأمان والتفويض؛ وهو أساس الخدمات التي تحتاج حسابًا."
       }
     }
-  ]
+  ],
+  "developmentPolicy": {
+    "sequenceDocument": "docs/GAMGAM-OWNED-APP-DELIVERY-QUEUE.md",
+    "rule": "Complete and verify one active application before moving to the next. Planned entries are queued work, not live services."
+  }
 }

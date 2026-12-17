@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d35">
-  <meta name="description" content="GAMGAM Play — متجر لاكتشاف التطبيقات والألعاب والوصول إلى صفحات التنزيل الرسمية.">
+  <meta name="description" content="GAMGAM Play — شبكة مرئية للتطبيقات والألعاب من GAMGAM والناشرين الرسميين.">
   <title>GAMGAM Play — متجر التطبيقات والألعاب</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
@@ -12,31 +12,37 @@
 <body>
   <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
   <header class="topbar">
-    <a class="brand" href="../" aria-label="العودة إلى GAMGAM الرئيسية"><span class="mark">G</span><span>GAMGAM <b>Play</b><small>متجر التطبيقات والألعاب</small></span></a>
+    <a class="brand" href="../" aria-label="العودة إلى GAMGAM الرئيسية"><span class="mark">G</span><span>GAMGAM <b>Play</b><small>كل التطبيقات في مكان واحد</small></span></a>
     <a class="back-link" href="../">العودة إلى GAMGAM الرئيسية ←</a>
   </header>
   <main id="main">
     <section class="intro">
       <p class="eyebrow">متجر GAMGAM Play</p>
-      <h1>اكتشف. اختر. نزّل بأمان.</h1>
-      <p>تطبيقات GAMGAM وأدوات موثوقة من ناشريها الرسميين، مع ألعاب تعمل مباشرة داخل المتجر.</p>
-      <div class="trust-note"><span aria-hidden="true">✓</span><span>روابط التنزيل تذهب إلى مواقع الناشرين الرسمية. GAMGAM لا يستضيف ملفات APK أو مثبتات خارجية ولا يعيد توزيعها.</span></div>
+      <h1>كل تطبيقاتك أمامك.</h1>
+      <p>اختار التطبيق من أيقونته مباشرة. تطبيقات GAMGAM الأصلية وتطبيقات الناشرين الآخرين في مكان واحد.</p>
+      <div class="trust-note"><span aria-hidden="true">✓</span><span>روابط التنزيل تذهب إلى صفحات الناشرين الرسمية أو متاجر التطبيقات المعتمدة. GAMGAM لا يستضيف ملفات APK أو مثبتات خارجية ولا يعيد توزيعها.</span></div>
     </section>
-    <section class="games-feature" aria-labelledby="games-title"><div><p class="eyebrow">ألعاب تعمل فورًا</p><h2 id="games-title">منطقة ألعاب GAMGAM</h2><p>ابدأ اللعب مباشرة من المتصفح دون تنزيل أو إنشاء حساب.</p></div><a class="games-link" href="games/">العب الآن ←</a></section>
-    <section class="games-feature update-feature" aria-labelledby="update-center-title"><div><p class="eyebrow">متابعة الإصدارات</p><h2 id="update-center-title">GAMGAM Update</h2><p>تابع تحديثات تطبيقات جمجم وافتح المصادر الرسمية للبرامج.</p></div><a class="games-link" href="update/">افتح مركز التحديثات ←</a></section>
-    <section class="games-feature drive-feature" aria-labelledby="drive-title"><div><p class="eyebrow">ملفاتك في مكان واحد</p><h2 id="drive-title">GAMGAM Drive</h2><p>مساحة تخزين سحابي قيد التجهيز، بحصة مجانية مستهدفة 20 جيجابايت لكل حساب عند الإطلاق.</p></div><a class="games-link" href="drive/">اعرف عن GAMGAM Drive ←</a></section>
-    <section class="games-feature microsoft-feature" aria-labelledby="microsoft-hub-title"><div><p class="eyebrow">أدوات العمل والتطوير</p><h2 id="microsoft-hub-title">Microsoft Hub</h2><p>مساحة تجمع أدوات Microsoft الرسمية للمكتب والسحابة والبرمجة والتعاون والذكاء الاصطناعي.</p></div><a class="games-link" href="microsoft/">استكشف Microsoft Hub ←</a></section>
     <section class="catalog" aria-labelledby="catalog-title">
       <div class="section-head">
-        <div><p class="eyebrow">كتالوج موثوق</p><h2 id="catalog-title">التطبيقات والتنزيلات</h2></div>
+        <div><p class="eyebrow">اختار بنفسك</p><h2 id="catalog-title">كل التطبيقات</h2><p class="section-subtitle">اضغط على أيقونة التطبيق لعرض التفاصيل والخيارات الرسمية.</p></div>
         <span id="catalog-count" class="count" role="status">جارٍ تحميل المتجر…</span>
       </div>
       <div class="controls">
         <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">ابحث في المتجر</span><input id="catalog-search" type="search" placeholder="ابحث عن تطبيق أو ناشر…" autocomplete="off"></label>
-        <label class="filter-label" for="availability-filter">الإتاحة</label>
-        <select id="availability-filter"><option value="all">كل الحالات</option><option value="preview">معاينة</option><option value="coming_soon">قريبًا</option><option value="available">متاح</option></select>
+        <label class="filter-label" for="availability-filter">الحالة</label>
+        <select id="availability-filter"><option value="all">كل الحالات</option><option value="preview">نسخة معاينة</option><option value="coming_soon">ضمن خطة التنفيذ</option><option value="available">متاح</option></select>
         <label class="filter-label" for="category-filter">القسم</label>
-        <select id="category-filter"><option value="all">كل الأقسام</option><option value="communication">تواصل</option><option value="media">وسائط</option><option value="browsers">متصفحات</option><option value="search-discovery">بحث واكتشاف</option><option value="help-learning">مساعدة وتعليم</option><option value="social-community">تواصل اجتماعي</option><option value="video">فيديو</option><option value="artificial-intelligence">ذكاء اصطناعي</option><option value="account-identity">حسابات</option><option value="banking">بنوك وخدمات مصرفية</option><option value="software-updates">تحديث البرامج</option><option value="antivirus">مكافحة الفيروسات</option><option value="design">تصميم</option><option value="music">موسيقى</option><option value="video-conferencing">اجتماعات فيديو</option><option value="office-productivity">المكتب والإنتاجية</option><option value="cloud-storage">الملفات والتخزين السحابي</option><option value="creative-tools">الصور والفيديو والإبداع</option><option value="education-learning">التعليم والتعلّم</option><option value="maps-navigation">الخرائط والتنقل</option><option value="developer-tools">البرمجة والتطوير</option><option value="password-privacy">كلمات المرور والخصوصية</option></select>
+        <select id="category-filter">
+          <option value="all">كل الأقسام</option>
+          <option value="communication">تواصل</option><option value="media">وسائط</option><option value="browsers">متصفحات</option>
+          <option value="search-discovery">بحث واكتشاف</option><option value="help-learning">مساعدة وتعليم</option><option value="social-community">تواصل اجتماعي</option>
+          <option value="video">فيديو</option><option value="artificial-intelligence">ذكاء اصطناعي</option><option value="account-identity">حسابات</option>
+          <option value="banking">بنوك وخدمات مصرفية</option><option value="software-updates">تحديث البرامج</option><option value="antivirus">مكافحة الفيروسات</option>
+          <option value="design">تصميم</option><option value="music">موسيقى</option><option value="video-conferencing">اجتماعات فيديو</option>
+          <option value="office-productivity">المكتب والإنتاجية</option><option value="cloud-storage">الملفات والتخزين السحابي</option><option value="creative-tools">الصور والفيديو والإبداع</option>
+          <option value="education-learning">التعليم والتعلّم</option><option value="maps-navigation">الخرائط والتنقل</option><option value="developer-tools">البرمجة والتطوير</option>
+          <option value="password-privacy">كلمات المرور والخصوصية</option>
+        </select>
         <label class="filter-label" for="platform-filter">الجهاز</label>
         <select id="platform-filter"><option value="all">كل الأجهزة</option><option value="android">Android</option><option value="ios">iPhone / iPad</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option><option value="web">الويب</option></select>
       </div>
@@ -44,11 +50,17 @@
       <div id="app-grid" class="app-grid" aria-live="polite" aria-busy="true"></div>
       <noscript><p class="message">يلزم تفعيل JavaScript لعرض المتجر.</p></noscript>
     </section>
+    <section class="gamgam-tools" aria-label="خدمات وأقسام GAMGAM">
+      <a class="tool-card" href="games/"><span class="tool-mark">▶</span><span><b>GAMGAM Arcade</b><small>ألعاب أصلية تعمل فورًا داخل المتصفح</small></span><span class="tool-arrow">←</span></a>
+      <a class="tool-card" href="update/"><span class="tool-mark">↻</span><span><b>GAMGAM Update</b><small>مركز متابعة تحديثات البرامج من مصادرها الرسمية</small></span><span class="tool-arrow">←</span></a>
+      <a class="tool-card" href="drive/"><span class="tool-mark">☁</span><span><b>GAMGAM Drive</b><small>منتج قيد التجهيز؛ حصة مستهدفة 20 جيجابايت، والتخزين غير نشط حاليًا</small></span><span class="tool-arrow">←</span></a>
+      <a class="tool-card" href="microsoft/"><span class="tool-mark">M</span><span><b>Microsoft Hub</b><small>مجموعة أدوات Microsoft الرسمية</small></span><span class="tool-arrow">←</span></a>
+    </section>
     <section class="about">
-      <h2>كيف تعمل التنزيلات؟</h2>
-      <p>عند اختيار «صفحة التنزيل الرسمية» تنتقل إلى موقع الناشر لتختار إصدار جهازك بنفسك. لا ننشئ روابط ملفات مباشرة أو نعد بحجم أو رقم إصدار قبل التحقق منهما. التوافق والتوفر قد يختلفان حسب الجهاز والبلد.</p>
+      <h2>اختيار آمن وواضح</h2>
+      <p>التطبيقات الخارجية معروضة كدليل منظم، وليست سوقًا مفتوحًا لرفع التطبيقات. عند فتح صفحة الناشر، تختار إصدار جهازك بنفسك. لا ننشئ روابط تنزيل مباشرة أو نعد بفحص أمني لم يُنفّذ. تطبيقات GAMGAM التي لم تكتمل تظهر ضمن خطة التنفيذ دون زر تشغيل وهمي.</p>
     </section>
   </main>
-  <footer><span>GAMGAM Play</span><span>كل مستخدم يختار التطبيق المناسب لجهازه.</span></footer>
+  <footer><span>GAMGAM Play</span><span>من مصر إلى العالم — اختار التطبيق المناسب لجهازك.</span></footer>
 </body>
 </html>
