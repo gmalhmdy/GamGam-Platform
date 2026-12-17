@@ -131,6 +131,31 @@ test("trusted software store lists publisher download pages only", () => {
   }
 });
 
+test("Egyptian bank entries provide platform-specific official store listings", () => {
+  const store = JSON.parse(fs.readFileSync(storeCatalogPath, "utf8"));
+  const byId = new Map(store.entries.map((entry) => [entry.id, entry]));
+  const expected = {
+    "cib-mobile": ["https://play.google.com/store/apps/details?id=com.cibeg.ddc1.digitalbanking.live", "https://apps.apple.com/eg/app/cib-mobile-banking-app/id6618151705"],
+    "bm-online": ["https://play.google.com/store/apps/details?id=com.BanqueMisr.MobileBanking", "https://apps.apple.com/eg/app/bm-online/id1462899730"],
+    "nbe-mobile": ["https://play.google.com/store/apps/details?id=com.ofss.obdx.and.nbe.com.eg", "https://apps.apple.com/eg/app/nbe-mobile/id1596302687"],
+    "nbk-egypt-mobile": ["https://play.google.com/store/apps/details?id=com.nbk.mobilegateway.egy", "https://apps.apple.com/eg/app/nbk-egypt-mobile-banking/id6752990919"],
+    "alexbank-mobile": ["https://play.google.com/store/apps/details?id=hr.asseco.android.intesa.isbd.mbanking.alex", "https://apps.apple.com/eg/app/alexbank-mobile-banking/id1246718290"],
+  };
+  for (const [id, urls] of Object.entries(expected)) {
+    const entry = byId.get(id);
+    assert.ok(entry, id);
+    assert.deepEqual(entry.officialDownloads.map((item) => item.url), urls, id);
+    for (const item of entry.officialDownloads) {
+      assert.equal(item.platform === "android" ? item.sourceHost : item.sourceHost, item.platform === "android" ? "play.google.com" : "apps.apple.com");
+      assert.equal(new URL(item.url).protocol, "https:");
+    }
+  }
+  const script = fs.readFileSync(playScriptPath, "utf8");
+  assert.match(script, /function verifiedPublisherPages/);
+  assert.match(script, /تنزيل Android/);
+  assert.match(script, /تنزيل iPhone/);
+});
+
 test("store UI exposes search, availability, category, and device filters", () => {
   const html = fs.readFileSync(playPagePath, "utf8");
   const script = fs.readFileSync(playScriptPath, "utf8");

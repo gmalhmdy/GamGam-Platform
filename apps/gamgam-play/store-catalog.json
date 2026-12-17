@@ -6,7 +6,7 @@
     "hostedInstallers": false,
     "apkMirrors": false,
     "directBinaryClaims": false,
-    "lastReviewed": "2026-12-16"
+    "lastReviewed": "2026-12-17"
   },
   "entries": [
     {
@@ -388,7 +388,19 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "CIB يؤكد أن التطبيق متاح على Google Play وApp Store ويحذر من ضرورة مطابقة اسم الناشر CIB."
+      "notes": "CIB يؤكد أن التطبيق متاح على Google Play وApp Store ويحذر من ضرورة مطابقة اسم الناشر CIB.",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.cibeg.ddc1.digitalbanking.live",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/cib-mobile-banking-app/id6618151705",
+          "sourceHost": "apps.apple.com"
+        }
+      ]
     },
     {
       "id": "bm-online",
@@ -411,7 +423,19 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة بنك مصر الرسمية تعرض BM Online وBM Token وروابط متاجر التطبيقات."
+      "notes": "صفحة بنك مصر الرسمية تعرض BM Online وBM Token وروابط متاجر التطبيقات.",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.BanqueMisr.MobileBanking",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/bm-online/id1462899730",
+          "sourceHost": "apps.apple.com"
+        }
+      ]
     },
     {
       "id": "nbe-mobile",
@@ -434,7 +458,19 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "الموقع الرسمي للبنك الأهلي؛ ابحث عن NBE Mobile وروابط المتاجر، وتأكد من اسم الناشر."
+      "notes": "الموقع الرسمي للبنك الأهلي؛ ابحث عن NBE Mobile وروابط المتاجر، وتأكد من اسم الناشر.",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.ofss.obdx.and.nbe.com.eg",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/nbe-mobile/id1596302687",
+          "sourceHost": "apps.apple.com"
+        }
+      ]
     },
     {
       "id": "nbk-egypt-mobile",
@@ -457,7 +493,19 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة NBK Egypt الرسمية تشرح التطبيق وتوافق الأجهزة وخدماته."
+      "notes": "صفحة NBK Egypt الرسمية تشرح التطبيق وتوافق الأجهزة وخدماته.",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.nbk.mobilegateway.egy",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/nbk-egypt-mobile-banking/id6752990919",
+          "sourceHost": "apps.apple.com"
+        }
+      ]
     },
     {
       "id": "alexbank-mobile",
@@ -480,7 +528,19 @@
       "verificationStatus": "verified_official_publisher_page",
       "downloadMode": "publisher_page",
       "availability": "available",
-      "notes": "صفحة ALEXBANK الرسمية تعرض تطبيق الموبايل البنكي للهواتف وأنظمة التشغيل المدعومة."
+      "notes": "صفحة ALEXBANK الرسمية تعرض تطبيق الموبايل البنكي للهواتف وأنظمة التشغيل المدعومة.",
+      "officialDownloads": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=hr.asseco.android.intesa.isbd.mbanking.alex",
+          "sourceHost": "play.google.com"
+        },
+        {
+          "platform": "ios",
+          "url": "https://apps.apple.com/eg/app/alexbank-mobile-banking/id1246718290",
+          "sourceHost": "apps.apple.com"
+        }
+      ]
     }
   ]
 }

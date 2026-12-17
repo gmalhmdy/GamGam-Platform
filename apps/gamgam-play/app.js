@@ -20,15 +20,28 @@ function verifiedDestination(entry) {
   return candidate || null;
 }
 
-function verifiedPublisherPage(entry) {
+function verifiedPublisherPages(entry) {
   if (entry.verificationStatus !== "verified_official_publisher_page" ||
-      entry.downloadMode !== "publisher_page" ||
-      !entry.officialPage || entry.source !== entry.officialPage) return null;
+      entry.downloadMode !== "publisher_page") return [];
+  if (Array.isArray(entry.officialDownloads) && entry.officialDownloads.length) {
+    return entry.officialDownloads.filter((item) => {
+      try {
+        const url = new URL(item.url);
+        return url.protocol === "https:" && url.hostname === item.sourceHost &&
+          ["android", "ios"].includes(item.platform);
+      } catch {
+        return false;
+      }
+    });
+  }
+  if (!entry.officialPage || entry.source !== entry.officialPage) return [];
   try {
     const url = new URL(entry.officialPage);
-    return url.protocol === "https:" && url.hostname === entry.sourceHost ? url.href : null;
+    return url.protocol === "https:" && url.hostname === entry.sourceHost
+      ? [{ platform: "publisher", url: url.href, sourceHost: entry.sourceHost }]
+      : [];
   } catch {
-    return null;
+    return [];
   }
 }
 
@@ -61,27 +74,41 @@ function createCard(entry) {
   const supported = (entry.platforms || []).map((item) => platformNames[item] || item);
   platform.textContent = supported.length ? supported.join(" · ") : "المنصات قيد التجهيز";
 
-  const externalUrl = verifiedPublisherPage(entry);
+  const externalPages = verifiedPublisherPages(entry);
   const internalUrl = verifiedDestination(entry);
-  const href = externalUrl || (internalUrl && internalUrl.url);
-  const action = document.createElement(href ? "a" : "span");
-  action.className = "app-action" + (href ? " verified" : "");
-  if (href) {
-    action.href = href;
+  bottom.append(platform);
+  if (externalPages.length) {
+    externalPages.forEach((destination) => {
+      const action = document.createElement("a");
+      action.className = "app-action verified";
+      action.href = destination.url;
+      action.target = "_blank";
+      action.rel = "noopener noreferrer";
+      action.textContent = destination.platform === "android" ? "تنزيل Android" :
+        destination.platform === "ios" ? "تنزيل iPhone" : "صفحة الناشر الرسمية";
+      bottom.append(action);
+    });
+  } else if (internalUrl) {
+    const action = document.createElement("a");
+    action.className = "app-action verified";
+    action.href = internalUrl.url;
     action.target = "_blank";
     action.rel = "noopener noreferrer";
-    action.textContent = externalUrl ? "صفحة التنزيل الرسمية" : "افتح التطبيق الرسمي";
+    action.textContent = "افتح التطبيق الرسمي";
+    bottom.append(action);
   } else {
+    const action = document.createElement("span");
+    action.className = "app-action";
     action.textContent = entry.availability === "preview" ? "الوجهة لم تُعتمد بعد" : "غير متاح بعد";
     action.setAttribute("aria-label", entry.name + ": " + action.textContent);
+    bottom.append(action);
   }
-  bottom.append(platform, action);
   card.append(top, title, summary, publisher, bottom);
 
-  if (externalUrl) {
+  if (externalPages.length) {
     const source = document.createElement("p");
     source.className = "source-note";
-    source.textContent = "التنزيل من موقع الناشر: " + entry.sourceHost;
+    source.textContent = "روابط تنزيل رسمية من الناشر أو متجر التطبيقات المعتمد.";
     card.append(source);
   }
   return card;
