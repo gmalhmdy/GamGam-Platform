@@ -11,7 +11,7 @@ const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const feedBuilder = fs.readFileSync(path.resolve(__dirname, "../../scripts/build_news_feed.py"), "utf8");
 
-const categories = ["egypt", "gold", "dollar", "world", "sports", "accidents", "love"];
+const categories = ["egypt", "gold", "dollar", "world", "sports", "accidents", "love", "arab-currencies"];
 
 test("portal opens on the news feed before discovery and search", () => {
   assert.match(html, /<html lang="ar" dir="rtl">/);
@@ -79,8 +79,8 @@ test("price sections do not fabricate values", () => {
   assert.match(js, /مصدر البيع:/);
   assert.match(js, /لا يوجد تحديث حديث مؤكد من المصدر/);
   assert.match(js, /لا توجد بيانات لهذا العيار من المصدر حاليًا/);
-  assert.match(js, /setPrice\(prefix \+ "-dealer-sells", sell && sell\.value/);
-  assert.match(js, /setPrice\(prefix \+ "-dealer-buys", buy && buy\.value/);
+  assert.match(js, /setPrice\(prefix \+ "-dealer-sells", usable\(sell\) \? sell\.value : null/);
+  assert.match(js, /setPrice\(prefix \+ "-dealer-buys", usable\(buy\) \? buy\.value : null/);
   assert.match(js, /news-secondary-grid \[data-category\]/);
   assert.match(feedBuilder, /Google News - أسعار الذهب في مصر/);
   assert.match(feedBuilder, /Google News - سعر الدولار في مصر/);
