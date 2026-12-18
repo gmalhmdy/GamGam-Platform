@@ -71,6 +71,8 @@ test("news images use publisher RSS thumbnails and direct publisher metadata", (
   assert.match(feedBuilder, /parse_qs\(parsed.query\)/);
   assert.match(feedBuilder, /child_by_local_name\(entry, "source"\)/);
   assert.match(feedBuilder, /namespaced News:Image/);
+  assert.match(feedBuilder, /Bing\x27s News:Image element stores the thumbnail URL as text/);
+  assert.match(feedBuilder, /clean\(node\.text or ""\)/);
   assert.match(feedBuilder, /image_from_entry/);
   assert.match(feedBuilder, /def image_from_article/);
   assert.match(feedBuilder, /PublisherImageParser/);
