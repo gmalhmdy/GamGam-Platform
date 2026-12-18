@@ -37,3 +37,8 @@
 .source-panel .source-links a{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:8px;color:var(--gold2);font-size:.76rem;background:#101d35}
 .source-panel .source-links a:hover,.source-panel .source-links a:focus-visible{border-color:var(--gold);text-decoration:underline}
 .source-panel small{display:block;line-height:1.7}
+
+.live-price-list{display:grid;gap:8px;margin:12px 0}
+.live-price-list p{margin:0;padding:9px 10px;border:1px solid #34445d;border-radius:8px;color:#dce5ef;font-size:.78rem;line-height:1.8}
+.live-price-list strong{color:var(--gold2);font-variant-numeric:tabular-nums}
+.live-price-list small{display:block;color:var(--muted);font-size:.68rem}
