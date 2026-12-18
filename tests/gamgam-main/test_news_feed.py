@@ -1,0 +1,74 @@
+import io
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_news_feed as feed
+
+
+RSS = b'<?xml version="1.0"?><rss version="2.0"><channel><title>Test</title></channel></rss>'
+
+
+class FakeResponse:
+    def __init__(self, content):
+        self.content = content
+
+    def raise_for_status(self):
+        return None
+
+
+class FakeBrowser:
+    def __init__(self, response=None, error=None):
+        self.response = response
+        self.error = error
+        self.calls = []
+
+    def get(self, url, **kwargs):
+        self.calls.append((url, kwargs))
+        if self.error:
+            raise self.error
+        return self.response
+
+
+class NewsFeedFetchTests(unittest.TestCase):
+    def test_feed_uses_chrome_session_when_available(self):
+        browser = FakeBrowser(response=FakeResponse(RSS))
+        with patch.object(feed, "browser_requests", browser), patch.object(
+            feed.urllib.request, "urlopen", side_effect=AssertionError("fallback should not run")
+        ):
+            root = feed.load_feed_root("https://publisher.example/rss", {"Accept": "application/rss+xml"})
+
+        self.assertEqual(root.tag, "rss")
+        self.assertEqual(len(browser.calls), 1)
+        self.assertEqual(browser.calls[0][1]["impersonate"], "chrome")
+        self.assertTrue(browser.calls[0][1]["allow_redirects"])
+
+    def test_urllib_is_used_when_browser_session_fails(self):
+        browser = FakeBrowser(error=RuntimeError("browser request blocked"))
+        with patch.object(feed, "browser_requests", browser), patch.object(
+            feed.urllib.request, "urlopen", return_value=io.BytesIO(RSS)
+        ) as fallback:
+            root = feed.load_feed_root("https://publisher.example/rss", {"Accept": "application/rss+xml"})
+
+        self.assertEqual(root.tag, "rss")
+        fallback.assert_called_once()
+
+    def test_html_challenge_is_not_accepted_as_a_feed(self):
+        with self.assertRaises(ValueError):
+            feed.parse_feed_payload(b"<html><title>Access denied</title></html>")
+
+    def test_bing_news_image_text_is_read_without_inventing_a_fallback(self):
+        xml = b'''<rss xmlns:News="urn:publisher:news"><channel><item>
+          <News:Image>https://images.example.test/story.jpg</News:Image>
+        </item></channel></rss>'''
+        import xml.etree.ElementTree as ET
+        entry = ET.fromstring(xml).find(".//item")
+        self.assertEqual(feed.image_from_entry(entry), "https://images.example.test/story.jpg")
+        self.assertIsNone(feed.image_from_entry(ET.fromstring(b"<item><title>No image</title></item>")))
+
+
+if __name__ == "__main__":
+    unittest.main()
