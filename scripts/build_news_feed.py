@@ -15,6 +15,11 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urlparse, urljoin, urlencode
 
+try:
+    from curl_cffi import requests as browser_requests
+except ImportError:  # Local syntax/tests can run without the optional browser transport.
+    browser_requests = None
+
 FEEDS = [
     ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
     ("accidents", "اليوم السابع - حوادث", "https://www.youm7.com/rss/SectionRss?SectionID=203"),
@@ -172,7 +177,7 @@ def is_google_news_url(url):
 
 
 def resolve_google_news_url(url):
-    """Resolve a Google News RSS wrapper using its signed batchexecute endpoint."""
+    """Resolve a Google News RSS wrapper using a browser-like signed RPC session."""
     if not is_google_news_url(url):
         return url
     if url in GOOGLE_NEWS_CACHE:
@@ -182,9 +187,8 @@ def resolve_google_news_url(url):
     if len(parts) < 2 or parts[-1] == "articles":
         return None
     article_id = parts[-1]
-    page_url = "https://news.google.com/rss/articles/" + article_id
     user_agent = (
-        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     )
     headers = {
@@ -196,23 +200,51 @@ def resolve_google_news_url(url):
         "Sec-Fetch-Dest": "document",
         "Sec-Fetch-Mode": "navigate",
         "Sec-Fetch-Site": "none",
-        # A recorded consent choice avoids Google's consent interstitial in CI.
-        "Cookie": "CONSENT=PENDING+987",
     }
-    cookie_jar = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookie_jar))
+    def attribute(page, name):
+        match = re.search(r'\\b' + re.escape(name) + r'''=["']([^"']+)["']''', page)
+        return unescape(match.group(1)) if match else None
     try:
-        request = urllib.request.Request(page_url, headers=headers)
-        with opener.open(request, timeout=8) as response:
-            page = response.read(1_500_000).decode("utf-8", errors="replace")
-        def attribute(name):
-            match = re.search(r'\\b' + re.escape(name) + r'''=["']([^"']+)["']''', page)
-            return unescape(match.group(1)) if match else None
-        timestamp = attribute("data-n-a-ts")
-        signature = attribute("data-n-a-sg")
-        if not timestamp or not signature:
-            print("Google News resolver: signature/timestamp missing (consent wall or markup change).", file=sys.stderr)
-            return None
+        if browser_requests is not None:
+            session = browser_requests.Session(impersonate="chrome")
+            session.cookies.set("CONSENT", "PENDING+987", domain=".google.com", path="/")
+            page = ""
+            last_status = None
+            # Google alternates between these two article paths; try both.
+            for article_path in ("rss/articles", "articles"):
+                response = session.get(
+                    f"https://news.google.com/{article_path}/{article_id}",
+                    headers=headers, timeout=8, allow_redirects=True,
+                )
+                last_status = response.status_code
+                page = response.text if response.status_code == 200 else ""
+                if page and attribute(page, "data-n-a-ts") and attribute(page, "data-n-a-sg"):
+                    break
+            if not page or not attribute(page, "data-n-a-ts") or not attribute(page, "data-n-a-sg"):
+                print(f"Google News resolver: signature unavailable (HTTP {last_status}).", file=sys.stderr)
+                return None
+            timestamp = attribute(page, "data-n-a-ts")
+            signature = attribute(page, "data-n-a-sg")
+        else:
+            cookie_jar = http.cookiejar.CookieJar()
+            opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookie_jar))
+            fallback_headers = {**headers, "Cookie": "CONSENT=PENDING+987"}
+            page = ""
+            for article_path in ("rss/articles", "articles"):
+                request = urllib.request.Request(
+                    f"https://news.google.com/{article_path}/{article_id}",
+                    headers=fallback_headers,
+                )
+                with opener.open(request, timeout=8) as response:
+                    page = response.read(1_500_000).decode("utf-8", errors="replace")
+                if attribute(page, "data-n-a-ts") and attribute(page, "data-n-a-sg"):
+                    break
+            timestamp = attribute(page, "data-n-a-ts")
+            signature = attribute(page, "data-n-a-sg")
+            if not timestamp or not signature:
+                print("Google News resolver: signature unavailable (consent wall or block).", file=sys.stderr)
+                return None
+
         request_data = [
             "garturlreq",
             [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1,
@@ -222,7 +254,6 @@ def resolve_google_news_url(url):
         ]
         inner = json.dumps(request_data, ensure_ascii=False, separators=(",", ":"))
         payload = json.dumps([[["Fbv4je", inner]]], separators=(",", ":"))
-        body = urlencode({"f.req": payload}).encode("utf-8")
         rpc_headers = {
             "User-Agent": user_agent,
             "Accept": "*/*",
@@ -232,13 +263,19 @@ def resolve_google_news_url(url):
             "Referer": "https://news.google.com/",
             "X-Same-Domain": "1",
         }
-        rpc_request = urllib.request.Request(
-            "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
-            data=body,
-            headers=rpc_headers,
-        )
-        with opener.open(rpc_request, timeout=8) as response:
-            raw = response.read(500_000).decode("utf-8", errors="replace")
+        rpc_url = "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je"
+        if browser_requests is not None:
+            rpc_response = session.post(
+                rpc_url, data={"f.req": payload}, headers=rpc_headers, timeout=8,
+            )
+            raw = rpc_response.text
+            if rpc_response.status_code != 200:
+                raise RuntimeError(f"batchexecute HTTP {rpc_response.status_code}")
+        else:
+            body = urlencode({"f.req": payload}).encode("utf-8")
+            rpc_request = urllib.request.Request(rpc_url, data=body, headers=rpc_headers)
+            with opener.open(rpc_request, timeout=8) as response:
+                raw = response.read(500_000).decode("utf-8", errors="replace")
         raw = raw.split("\\n\\n", 1)[-1].strip()
         outer = json.loads(raw)
         frame = next((row for row in outer if isinstance(row, list)
