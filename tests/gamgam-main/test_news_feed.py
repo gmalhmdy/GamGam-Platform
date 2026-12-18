@@ -129,6 +129,7 @@ class NewsFeedFetchTests(unittest.TestCase):
         items = [{
             "category": "gold",
             "url": "https://publisher.example/undated-gold",
+            "published_at": None,
             "image_url": "https://publisher.example/undated-gold.jpg",
             "image_source": "Publisher",
         }]
