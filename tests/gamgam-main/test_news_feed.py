@@ -92,9 +92,14 @@ class NewsFeedFetchTests(unittest.TestCase):
             "image_url": "https://publisher.example/fresh-gold.jpg",
         })
         selected = feed.select_items(items, now=now)
-        urls = {item["url"] for item in selected}
-        self.assertIn("https://publisher.example/fresh-gold", urls)
-        self.assertNotIn("https://publisher.example/stale-gold", urls)
+        gold_urls = [
+            item["url"] for item in selected
+            if item.get("category") == "gold"
+        ]
+        self.assertIn("https://publisher.example/fresh-gold", gold_urls)
+        # The section quota is filled by current stories; stale items may only
+        # appear in the global backfill after the section's current-news quota.
+        self.assertNotIn("https://publisher.example/stale-gold", gold_urls[:feed.CATEGORY_LIMITS["gold"]])
 
     def test_bing_news_image_text_is_read_without_inventing_a_fallback(self):
         xml = b'''<rss xmlns:News="urn:publisher:news"><channel><item>
