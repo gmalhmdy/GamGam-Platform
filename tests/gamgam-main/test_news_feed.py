@@ -77,7 +77,7 @@ class NewsFeedFetchTests(unittest.TestCase):
         now = feed.datetime.datetime.fromisoformat("2026-12-18T06:00:00+00:00")
         items = [
             {"category": "gold", "url": f"https://news.example/current-{i}", "published_at": "2026-12-18T05:00:00+00:00"}
-            for i in range(10)
+            for i in range(15)
         ]
         items.append({
             "category": "gold",
