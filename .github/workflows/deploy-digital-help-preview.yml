@@ -39,6 +39,7 @@ jobs:
           cp -R apps/gamgam-main/. _site/
           cp -R apps/digital-help/. _site/help/
           cp -R apps/gamgam-play/. _site/play/
+          python3 -m pip install --user --disable-pip-version-check curl_cffi
           python3 -m py_compile scripts/build_news_feed.py
           node --test tests/gamgam-main/main-portal.test.js
           python3 scripts/build_news_feed.py --output _site/data/news.json
