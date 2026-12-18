@@ -40,3 +40,33 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: apps/gamgam-ai
           command: deploy
+
+      - name: Verify deployed worker safely
+        env:
+          WORKER_URL: https://gamgam-ai-api.gmalhmedy201077.workers.dev
+        run: |
+          set -euo pipefail
+
+          health="$(curl --silent --show-error --fail "$WORKER_URL/health")"
+          echo "$health" | jq -e '
+            .service == "GAMGAM AI API" and
+            .status == "deployed_not_ready" and
+            .provider_connected == false and
+            .billing_enabled == false
+          ' >/dev/null
+
+          payload='{"request_id":"gamgam-ai-deploy-smoke-0001","message":"deployment smoke test","task":"chat","locale":"en"}'
+          http_code="$(curl --silent --show-error \
+            --output /tmp/gamgam-ai-chat-response.json \
+            --write-out "%{http_code}" \
+            --header "content-type: application/json" \
+            --data "$payload" \
+            "$WORKER_URL/api/ai/v1/chat")"
+
+          test "$http_code" = "503"
+          jq -e '
+            .status == "error" and
+            .error.code == "BUDGET_PAUSED"
+          ' /tmp/gamgam-ai-chat-response.json >/dev/null
+
+          echo "Worker health and fail-closed chat checks passed."
