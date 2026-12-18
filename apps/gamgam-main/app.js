@@ -207,7 +207,13 @@ async function loadMarketPrices() {
     };
     const renderAsset = (slug, prefix) => {
       const asset = bySlug.get(slug);
-      if (!asset) return false;
+      if (!asset) {
+        setPrice(prefix + "-dealer-sells", null);
+        setPrice(prefix + "-dealer-buys", null);
+        const missingStamp = document.getElementById(prefix + "-asof");
+        if (missingStamp) missingStamp.textContent = "لا توجد بيانات لهذا العيار من المصدر حاليًا";
+        return false;
+      }
       const buy = asset.directions && asset.directions.buy && asset.directions.buy.best;
       const sell = asset.directions && asset.directions.sell && asset.directions.sell.best;
       setPrice(prefix + "-dealer-sells", buy && buy.value, asset.decimals);
