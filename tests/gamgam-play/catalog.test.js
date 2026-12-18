@@ -502,3 +502,18 @@ test("Play provides a country selector and does not treat global listing as loca
   assert.match(script, /entry\.regionalAvailability\[region\] !== "available"/);
   assert.match(script, /لم يتم التحقق من التوفر في هذه المنطقة/);
 });
+
+
+test("GAMGAM AI is the first planned product and is not falsely marked available", () => {
+  const ai = catalog.entries.find((entry) => entry.id === "gamgam-ai");
+  assert.ok(ai);
+  assert.equal(ai.availability, "coming_soon");
+  assert.equal(ai.destinations.length, 0);
+  assert.equal(ai.development.priority, 1);
+  assert.match(ai.development.nextStep, /الخصوصية/);
+  const charterPath = path.join(__dirname, "../../docs/GAMGAM-AI-PRODUCT-CHARTER.md");
+  const charter = fs.readFileSync(charterPath, "utf8");
+  assert.match(charter, /لا توجد خدمة ذكاء اصطناعي متصلة/);
+  assert.match(charter, /لا تفعيل لخدمة مدفوعة/);
+  assert.match(charter, /عدم تخزين نصوص المحادثات/);
+});
