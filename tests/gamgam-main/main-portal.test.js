@@ -34,6 +34,18 @@ test("all seven requested categories have a separately filterable entry", () => 
   }
 });
 
+test("news feeds include fallbacks for sections whose primary publishers fail", () => {
+  assert.match(feedBuilder, /Google News - أخبار مصر/);
+  assert.match(feedBuilder, /Google News - حوادث وطرق مصر/);
+  assert.match(feedBuilder, /Google News - أخبار الرياضة/);
+  assert.match(feedBuilder, /CATEGORY_LIMITS/);
+  assert.match(feedBuilder, /"arab-currencies": 15/);
+  assert.match(feedBuilder, /"egypt": 15/);
+  assert.match(feedBuilder, /"sports": 10/);
+  assert.match(feedBuilder, /"accidents": 10/);
+  assert.match(feedBuilder, /select_items\(collected\)/);
+});
+
 test("sports news uses an attributed publisher RSS feed", () => {
   assert.ok(feedBuilder.includes('("sports", "اليوم السابع - الرياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298")'));
   assert.match(html, /data-filter="sports"/);

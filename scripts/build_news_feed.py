@@ -16,6 +16,8 @@ FEEDS = [
     ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
     ("accidents", "اليوم السابع - حوادث", "https://www.youm7.com/rss/SectionRss?SectionID=203"),
     ("egypt", "Ahram Online - Egypt", "https://english.ahram.org.eg/Portal/1/RSS.aspx"),
+    ("egypt", "Google News - أخبار مصر", "https://news.google.com/rss/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D9%85%D8%B5%D8%B1+OR+%D8%A3%D8%AD%D8%AF%D8%A7%D8%AB+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"),
+    ("accidents", "Google News - حوادث وطرق مصر", "https://news.google.com/rss/search?q=%D8%AD%D9%88%D8%A7%D8%AF%D8%AB+%D9%85%D8%B5%D8%B1+OR+%D8%AD%D9%88%D8%A7%D8%AF%D8%AB+%D8%B7%D8%B1%D9%82&hl=ar&gl=EG&ceid=EG:ar"),
     ("world", "Google News - أخبار العالم", "https://news.google.com/rss/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&hl=ar&gl=EG&ceid=EG:ar"),
     ("world", "الجزيرة العربية", "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"),
     ("gold", "Google News - أسعار الذهب في مصر", "https://news.google.com/rss/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D9%81%D9%8A+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"),
@@ -30,8 +32,19 @@ FEEDS = [
     ("arab-currencies", "Google News - أخبار الدينار والعملات العربية", "https://news.google.com/rss/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D8%B1+%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A+OR+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86%D9%8A+OR+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A+OR+%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&hl=ar&gl=EG&ceid=EG:ar"),
     ("arab-currencies", "Google News - قرارات البنوك المركزية العربية", "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83+%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA&hl=ar&gl=EG&ceid=EG:ar"),
     ("sports", "اليوم السابع - الرياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
+    ("sports", "Google News - أخبار الرياضة", "https://news.google.com/rss/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9+%D9%85%D8%B5%D8%B1+OR+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9&hl=ar&gl=EG&ceid=EG:ar"),
 ]
 MAX_ITEMS = 100
+CATEGORY_LIMITS = {
+    "egypt": 15,
+    "gold": 15,
+    "dollar": 15,
+    "arab-currencies": 15,
+    "world": 15,
+    "sports": 10,
+    "accidents": 10,
+    "love": 5,
+}
 TIMEOUT = 15
 ATOM = "{http://www.w3.org/2005/Atom}"
 MEDIA = "{http://search.yahoo.com/mrss/}"
@@ -121,6 +134,31 @@ def read_feed(category, source, url):
         output.append(item)
     return output
 
+def select_items(items):
+    """Reserve space for every section before filling remaining slots by recency."""
+    selected = []
+    selected_urls = set()
+    counts = {}
+    for item in items:
+        category = item.get("category", "egypt")
+        limit = CATEGORY_LIMITS.get(category, 5)
+        if counts.get(category, 0) >= limit:
+            continue
+        selected.append(item)
+        selected_urls.add(item["url"])
+        counts[category] = counts.get(category, 0) + 1
+    if len(selected) < MAX_ITEMS:
+        for item in items:
+            if item["url"] in selected_urls:
+                continue
+            selected.append(item)
+            selected_urls.add(item["url"])
+            if len(selected) >= MAX_ITEMS:
+                break
+    selected.sort(key=lambda item: item["published_at"] or "", reverse=True)
+    return selected[:MAX_ITEMS]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", required=True)
@@ -139,7 +177,7 @@ def main():
     collected.sort(key=lambda item: item["published_at"] or "", reverse=True)
     payload = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "items": collected[:MAX_ITEMS],
+        "items": select_items(collected),
         "source_failures": failures,
     }
     output = Path(args.output)
