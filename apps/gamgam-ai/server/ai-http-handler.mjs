@@ -57,9 +57,8 @@ async function readBoundedBody(request, maxBodyBytes) {
 }
 
 /**
- * Creates a same-origin HTTP boundary around the provider-neutral AI service.
- * The hosting runtime must mount this handler at POST /api/ai/v1/chat.
- * No provider credentials, persistence, or logging are implemented here.
+ * Creates the provider-neutral HTTP boundary. Browser origins are checked
+ * against the explicit allowlist supplied by the Cloudflare Worker.
  */
 export function createAiHttpHandler({ service, maxBodyBytes = DEFAULT_MAX_BODY_BYTES } = {}) {
   if (!service || typeof service.handleChat !== "function") {
@@ -79,19 +78,21 @@ export function createAiHttpHandler({ service, maxBodyBytes = DEFAULT_MAX_BODY_B
 
     const origin = request.headers.get("origin");
     if (origin) {
-      let requestOrigin;
-      try {
-        requestOrigin = new URL(request.url).origin;
-      } catch {
-        return errorResponse(400, "INVALID_REQUEST", "عنوان الطلب غير صالح.");
+      let expectedOrigin = context.allowedOrigin;
+      if (!expectedOrigin) {
+        try {
+          expectedOrigin = new URL(request.url).origin;
+        } catch {
+          return errorResponse(400, "INVALID_REQUEST", "عنوان الطلب غير صالح.");
+        }
       }
-      if (origin !== requestOrigin) {
+      if (origin !== expectedOrigin) {
         return errorResponse(403, "ORIGIN_NOT_ALLOWED", "مصدر الطلب غير مسموح.");
       }
     }
 
     const contentType = request.headers.get("content-type") ?? "";
-    if (!/^application\/json(?:\s*;|\s*$)/i.test(contentType)) {
+    if (!/^application\\/json(?:\\s*;|\\s*$)/i.test(contentType)) {
       return errorResponse(415, "UNSUPPORTED_MEDIA_TYPE", "أرسل الطلب بصيغة JSON.");
     }
 
