@@ -209,7 +209,7 @@ def resolve_google_news_url(url):
         payload = json.dumps([[["Fbv4je", inner, None, "generic"]]], separators=(",", ":"))
         body = urlencode({"f.req": payload}).encode("utf-8")
         rpc_request = urllib.request.Request(
-            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
             data=body,
             headers={**headers, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
         )
