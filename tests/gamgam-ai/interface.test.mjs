@@ -12,7 +12,7 @@ const [html, app, css] = await Promise.all([
 test("AI interface declares Arabic RTL and mobile support", () => {
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /name="viewport"/);
-  assert.match(css, /@media\\(max-width:640px\\)/);
+  assert.ok(css.includes("@media(max-width:640px)"));
 });
 
 test("first interface exposes text and push-to-talk controls", () => {
@@ -23,11 +23,11 @@ test("first interface exposes text and push-to-talk controls", () => {
 });
 
 test("interface connects only to the GAMGAM Worker and never simulates replies", () => {
-  assert.match(app, /https:\\/\\/gamgam-ai-api\\.gmalhmedy201077\\.workers\\.dev/);
-  assert.match(app, /fetch\\(API_BASE \\+ "\\/health"/);
-  assert.match(app, /fetch\\(API_BASE \\+ "\\/api\\/ai\\/v1\\/chat"/);
+  assert.ok(app.includes('const API_BASE = "https://gamgam-ai-api.gmalhmedy201077.workers.dev"'));
+  assert.ok(app.includes('fetch(API_BASE + "/health"'));
+  assert.ok(app.includes('fetch(API_BASE + "/api/ai/v1/chat"'));
   assert.match(app, /BUDGET_PAUSED/);
-  assert.match(app, /voiceButton\\.disabled = true/);
+  assert.match(app, /voiceButton\.disabled = true/);
   assert.doesNotMatch(app, /localStorage|sessionStorage/);
 });
 
