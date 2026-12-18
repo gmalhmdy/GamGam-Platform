@@ -73,6 +73,29 @@ class NewsFeedFetchTests(unittest.TestCase):
         )
         self.assertEqual(sum(bool(item.get("image_url")) for item in selected), 2)
 
+    def test_select_items_does_not_prioritize_stale_price_images(self):
+        now = feed.datetime.datetime.fromisoformat("2026-12-18T06:00:00+00:00")
+        items = [
+            {"category": "gold", "url": f"https://news.example/current-{i}", "published_at": f"2026-12-18T0{5-i}:00:00+00:00"}
+            for i in range(1, 11)
+        ]
+        items.append({
+            "category": "gold",
+            "url": "https://publisher.example/stale-gold",
+            "published_at": "2026-12-15T06:00:00+00:00",
+            "image_url": "https://publisher.example/stale-gold.jpg",
+        })
+        items.append({
+            "category": "gold",
+            "url": "https://publisher.example/fresh-gold",
+            "published_at": "2026-12-18T04:00:00+00:00",
+            "image_url": "https://publisher.example/fresh-gold.jpg",
+        })
+        selected = feed.select_items(items, now=now)
+        urls = {item["url"] for item in selected}
+        self.assertIn("https://publisher.example/fresh-gold", urls)
+        self.assertNotIn("https://publisher.example/stale-gold", urls)
+
     def test_bing_news_image_text_is_read_without_inventing_a_fallback(self):
         xml = b'''<rss xmlns:News="urn:publisher:news"><channel><item>
           <News:Image>https://images.example.test/story.jpg</News:Image>
