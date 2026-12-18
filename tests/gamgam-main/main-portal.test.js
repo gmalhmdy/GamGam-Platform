@@ -83,7 +83,7 @@ test("search filters the loaded publisher-attributed news without pretending to 
 });
 
 test("category filtering updates visibility and accessible pressed state", () => {
-  assert.match(js, /card\.hidden = category !== "all"/);
+  assert.match(js, /card\.hidden = !matchesCategory \|\| !matchesQuery/);
   assert.match(js, /setAttribute\("aria-pressed"/);
 });
 
