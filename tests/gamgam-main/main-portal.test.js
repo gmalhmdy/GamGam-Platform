@@ -71,7 +71,14 @@ test("news images are rendered only when the publisher feed supplies an image UR
   assert.match(feedBuilder, /image_from_article/);
   assert.match(feedBuilder, /MAX_ARTICLE_IMAGE_LOOKUPS = 40/);
   assert.match(feedBuilder, /is_google_news_url/);
-  assert.match(feedBuilder, /Google News wrapper pages frequently expose no publisher metadata/);
+  assert.match(feedBuilder, /def resolve_google_news_url/);
+  assert.match(feedBuilder, /MAX_GOOGLE_NEWS_RESOLVES = 40/);
+  assert.match(feedBuilder, /data-n-a-sg/);
+  assert.match(feedBuilder, /batchexecute/);
+  assert.match(feedBuilder, /Fbv4je/);
+  assert.match(feedBuilder, /google_news_url/);
+  assert.match(feedBuilder, /url_source/);
+  assert.match(feedBuilder, /item\["url"\] = publisher_url/);
   assert.match(feedBuilder, /attach_publisher_images\(select_items\(collected\)\)/);
   assert.match(feedBuilder, /ET\.tostring\(node, encoding="unicode", method="xml"\)/);
   assert.match(feedBuilder, /MEDIA/);
