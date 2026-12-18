@@ -75,7 +75,7 @@ test("rejects unsupported tasks and oversized messages before provider access", 
   });
 
   await assert.rejects(
-    service.handleChat({ ...validRequest, task: "browse" }),
+    service.handleChat({ ...validRequest, message: "سؤال", task: "browse" }),
     (error) => error.code === "INVALID_REQUEST"
   );
   await assert.rejects(
