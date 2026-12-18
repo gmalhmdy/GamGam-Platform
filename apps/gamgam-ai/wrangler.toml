@@ -4,5 +4,8 @@ compatibility_date = "2026-12-18"
 workers_dev = true
 preview_urls = false
 
-# No database, KV namespace, secrets, paid bindings, or provider variables
-# are configured in this initial isolated runtime.
+[vars]
+# Browser requests are accepted only from the GAMGAM GitHub Pages origin.
+ALLOWED_ORIGIN = "https://gmalhmdy.github.io"
+
+# No database, KV namespace, secrets, or paid provider bindings are configured.
