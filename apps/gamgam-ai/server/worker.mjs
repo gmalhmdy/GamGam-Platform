@@ -38,6 +38,41 @@ function withHeaders(response, extraHeaders) {
   });
 }
 
+function extractModelText(result) {
+  const candidates = [
+    result?.response,
+    result?.output_text,
+    result?.choices?.[0]?.message?.content,
+    result?.choices?.[0]?.text,
+    result?.result?.response
+  ];
+
+  for (const candidate of candidates) {
+    if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
+    if (Array.isArray(candidate)) {
+      const text = candidate
+        .filter((part) => part && (part.type === "text" || typeof part.text === "string"))
+        .map((part) => typeof part.text === "string" ? part.text : "")
+        .join("")
+        .trim();
+      if (text) return text;
+    }
+  }
+  return "";
+}
+
+function logProviderFailure(event, details = {}) {
+  // Never log the user's prompt, response, credentials, or request body.
+  console.error(JSON.stringify({
+    event,
+    model: MODEL_ID,
+    code: details.code ? String(details.code).slice(0, 80) : null,
+    name: details.name ? String(details.name).slice(0, 80) : null,
+    message: details.message ? String(details.message).slice(0, 300) : null,
+    resultKeys: Array.isArray(details.resultKeys) ? details.resultKeys.slice(0, 20) : undefined
+  }));
+}
+
 function createService(env) {
   return createAiService({
     maxMessageChars: 6000,
@@ -50,8 +85,9 @@ function createService(env) {
     },
     provider: {
       async generate({ message, locale, task, maxOutputTokens }) {
+        let result;
         try {
-          const result = await env.AI.run(MODEL_ID, {
+          result = await env.AI.run(MODEL_ID, {
             messages: [
               {
                 role: "system",
@@ -69,20 +105,27 @@ function createService(env) {
             max_tokens: maxOutputTokens,
             temperature: 0.5
           });
-          const text = typeof result?.response === "string"
-            ? result.response
-            : typeof result?.output_text === "string"
-              ? result.output_text
-              : "";
-          return { text };
         } catch (error) {
           const details = String(error?.message || "");
-          const code = String(error?.code || "");
-          if (code === "3036" || /daily free allocation|10,000 neurons|quota exceeded/i.test(details)) {
+          const code = String(error?.code || error?.status || "");
+          logProviderFailure("gamgam_ai_provider_error", {
+            code,
+            name: error?.name,
+            message: details
+          });
+          if (code === "3036" || /daily free allocation|10,000 neurons|quota exceeded|neurons.*exceeded/i.test(details)) {
             throw new AiServiceError("QUOTA_EXCEEDED", "The Cloudflare free daily allocation has been reached.");
           }
           throw new AiServiceError("PROVIDER_UNAVAILABLE", "The AI model is temporarily unavailable.", { retryable: true });
         }
+
+        const text = extractModelText(result);
+        if (!text) {
+          logProviderFailure("gamgam_ai_empty_model_response", {
+            resultKeys: result && typeof result === "object" ? Object.keys(result) : []
+          });
+        }
+        return { text };
       }
     }
   });
