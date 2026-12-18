@@ -5,22 +5,25 @@ import datetime
 import email.utils
 import json
 import re
-import sys
-import http.cookiejar
 from html.parser import HTMLParser
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from html import unescape
 from pathlib import Path
-from urllib.parse import urlparse, urljoin, urlencode
-
-try:
-    from curl_cffi import requests as browser_requests
-except ImportError:  # Local syntax/tests can run without the optional browser transport.
-    browser_requests = None
+from urllib.parse import urlparse, urljoin, parse_qs
 
 FEEDS = [
+    ("egypt", "Bing News - أخبار مصر", "https://www.bing.com/news/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D9%85%D8%B5%D8%B1&format=rss&setmkt=ar-EG"),
+    ("accidents", "Bing News - حوادث مصر", "https://www.bing.com/news/search?q=%D8%AD%D9%88%D8%A7%D8%AF%D8%AB+%D9%85%D8%B5%D8%B1&format=rss&setmkt=ar-EG"),
+    ("world", "Bing News - أخبار العالم", "https://www.bing.com/news/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&format=rss&setmkt=ar-EG"),
+    ("gold", "Bing News - سعر الذهب في مصر", "https://www.bing.com/news/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D9%81%D9%8A+%D9%85%D8%B5%D8%B1&format=rss&setmkt=ar-EG"),
+    ("dollar", "Bing News - سعر الدولار في مصر", "https://www.bing.com/news/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1+%D9%81%D9%8A+%D9%85%D8%B5%D8%B1&format=rss&setmkt=ar-EG"),
+    ("love", "Bing News - العلاقات الزوجية", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D9%8A%D8%A9&format=rss&setmkt=ar-EG"),
+    ("arab-currencies", "Bing News - الريال السعودي مقابل الجنيه", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84+%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A+%D9%85%D9%82%D8%A7%D8%A8%D9%84+%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87&format=rss&setmkt=ar-EG"),
+    ("arab-currencies", "Bing News - الدرهم الإماراتي مقابل الجنيه", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D8%B1%D9%87%D9%85+%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A+%D9%85%D9%82%D8%A7%D8%A8%D9%84+%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87&format=rss&setmkt=ar-EG"),
+    ("arab-currencies", "Bing News - الدينار الكويتي مقابل الجنيه", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D8%B1+%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A+%D9%85%D9%82%D8%A7%D8%A8%D9%84+%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87&format=rss&setmkt=ar-EG"),
+    ("sports", "Bing News - أخبار الرياضة", "https://www.bing.com/news/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9&format=rss&setmkt=ar-EG"),
     ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
     ("accidents", "اليوم السابع - حوادث", "https://www.youm7.com/rss/SectionRss?SectionID=203"),
     ("egypt", "Ahram Online - Egypt", "https://english.ahram.org.eg/Portal/1/RSS.aspx"),
@@ -154,6 +157,14 @@ def image_from_entry(entry):
                 continue
             if valid_http_url(url):
                 candidates.append(url)
+    # Bing uses a namespaced News:Image element in some RSS responses.
+    for node in entry.iter():
+        local_name = node.tag.rsplit("}", 1)[-1].lower()
+        candidate = node.attrib.get("url", "")
+        media_type = node.attrib.get("type", "")
+        if local_name in ("thumbnail", "image", "content") and valid_http_url(candidate):
+            if local_name != "content" or not media_type or media_type.startswith("image/"):
+                candidates.append(candidate)
     for tag in (CONTENT + "encoded", "description", "summary", ATOM + "summary", ATOM + "content"):
         node = entry.find(tag)
         if node is None:
@@ -166,9 +177,7 @@ def image_from_entry(entry):
     return candidates[0] if candidates else None
 
 
-MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 8
-MAX_GOOGLE_NEWS_RESOLVES = 32
-GOOGLE_NEWS_CACHE = {}
+MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 50
 
 
 def is_google_news_url(url):
@@ -176,181 +185,40 @@ def is_google_news_url(url):
     return host == "news.google.com" or host.endswith(".news.google.com")
 
 
-def resolve_google_news_url(url):
-    """Resolve a Google News RSS wrapper using a browser-like signed RPC session."""
-    if not is_google_news_url(url):
+def resolve_bing_news_url(url):
+    """Extract the publisher URL from Bing News' click-through RSS link."""
+    parsed = urlparse(url or "")
+    host = (parsed.hostname or "").lower()
+    if host not in ("bing.com", "www.bing.com", "m.bing.com"):
         return url
-    if url in GOOGLE_NEWS_CACHE:
-        return GOOGLE_NEWS_CACHE[url]
-    parsed = urlparse(url)
-    parts = [part for part in parsed.path.split("/") if part]
-    if len(parts) < 2 or parts[-1] == "articles":
-        return None
-    article_id = parts[-1]
-    user_agent = (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    )
-    headers = {
-        "User-Agent": user_agent,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-        "Accept-Language": "ar-EG,ar;q=0.9,en-US;q=0.8,en;q=0.7",
-        "Referer": "https://news.google.com/",
-        "Upgrade-Insecure-Requests": "1",
-        "Sec-Fetch-Dest": "document",
-        "Sec-Fetch-Mode": "navigate",
-        "Sec-Fetch-Site": "none",
-    }
-    def attribute(page, name):
-        match = re.search(r'\\b' + re.escape(name) + r'''=["']([^"']+)["']''', page)
-        return unescape(match.group(1)) if match else None
-    try:
-        if browser_requests is not None:
-            session = browser_requests.Session(impersonate="chrome")
-            session.cookies.set("CONSENT", "PENDING+987", domain=".google.com", path="/")
-            page = ""
-            last_status = None
-            # Google alternates between these two article paths; try both.
-            for article_path in ("rss/articles", "articles"):
-                response = session.get(
-                    f"https://news.google.com/{article_path}/{article_id}",
-                    headers=headers, timeout=8, allow_redirects=True,
-                )
-                last_status = response.status_code
-                page = response.text if response.status_code == 200 else ""
-                if page and attribute(page, "data-n-a-ts") and attribute(page, "data-n-a-sg"):
-                    break
-            if not page or not attribute(page, "data-n-a-ts") or not attribute(page, "data-n-a-sg"):
-                print(f"Google News resolver: signature unavailable (HTTP {last_status}).", file=sys.stderr)
-                return None
-            timestamp = attribute(page, "data-n-a-ts")
-            signature = attribute(page, "data-n-a-sg")
-        else:
-            cookie_jar = http.cookiejar.CookieJar()
-            opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookie_jar))
-            fallback_headers = {**headers, "Cookie": "CONSENT=PENDING+987"}
-            page = ""
-            for article_path in ("rss/articles", "articles"):
-                request = urllib.request.Request(
-                    f"https://news.google.com/{article_path}/{article_id}",
-                    headers=fallback_headers,
-                )
-                with opener.open(request, timeout=8) as response:
-                    page = response.read(1_500_000).decode("utf-8", errors="replace")
-                if attribute(page, "data-n-a-ts") and attribute(page, "data-n-a-sg"):
-                    break
-            timestamp = attribute(page, "data-n-a-ts")
-            signature = attribute(page, "data-n-a-sg")
-            if not timestamp or not signature:
-                print("Google News resolver: signature unavailable (consent wall or block).", file=sys.stderr)
-                return None
-
-        request_data = [
-            "garturlreq",
-            [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1,
-              None, None, None, None, None, 0, 1],
-             "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
-            article_id, int(timestamp), signature,
-        ]
-        inner = json.dumps(request_data, ensure_ascii=False, separators=(",", ":"))
-        payload = json.dumps([[["Fbv4je", inner]]], separators=(",", ":"))
-        rpc_headers = {
-            "User-Agent": user_agent,
-            "Accept": "*/*",
-            "Accept-Language": "ar-EG,ar;q=0.9,en-US;q=0.8,en;q=0.7",
-            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-            "Origin": "https://news.google.com",
-            "Referer": "https://news.google.com/",
-            "X-Same-Domain": "1",
-        }
-        rpc_url = "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je"
-        if browser_requests is not None:
-            rpc_response = session.post(
-                rpc_url, data={"f.req": payload}, headers=rpc_headers, timeout=8,
-            )
-            raw = rpc_response.text
-            if rpc_response.status_code != 200:
-                raise RuntimeError(f"batchexecute HTTP {rpc_response.status_code}")
-        else:
-            body = urlencode({"f.req": payload}).encode("utf-8")
-            rpc_request = urllib.request.Request(rpc_url, data=body, headers=rpc_headers)
-            with opener.open(rpc_request, timeout=8) as response:
-                raw = response.read(500_000).decode("utf-8", errors="replace")
-        raw = raw.split("\\n\\n", 1)[-1].strip()
-        outer = json.loads(raw)
-        frame = next((row for row in outer if isinstance(row, list)
-                      and len(row) > 2 and row[0] == "wrb.fr" and row[1] == "Fbv4je"), None)
-        if not frame or not frame[2]:
-            print("Google News resolver: RPC returned no publisher URL.", file=sys.stderr)
-            return None
-        decoded = json.loads(frame[2])
-        publisher_url = decoded[1] if isinstance(decoded, list) and len(decoded) > 1 else None
-        if not valid_http_url(publisher_url) or is_google_news_url(publisher_url):
-            print("Google News resolver: RPC returned an invalid publisher URL.", file=sys.stderr)
-            return None
-        GOOGLE_NEWS_CACHE[url] = publisher_url
-        return publisher_url
-    except Exception as exc:
-        print(f"Google News resolver failed: {type(exc).__name__}: {exc}", file=sys.stderr)
-        return None
-
-def image_from_article(url):
-    """Resolve a missing image from the publisher article's own metadata."""
-    if not valid_http_url(url):
-        return None
-    request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; GAMGAM-News/1.0; +https://gmalhmdy.github.io/GamGam-Platform/)",
-        "Accept": "text/html,application/xhtml+xml",
-    })
-    try:
-        with urllib.request.urlopen(request, timeout=8) as response:
-            final_url = response.geturl()
-            if not valid_http_url(final_url) or is_google_news_url(final_url):
-                return None
-            page = response.read(1_500_000).decode("utf-8", errors="replace")
-        parser = PublisherImageParser()
-        parser.feed(page)
-        for candidate in parser.images:
-            absolute = urljoin(final_url, candidate)
-            if valid_http_url(absolute):
-                return absolute
-        return None
-    except Exception:
-        return None
+    if parsed.path.lower() not in ("/news/apiclick.aspx", "/news/apiclick"):
+        return url
+    values = parse_qs(parsed.query)
+    candidate = (values.get("url") or values.get("u") or [""])[0]
+    return candidate if valid_http_url(candidate) else url
 
 
 def attach_publisher_images(items):
-    """Prioritize Google News resolution without letting direct feeds consume its budget."""
-    direct_items = [item for item in items
-                    if not item.get("image_url") and not is_google_news_url(item.get("url", ""))]
-    google_items = [item for item in items
-                    if not item.get("image_url") and is_google_news_url(item.get("url", ""))]
-
-    # Direct publisher links are useful, but must not starve the much larger Google News
-    # section. Keep their budget separate from Google News resolution.
+    """Fill missing images from direct publisher article pages; never use stock fallbacks."""
+    direct_items = [
+        item for item in items
+        if not item.get("image_url")
+        and valid_http_url(item.get("url", ""))
+        and not is_google_news_url(item.get("url", ""))
+    ]
     for item in direct_items[:MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS]:
         image_url = image_from_article(item.get("url", ""))
         if image_url:
             item["image_url"] = image_url
             item["image_source"] = item.get("source")
-
-    resolved_count = 0
-    for item in google_items:
-        if resolved_count >= MAX_GOOGLE_NEWS_RESOLVES:
-            break
-        article_url = item.get("url", "")
-        publisher_url = resolve_google_news_url(article_url)
-        if not publisher_url:
-            continue
-        resolved_count += 1
-        item["google_news_url"] = article_url
-        item["url"] = publisher_url
-        item["url_source"] = "publisher"
-        image_url = image_from_article(publisher_url)
-        if image_url:
-            item["image_url"] = image_url
-            item["image_source"] = item.get("source")
     return items
+
+def child_by_local_name(parent, wanted):
+    for child in list(parent):
+        if child.tag.rsplit("}", 1)[-1].lower() == wanted.lower():
+            return child
+    return None
+
 
 def read_feed(category, source, url):
     request = urllib.request.Request(url, headers={
@@ -377,15 +245,21 @@ def read_feed(category, source, url):
             ATOM + "published", ATOM + "updated"])
         description = first_text(entry, ["description", "summary", CONTENT + "encoded",
             ATOM + "summary", ATOM + "content"])
+        source_node = child_by_local_name(entry, "source")
+        publisher_name = clean("".join(source_node.itertext())) if source_node is not None else ""
+        publisher_name = publisher_name or source
+        publisher_home = source_node.attrib.get("url", "") if source_node is not None else ""
+        link = resolve_bing_news_url(link)
         item = {
             "category": category,
             "title": title[:240],
             "url": link,
-            "source": source,
+            "source": publisher_name,
+            "source_url": publisher_home or None,
             "published_at": parse_date(date),
             "summary": description[:650] if description else None,
             "image_url": (entry_image := image_from_entry(entry)),
-            "image_source": source if entry_image else None,
+            "image_source": publisher_name if entry_image else None,
         }
         output.append(item)
     return output
