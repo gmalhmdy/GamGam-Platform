@@ -15,7 +15,7 @@ test("AI interface declares Arabic RTL and mobile support", () => {
   assert.ok(css.includes("@media(max-width:640px)"));
 });
 
-test("first interface exposes text and push-to-talk controls", () => {
+test("first interface exposes text and disabled push-to-talk controls", () => {
   assert.match(html, /id="message"/);
   assert.match(html, /id="voice-button"/);
   assert.match(html, /اضغط للتحدث/);
@@ -26,13 +26,14 @@ test("interface connects only to the GAMGAM Worker and never simulates replies",
   assert.ok(app.includes('const API_BASE = "https://gamgam-ai-api.gmalhmedy201077.workers.dev"'));
   assert.ok(app.includes('fetch(API_BASE + "/health"'));
   assert.ok(app.includes('fetch(API_BASE + "/api/ai/v1/chat"'));
+  assert.match(app, /QUOTA_EXCEEDED/);
   assert.match(app, /BUDGET_PAUSED/);
   assert.match(app, /voiceButton\.disabled = true/);
   assert.doesNotMatch(app, /localStorage|sessionStorage/);
 });
 
-test("free-plan and privacy commitments are visible", () => {
-  assert.match(html, /الخطة المجانية/);
-  assert.match(html, /لا نحفظ المحادثات أو التسجيلات افتراضيًا/);
-  assert.match(html, /لن يتم تفعيل مزود مدفوع/);
+test("free quota and provider processing disclosures are visible", () => {
+  assert.match(html, /حصة مجانية محدودة/);
+  assert.match(html, /تُرسل الرسالة إلى نموذج Cloudflare لمعالجتها/);
+  assert.match(html, /لا توجد فوترة أو خطة مدفوعة مفعّلة/);
 });

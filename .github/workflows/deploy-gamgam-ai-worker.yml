@@ -41,7 +41,7 @@ jobs:
           workingDirectory: apps/gamgam-ai
           command: deploy
 
-      - name: Verify deployed worker safely
+      - name: Verify deployed worker without consuming model quota
         env:
           WORKER_URL: https://gamgam-ai-api.gmalhmedy201077.workers.dev
         run: |
@@ -50,8 +50,10 @@ jobs:
           health="$(curl --silent --show-error --fail "$WORKER_URL/health")"
           echo "$health" | jq -e '
             .service == "GAMGAM AI API" and
-            .status == "deployed_not_ready" and
-            .provider_connected == false and
+            .status == "ready" and
+            .provider_connected == true and
+            .model == "@cf/zai-org/glm-4.7-flash" and
+            .max_output_tokens == 256 and
             .billing_enabled == false
           ' >/dev/null
 
@@ -66,21 +68,4 @@ jobs:
             "$WORKER_URL/api/ai/v1/chat")"
           test "$preflight_code" = "204"
 
-          payload='{"request_id":"gamgam-ai-deploy-smoke-0001","message":"deployment smoke test","task":"chat","locale":"en"}'
-          http_code="$(curl --silent --show-error \
-            --output /tmp/gamgam-ai-chat-response.json \
-            --dump-header /tmp/gamgam-ai-chat-headers.txt \
-            --write-out "%{http_code}" \
-            --header "Origin: $origin" \
-            --header "content-type: application/json" \
-            --data "$payload" \
-            "$WORKER_URL/api/ai/v1/chat")"
-
-          test "$http_code" = "503"
-          grep -Fqi "access-control-allow-origin: $origin" /tmp/gamgam-ai-chat-headers.txt
-          jq -e '
-            .status == "error" and
-            .error.code == "BUDGET_PAUSED"
-          ' /tmp/gamgam-ai-chat-response.json >/dev/null
-
-          echo "Worker health and fail-closed chat checks passed."
+          echo "Worker health and CORS checks passed; no inference request was sent."

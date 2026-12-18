@@ -32,25 +32,14 @@ function validateRequest(input, maxMessageChars) {
     throw new AiServiceError("INVALID_REQUEST", "The locale is invalid.");
   }
 
-  return {
-    requestId,
-    message: message.trim(),
-    task,
-    locale
-  };
+  return { requestId, message: message.trim(), task, locale };
 }
 
-/**
- * Provider-neutral application service.
- *
- * The provider is injected by the server composition root. This module does
- * not know provider credentials, network URLs, persistence, or logging.
- */
 export function createAiService({
   provider,
   usageGuard = async () => {},
   maxMessageChars = 6000,
-  maxOutputTokens = 1200,
+  maxOutputTokens = 256,
   timeoutMs = 30000
 } = {}) {
   if (!provider || typeof provider.generate !== "function") {
@@ -63,9 +52,6 @@ export function createAiService({
   return {
     async handleChat(input, context = {}) {
       const request = validateRequest(input, maxMessageChars);
-
-      // The guard can enforce authentication, rate limits, quotas and budget
-      // before any paid provider request is made. It must not persist content.
       await usageGuard({
         requestId: request.requestId,
         actorId: context.actorId ?? null,
@@ -82,7 +68,8 @@ export function createAiService({
           maxOutputTokens,
           timeoutMs
         });
-      } catch {
+      } catch (error) {
+        if (error instanceof AiServiceError) throw error;
         throw new AiServiceError(
           "PROVIDER_UNAVAILABLE",
           "The AI provider could not complete the request.",
@@ -98,9 +85,6 @@ export function createAiService({
         );
       }
 
-      // Deliberately return only the normalized answer. Provider diagnostics
-      // and token metadata stay server-side and must be handled without logs
-      // containing user content.
       return {
         request_id: request.requestId,
         status: "completed",
