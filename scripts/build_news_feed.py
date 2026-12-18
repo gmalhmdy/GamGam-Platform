@@ -82,16 +82,58 @@ class PublisherImageParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.images = []
+        self.json_ld = False
+        self.json_ld_parts = []
 
     def handle_starttag(self, tag, attrs):
-        if tag.lower() != "meta":
-            return
         values = {key.lower(): value for key, value in attrs if value}
-        key = (values.get("property") or values.get("name") or "").lower()
-        if key in ("og:image", "og:image:url", "twitter:image", "twitter:image:src"):
-            candidate = values.get("content", "")
-            if valid_http_url(candidate):
+        if tag.lower() == "meta":
+            key = (values.get("property") or values.get("name") or values.get("itemprop") or "").lower()
+            if key in ("og:image", "og:image:url", "twitter:image", "twitter:image:src", "image"):
+                candidate = values.get("content", "")
+                if valid_http_url(candidate):
+                    self.images.append(candidate)
+        elif tag.lower() == "link":
+            rel = values.get("rel", "").lower().split()
+            candidate = values.get("href", "")
+            if "image_src" in rel and valid_http_url(candidate):
                 self.images.append(candidate)
+        elif tag.lower() == "script" and values.get("type", "").lower() == "application/ld+json":
+            self.json_ld = True
+            self.json_ld_parts = []
+
+    def handle_data(self, data):
+        if self.json_ld:
+            self.json_ld_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag.lower() != "script" or not self.json_ld:
+            return
+        self.json_ld = False
+        try:
+            data = json.loads("".join(self.json_ld_parts))
+        except (TypeError, ValueError):
+            return
+
+        def collect(value):
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    if key.lower() in ("image", "thumbnailurl"):
+                        candidates = child if isinstance(child, list) else [child]
+                        for candidate in candidates:
+                            if isinstance(candidate, str) and valid_http_url(candidate):
+                                self.images.append(candidate)
+                            elif isinstance(candidate, dict):
+                                url = candidate.get("url") or candidate.get("contentUrl")
+                                if valid_http_url(url):
+                                    self.images.append(url)
+                    else:
+                        collect(child)
+            elif isinstance(value, list):
+                for child in value:
+                    collect(child)
+
+        collect(data)
 
 
 def image_from_entry(entry):
@@ -141,11 +183,27 @@ def image_from_article(url):
         return None
 
 
+def is_google_news_url(url):
+    host = (urlparse(url or "").hostname or "").lower()
+    return host == "news.google.com" or host.endswith(".news.google.com")
+
+
 def attach_publisher_images(items):
-    """Fill missing images from article metadata, without inventing or reusing images."""
+    """Fill missing images from publisher pages, prioritizing direct article URLs."""
+    # Google News wrapper pages frequently expose no publisher metadata themselves.
+    # Try direct publisher links first so wrappers cannot consume the lookup budget.
+    ordered = sorted(
+        enumerate(items),
+        key=lambda pair: (
+            is_google_news_url(pair[1].get("url", "")),
+            pair[0],
+        ),
+    )
     lookups = 0
-    for item in items:
+    for _, item in ordered:
         if item.get("image_url") or lookups >= MAX_ARTICLE_IMAGE_LOOKUPS:
+            continue
+        if is_google_news_url(item.get("url", "")):
             continue
         lookups += 1
         image_url = image_from_article(item.get("url", ""))
@@ -186,8 +244,8 @@ def read_feed(category, source, url):
             "source": source,
             "published_at": parse_date(date),
             "summary": description[:650] if description else None,
-            "image_url": image_from_entry(entry),
-            "image_source": source if image_from_entry(entry) else None,
+            "image_url": (entry_image := image_from_entry(entry)),
+            "image_source": source if entry_image else None,
         }
         output.append(item)
     return output
