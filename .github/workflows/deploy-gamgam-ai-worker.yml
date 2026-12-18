@@ -1,6 +1,12 @@
 name: Deploy GAMGAM AI Worker
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/gamgam-ai/**'
+      - '.github/workflows/deploy-gamgam-ai-worker.yml'
   workflow_dispatch:
 
 permissions:
