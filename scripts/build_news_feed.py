@@ -348,18 +348,32 @@ def read_feed(category, source, url):
     return output
 
 def select_items(items):
-    """Reserve space for every section before filling remaining slots by recency."""
+    """Reserve each section, preferring recent publisher items that include an image."""
     selected = []
     selected_urls = set()
     counts = {}
-    for item in items:
+
+    def add_if_room(item):
         category = item.get("category", "egypt")
         limit = CATEGORY_LIMITS.get(category, 5)
-        if counts.get(category, 0) >= limit:
-            continue
+        if item["url"] in selected_urls or counts.get(category, 0) >= limit:
+            return False
         selected.append(item)
         selected_urls.add(item["url"])
         counts[category] = counts.get(category, 0) + 1
+        return True
+
+    # Publisher RSS feeds may contain image metadata while aggregator results
+    # for the same section do not. Reserve illustrated stories first so they
+    # are not crowded out by newer unillustrated aggregator entries.
+    for item in items:
+        if item.get("image_url"):
+            add_if_room(item)
+
+    # Fill each section's remaining capacity with the newest available stories.
+    for item in items:
+        add_if_room(item)
+
     if len(selected) < MAX_ITEMS:
         for item in items:
             if item["url"] in selected_urls:
