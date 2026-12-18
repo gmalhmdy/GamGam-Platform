@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="GAMGAM AI — مساعد متعدد اللغات بالنص والصوت، من مصر إلى العالم.">
+  <title>GAMGAM AI — مساعدك الذكي</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="العودة إلى GAMGAM"><span class="mark">G</span><span>GAMGAM<small>من مصر إلى العالم</small></span></a>
+    <a class="back-link" href="../">العودة للرئيسية ←</a>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">مساعدك الرقمي متعدد اللغات</p>
+      <h1>اتكلم بلغتك.<br><em>وخلّي الفكرة توصل.</em></h1>
+      <p class="lead">اكتب أو اتكلم بلغتك ولهجتك. هدف GAMGAM AI إنه يفهم قصدك ويرد عليك بوضوح، من غير ما يفرض عليك لغة واحدة.</p>
+      <div class="language-note"><span aria-hidden="true">◎</span> اكتشاف اللغة تلقائيًا · النص والصوت ضمن الخطة المجانية</div>
+    </section>
+
+    <section class="assistant-card" aria-labelledby="assistant-title">
+      <div class="card-head">
+        <div><p class="eyebrow">مساحة المحادثة</p><h2 id="assistant-title">ابدأ كلامك</h2></div>
+        <span class="status" id="service-status" role="status"><i></i> التجهيز التقني جارٍ</span>
+      </div>
+      <div class="conversation" aria-live="polite">
+        <div class="welcome-mark">G</div>
+        <h3>أهلًا بيك في GAMGAM AI</h3>
+        <p>هنا هتقدر تسأل، تفهم، تكتب، تترجم، وتنظم أفكارك بلغتك.</p>
+        <p class="notice" id="availability-note">الواجهة الأولى قيد التجهيز. خدمة الذكاء الاصطناعي لم تُربط بعد، لذلك لن نعرض ردودًا وهمية أو ندّعي أن المحادثة تعمل قبل اكتمال الاتصال والاختبار.</p>
+      </div>
+      <form class="composer" id="composer">
+        <label class="visually-hidden" for="message">اكتب رسالتك</label>
+        <textarea id="message" name="message" rows="3" maxlength="6000" placeholder="اكتب اللي في بالك… بأي لغة" autocomplete="off"></textarea>
+        <div class="composer-footer">
+          <span class="counter" id="counter">0 / 6000</span>
+          <div class="actions">
+            <button class="voice-button" id="voice-button" type="button" disabled aria-describedby="voice-help"><span aria-hidden="true">🎙</span> اضغط للتحدث</button>
+            <button class="send-button" id="send-button" type="submit" disabled>إرسال الرسالة</button>
+          </div>
+        </div>
+        <p class="help-text" id="voice-help">الصوت هيكون بنظام اضغط للتحدث ثم استمع للرد، بعد توصيل خدمة التعرف على الكلام والنطق.</p>
+      </form>
+    </section>
+
+    <section class="promise-grid" aria-label="مبادئ GAMGAM AI">
+      <article><span>01</span><h3>لغتك أولًا</h3><p>اكتشاف اللغة والرد بها، مع اختبار اللهجات قبل إعلان دعمها.</p></article>
+      <article><span>02</span><h3>مجاني بشكل مستمر</h3><p>الأساس النصي والصوتي متعدد اللغات مجاني. الحصة الواسعة تُعلن بوضوح بعد اختبار التكلفة.</p></article>
+      <article><span>03</span><h3>خصوصيتك مهمة</h3><p>لا نحفظ المحادثات أو التسجيلات افتراضيًا، ولا نرسلها للتحليلات.</p></article>
+    </section>
+    <p class="footnote">لا توجد حاليًا خدمة ذكاء اصطناعي متصلة أو رسوم أو اشتراكات مفعّلة. لن يتم تفعيل مزود مدفوع قبل اعتماد التكلفة والميزانية.</p>
+  </main>
+  <footer><span>GAMGAM AI</span><span>من مصر إلى العالم</span></footer>
+</body>
+</html>
