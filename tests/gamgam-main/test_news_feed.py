@@ -101,6 +101,43 @@ class NewsFeedFetchTests(unittest.TestCase):
         # appear in the global backfill after the section's current-news quota.
         self.assertNotIn("https://publisher.example/stale-gold", gold_urls[:feed.CATEGORY_LIMITS["gold"]])
 
+    def test_selected_backfill_keeps_old_story_but_removes_expired_image(self):
+        now = feed.datetime.datetime.fromisoformat("2026-12-18T06:00:00+00:00")
+        items = [
+            {
+                "category": "gold",
+                "url": f"https://news.example/current-{i}",
+                "published_at": "2026-12-18T05:00:00+00:00",
+            }
+            for i in range(15)
+        ]
+        items.append({
+            "category": "gold",
+            "url": "https://publisher.example/old-gold",
+            "published_at": "2026-12-15T06:00:00+00:00",
+            "image_url": "https://publisher.example/old-gold.jpg",
+            "image_source": "Publisher",
+        })
+        selected = feed.select_items(items, now=now)
+        old_story = next(item for item in selected if item["url"].endswith("/old-gold"))
+        self.assertEqual(old_story["published_at"], "2026-12-15T06:00:00+00:00")
+        self.assertNotIn("image_url", old_story)
+        self.assertNotIn("image_source", old_story)
+
+    def test_selected_story_with_undated_image_does_not_publish_that_image(self):
+        now = feed.datetime.datetime.fromisoformat("2026-12-18T06:00:00+00:00")
+        items = [{
+            "category": "gold",
+            "url": "https://publisher.example/undated-gold",
+            "published_at": None,
+            "image_url": "https://publisher.example/undated-gold.jpg",
+            "image_source": "Publisher",
+        }]
+        selected = feed.select_items(items, now=now)
+        self.assertEqual(len(selected), 1)
+        self.assertNotIn("image_url", selected[0])
+        self.assertNotIn("image_source", selected[0])
+
     def test_bing_news_image_text_is_read_without_inventing_a_fallback(self):
         xml = b'''<rss xmlns:News="urn:publisher:news"><channel><item>
           <News:Image>https://images.example.test/story.jpg</News:Image>
