@@ -92,7 +92,7 @@ export function createAiHttpHandler({ service, maxBodyBytes = DEFAULT_MAX_BODY_B
     }
 
     const contentType = request.headers.get("content-type") ?? "";
-    if (!/^application\\/json(?:\\s*;|\\s*$)/i.test(contentType)) {
+    if (!/^application\/json(?:\s*;|\s*$)/i.test(contentType)) {
       return errorResponse(415, "UNSUPPORTED_MEDIA_TYPE", "أرسل الطلب بصيغة JSON.");
     }
 
