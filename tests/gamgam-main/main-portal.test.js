@@ -11,7 +11,7 @@ const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const feedBuilder = fs.readFileSync(path.resolve(__dirname, "../../scripts/build_news_feed.py"), "utf8");
 
-const categories = ["egypt", "gold", "dollar", "world", "sports", "accidents", "love"];
+const categories = ["egypt", "gold", "dollar", "world", "sports", "accidents", "love", "arab-currencies"];
 
 test("portal opens on the news feed before discovery and search", () => {
   assert.match(html, /<html lang="ar" dir="rtl">/);
@@ -63,6 +63,8 @@ test("news images are rendered only when the publisher feed supplies an image UR
 test("price sections do not fabricate values", () => {
   assert.match(html, /gold-21k-dealer-sells/);
   assert.match(html, /usd-dealer-sells/);
+  assert.match(html, /data-filter="arab-currencies"/);
+  assert.match(html, /data-topic="arab-currencies"/);
   assert.match(html, /getdaleelak\.com\/ar\/api/);
   assert.match(html, /الأسعار استرشادية/);
   assert.match(html, /https:\/\/marsadaldahab\.com\//);
@@ -73,14 +75,24 @@ test("price sections do not fabricate values", () => {
   assert.match(js, /https:\/\/getdaleelak\.com\/api\/v1\/feed\.json/);
   assert.match(js, /gold-21k/);
   assert.match(js, /usd-dealer-buys/);
+  assert.match(js, /freshness\.state === "fresh"/);
+  assert.match(js, /مصدر البيع:/);
+  assert.match(js, /لا يوجد تحديث حديث مؤكد من المصدر/);
   assert.match(js, /لا توجد بيانات لهذا العيار من المصدر حاليًا/);
-  assert.match(js, /directions\.buy\.best/);
-  assert.match(js, /directions\.sell\.best/);
+  assert.match(js, /setPrice\(prefix \+ "-dealer-sells", usable\(sell\) \? sell\.value : null/);
+  assert.match(js, /setPrice\(prefix \+ "-dealer-buys", usable\(buy\) \? buy\.value : null/);
   assert.match(js, /news-secondary-grid \[data-category\]/);
   assert.match(feedBuilder, /Google News - أسعار الذهب في مصر/);
   assert.match(feedBuilder, /Google News - سعر الدولار في مصر/);
-  assert.match(feedBuilder, /Google News - الحب والعلاقات/);
+  assert.match(feedBuilder, /Google News - العلاقات الزوجية/);
+  assert.match(feedBuilder, /Google News - الحب والزواج/);
+  assert.match(feedBuilder, /Google News - العلاقات الأسرية/);
+  assert.match(feedBuilder, /MAX_ITEMS = 100/);
   assert.match(feedBuilder, /Google News - أخبار العالم/);
+  assert.match(feedBuilder, /Google News - أخبار الريال السعودي/);
+  assert.match(feedBuilder, /Google News - أخبار الدرهم الإماراتي/);
+  assert.match(feedBuilder, /Google News - أخبار الدينار والعملات العربية/);
+  assert.match(feedBuilder, /Google News - قرارات البنوك المركزية العربية/);
   assert.doesNotMatch(html, /عيار 21.{0,30}\d{3}/);
   assert.doesNotMatch(html, /الدولار.{0,30}\d{2}\.\d{2}/);
 });

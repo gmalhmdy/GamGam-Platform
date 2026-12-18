@@ -69,7 +69,7 @@ function renderNews(items) {
 
     const category = document.createElement("span");
     category.className = "news-card-category";
-    category.textContent = ({ egypt: "مصر", world: "العالم", love: "الحب والعلاقات", accidents: "حوادث وطرق", gold: "الذهب", dollar: "الدولار", sports: "الرياضة" })[card.dataset.category] || "أخبار";
+    category.textContent = ({ egypt: "مصر", world: "العالم", love: "الحب والعلاقات", "arab-currencies": "العملات العربية", accidents: "حوادث وطرق", gold: "الذهب", dollar: "الدولار", sports: "الرياضة" })[card.dataset.category] || "أخبار";
 
     const title = document.createElement("h3");
     const link = document.createElement("a");
@@ -214,12 +214,18 @@ async function loadMarketPrices() {
         if (missingStamp) missingStamp.textContent = "لا توجد بيانات لهذا العيار من المصدر حاليًا";
         return false;
       }
+      const freshness = asset.freshness;
+      const observedAt = asset.observedAt ? new Date(asset.observedAt) : null;
+      const fresh = freshness && freshness.stale === false && freshness.state === "fresh" && observedAt && !Number.isNaN(observedAt.getTime());
       const buy = asset.directions && asset.directions.buy && asset.directions.buy.best;
       const sell = asset.directions && asset.directions.sell && asset.directions.sell.best;
-      setPrice(prefix + "-dealer-sells", buy && buy.value, asset.decimals);
-      setPrice(prefix + "-dealer-buys", sell && sell.value, asset.decimals);
+      const usable = (quote) => fresh && quote && Number.isFinite(quote.value) && quote.sellerAr;
+      setPrice(prefix + "-dealer-sells", usable(sell) ? sell.value : null, asset.decimals);
+      setPrice(prefix + "-dealer-buys", usable(buy) ? buy.value : null, asset.decimals);
+      const sellers = document.getElementById(prefix + "-sellers");
+      if (sellers) sellers.textContent = fresh ? "مصدر البيع: " + (sell && sell.sellerAr || "غير متاح") + " · مصدر الشراء: " + (buy && buy.sellerAr || "غير متاح") : "تم إخفاء السعر لعدم تأكيد حداثة البيانات.";
       const stamp = document.getElementById(prefix + "-asof");
-      if (stamp) stamp.textContent = asset.asOf ? "تاريخ السعر: " + asset.asOf + (asset.freshness && asset.freshness.stale ? " — آخر سعر متاح، وليس تحديث اليوم" : "") : "تاريخ السعر غير متاح";
+      if (stamp) stamp.textContent = fresh ? "وقت الرصد: " + safeDate(asset.observedAt) + " · تاريخ السعر: " + asset.asOf : "لا يوجد تحديث حديث مؤكد من المصدر؛ لا تعتمد على رقم قديم.";
       return true;
     };
     const found = [
