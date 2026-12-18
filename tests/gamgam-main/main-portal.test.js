@@ -65,6 +65,14 @@ test("price sections do not fabricate values", () => {
   assert.match(html, /usd-dealer-sells/);
   assert.match(html, /data-filter="arab-currencies"/);
   assert.match(html, /data-topic="arab-currencies"/);
+  assert.match(html, /id="arab-currency-prices"/);
+  assert.match(html, /أسعار العملات العربية مقابل الجنيه/);
+  assert.match(js, /category=currencies/);
+  assert.match(js, /renderArabCurrencyPrices/);
+  assert.match(js, /directions\.buy\.best/);
+  assert.match(js, /directions\.sell\.best/);
+  assert.match(js, /freshness\.stale === false/);
+  assert.match(js, /غير متاح حاليًا/);
   assert.match(html, /getdaleelak\.com\/ar\/api/);
   assert.match(html, /الأسعار استرشادية/);
   assert.match(html, /https:\/\/marsadaldahab\.com\//);

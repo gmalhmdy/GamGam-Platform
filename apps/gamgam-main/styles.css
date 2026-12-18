@@ -52,3 +52,9 @@
 .news-secondary-grid .live-price-list strong{font-size:1.15rem;color:#f0d18d}
 .news-secondary-grid .source-panel .source-links{margin-top:12px}
 @media(max-width:760px){.news-secondary-grid{grid-template-columns:1fr}}
+
+/* Arabic currency board: readable on phones and keeps unavailable quotes explicit. */
+.news-secondary-grid .arab-currency-row{display:grid;gap:5px;padding:12px;border:1px solid #34445d;border-radius:9px;background:#101d35;margin:0}
+.arab-currency-name{color:var(--gold2);font-size:.95rem}
+.arab-currency-row span{font-size:.82rem;color:#e4eaf2}
+.arab-currency-row small{font-size:.7rem;color:var(--muted);line-height:1.6}
