@@ -3,17 +3,38 @@ import assert from "node:assert/strict";
 import worker from "../../apps/gamgam-ai/server/worker.mjs";
 
 const pagesOrigin = "https://gmalhmdy.github.io";
+const enabledEnv = {
+  ALLOWED_ORIGIN: pagesOrigin,
+  GAMGAM_AI_ENABLED: "true",
+  AI: {
+    async run(model, input) {
+      assert.equal(model, "@cf/zai-org/glm-4.7-flash");
+      assert.equal(input.max_tokens, 256);
+      return { response: "أهلًا! أنا مساعد GAMGAM AI." };
+    }
+  }
+};
 
-test("health endpoint clearly reports that no provider is connected", async () => {
-  const response = await worker.fetch(new Request("https://ai.example/health"));
+test("health endpoint reports the configured model without enabling billing", async () => {
+  const response = await worker.fetch(new Request("https://ai.example/health"), enabledEnv);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
     service: "GAMGAM AI API",
     runtime: "cloudflare-workers",
-    status: "deployed_not_ready",
-    provider_connected: false,
+    status: "ready",
+    provider_connected: true,
+    model: "@cf/zai-org/glm-4.7-flash",
+    max_output_tokens: 256,
     billing_enabled: false
   });
+});
+
+test("health remains not-ready if the AI binding is absent", async () => {
+  const response = await worker.fetch(new Request("https://ai.example/health"), {});
+  const body = await response.json();
+  assert.equal(body.status, "deployed_not_ready");
+  assert.equal(body.provider_connected, false);
+  assert.equal(body.billing_enabled, false);
 });
 
 test("GAMGAM Pages origin can preflight the chat endpoint", async () => {
@@ -24,34 +45,55 @@ test("GAMGAM Pages origin can preflight the chat endpoint", async () => {
       "access-control-request-method": "POST",
       "access-control-request-headers": "content-type"
     }
-  }), { ALLOWED_ORIGIN: pagesOrigin });
+  }), enabledEnv);
 
   assert.equal(response.status, 204);
   assert.equal(response.headers.get("access-control-allow-origin"), pagesOrigin);
   assert.match(response.headers.get("access-control-allow-methods"), /POST/);
 });
 
-test("chat endpoint allows the Pages origin but remains fail-closed", async () => {
+test("chat calls the selected model and returns its text", async () => {
   const response = await worker.fetch(new Request("https://ai.example/api/ai/v1/chat", {
     method: "POST",
-    headers: {
-      "content-type": "application/json",
-      origin: pagesOrigin
-    },
+    headers: { "content-type": "application/json", origin: pagesOrigin },
     body: JSON.stringify({
       request_id: "worker-test-123",
+      message: "صباح الخير",
+      locale: "ar-EG",
+      task: "chat"
+    })
+  }), enabledEnv);
+
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("access-control-allow-origin"), pagesOrigin);
+  const body = await response.json();
+  assert.equal(body.status, "completed");
+  assert.equal(body.answer, "أهلًا! أنا مساعد GAMGAM AI.");
+});
+
+test("daily free allocation errors are returned as a clear quota response", async () => {
+  const env = {
+    ...enabledEnv,
+    AI: {
+      async run() {
+        const error = new Error("You have used up your daily free allocation of 10,000 neurons.");
+        error.code = 3036;
+        throw error;
+      }
+    }
+  };
+  const response = await worker.fetch(new Request("https://ai.example/api/ai/v1/chat", {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: pagesOrigin },
+    body: JSON.stringify({
+      request_id: "worker-quota-123",
       message: "مرحبا",
       locale: "ar-EG",
       task: "chat"
     })
-  }), { ALLOWED_ORIGIN: pagesOrigin });
-
-  assert.equal(response.status, 503);
-  assert.equal(response.headers.get("access-control-allow-origin"), pagesOrigin);
-  const body = await response.json();
-  assert.equal(body.status, "error");
-  assert.equal(body.error.code, "BUDGET_PAUSED");
-  assert.equal("answer" in body, false);
+  }), env);
+  assert.equal(response.status, 429);
+  assert.equal((await response.json()).error.code, "QUOTA_EXCEEDED");
 });
 
 test("unapproved browser origins are rejected", async () => {
@@ -67,7 +109,7 @@ test("unapproved browser origins are rejected", async () => {
       locale: "en",
       task: "chat"
     })
-  }), { ALLOWED_ORIGIN: pagesOrigin });
+  }), enabledEnv);
 
   assert.equal(response.status, 403);
 });
