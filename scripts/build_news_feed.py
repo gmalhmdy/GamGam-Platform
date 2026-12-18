@@ -162,8 +162,14 @@ def image_from_entry(entry):
         local_name = node.tag.rsplit("}", 1)[-1].lower()
         candidate = node.attrib.get("url", "")
         media_type = node.attrib.get("type", "")
+        # Bing's News:Image element stores the thumbnail URL as text, not an attribute.
+        if local_name in ("thumbnail", "image") and not candidate:
+            candidate = clean(node.text or "")
         if local_name in ("thumbnail", "image", "content") and valid_http_url(candidate):
             if local_name != "content" or not media_type or media_type.startswith("image/"):
+                parsed_image = urlparse(candidate)
+                if parsed_image.scheme == "http" and (parsed_image.hostname or "").lower().endswith("bing.com"):
+                    candidate = parsed_image._replace(scheme="https").geturl()
                 candidates.append(candidate)
     for tag in (CONTENT + "encoded", "description", "summary", ATOM + "summary", ATOM + "content"):
         node = entry.find(tag)
