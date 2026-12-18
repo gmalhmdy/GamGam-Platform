@@ -61,13 +61,18 @@ test("news images are rendered only when the publisher feed supplies an image UR
 });
 
 test("price sections do not fabricate values", () => {
-  assert.match(html, /gold-21k-dealer-sells/);\n  assert.match(html, /usd-dealer-sells/);\n  assert.match(html, /getdaleelak\.com\/ar\/api/);
-  assert.match(html, /سعر الشراء والبيع البنكي المباشر غير متصل بعد/);
+  assert.match(html, /gold-21k-dealer-sells/);
+  assert.match(html, /usd-dealer-sells/);
+  assert.match(html, /getdaleelak\.com\/ar\/api/);
+  assert.match(html, /الأسعار استرشادية/);
   assert.match(html, /https:\/\/marsadaldahab\.com\//);
   assert.match(html, /https:\/\/www\.arabfinance\.com\/en\/home\/prices/);
   assert.match(html, /https:\/\/www\.cbe\.org\.eg\/en\/economic-research\/statistics\/exchange-rates/);
   assert.match(js, /gold: "الذهب", dollar: "الدولار"/);
-  assert.match(js, /love: "الحب والعلاقات"/);\n  assert.match(js, /https:\/\/getdaleelak\.com\/api\/v1\/feed\.json/);\n  assert.match(js, /gold-21k/);\n  assert.match(js, /usd-dealer-buys/);
+  assert.match(js, /love: "الحب والعلاقات"/);
+  assert.match(js, /https:\/\/getdaleelak\.com\/api\/v1\/feed\.json/);
+  assert.match(js, /gold-21k/);
+  assert.match(js, /usd-dealer-buys/);
   assert.match(js, /news-secondary-grid \[data-category\]/);
   assert.match(feedBuilder, /Google News - أسعار الذهب في مصر/);
   assert.match(feedBuilder, /Google News - سعر الدولار في مصر/);
