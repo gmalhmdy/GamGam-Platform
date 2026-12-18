@@ -205,7 +205,7 @@ function renderArabCurrencyPrices(assets) {
   const expected = ["SAR", "AED", "KWD", "QAR", "BHD", "JOD", "OMR"];
   const codeFor = (asset) => {
     const unit = String(asset.unit || "").toUpperCase();
-    const unitMatch = unit.match(/EGP\\/([A-Z]{3})$/);
+    const unitMatch = unit.match(/EGP\/([A-Z]{3})$/);
     if (unitMatch) return unitMatch[1];
     const id = String(asset.id || "").toUpperCase();
     const idMatch = id.match(/^([A-Z]{3})-EGP$/) || id.match(/^EGP-([A-Z]{3})$/);
