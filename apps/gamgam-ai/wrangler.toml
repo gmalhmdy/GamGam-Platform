@@ -7,5 +7,8 @@ preview_urls = false
 [vars]
 # Browser requests are accepted only from the GAMGAM GitHub Pages origin.
 ALLOWED_ORIGIN = "https://gmalhmdy.github.io"
+# Explicit feature flag; no billing or paid-plan upgrade is enabled.
+GAMGAM_AI_ENABLED = "true"
 
-# No database, KV namespace, secrets, or paid provider bindings are configured.
+[ai]
+binding = "AI"
