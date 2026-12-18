@@ -42,3 +42,13 @@
 .live-price-list p{margin:0;padding:9px 10px;border:1px solid #34445d;border-radius:8px;color:#dce5ef;font-size:.78rem;line-height:1.8}
 .live-price-list strong{color:var(--gold2);font-variant-numeric:tabular-nums}
 .live-price-list small{display:block;color:var(--muted);font-size:.68rem}
+
+
+/* Put verified market quotes before headlines so values are visible immediately. */
+.news-secondary-grid{margin:0 0 18px;grid-template-columns:1fr 1fr}
+.news-secondary-grid .source-panel{min-height:0;border-color:rgba(216,173,85,.48);background:linear-gradient(145deg,#1b304c,#14243b);box-shadow:0 8px 24px #0002}
+.news-secondary-grid .source-panel h3{font-size:1.18rem;color:var(--gold2)}
+.news-secondary-grid .live-price-list p{font-size:.9rem;padding:12px}
+.news-secondary-grid .live-price-list strong{font-size:1.15rem;color:#f0d18d}
+.news-secondary-grid .source-panel .source-links{margin-top:12px}
+@media(max-width:760px){.news-secondary-grid{grid-template-columns:1fr}}
