@@ -409,6 +409,14 @@ def select_items(items, now=None):
             selected_urls.add(item["url"])
             if len(selected) >= MAX_ITEMS:
                 break
+
+    # Selection may backfill a section with older stories, but their stale or
+    # undated publisher images must never remain visible in the published feed.
+    for item in selected:
+        if item.get("image_url") and not has_recent_image(item):
+            item.pop("image_url", None)
+            item.pop("image_source", None)
+
     selected.sort(key=lambda item: item["published_at"] or "", reverse=True)
     return selected[:MAX_ITEMS]
 
