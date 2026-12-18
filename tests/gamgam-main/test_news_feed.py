@@ -60,6 +60,19 @@ class NewsFeedFetchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             feed.parse_feed_payload(b"<html><title>Access denied</title></html>")
 
+    def test_select_items_reserves_publisher_images_before_unillustrated_results(self):
+        items = [
+            {"category": "sports", "url": "https://news.example/latest", "published_at": "2026-12-18T06:00:00+00:00"},
+            {"category": "sports", "url": "https://publisher.example/photo-1", "published_at": "2026-12-17T20:00:00+00:00", "image_url": "https://publisher.example/photo-1.jpg"},
+            {"category": "sports", "url": "https://publisher.example/photo-2", "published_at": "2026-12-17T19:00:00+00:00", "image_url": "https://publisher.example/photo-2.jpg"},
+        ]
+        selected = feed.select_items(items)
+        self.assertEqual(
+            {item["url"] for item in selected},
+            {"https://news.example/latest", "https://publisher.example/photo-1", "https://publisher.example/photo-2"},
+        )
+        self.assertEqual(sum(bool(item.get("image_url")) for item in selected), 2)
+
     def test_bing_news_image_text_is_read_without_inventing_a_fallback(self):
         xml = b'''<rss xmlns:News="urn:publisher:news"><channel><item>
           <News:Image>https://images.example.test/story.jpg</News:Image>
