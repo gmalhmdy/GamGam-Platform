@@ -1,0 +1,8 @@
+name = "gamgam-ai-api"
+main = "server/worker.mjs"
+compatibility_date = "2026-12-18"
+workers_dev = true
+preview_urls = false
+
+# No database, KV namespace, secrets, paid bindings, or provider variables
+# are configured in this initial isolated runtime.
