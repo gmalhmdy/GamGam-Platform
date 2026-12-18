@@ -49,3 +49,6 @@ jobs:
 
       - name: Run GAMGAM Main tests
         run: node --test tests/gamgam-main/*.test.js
+
+      - name: Run GAMGAM news feed tests
+        run: python3 -m unittest discover -s tests/gamgam-main -p 'test_*.py'

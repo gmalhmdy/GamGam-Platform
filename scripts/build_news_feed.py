@@ -271,13 +271,45 @@ def child_by_local_name(parent, wanted):
     return None
 
 
+def parse_feed_payload(payload):
+    """Parse an RSS/Atom response and reject HTML challenge pages."""
+    root = ET.fromstring(payload)
+    root_name = root.tag.rsplit("}", 1)[-1].lower()
+    if root_name not in ("rss", "feed", "rdf"):
+        raise ValueError("Feed endpoint did not return an RSS/Atom document")
+    return root
+
+
+def load_feed_root(url, headers):
+    """Fetch publisher feeds with a Chrome-like session, then fall back to urllib."""
+    browser_error = None
+    if browser_requests is not None:
+        try:
+            response = browser_requests.get(
+                url, headers=headers, impersonate="chrome", timeout=TIMEOUT,
+                allow_redirects=True,
+            )
+            response.raise_for_status()
+            return parse_feed_payload(response.content)
+        except Exception as exc:
+            browser_error = exc
+
+    request = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            return parse_feed_payload(response.read())
+    except Exception:
+        if browser_error is not None:
+            raise browser_error
+        raise
+
+
 def read_feed(category, source, url):
-    request = urllib.request.Request(url, headers={
+    headers = {
         "User-Agent": "GAMGAM-News/1.0 (+https://gmalhmdy.github.io/GamGam-Platform/)",
         "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml",
-    })
-    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-        root = ET.fromstring(response.read())
+    }
+    root = load_feed_root(url, headers)
     entries = root.findall(".//item")
     atom = False
     if not entries:
