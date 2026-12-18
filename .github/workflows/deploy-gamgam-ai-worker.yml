@@ -55,15 +55,29 @@ jobs:
             .billing_enabled == false
           ' >/dev/null
 
+          origin="https://gmalhmdy.github.io"
+          preflight_code="$(curl --silent --show-error \
+            --output /dev/null \
+            --write-out "%{http_code}" \
+            --request OPTIONS \
+            --header "Origin: $origin" \
+            --header "Access-Control-Request-Method: POST" \
+            --header "Access-Control-Request-Headers: content-type" \
+            "$WORKER_URL/api/ai/v1/chat")"
+          test "$preflight_code" = "204"
+
           payload='{"request_id":"gamgam-ai-deploy-smoke-0001","message":"deployment smoke test","task":"chat","locale":"en"}'
           http_code="$(curl --silent --show-error \
             --output /tmp/gamgam-ai-chat-response.json \
+            --dump-header /tmp/gamgam-ai-chat-headers.txt \
             --write-out "%{http_code}" \
+            --header "Origin: $origin" \
             --header "content-type: application/json" \
             --data "$payload" \
             "$WORKER_URL/api/ai/v1/chat")"
 
           test "$http_code" = "503"
+          grep -Fqi "access-control-allow-origin: $origin" /tmp/gamgam-ai-chat-headers.txt
           jq -e '
             .status == "error" and
             .error.code == "BUDGET_PAUSED"
