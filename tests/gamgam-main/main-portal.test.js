@@ -67,6 +67,9 @@ test("price sections do not fabricate values", () => {
   assert.match(html, /data-topic="arab-currencies"/);
   assert.match(html, /id="arab-currency-prices"/);
   assert.match(html, /أسعار العملات العربية مقابل الجنيه/);
+  assert.match(html, /أخبار العملات العربية/);
+  assert.match(html, /صور الأخبار التي يوفرها الناشرون الأصليون/);
+  assert.match(js, /safePublisherUrl\(item\.image_url\)/);
   assert.match(js, /category=currencies/);
   assert.match(js, /renderArabCurrencyPrices/);
   assert.match(js, /directions\.buy\.best/);
