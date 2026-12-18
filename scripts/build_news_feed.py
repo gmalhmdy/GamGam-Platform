@@ -377,26 +377,55 @@ def main():
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     collected, failures, seen = [], [], set()
+    feed_diagnostics = []
     for category, source, url in FEEDS:
         try:
-            for item in read_feed(category, source, url):
+            feed_items = read_feed(category, source, url)
+            unique_items = 0
+            for item in feed_items:
                 if item["url"] not in seen:
                     seen.add(item["url"])
                     collected.append(item)
+                    unique_items += 1
+            feed_diagnostics.append({
+                "category": category,
+                "source": source,
+                "items_received": len(feed_items),
+                "unique_items_added": unique_items,
+                "items_with_rss_images": sum(bool(item.get("image_url")) for item in feed_items),
+            })
         except Exception as exc:
             failures.append({"source": source, "reason": type(exc).__name__})
+            feed_diagnostics.append({
+                "category": category,
+                "source": source,
+                "items_received": 0,
+                "unique_items_added": 0,
+                "items_with_rss_images": 0,
+                "error": type(exc).__name__,
+            })
     if len(failures) == len(FEEDS):
         raise SystemExit("All publisher feeds failed; refusing to publish an empty replacement feed.")
     collected.sort(key=lambda item: item["published_at"] or "", reverse=True)
+    selected = attach_publisher_images(select_items(collected))
     payload = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "items": attach_publisher_images(select_items(collected)),
+        "items": selected,
         "source_failures": failures,
+        "feed_diagnostics": feed_diagnostics,
     }
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(payload['items'])} news items; {len(failures)} source(s) unavailable.")
+    for diagnostic in feed_diagnostics:
+        print(
+            "Feed diagnostic: "
+            f"{diagnostic['category']} | {diagnostic['source']} | "
+            f"items={diagnostic['items_received']} | "
+            f"rss_images={diagnostic['items_with_rss_images']} | "
+            f"error={diagnostic.get('error', 'none')}"
+        )
 
 if __name__ == "__main__":
     main()
