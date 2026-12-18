@@ -21,7 +21,7 @@ test("portal opens on the news feed before discovery and search", () => {
   assert.match(css, /@media/);
 });
 
-test("all six requested categories have a separately filterable entry", () => {
+test("all seven requested categories have a separately filterable entry", () => {
   for (const category of categories) {
     assert.match(html, new RegExp('data-topic="' + category + '"'));
     assert.match(html, new RegExp('data-filter="' + category + '"'));
@@ -68,7 +68,7 @@ test("price sections do not fabricate values", () => {
   assert.match(html, /https:\/\/www\.cbe\.org\.eg\/en\/economic-research\/statistics\/exchange-rates/);
   assert.match(js, /gold: "الذهب", dollar: "الدولار"/);
   assert.match(js, /love: "الحب والعلاقات"/);
-  assert.match(js, /news-secondary-grid \\[data-category\\]/);
+  assert.match(js, /news-secondary-grid \[data-category\]/);
   assert.match(feedBuilder, /Google News - أسعار الذهب في مصر/);
   assert.match(feedBuilder, /Google News - سعر الدولار في مصر/);
   assert.match(feedBuilder, /Google News - الحب والعلاقات/);
