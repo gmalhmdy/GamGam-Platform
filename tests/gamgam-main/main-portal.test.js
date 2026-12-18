@@ -62,37 +62,22 @@ test("news cards show publisher attribution, publisher summary, and original lin
   assert.match(js, /textContent = item\.title/);
 });
 
-test("news images are rendered only when the publisher feed supplies an image URL", () => {
+test("news images use publisher RSS thumbnails and direct publisher metadata", () => {
+  assert.match(feedBuilder, /Bing News - أخبار مصر/);
+  assert.match(feedBuilder, /Bing News - سعر الذهب في مصر/);
+  assert.match(feedBuilder, /Bing News - سعر الدولار في مصر/);
+  assert.match(feedBuilder, /Bing News - أخبار الرياضة/);
+  assert.match(feedBuilder, /resolve_bing_news_url/);
+  assert.match(feedBuilder, /parse_qs\(parsed.query\)/);
+  assert.match(feedBuilder, /publisher_name = first_text\(entry, \["source"\]\)/);
   assert.match(feedBuilder, /image_from_entry/);
   assert.match(feedBuilder, /PublisherImageParser/);
   assert.match(feedBuilder, /og:image/);
-  assert.match(feedBuilder, /application\/ld\+json/);
-  assert.match(feedBuilder, /image_src/);
-  assert.match(feedBuilder, /image_from_article/);
-  assert.match(feedBuilder, /MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 8/);
-  assert.match(feedBuilder, /MAX_GOOGLE_NEWS_RESOLVES = 32/);
-  assert.match(feedBuilder, /direct_items\[:MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS\]/);
-  assert.match(feedBuilder, /for item in google_items/);
-  assert.match(feedBuilder, /is_google_news_url/);
-  assert.match(feedBuilder, /def resolve_google_news_url/);
-  assert.match(feedBuilder, /MAX_GOOGLE_NEWS_RESOLVES = 32/);
-  assert.match(feedBuilder, /data-n-a-sg/);
-  assert.match(feedBuilder, /batchexecute/);
-  assert.match(feedBuilder, /Fbv4je/);
-  assert.match(feedBuilder, /PENDING\+987/);
-  assert.match(feedBuilder, /curl_cffi/);
-  assert.match(feedBuilder, /impersonate="chrome"/);
-  assert.match(feedBuilder, /article_path in/);
-  assert.match(feedBuilder, /X-Same-Domain/);
-  assert.match(feedBuilder, /data-n-a-ts/);
-  assert.match(feedBuilder, /data-n-a-sg/);
-  assert.match(feedBuilder, /google_news_url/);
-  assert.match(feedBuilder, /url_source/);
-  assert.match(feedBuilder, /item\["url"\] = publisher_url/);
+  assert.match(feedBuilder, /MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 50/);
   assert.match(feedBuilder, /attach_publisher_images\(select_items\(collected\)\)/);
-  assert.match(feedBuilder, /ET\.tostring\(node, encoding="unicode", method="xml"\)/);
   assert.match(feedBuilder, /MEDIA/);
   assert.match(feedBuilder, /image_url/);
+  assert.doesNotMatch(feedBuilder, /curl_cffi/);
   assert.match(js, /safePublisherUrl\(item\.image_url\)/);
   assert.match(js, /item\.image_source/);
   assert.match(js, /loading = "lazy"/);
