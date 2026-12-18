@@ -49,7 +49,7 @@ h1 { max-width: 680px; margin-bottom: 10px; color: var(--navy); font-size: clamp
 .topic-text small { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .guide-panel { margin: 8px 0 34px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 8px 30px #101d3508; }
 .guide-topline { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 15px; }
-.status-pill { display: inline-block; padding: 3px 10px; border-radius: 30px; background: #e8f4ec; color: #23623b; font-size: 12px; font-weight: 700; }
+.status-pill { display: inline-block; padding: 3px 10px; border-radius: 30px; background: #eef2f8; color: #44516a; font-size: 12px; font-weight: 700; }
 .status-pill.pending { background: #fff3d8; color: #76520d; }
 .back-button { border: 0; padding: 6px 0; background: transparent; color: var(--navy); font-weight: 700; cursor: pointer; }
 #guide-content h2 { margin: 0 0 10px; color: var(--navy); font-size: 25px; }

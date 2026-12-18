@@ -1,10 +1,10 @@
 const topics = [
-  { id: "wifi", icon: "⌁", title: "مشكلة اتصال Wi‑Fi", summary: "الشبكة لا تظهر أو الهاتف لا يتصل أو الإنترنت منقطع.", ready: true },
-  { id: "mobile-data", icon: "▥", title: "بيانات الهاتف والإنترنت", summary: "البيانات تعمل لكن المواقع أو التطبيقات لا تفتح.", ready: true },
-  { id: "downloads", icon: "↓", title: "تنزيل التطبيقات الرسمية", summary: "اعثر على التطبيق الأصلي وتجنب الملفات المزيفة.", ready: true },
-  { id: "updates", icon: "↻", title: "تحديث التطبيقات", summary: "حل مشكلات التحديث والتنزيل من المتجر الرسمي.", ready: true },
-  { id: "browser", icon: "◎", title: "المتصفح والبحث والفيديو", summary: "مشكلات فتح المواقع والبحث وتشغيل الفيديو.", ready: true },
-  { id: "accounts", icon: "♙", title: "تسجيل الدخول واسترداد الحساب", summary: "خطوات آمنة قبل الرجوع إلى دعم الخدمة الرسمي.", ready: false }
+  { id: "wifi", icon: "⌁", title: "مشكلة اتصال Wi‑Fi", summary: "الشبكة لا تظهر أو الهاتف لا يتصل أو الإنترنت منقطع.", hasDraft: true },
+  { id: "mobile-data", icon: "▥", title: "بيانات الهاتف والإنترنت", summary: "البيانات تعمل لكن المواقع أو التطبيقات لا تفتح.", hasDraft: true },
+  { id: "downloads", icon: "↓", title: "تنزيل التطبيقات الرسمية", summary: "اعثر على التطبيق الأصلي وتجنب الملفات المزيفة.", hasDraft: true },
+  { id: "updates", icon: "↻", title: "تحديث التطبيقات", summary: "حل مشكلات التحديث والتنزيل من المتجر الرسمي.", hasDraft: true },
+  { id: "browser", icon: "◎", title: "المتصفح والبحث والفيديو", summary: "مشكلات فتح المواقع والبحث وتشغيل الفيديو.", hasDraft: true },
+  { id: "accounts", icon: "♙", title: "تسجيل الدخول واسترداد الحساب", summary: "خطوات آمنة قبل الرجوع إلى دعم الخدمة الرسمي.", hasDraft: false }
 ];
 
 const wifiGuide = window.GAMGAM_WIFI_GUIDE;
@@ -24,7 +24,7 @@ const mobileDataGuide = `
   <div class="expected"><strong>المتوقع:</strong> ظهور علامة اتصال بيانات مثل 4G أو 5G أو LTE بجوار إشارة الشبكة، حسب تغطية هاتفك وشركتك.</div>
   <h3>٢. تحقق من الإشارة والتغطية</h3>
   <ol>
-    <li>انظر إلى مؤشر إشارة شبكة المحمول أعلى الشاشة.</li>
+    <li>أوقف Wi‑Fi مؤقتًا حتى تتحقق من ظهور مؤشر بيانات الهاتف بجوار إشارة الشبكة؛ فقد لا يظهر المؤشر أثناء الاتصال بشبكة Wi‑Fi.</li>
     <li>إذا كانت الإشارة ضعيفة أو لا توجد علامة بيانات، انتقل إلى مكان مفتوح أو مكان تغطيته أفضل، ثم انتظر قليلًا.</li>
     <li>إذا كنت في مكان لا توجد به تغطية، فقد لا تعمل البيانات حتى لو كان الهاتف سليمًا.</li>
   </ol>
@@ -61,7 +61,7 @@ const mobileDataGuide = `
 
 const downloadsGuide = `
   <h2>تنزيل التطبيقات الرسمية بأمان</h2>
-  <p>أفضل نقطة بداية على هاتف Android هي متجر Google Play. اتبع الخطوات التالية قبل تثبيت أي تطبيق.</p>
+  <p>أفضل نقطة بداية على هاتف Android هي متجر Google Play. إذا لم يتوفر على جهازك، استخدم متجر الشركة المصنّعة الموثوق أو اتبع رابط التطبيق المنشور على الموقع الرسمي للجهة المطوّرة. لا تثبّت ملف APK من مصدر غير موثوق.</p>
   <div class="pending-box"><strong>تحذير أمني:</strong> لا تثبّت ملف APK وصلك في رسالة أو إعلان أو رابط مجهول، ولا توقف Google Play Protect لتجاوز تحذير أمني.</div>
   <h3>١. افتح المتجر الرسمي</h3>
   <ol>
@@ -148,7 +148,7 @@ const updatesGuide = `
   <h3>مصادر الدعم الرسمية</h3>
   <ul class="source-list">
     <li><a href="https://support.google.com/googleplay/answer/113412" target="_blank" rel="noopener noreferrer">مساعدة Google Play: تحديث التطبيقات على Android</a></li>
-    <li><a href="https://support.google.com/googleplay/answer/7513003" target="_blank" rel="noopener noreferrer">مساعدة Google Play: إصلاح مشكلات تنزيل التطبيقات</a></li>
+    <li><a href="https://support.google.com/googleplay/answer/14122894" target="_blank" rel="noopener noreferrer">مساعدة Google Play: إصلاح مشكلات تنزيل التطبيقات</a></li>
   </ul>
   <p><small>حالة المحتوى: مسودة للمراجعة. يلزم اختبار الخطوات على أجهزة Android فعلية وبإصدارات مختلفة قبل اعتماد الدليل للنشر.</small></p>
 `;
@@ -219,8 +219,8 @@ function openTopic(topic) {
   if (!item) return;
   topicList.closest(".topics-section").hidden = true;
   guidePanel.hidden = false;
-  guideStatus.textContent = item.ready ? "مسودة للمراجعة" : "قيد الإعداد";
-  guideStatus.classList.toggle("pending", !item.ready);
+  guideStatus.textContent = item.hasDraft ? "مسودة للمراجعة" : "قيد الإعداد";
+  guideStatus.classList.toggle("pending", !item.hasDraft);
 
   if (item.id === "wifi") {
     guideContent.innerHTML = wifiGuide;

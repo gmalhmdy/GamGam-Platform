@@ -23,7 +23,15 @@ test("Help exposes six unique topics with five draft guides and one preparation 
   const ids = [...topicsBlock[1].matchAll(/\bid:\s*"([^"]+)"/g)].map((match) => match[1]);
   assert.equal(ids.length, 6);
   assert.equal(new Set(ids).size, 6);
-  assert.equal((topicsBlock[1].match(/ready:\s*true/g) || []).length, 5);
-  assert.equal((topicsBlock[1].match(/ready:\s*false/g) || []).length, 1);
+  assert.equal((topicsBlock[1].match(/hasDraft:\s*true/g) || []).length, 5);
+  assert.equal((topicsBlock[1].match(/hasDraft:\s*false/g) || []).length, 1);
   assert.match(app, /const wifiGuide = window\.GAMGAM_WIFI_GUIDE;/);
+  assert.match(app, /مسودة للمراجعة/);
+  assert.match(app, /أوقف Wi‑Fi مؤقتًا حتى تتحقق من ظهور مؤشر بيانات الهاتف/);
+  assert.match(app, /متجر الشركة المصنّعة الموثوق/);
+  assert.match(app, /support\.google\.com\/googleplay\/answer\/14122894/);
+  assert.doesNotMatch(app, /support\.google\.com\/googleplay\/answer\/7513003/);
+  const styles = read("apps/digital-help/styles.css");
+  assert.ok(styles.includes(".status-pill { display: inline-block; padding: 3px 10px; border-radius: 30px; background: #eef2f8;"));
+  assert.ok(!styles.includes(".status-pill { display: inline-block; padding: 3px 10px; border-radius: 30px; background: #e8f4ec;"));
 });
