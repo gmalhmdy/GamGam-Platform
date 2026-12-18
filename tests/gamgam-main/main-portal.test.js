@@ -84,7 +84,7 @@ test("news images are rendered only when the publisher feed supplies an image UR
   assert.match(feedBuilder, /impersonate="chrome"/);
   assert.match(feedBuilder, /article_path in/);
   assert.match(feedBuilder, /X-Same-Domain/);
-  assert.match(feedBuilder, /re.search\(r'\\\\b'/);
+  assert.match(feedBuilder, /re.search\(r'\\b'/);
   assert.match(feedBuilder, /data-n-a-ts/);
   assert.match(feedBuilder, /data-n-a-sg/);
   assert.match(feedBuilder, /google_news_url/);
