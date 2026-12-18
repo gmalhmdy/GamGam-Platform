@@ -63,6 +63,8 @@ test("news images are rendered only when the publisher feed supplies an image UR
 test("price sections do not fabricate values", () => {
   assert.match(html, /gold-21k-dealer-sells/);
   assert.match(html, /usd-dealer-sells/);
+  assert.match(html, /data-filter="arab-currencies"/);
+  assert.match(html, /data-topic="arab-currencies"/);
   assert.match(html, /getdaleelak\.com\/ar\/api/);
   assert.match(html, /الأسعار استرشادية/);
   assert.match(html, /https:\/\/marsadaldahab\.com\//);
@@ -73,6 +75,9 @@ test("price sections do not fabricate values", () => {
   assert.match(js, /https:\/\/getdaleelak\.com\/api\/v1\/feed\.json/);
   assert.match(js, /gold-21k/);
   assert.match(js, /usd-dealer-buys/);
+  assert.match(js, /freshness\.state === "fresh"/);
+  assert.match(js, /مصدر البيع:/);
+  assert.match(js, /لا يوجد تحديث حديث مؤكد من المصدر/);
   assert.match(js, /لا توجد بيانات لهذا العيار من المصدر حاليًا/);
   assert.match(js, /setPrice\(prefix \+ "-dealer-sells", sell && sell\.value/);
   assert.match(js, /setPrice\(prefix \+ "-dealer-buys", buy && buy\.value/);
@@ -84,6 +89,10 @@ test("price sections do not fabricate values", () => {
   assert.match(feedBuilder, /Google News - العلاقات الأسرية/);
   assert.match(feedBuilder, /MAX_ITEMS = 100/);
   assert.match(feedBuilder, /Google News - أخبار العالم/);
+  assert.match(feedBuilder, /Google News - أخبار الريال السعودي/);
+  assert.match(feedBuilder, /Google News - أخبار الدرهم الإماراتي/);
+  assert.match(feedBuilder, /Google News - أخبار الدينار والعملات العربية/);
+  assert.match(feedBuilder, /Google News - قرارات البنوك المركزية العربية/);
   assert.doesNotMatch(html, /عيار 21.{0,30}\d{3}/);
   assert.doesNotMatch(html, /الدولار.{0,30}\d{2}\.\d{2}/);
 });
