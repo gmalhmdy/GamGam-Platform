@@ -5,6 +5,7 @@ const newsGrid = document.getElementById("news-grid");
 const newsEmpty = document.getElementById("news-empty");
 const newsStatus = document.getElementById("news-status");
 let activeCategory = "all";
+let activeQuery = "";
 
 function setFilter(category) {
   activeCategory = category;
@@ -13,19 +14,28 @@ function setFilter(category) {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   }
-  for (const card of document.querySelectorAll("#news-grid [data-category], .news-secondary-grid [data-category]")) {
-    card.hidden = category !== "all" && card.dataset.category !== category;
+  applyCardVisibility();
+}
+
+function applyCardVisibility() {
+  const cards = [...newsGrid.querySelectorAll(".news-card[data-category]")];
+  for (const card of cards) {
+    const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+    const matchesQuery = !activeQuery || card.textContent.toLocaleLowerCase("ar").includes(activeQuery);
+    card.hidden = !matchesCategory || !matchesQuery;
   }
   updateEmptyState();
 }
 
 function updateEmptyState() {
-  const visible = [...newsGrid.querySelectorAll("[data-category]")].some((card) => !card.hidden);
+  const visible = [...newsGrid.querySelectorAll(".news-card[data-category]")].some((card) => !card.hidden);
   newsEmpty.hidden = visible;
   if (!visible && newsGrid.dataset.loaded === "true") {
-    newsEmpty.textContent = activeCategory === "all"
-      ? "لم تصل أخبار من المصادر الآن. حاول التحديث بعد قليل."
-      : "لا توجد أخبار متاحة في هذا القسم حاليًا.";
+    newsEmpty.textContent = activeQuery
+      ? "لم نعثر على أخبار تطابق عبارة البحث داخل الأخبار المحمّلة."
+      : activeCategory === "all"
+        ? "لم تصل أخبار من المصادر الآن. حاول التحديث بعد قليل."
+        : "لا توجد أخبار متاحة في هذا القسم حاليًا.";
   }
 }
 
@@ -148,10 +158,22 @@ const searchInput = document.getElementById("site-search");
 const searchStatus = document.getElementById("search-status");
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const query = searchInput.value.trim();
-  searchStatus.textContent = query
-    ? "تم استلام عبارة البحث. ربط مزود نتائج البحث والتحقق من شروطه ما زال قيد الإعداد؛ لم نعرض نتائج غير حقيقية."
+  activeQuery = searchInput.value.trim().toLocaleLowerCase("ar");
+  setFilter("all");
+  const matches = [...newsGrid.querySelectorAll(".news-card[data-category]")].filter((card) => !card.hidden).length;
+  searchStatus.textContent = activeQuery
+    ? newsGrid.dataset.loaded === "true"
+      ? "نتائج البحث داخل موجز أخبار GAMGAM: " + matches + ". البحث الشامل في مواقع الإنترنت لم يُربط بعد."
+      : "جاري تحميل الأخبار للبحث فيها. البحث الشامل في مواقع الإنترنت لم يُربط بعد."
     : "اكتب كلمة أو موضوعًا للبحث أولًا.";
+});
+
+searchInput.addEventListener("input", () => {
+  if (!searchInput.value.trim() && activeQuery) {
+    activeQuery = "";
+    applyCardVisibility();
+    searchStatus.textContent = "تم إظهار أخبار الموجز مرة أخرى.";
+  }
 });
 
 for (const link of document.querySelectorAll("[data-coming]")) {
