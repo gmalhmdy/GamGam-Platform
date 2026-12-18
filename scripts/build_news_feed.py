@@ -5,6 +5,7 @@ import datetime
 import email.utils
 import json
 import re
+from html.parser import HTMLParser
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -76,8 +77,25 @@ def valid_http_url(value):
     parsed = urlparse(value or "")
     return parsed.scheme in ("https", "http") and bool(parsed.netloc)
 
+class PublisherImageParser(HTMLParser):
+    """Read only image metadata explicitly published on the article page."""
+    def __init__(self):
+        super().__init__()
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() != "meta":
+            return
+        values = {key.lower(): value for key, value in attrs if value}
+        key = (values.get("property") or values.get("name") or "").lower()
+        if key in ("og:image", "og:image:url", "twitter:image", "twitter:image:src"):
+            candidate = values.get("content", "")
+            if valid_http_url(candidate):
+                self.images.append(candidate)
+
+
 def image_from_entry(entry):
-    # Use only image URLs explicitly supplied by the publisher's RSS/Atom entry.
+    # Prefer image URLs explicitly supplied by the publisher's RSS/Atom entry.
     candidates = []
     for tag in (f"{MEDIA}content", f"{MEDIA}thumbnail", "enclosure"):
         for node in entry.findall(tag):
@@ -89,12 +107,52 @@ def image_from_entry(entry):
                 candidates.append(url)
     for tag in (CONTENT + "encoded", "description", "summary", ATOM + "summary", ATOM + "content"):
         node = entry.find(tag)
-        if node is not None:
-            markup = "".join(node.itertext()) if len(node) else (node.text or "")
-            match = re.search(r"""<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']""", markup, re.I)
-            if match and valid_http_url(match.group(1)):
-                candidates.append(match.group(1))
+        if node is None:
+            continue
+        # tostring preserves nested HTML; unescape handles HTML encoded inside RSS text.
+        markup = unescape(ET.tostring(node, encoding="unicode", method="xml"))
+        match = re.search(r"""<(?:img|source)\\b[^>]*?\\b(?:src|data-src)\\s*=\\s*["']([^"']+)["']""", markup, re.I)
+        if match and valid_http_url(match.group(1)):
+            candidates.append(match.group(1))
     return candidates[0] if candidates else None
+
+
+MAX_ARTICLE_IMAGE_LOOKUPS = 40
+
+
+def image_from_article(url):
+    """Resolve a missing image from the publisher article's own Open Graph metadata."""
+    if not valid_http_url(url):
+        return None
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; GAMGAM-News/1.0; +https://gmalhmdy.github.io/GamGam-Platform/)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=6) as response:
+            final_url = response.geturl()
+            if not valid_http_url(final_url) or urlparse(final_url).hostname in ("news.google.com", "www.google.com"):
+                return None
+            page = response.read(1_500_000).decode("utf-8", errors="replace")
+        parser = PublisherImageParser()
+        parser.feed(page)
+        return parser.images[0] if parser.images else None
+    except Exception:
+        return None
+
+
+def attach_publisher_images(items):
+    """Fill missing images from article metadata, without inventing or reusing images."""
+    lookups = 0
+    for item in items:
+        if item.get("image_url") or lookups >= MAX_ARTICLE_IMAGE_LOOKUPS:
+            continue
+        lookups += 1
+        image_url = image_from_article(item.get("url", ""))
+        if image_url:
+            item["image_url"] = image_url
+            item["image_source"] = item.get("source")
+    return items
 
 def read_feed(category, source, url):
     request = urllib.request.Request(url, headers={
@@ -177,7 +235,7 @@ def main():
     collected.sort(key=lambda item: item["published_at"] or "", reverse=True)
     payload = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "items": select_items(collected),
+        "items": attach_publisher_images(select_items(collected)),
         "source_failures": failures,
     }
     output = Path(args.output)
