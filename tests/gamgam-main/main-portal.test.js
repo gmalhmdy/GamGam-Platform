@@ -64,6 +64,12 @@ test("news cards show publisher attribution, publisher summary, and original lin
 
 test("news images are rendered only when the publisher feed supplies an image URL", () => {
   assert.match(feedBuilder, /image_from_entry/);
+  assert.match(feedBuilder, /PublisherImageParser/);
+  assert.match(feedBuilder, /og:image/);
+  assert.match(feedBuilder, /image_from_article/);
+  assert.match(feedBuilder, /MAX_ARTICLE_IMAGE_LOOKUPS = 40/);
+  assert.match(feedBuilder, /attach_publisher_images\(select_items\(collected\)\)/);
+  assert.match(feedBuilder, /ET\.tostring\(node, encoding="unicode", method="xml"\)/);
   assert.match(feedBuilder, /MEDIA/);
   assert.match(feedBuilder, /image_url/);
   assert.match(js, /safePublisherUrl\(item\.image_url\)/);
