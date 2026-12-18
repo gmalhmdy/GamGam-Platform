@@ -202,7 +202,7 @@ def resolve_google_news_url(url):
         "Sec-Fetch-Site": "none",
     }
     def attribute(page, name):
-        match = re.search(r'\\b' + re.escape(name) + r'''=["']([^"']+)["']''', page)
+        match = re.search(r'\b' + re.escape(name) + r'''=["']([^"']+)["']''', page)
         return unescape(match.group(1)) if match else None
     try:
         if browser_requests is not None:
