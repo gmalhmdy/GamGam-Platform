@@ -79,7 +79,7 @@ test("news images are rendered only when the publisher feed supplies an image UR
   assert.match(feedBuilder, /data-n-a-sg/);
   assert.match(feedBuilder, /batchexecute/);
   assert.match(feedBuilder, /Fbv4je/);
-  assert.match(feedBuilder, /PENDING\\+987/);
+  assert.match(feedBuilder, /PENDING\+987/);
   assert.match(feedBuilder, /curl_cffi/);
   assert.match(feedBuilder, /impersonate="chrome"/);
   assert.match(feedBuilder, /article_path in/);
