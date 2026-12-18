@@ -21,7 +21,7 @@ test("portal opens on the news feed before discovery and search", () => {
   assert.match(css, /@media/);
 });
 
-test("all six requested categories have a separately filterable entry", () => {
+test("all seven requested categories have a separately filterable entry", () => {
   for (const category of categories) {
     assert.match(html, new RegExp('data-topic="' + category + '"'));
     assert.match(html, new RegExp('data-filter="' + category + '"'));
@@ -29,7 +29,7 @@ test("all six requested categories have a separately filterable entry", () => {
   for (const category of ["gold", "dollar", "love"]) {
     assert.match(html, new RegExp('data-category="' + category + '"'));
   }
-  for (const category of ["egypt", "world", "accidents", "sports"]) {
+  for (const category of ["egypt", "world", "accidents", "sports", "gold", "dollar", "love"]) {
     assert.ok(js.includes(category), "missing live feed category: " + category);
   }
 });
@@ -61,12 +61,26 @@ test("news images are rendered only when the publisher feed supplies an image UR
 });
 
 test("price sections do not fabricate values", () => {
-  assert.match(html, /مصادر خارجية — الأسعار لم تُدمج تلقائيًا داخل GAMGAM بعد/);
-  assert.match(html, /مصادر خارجية — لا يوجد حتى الآن ربط آلي مباشر لأسعار البنوك/);
+  assert.match(html, /gold-21k-dealer-sells/);
+  assert.match(html, /usd-dealer-sells/);
+  assert.match(html, /getdaleelak\.com\/ar\/api/);
+  assert.match(html, /الأسعار استرشادية/);
   assert.match(html, /https:\/\/marsadaldahab\.com\//);
   assert.match(html, /https:\/\/www\.arabfinance\.com\/en\/home\/prices/);
   assert.match(html, /https:\/\/www\.cbe\.org\.eg\/en\/economic-research\/statistics\/exchange-rates/);
   assert.match(js, /gold: "الذهب", dollar: "الدولار"/);
+  assert.match(js, /love: "الحب والعلاقات"/);
+  assert.match(js, /https:\/\/getdaleelak\.com\/api\/v1\/feed\.json/);
+  assert.match(js, /gold-21k/);
+  assert.match(js, /usd-dealer-buys/);
+  assert.match(js, /لا توجد بيانات لهذا العيار من المصدر حاليًا/);
+  assert.match(js, /directions\.buy\.best/);
+  assert.match(js, /directions\.sell\.best/);
+  assert.match(js, /news-secondary-grid \[data-category\]/);
+  assert.match(feedBuilder, /Google News - أسعار الذهب في مصر/);
+  assert.match(feedBuilder, /Google News - سعر الدولار في مصر/);
+  assert.match(feedBuilder, /Google News - الحب والعلاقات/);
+  assert.match(feedBuilder, /Google News - أخبار العالم/);
   assert.doesNotMatch(html, /عيار 21.{0,30}\d{3}/);
   assert.doesNotMatch(html, /الدولار.{0,30}\d{2}\.\d{2}/);
 });

@@ -16,8 +16,11 @@ FEEDS = [
     ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
     ("accidents", "اليوم السابع - حوادث", "https://www.youm7.com/rss/SectionRss?SectionID=203"),
     ("egypt", "Ahram Online - Egypt", "https://english.ahram.org.eg/Portal/1/RSS.aspx"),
-    ("world", "Ahram Online - World", "https://english.ahram.org.eg/Portal/2/RSS.aspx"),
-    ("world", "الجزيرة", "https://www.aljazeera.net/aljazeera/rss/ar"),
+    ("world", "Google News - أخبار العالم", "https://news.google.com/rss/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85&hl=ar&gl=EG&ceid=EG:ar"),
+    ("world", "الجزيرة العربية", "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"),
+    ("gold", "Google News - أسعار الذهب في مصر", "https://news.google.com/rss/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D9%81%D9%8A+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"),
+    ("dollar", "Google News - سعر الدولار في مصر", "https://news.google.com/rss/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1+%D9%81%D9%8A+%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar"),
+    ("love", "Google News - الحب والعلاقات", "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%AD%D8%A8+%D9%88%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9&hl=ar&gl=EG&ceid=EG:ar"),
     ("sports", "اليوم السابع - الرياضة", "https://www.youm7.com/rss/SectionRss?SectionID=298"),
 ]
 MAX_ITEMS = 60
