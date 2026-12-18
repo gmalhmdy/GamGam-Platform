@@ -5,6 +5,8 @@ import datetime
 import email.utils
 import json
 import re
+import sys
+import http.cookiejar
 from html.parser import HTMLParser
 import time
 import urllib.request
@@ -170,7 +172,7 @@ def is_google_news_url(url):
 
 
 def resolve_google_news_url(url):
-    """Resolve a Google News RSS wrapper to the publisher's canonical article URL."""
+    """Resolve a Google News RSS wrapper using its signed batchexecute endpoint."""
     if not is_google_news_url(url):
         return url
     if url in GOOGLE_NEWS_CACHE:
@@ -181,55 +183,79 @@ def resolve_google_news_url(url):
         return None
     article_id = parts[-1]
     page_url = "https://news.google.com/rss/articles/" + article_id
+    user_agent = (
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    )
     headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; GAMGAM-News/1.0)",
-        "Cookie": "CONSENT=YES+cb; SOCS=CAI",
-        "Accept": "text/html,application/xhtml+xml",
+        "User-Agent": user_agent,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "ar-EG,ar;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Referer": "https://news.google.com/",
+        "Upgrade-Insecure-Requests": "1",
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "none",
+        # A recorded consent choice avoids Google's consent interstitial in CI.
+        "Cookie": "CONSENT=PENDING+987",
     }
+    cookie_jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookie_jar))
     try:
         request = urllib.request.Request(page_url, headers=headers)
-        with urllib.request.urlopen(request, timeout=8) as response:
+        with opener.open(request, timeout=8) as response:
             page = response.read(1_500_000).decode("utf-8", errors="replace")
         def attribute(name):
             match = re.search(r'\\b' + re.escape(name) + r'''=["']([^"']+)["']''', page)
             return unescape(match.group(1)) if match else None
-        signed_id = attribute("data-n-a-id")
         timestamp = attribute("data-n-a-ts")
         signature = attribute("data-n-a-sg")
-        if not signed_id or not timestamp or not signature:
+        if not timestamp or not signature:
+            print("Google News resolver: signature/timestamp missing (consent wall or markup change).", file=sys.stderr)
             return None
         request_data = [
             "garturlreq",
-            [["X", "X", ["X", "X"], None, None, 1, 1, "ar-EG", None, 1,
+            [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1,
               None, None, None, None, None, 0, 1],
              "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
-            signed_id, int(timestamp), signature,
+            article_id, int(timestamp), signature,
         ]
         inner = json.dumps(request_data, ensure_ascii=False, separators=(",", ":"))
-        payload = json.dumps([[["Fbv4je", inner, None, "generic"]]], separators=(",", ":"))
+        payload = json.dumps([[["Fbv4je", inner]]], separators=(",", ":"))
         body = urlencode({"f.req": payload}).encode("utf-8")
+        rpc_headers = {
+            "User-Agent": user_agent,
+            "Accept": "*/*",
+            "Accept-Language": "ar-EG,ar;q=0.9,en-US;q=0.8,en;q=0.7",
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            "Origin": "https://news.google.com",
+            "Referer": "https://news.google.com/",
+            "X-Same-Domain": "1",
+        }
         rpc_request = urllib.request.Request(
             "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
             data=body,
-            headers={**headers, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+            headers=rpc_headers,
         )
-        with urllib.request.urlopen(rpc_request, timeout=8) as response:
+        with opener.open(rpc_request, timeout=8) as response:
             raw = response.read(500_000).decode("utf-8", errors="replace")
         raw = raw.split("\\n\\n", 1)[-1].strip()
         outer = json.loads(raw)
-        rpc_text = next((row[2] for row in outer if isinstance(row, list)
-                         and len(row) > 2 and row[1] == "Fbv4je" and row[2]), None)
-        if not rpc_text:
+        frame = next((row for row in outer if isinstance(row, list)
+                      and len(row) > 2 and row[0] == "wrb.fr" and row[1] == "Fbv4je"), None)
+        if not frame or not frame[2]:
+            print("Google News resolver: RPC returned no publisher URL.", file=sys.stderr)
             return None
-        decoded = json.loads(rpc_text)
+        decoded = json.loads(frame[2])
         publisher_url = decoded[1] if isinstance(decoded, list) and len(decoded) > 1 else None
         if not valid_http_url(publisher_url) or is_google_news_url(publisher_url):
+            print("Google News resolver: RPC returned an invalid publisher URL.", file=sys.stderr)
             return None
         GOOGLE_NEWS_CACHE[url] = publisher_url
         return publisher_url
-    except Exception:
+    except Exception as exc:
+        print(f"Google News resolver failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         return None
-
 
 def image_from_article(url):
     """Resolve a missing image from the publisher article's own metadata."""

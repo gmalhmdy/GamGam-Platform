@@ -79,6 +79,10 @@ test("news images are rendered only when the publisher feed supplies an image UR
   assert.match(feedBuilder, /data-n-a-sg/);
   assert.match(feedBuilder, /batchexecute/);
   assert.match(feedBuilder, /Fbv4je/);
+  assert.match(feedBuilder, /CONSENT=PENDING\+987/);
+  assert.match(feedBuilder, /X-Same-Domain/);
+  assert.match(feedBuilder, /data-n-a-ts/);
+  assert.match(feedBuilder, /data-n-a-sg/);
   assert.match(feedBuilder, /google_news_url/);
   assert.match(feedBuilder, /url_source/);
   assert.match(feedBuilder, /item\["url"\] = publisher_url/);
