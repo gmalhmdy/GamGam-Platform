@@ -159,8 +159,8 @@ def image_from_entry(entry):
     return candidates[0] if candidates else None
 
 
-MAX_ARTICLE_IMAGE_LOOKUPS = 40
-MAX_GOOGLE_NEWS_RESOLVES = 40
+MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 8
+MAX_GOOGLE_NEWS_RESOLVES = 32
 GOOGLE_NEWS_CACHE = {}
 
 
@@ -257,30 +257,33 @@ def image_from_article(url):
 
 
 def attach_publisher_images(items):
-    """Resolve Google News links, then use only images declared by the publisher."""
-    ordered = sorted(enumerate(items), key=lambda pair: (
-        bool(pair[1].get("image_url")),
-        is_google_news_url(pair[1].get("url", "")),
-        pair[0],
-    ))
-    lookups = 0
-    google_resolves = 0
-    for _, item in ordered:
-        if item.get("image_url") or lookups >= MAX_ARTICLE_IMAGE_LOOKUPS:
-            continue
-        article_url = item.get("url", "")
-        if is_google_news_url(article_url):
-            if google_resolves >= MAX_GOOGLE_NEWS_RESOLVES:
-                continue
-            google_resolves += 1
-            publisher_url = resolve_google_news_url(article_url)
-            if not publisher_url:
-                continue
-            item["google_news_url"] = article_url
-            item["url"] = publisher_url
-            item["url_source"] = "publisher"
-        lookups += 1
+    """Prioritize Google News resolution without letting direct feeds consume its budget."""
+    direct_items = [item for item in items
+                    if not item.get("image_url") and not is_google_news_url(item.get("url", ""))]
+    google_items = [item for item in items
+                    if not item.get("image_url") and is_google_news_url(item.get("url", ""))]
+
+    # Direct publisher links are useful, but must not starve the much larger Google News
+    # section. Keep their budget separate from Google News resolution.
+    for item in direct_items[:MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS]:
         image_url = image_from_article(item.get("url", ""))
+        if image_url:
+            item["image_url"] = image_url
+            item["image_source"] = item.get("source")
+
+    resolved_count = 0
+    for item in google_items:
+        if resolved_count >= MAX_GOOGLE_NEWS_RESOLVES:
+            break
+        article_url = item.get("url", "")
+        publisher_url = resolve_google_news_url(article_url)
+        if not publisher_url:
+            continue
+        resolved_count += 1
+        item["google_news_url"] = article_url
+        item["url"] = publisher_url
+        item["url_source"] = "publisher"
+        image_url = image_from_article(publisher_url)
         if image_url:
             item["image_url"] = image_url
             item["image_source"] = item.get("source")
