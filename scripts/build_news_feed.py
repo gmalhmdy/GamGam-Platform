@@ -157,6 +157,14 @@ def image_from_entry(entry):
                 continue
             if valid_http_url(url):
                 candidates.append(url)
+    # Bing uses a namespaced News:Image element in some RSS responses.
+    for node in entry.iter():
+        local_name = node.tag.rsplit("}", 1)[-1].lower()
+        candidate = node.attrib.get("url", "")
+        media_type = node.attrib.get("type", "")
+        if local_name in ("thumbnail", "image", "content") and valid_http_url(candidate):
+            if local_name != "content" or not media_type or media_type.startswith("image/"):
+                candidates.append(candidate)
     for tag in (CONTENT + "encoded", "description", "summary", ATOM + "summary", ATOM + "content"):
         node = entry.find(tag)
         if node is None:
@@ -205,6 +213,13 @@ def attach_publisher_images(items):
             item["image_source"] = item.get("source")
     return items
 
+def child_by_local_name(parent, wanted):
+    for child in list(parent):
+        if child.tag.rsplit("}", 1)[-1].lower() == wanted.lower():
+            return child
+    return None
+
+
 def read_feed(category, source, url):
     request = urllib.request.Request(url, headers={
         "User-Agent": "GAMGAM-News/1.0 (+https://gmalhmdy.github.io/GamGam-Platform/)",
@@ -230,8 +245,9 @@ def read_feed(category, source, url):
             ATOM + "published", ATOM + "updated"])
         description = first_text(entry, ["description", "summary", CONTENT + "encoded",
             ATOM + "summary", ATOM + "content"])
-        source_node = entry.find("source")
-        publisher_name = first_text(entry, ["source"]) or source
+        source_node = child_by_local_name(entry, "source")
+        publisher_name = clean("".join(source_node.itertext())) if source_node is not None else ""
+        publisher_name = publisher_name or source
         publisher_home = source_node.attrib.get("url", "") if source_node is not None else ""
         link = resolve_bing_news_url(link)
         item = {
