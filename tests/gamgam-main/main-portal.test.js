@@ -62,6 +62,13 @@ test("news cards show publisher attribution, publisher summary, and original lin
   assert.match(js, /textContent = item\.title/);
 });
 
+test("publisher article image lookups use a Chrome-compatible session when available", () => {
+  assert.match(feedBuilder, /from curl_cffi import requests as browser_requests/);
+  assert.match(feedBuilder, /impersonate="chrome"/);
+  assert.match(feedBuilder, /browser_requests\.get\(/);
+  assert.match(feedBuilder, /response\.raise_for_status\(\)/);
+});
+
 test("news images use publisher RSS thumbnails and direct publisher metadata", () => {
   assert.match(feedBuilder, /Bing News - أخبار مصر/);
   assert.match(feedBuilder, /Bing News - سعر الذهب في مصر/);
