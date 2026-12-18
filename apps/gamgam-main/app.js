@@ -221,7 +221,7 @@ async function loadMarketPrices() {
       renderAsset("gold-24k", "gold-24k"),
       renderAsset("gold-18k", "gold-18k"),
       renderAsset("us-dollar", "usd")
-    ].some(Boolean);
+    ].filter(Boolean).length > 0;
     if (!found) throw new Error("no supported assets");
     priceStatus.textContent = "آخر تحديث للبيانات: " + (payload.generatedAt ? safeDate(payload.generatedAt) : "غير متاح");
   } catch {
