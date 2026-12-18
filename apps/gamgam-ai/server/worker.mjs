@@ -2,21 +2,8 @@ import { AiServiceError, createAiService } from "./ai-service.mjs";
 import { createAiHttpHandler } from "./ai-http-handler.mjs";
 
 const DEFAULT_ALLOWED_ORIGIN = "https://gmalhmdy.github.io";
-
-// The runtime remains fail-closed until a provider and an approved free-tier
-// quota/budget policy are configured. No external provider is contacted.
-const service = createAiService({
-  provider: {
-    async generate() {
-      throw new AiServiceError("PROVIDER_UNAVAILABLE", "No AI provider is configured.");
-    }
-  },
-  usageGuard: async () => {
-    throw new AiServiceError("BUDGET_PAUSED", "AI provider setup and budget approval are still pending.");
-  }
-});
-
-const handleChat = createAiHttpHandler({ service });
+const MODEL_ID = "@cf/zai-org/glm-4.7-flash";
+const MAX_OUTPUT_TOKENS = 256;
 
 function corsHeaders(origin, allowedOrigin) {
   if (!origin || origin !== allowedOrigin) return {};
@@ -51,12 +38,63 @@ function withHeaders(response, extraHeaders) {
   });
 }
 
+function createService(env) {
+  return createAiService({
+    maxMessageChars: 6000,
+    maxOutputTokens: MAX_OUTPUT_TOKENS,
+    timeoutMs: 30000,
+    usageGuard: async () => {
+      if (env.GAMGAM_AI_ENABLED !== "true" || !env.AI || typeof env.AI.run !== "function") {
+        throw new AiServiceError("BUDGET_PAUSED", "AI is not enabled for this deployment.");
+      }
+    },
+    provider: {
+      async generate({ message, locale, task, maxOutputTokens }) {
+        try {
+          const result = await env.AI.run(MODEL_ID, {
+            messages: [
+              {
+                role: "system",
+                content: [
+                  "You are GAMGAM AI, a helpful multilingual assistant.",
+                  "Reply in the language and dialect used by the user whenever possible.",
+                  "Be clear, respectful, accurate, and concise.",
+                  "Do not claim capabilities or facts you do not have.",
+                  "The user's interface locale is " + locale + ".",
+                  "The requested task is " + task + "."
+                ].join(" ")
+              },
+              { role: "user", content: message }
+            ],
+            max_tokens: maxOutputTokens,
+            temperature: 0.5
+          });
+          const text = typeof result?.response === "string"
+            ? result.response
+            : typeof result?.output_text === "string"
+              ? result.output_text
+              : "";
+          return { text };
+        } catch (error) {
+          const details = String(error?.message || "");
+          const code = String(error?.code || "");
+          if (code === "3036" || /daily free allocation|10,000 neurons|quota exceeded/i.test(details)) {
+            throw new AiServiceError("QUOTA_EXCEEDED", "The Cloudflare free daily allocation has been reached.");
+          }
+          throw new AiServiceError("PROVIDER_UNAVAILABLE", "The AI model is temporarily unavailable.", { retryable: true });
+        }
+      }
+    }
+  });
+}
+
 export default {
   async fetch(request, env = {}, executionContext) {
     const url = new URL(request.url);
     const origin = request.headers.get("origin");
     const allowedOrigin = env.ALLOWED_ORIGIN || DEFAULT_ALLOWED_ORIGIN;
     const cors = corsHeaders(origin, allowedOrigin);
+    const providerConnected = env.GAMGAM_AI_ENABLED === "true" && !!env.AI && typeof env.AI.run === "function";
 
     if (url.pathname === "/api/ai/v1/chat" && request.method === "OPTIONS") {
       if (!origin || origin !== allowedOrigin) {
@@ -69,13 +107,17 @@ export default {
       return json(200, {
         service: "GAMGAM AI API",
         runtime: "cloudflare-workers",
-        status: "deployed_not_ready",
-        provider_connected: false,
+        status: providerConnected ? "ready" : "deployed_not_ready",
+        provider_connected: providerConnected,
+        model: providerConnected ? MODEL_ID : null,
+        max_output_tokens: MAX_OUTPUT_TOKENS,
         billing_enabled: false
       }, cors);
     }
 
     if (url.pathname === "/api/ai/v1/chat") {
+      const service = createService(env);
+      const handleChat = createAiHttpHandler({ service });
       const response = await handleChat(request, { env, executionContext, allowedOrigin });
       return withHeaders(response, cors);
     }
