@@ -73,6 +73,34 @@ class NewsFeedFetchTests(unittest.TestCase):
         )
         self.assertEqual(sum(bool(item.get("image_url")) for item in selected), 2)
 
+    def test_select_items_does_not_prioritize_stale_price_images(self):
+        now = feed.datetime.datetime.fromisoformat("2026-12-18T06:00:00+00:00")
+        items = [
+            {"category": "gold", "url": f"https://news.example/current-{i}", "published_at": "2026-12-18T05:00:00+00:00"}
+            for i in range(15)
+        ]
+        items.append({
+            "category": "gold",
+            "url": "https://publisher.example/stale-gold",
+            "published_at": "2026-12-15T06:00:00+00:00",
+            "image_url": "https://publisher.example/stale-gold.jpg",
+        })
+        items.append({
+            "category": "gold",
+            "url": "https://publisher.example/fresh-gold",
+            "published_at": "2026-12-18T04:00:00+00:00",
+            "image_url": "https://publisher.example/fresh-gold.jpg",
+        })
+        selected = feed.select_items(items, now=now)
+        gold_urls = [
+            item["url"] for item in selected
+            if item.get("category") == "gold"
+        ]
+        self.assertIn("https://publisher.example/fresh-gold", gold_urls)
+        # The section quota is filled by current stories; stale items may only
+        # appear in the global backfill after the section's current-news quota.
+        self.assertNotIn("https://publisher.example/stale-gold", gold_urls[:feed.CATEGORY_LIMITS["gold"]])
+
     def test_bing_news_image_text_is_read_without_inventing_a_fallback(self):
         xml = b'''<rss xmlns:News="urn:publisher:news"><channel><item>
           <News:Image>https://images.example.test/story.jpg</News:Image>
