@@ -11,7 +11,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from html import unescape
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin, urlencode
 
 FEEDS = [
     ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
@@ -160,27 +160,8 @@ def image_from_entry(entry):
 
 
 MAX_ARTICLE_IMAGE_LOOKUPS = 40
-
-
-def image_from_article(url):
-    """Resolve a missing image from the publisher article's own Open Graph metadata."""
-    if not valid_http_url(url):
-        return None
-    request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; GAMGAM-News/1.0; +https://gmalhmdy.github.io/GamGam-Platform/)",
-        "Accept": "text/html,application/xhtml+xml",
-    })
-    try:
-        with urllib.request.urlopen(request, timeout=6) as response:
-            final_url = response.geturl()
-            if not valid_http_url(final_url) or urlparse(final_url).hostname in ("news.google.com", "www.google.com"):
-                return None
-            page = response.read(1_500_000).decode("utf-8", errors="replace")
-        parser = PublisherImageParser()
-        parser.feed(page)
-        return parser.images[0] if parser.images else None
-    except Exception:
-        return None
+MAX_GOOGLE_NEWS_RESOLVES = 40
+GOOGLE_NEWS_CACHE = {}
 
 
 def is_google_news_url(url):
@@ -188,23 +169,116 @@ def is_google_news_url(url):
     return host == "news.google.com" or host.endswith(".news.google.com")
 
 
+def resolve_google_news_url(url):
+    """Resolve a Google News RSS wrapper to the publisher's canonical article URL."""
+    if not is_google_news_url(url):
+        return url
+    if url in GOOGLE_NEWS_CACHE:
+        return GOOGLE_NEWS_CACHE[url]
+    parsed = urlparse(url)
+    parts = [part for part in parsed.path.split("/") if part]
+    if len(parts) < 2 or parts[-1] == "articles":
+        return None
+    article_id = parts[-1]
+    page_url = "https://news.google.com/rss/articles/" + article_id
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; GAMGAM-News/1.0)",
+        "Cookie": "CONSENT=YES+cb; SOCS=CAI",
+        "Accept": "text/html,application/xhtml+xml",
+    }
+    try:
+        request = urllib.request.Request(page_url, headers=headers)
+        with urllib.request.urlopen(request, timeout=8) as response:
+            page = response.read(1_500_000).decode("utf-8", errors="replace")
+        def attribute(name):
+            match = re.search(r'\\b' + re.escape(name) + r'''=["']([^"']+)["']''', page)
+            return unescape(match.group(1)) if match else None
+        signed_id = attribute("data-n-a-id")
+        timestamp = attribute("data-n-a-ts")
+        signature = attribute("data-n-a-sg")
+        if not signed_id or not timestamp or not signature:
+            return None
+        request_data = [
+            "garturlreq",
+            [["X", "X", ["X", "X"], None, None, 1, 1, "ar-EG", None, 1,
+              None, None, None, None, None, 0, 1],
+             "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
+            signed_id, int(timestamp), signature,
+        ]
+        inner = json.dumps(request_data, ensure_ascii=False, separators=(",", ":"))
+        payload = json.dumps([[["Fbv4je", inner, None, "generic"]]], separators=(",", ":"))
+        body = urlencode({"f.req": payload}).encode("utf-8")
+        rpc_request = urllib.request.Request(
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute",
+            data=body,
+            headers={**headers, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+        )
+        with urllib.request.urlopen(rpc_request, timeout=8) as response:
+            raw = response.read(500_000).decode("utf-8", errors="replace")
+        raw = raw.split("\\n\\n", 1)[-1].strip()
+        outer = json.loads(raw)
+        rpc_text = next((row[2] for row in outer if isinstance(row, list)
+                         and len(row) > 2 and row[1] == "Fbv4je" and row[2]), None)
+        if not rpc_text:
+            return None
+        decoded = json.loads(rpc_text)
+        publisher_url = decoded[1] if isinstance(decoded, list) and len(decoded) > 1 else None
+        if not valid_http_url(publisher_url) or is_google_news_url(publisher_url):
+            return None
+        GOOGLE_NEWS_CACHE[url] = publisher_url
+        return publisher_url
+    except Exception:
+        return None
+
+
+def image_from_article(url):
+    """Resolve a missing image from the publisher article's own metadata."""
+    if not valid_http_url(url):
+        return None
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; GAMGAM-News/1.0; +https://gmalhmdy.github.io/GamGam-Platform/)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=8) as response:
+            final_url = response.geturl()
+            if not valid_http_url(final_url) or is_google_news_url(final_url):
+                return None
+            page = response.read(1_500_000).decode("utf-8", errors="replace")
+        parser = PublisherImageParser()
+        parser.feed(page)
+        for candidate in parser.images:
+            absolute = urljoin(final_url, candidate)
+            if valid_http_url(absolute):
+                return absolute
+        return None
+    except Exception:
+        return None
+
+
 def attach_publisher_images(items):
-    """Fill missing images from publisher pages, prioritizing direct article URLs."""
-    # Google News wrapper pages frequently expose no publisher metadata themselves.
-    # Try direct publisher links first so wrappers cannot consume the lookup budget.
-    ordered = sorted(
-        enumerate(items),
-        key=lambda pair: (
-            is_google_news_url(pair[1].get("url", "")),
-            pair[0],
-        ),
-    )
+    """Resolve Google News links, then use only images declared by the publisher."""
+    ordered = sorted(enumerate(items), key=lambda pair: (
+        bool(pair[1].get("image_url")),
+        is_google_news_url(pair[1].get("url", "")),
+        pair[0],
+    ))
     lookups = 0
+    google_resolves = 0
     for _, item in ordered:
         if item.get("image_url") or lookups >= MAX_ARTICLE_IMAGE_LOOKUPS:
             continue
-        if is_google_news_url(item.get("url", "")):
-            continue
+        article_url = item.get("url", "")
+        if is_google_news_url(article_url):
+            if google_resolves >= MAX_GOOGLE_NEWS_RESOLVES:
+                continue
+            google_resolves += 1
+            publisher_url = resolve_google_news_url(article_url)
+            if not publisher_url:
+                continue
+            item["google_news_url"] = article_url
+            item["url"] = publisher_url
+            item["url_source"] = "publisher"
         lookups += 1
         image_url = image_from_article(item.get("url", ""))
         if image_url:
