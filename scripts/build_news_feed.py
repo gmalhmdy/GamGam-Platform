@@ -111,7 +111,7 @@ def image_from_entry(entry):
             continue
         # tostring preserves nested HTML; unescape handles HTML encoded inside RSS text.
         markup = unescape(ET.tostring(node, encoding="unicode", method="xml"))
-        match = re.search(r"""<(?:img|source)\\b[^>]*?\\b(?:src|data-src)\\s*=\\s*["']([^"']+)["']""", markup, re.I)
+        match = re.search(r"""<(?:img|source)\b[^>]*?\b(?:src|data-src)\s*=\s*["']([^"']+)["']""", markup, re.I)
         if match and valid_http_url(match.group(1)):
             candidates.append(match.group(1))
     return candidates[0] if candidates else None
