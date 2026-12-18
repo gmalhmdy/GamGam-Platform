@@ -73,6 +73,9 @@ test("price sections do not fabricate values", () => {
   assert.match(js, /https:\/\/getdaleelak\.com\/api\/v1\/feed\.json/);
   assert.match(js, /gold-21k/);
   assert.match(js, /usd-dealer-buys/);
+  assert.match(js, /لا توجد بيانات لهذا العيار من المصدر حاليًا/);
+  assert.match(js, /directions\.buy\.best/);
+  assert.match(js, /directions\.sell\.best/);
   assert.match(js, /news-secondary-grid \[data-category\]/);
   assert.match(feedBuilder, /Google News - أسعار الذهب في مصر/);
   assert.match(feedBuilder, /Google News - سعر الدولار في مصر/);
