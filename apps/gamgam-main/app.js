@@ -329,3 +329,7 @@ async function loadMarketPrices() {
 setFilter("all");
 loadNews();
 loadMarketPrices();
+
+// Keep an already-open GAMGAM page current without requiring a manual reload.
+setInterval(loadNews, 30 * 60 * 1000);
+setInterval(loadMarketPrices, 30 * 60 * 1000);
