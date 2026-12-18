@@ -189,6 +189,77 @@ for (const link of document.querySelectorAll("[data-coming]")) {
 }
 
 
+function renderArabCurrencyPrices(assets) {
+  const container = document.getElementById("arab-currency-prices");
+  const summary = document.getElementById("arab-currency-asof");
+  if (!container) return;
+  const currencyNames = {
+    SAR: "الريال السعودي", AED: "الدرهم الإماراتي", KWD: "الدينار الكويتي",
+    QAR: "الريال القطري", BHD: "الدينار البحريني", JOD: "الدينار الأردني",
+    OMR: "الريال العُماني", YER: "الريال اليمني", IQD: "الدينار العراقي",
+    LYD: "الدينار الليبي", TND: "الدينار التونسي", DZD: "الدينار الجزائري",
+    MAD: "الدرهم المغربي", SDG: "الجنيه السوداني", LBP: "الليرة اللبنانية",
+    SYP: "الليرة السورية", SOS: "الشلن الصومالي", DJF: "الفرنك الجيبوتي",
+    MRU: "الأوقية الموريتانية", KMF: "الفرنك القمري", PLS: "الجنيه الفلسطيني"
+  };
+  const expected = ["SAR", "AED", "KWD", "QAR", "BHD", "JOD", "OMR"];
+  const codeFor = (asset) => {
+    const unit = String(asset.unit || "").toUpperCase();
+    const unitMatch = unit.match(/EGP\\/([A-Z]{3})$/);
+    if (unitMatch) return unitMatch[1];
+    const id = String(asset.id || "").toUpperCase();
+    const idMatch = id.match(/^([A-Z]{3})-EGP$/) || id.match(/^EGP-([A-Z]{3})$/);
+    if (idMatch) return idMatch[1];
+    const slug = String(asset.slug || "").toLowerCase();
+    const aliases = {
+      "saudi-riyal": "SAR", "uae-dirham": "AED", "emirati-dirham": "AED",
+      "kuwaiti-dinar": "KWD", "qatari-riyal": "QAR", "bahraini-dinar": "BHD",
+      "jordanian-dinar": "JOD", "omani-rial": "OMR"
+    };
+    return aliases[slug] || "";
+  };
+  const byCode = new Map();
+  for (const asset of Array.isArray(assets) ? assets : []) {
+    const code = codeFor(asset);
+    if (currencyNames[code] && !byCode.has(code)) byCode.set(code, asset);
+  }
+  const codes = [...expected, ...[...byCode.keys()].filter((code) => !expected.includes(code))];
+  container.replaceChildren();
+  const number = (value, decimals = 2) => Number.isFinite(value)
+    ? new Intl.NumberFormat("ar-EG", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value)
+    : "غير متاح حاليًا";
+  const dateText = (value) => {
+    const date = value ? new Date(value) : null;
+    return date && !Number.isNaN(date.getTime())
+      ? new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" }).format(date)
+      : "وقت الرصد غير متاح";
+  };
+  for (const code of codes) {
+    const asset = byCode.get(code);
+    const row = document.createElement("p");
+    row.className = "arab-currency-row";
+    const name = document.createElement("strong");
+    name.className = "arab-currency-name";
+    name.textContent = currencyNames[code] + " (" + code + ")";
+    row.append(name);
+    const fresh = asset && asset.freshness && asset.freshness.stale === false &&
+      asset.freshness.state === "fresh" && asset.observedAt &&
+      !Number.isNaN(new Date(asset.observedAt).getTime());
+    const buyFromBank = asset && asset.directions && asset.directions.buy && asset.directions.buy.best;
+    const bankBuysFromYou = asset && asset.directions && asset.directions.sell && asset.directions.sell.best;
+    const sellLine = document.createElement("span");
+    sellLine.textContent = "بيع البنك لك: " + number(fresh && buyFromBank && buyFromBank.sellerAr ? buyFromBank.value : null, asset && asset.decimals);
+    const buyLine = document.createElement("span");
+    buyLine.textContent = "شراء البنك منك: " + number(fresh && bankBuysFromYou && bankBuysFromYou.sellerAr ? bankBuysFromYou.value : null, asset && asset.decimals);
+    const stamp = document.createElement("small");
+    stamp.textContent = fresh ? "آخر رصد: " + dateText(asset.observedAt) + " · تاريخ السعر: " + (asset.asOf || "غير متاح") :
+      "غير متاح حاليًا — لا توجد قراءة حديثة مؤكدة.";
+    row.append(sellLine, buyLine, stamp);
+    container.append(row);
+  }
+  if (summary) summary.textContent = "عدد العملات التي وصلت بياناتها: " + byCode.size + " من " + codes.length + " عملة معروضة.";
+}
+
 async function loadMarketPrices() {
   if (!priceStatus) return;
   priceStatus.textContent = "جارٍ تحديث الأسعار من المصدر";
@@ -235,9 +306,19 @@ async function loadMarketPrices() {
       renderAsset("us-dollar", "usd")
     ].filter(Boolean).length > 0;
     if (!found) throw new Error("no supported assets");
+    try {
+      const currencyResponse = await fetch("https://getdaleelak.com/api/v1/feed.json?category=currencies", { cache: "no-store" });
+      if (!currencyResponse.ok) throw new Error("currency feed unavailable");
+      const currencyPayload = await currencyResponse.json();
+      if (!Array.isArray(currencyPayload.assets)) throw new Error("invalid currency payload");
+      renderArabCurrencyPrices(currencyPayload.assets);
+    } catch {
+      renderArabCurrencyPrices([]);
+    }
     priceStatus.textContent = "آخر تحديث للبيانات: " + (payload.generatedAt ? safeDate(payload.generatedAt) : "غير متاح");
   } catch {
     priceStatus.textContent = "تعذر جلب الأسعار الآن؛ استخدم رابط المصدر للتحقق من آخر سعر.";
+    renderArabCurrencyPrices([]);
     for (const id of ["gold-21k-dealer-sells","gold-21k-dealer-buys","gold-24k-dealer-sells","gold-24k-dealer-buys","gold-18k-dealer-sells","gold-18k-dealer-buys","usd-dealer-sells","usd-dealer-buys"]) {
       const node = document.getElementById(id);
       if (node) node.textContent = "غير متاح";
