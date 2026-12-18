@@ -159,6 +159,7 @@ for (const link of document.querySelectorAll("[data-topic]")) {
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("site-search");
 const searchStatus = document.getElementById("search-status");
+const priceStatus = document.getElementById("price-status");
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   activeQuery = searchInput.value.trim().toLocaleLowerCase("ar");
@@ -187,5 +188,51 @@ for (const link of document.querySelectorAll("[data-coming]")) {
   });
 }
 
+
+async function loadMarketPrices() {
+  if (!priceStatus) return;
+  priceStatus.textContent = "جارٍ تحديث الأسعار من المصدر";
+  try {
+    const response = await fetch("https://getdaleelak.com/api/v1/feed.json?asset=us-dollar,gold-21k,gold-24k,gold-18k");
+    if (!response.ok) throw new Error("price feed unavailable");
+    const payload = await response.json();
+    if (!Array.isArray(payload.assets)) throw new Error("invalid price payload");
+    const bySlug = new Map(payload.assets.map((asset) => [asset.slug, asset]));
+    const number = (value, decimals = 2) => Number.isFinite(value)
+      ? new Intl.NumberFormat("ar-EG", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value)
+      : "غير متاح";
+    const setPrice = (id, value, decimals = 2) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = number(value, decimals);
+    };
+    const renderAsset = (slug, prefix) => {
+      const asset = bySlug.get(slug);
+      if (!asset) return false;
+      const buy = asset.directions && asset.directions.buy && asset.directions.buy.best;
+      const sell = asset.directions && asset.directions.sell && asset.directions.sell.best;
+      setPrice(prefix + "-dealer-sells", buy && buy.value, asset.decimals);
+      setPrice(prefix + "-dealer-buys", sell && sell.value, asset.decimals);
+      const stamp = document.getElementById(prefix + "-asof");
+      if (stamp) stamp.textContent = asset.asOf ? "تاريخ السعر: " + asset.asOf + (asset.freshness && asset.freshness.stale ? " — آخر سعر متاح، وليس تحديث اليوم" : "") : "تاريخ السعر غير متاح";
+      return true;
+    };
+    const found = [
+      renderAsset("gold-21k", "gold-21k"),
+      renderAsset("gold-24k", "gold-24k"),
+      renderAsset("gold-18k", "gold-18k"),
+      renderAsset("us-dollar", "usd")
+    ].some(Boolean);
+    if (!found) throw new Error("no supported assets");
+    priceStatus.textContent = "آخر تحديث للبيانات: " + (payload.generatedAt ? safeDate(payload.generatedAt) : "غير متاح");
+  } catch {
+    priceStatus.textContent = "تعذر جلب الأسعار الآن؛ استخدم رابط المصدر للتحقق من آخر سعر.";
+    for (const id of ["gold-21k-dealer-sells","gold-21k-dealer-buys","gold-24k-dealer-sells","gold-24k-dealer-buys","gold-18k-dealer-sells","gold-18k-dealer-buys","usd-dealer-sells","usd-dealer-buys"]) {
+      const node = document.getElementById(id);
+      if (node) node.textContent = "غير متاح";
+    }
+  }
+}
+
 setFilter("all");
 loadNews();
+loadMarketPrices();
