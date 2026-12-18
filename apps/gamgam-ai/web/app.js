@@ -19,7 +19,6 @@ function setStatus(text) {
 function updateComposerState() {
   counter.textContent = new Intl.NumberFormat("ar-EG").format(message.value.length) + " / 6000";
   sendButton.disabled = !apiAvailable || sending || !message.value.trim();
-  // Voice stays disabled until real STT and TTS adapters are implemented.
   voiceButton.disabled = true;
 }
 
@@ -34,13 +33,13 @@ async function checkService() {
   try {
     const response = await fetch(API_BASE + "/health", { method: "GET", cache: "no-store" });
     const health = await response.json();
-    apiAvailable = response.ok && health.service === "GAMGAM AI API";
-    if (apiAvailable && health.provider_connected === false) {
-      setStatus("الخادم متصل · المحادثة متوقفة مؤقتًا");
-      availabilityNote.textContent = "اتصال الواجهة بخادم GAMGAM نجح. لكن مزود الذكاء الاصطناعي لم يُفعّل بعد؛ لذلك لن تظهر إجابة قبل اعتماد حل مجاني مستدام واختباره.";
-    } else if (apiAvailable) {
-      setStatus("الخادم متصل");
-      availabilityNote.textContent = "الخادم متصل. يمكنك إرسال رسالتك.";
+    apiAvailable = response.ok && health.service === "GAMGAM AI API" && health.provider_connected === true;
+    if (apiAvailable) {
+      setStatus("النموذج متصل · ضمن الحصة المجانية");
+      availabilityNote.textContent = "GAMGAM AI جاهز للرد النصي. تُرسل رسالتك إلى نموذج Cloudflare لمعالجتها، ولا يحفظ GAMGAM سجل المحادثة.";
+    } else if (response.ok) {
+      setStatus("الخدمة متوقفة مؤقتًا");
+      availabilityNote.textContent = "خادم GAMGAM متصل، لكن نموذج الذكاء الاصطناعي غير جاهز حاليًا.";
     } else {
       setStatus("الخدمة غير متاحة");
       availabilityNote.textContent = "تعذر التحقق من خدمة GAMGAM AI. حاول تحديث الصفحة بعد قليل.";
@@ -63,7 +62,6 @@ composer.addEventListener("submit", async (event) => {
   sending = true;
   updateComposerState();
   setStatus("جارٍ إرسال رسالتك إلى GAMGAM");
-  availabilityNote.textContent = "يتم إرسال الرسالة إلى خادم GAMGAM فقط. لا يتم حفظ سجل المحادثة.";
 
   try {
     const response = await fetch(API_BASE + "/api/ai/v1/chat", {
@@ -82,8 +80,11 @@ composer.addEventListener("submit", async (event) => {
       availabilityNote.textContent = result.answer;
       setStatus("وصل رد GAMGAM AI");
       message.value = "";
+    } else if (result.error && result.error.code === "QUOTA_EXCEEDED") {
+      availabilityNote.textContent = "وصلنا إلى الحد اليومي المجاني لدى Cloudflare. ستعود الخدمة بعد إعادة ضبط الحصة اليومية؛ لن يتم تحويلك إلى خطة مدفوعة.";
+      setStatus("انتهت الحصة المجانية اليوم");
     } else if (result.error && result.error.code === "BUDGET_PAUSED") {
-      availabilityNote.textContent = "وصلت رسالتك إلى الخادم، لكن المحادثة متوقفة مؤقتًا لحماية الخطة المجانية. لم يتم استدعاء أي مزود ولم تُفرض أي رسوم.";
+      availabilityNote.textContent = "المحادثة متوقفة مؤقتًا لحماية الخطة المجانية. لم يتم استدعاء النموذج.";
       setStatus("الخدمة متوقفة مؤقتًا");
     } else {
       availabilityNote.textContent = (result.error && result.error.message) || "تعذر إكمال الطلب. حاول لاحقًا.";
