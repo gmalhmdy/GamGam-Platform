@@ -14,6 +14,9 @@ function setFilter(category) {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   }
+  for (const panel of document.querySelectorAll(".news-secondary-grid [data-category]")) {
+    panel.hidden = category !== "all" && panel.dataset.category !== category;
+  }
   applyCardVisibility();
 }
 
@@ -66,7 +69,7 @@ function renderNews(items) {
 
     const category = document.createElement("span");
     category.className = "news-card-category";
-    category.textContent = ({ egypt: "مصر", world: "العالم", accidents: "حوادث وطرق", gold: "الذهب", dollar: "الدولار", sports: "الرياضة" })[card.dataset.category] || "أخبار";
+    category.textContent = ({ egypt: "مصر", world: "العالم", love: "الحب والعلاقات", accidents: "حوادث وطرق", gold: "الذهب", dollar: "الدولار", sports: "الرياضة" })[card.dataset.category] || "أخبار";
 
     const title = document.createElement("h3");
     const link = document.createElement("a");
