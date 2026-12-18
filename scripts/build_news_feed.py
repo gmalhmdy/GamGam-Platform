@@ -198,6 +198,31 @@ def resolve_bing_news_url(url):
     return candidate if valid_http_url(candidate) else url
 
 
+def image_from_article(url):
+    """Resolve a missing image from the publisher article's own metadata."""
+    if not valid_http_url(url):
+        return None
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; GAMGAM-News/1.0; +https://gmalhmdy.github.io/GamGam-Platform/)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=6) as response:
+            final_url = response.geturl()
+            if not valid_http_url(final_url) or is_google_news_url(final_url):
+                return None
+            page = response.read(1_500_000).decode("utf-8", errors="replace")
+        parser = PublisherImageParser()
+        parser.feed(page)
+        for candidate in parser.images:
+            absolute = urljoin(final_url, candidate)
+            if valid_http_url(absolute):
+                return absolute
+        return None
+    except Exception:
+        return None
+
+
 def attach_publisher_images(items):
     """Fill missing images from direct publisher article pages; never use stock fallbacks."""
     direct_items = [

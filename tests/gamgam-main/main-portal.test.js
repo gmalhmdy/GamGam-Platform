@@ -72,6 +72,7 @@ test("news images use publisher RSS thumbnails and direct publisher metadata", (
   assert.match(feedBuilder, /child_by_local_name\(entry, "source"\)/);
   assert.match(feedBuilder, /namespaced News:Image/);
   assert.match(feedBuilder, /image_from_entry/);
+  assert.match(feedBuilder, /def image_from_article/);
   assert.match(feedBuilder, /PublisherImageParser/);
   assert.match(feedBuilder, /og:image/);
   assert.match(feedBuilder, /MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 50/);
