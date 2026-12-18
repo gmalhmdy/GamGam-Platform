@@ -76,8 +76,8 @@ class NewsFeedFetchTests(unittest.TestCase):
     def test_select_items_does_not_prioritize_stale_price_images(self):
         now = feed.datetime.datetime.fromisoformat("2026-12-18T06:00:00+00:00")
         items = [
-            {"category": "gold", "url": f"https://news.example/current-{i}", "published_at": f"2026-12-18T0{5-i}:00:00+00:00"}
-            for i in range(1, 11)
+            {"category": "gold", "url": f"https://news.example/current-{i}", "published_at": "2026-12-18T05:00:00+00:00"}
+            for i in range(10)
         ]
         items.append({
             "category": "gold",
