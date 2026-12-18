@@ -88,7 +88,7 @@ test("news images use publisher RSS thumbnails and direct publisher metadata", (
   assert.match(feedBuilder, /attach_publisher_images\(select_items\(collected\)\)/);
   assert.match(feedBuilder, /MEDIA/);
   assert.match(feedBuilder, /image_url/);
-  assert.doesNotMatch(feedBuilder, /curl_cffi/);
+  assert.match(feedBuilder, /curl_cffi/);
   assert.match(js, /safePublisherUrl\(item\.image_url\)/);
   assert.match(js, /item\.image_source/);
   assert.match(js, /loading = "lazy"/);
