@@ -23,6 +23,14 @@ FEEDS = [
     ("arab-currencies", "Bing News - الريال السعودي مقابل الجنيه", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84+%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A+%D9%85%D9%82%D8%A7%D8%A8%D9%84+%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87&format=rss&setmkt=ar-EG"),
     ("arab-currencies", "Bing News - الدرهم الإماراتي مقابل الجنيه", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D8%B1%D9%87%D9%85+%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A+%D9%85%D9%82%D8%A7%D8%A8%D9%84+%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87&format=rss&setmkt=ar-EG"),
     ("arab-currencies", "Bing News - الدينار الكويتي مقابل الجنيه", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D8%A7%D8%B1+%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A+%D9%85%D9%82%D8%A7%D8%A8%D9%84+%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87&format=rss&setmkt=ar-EG"),
+    ("egypt", "Bing News - أخبار مصر اليوم", "https://www.bing.com/news/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D9%85%D8%B5%D8%B1+%D8%A7%D9%84%D9%8A%D9%88%D9%85&format=rss&setmkt=ar-EG"),
+    ("egypt", "Bing News - الاقتصاد المصري", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A&format=rss&setmkt=ar-EG"),
+    ("gold", "Bing News - سعر الذهب عيار 21", "https://www.bing.com/news/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D8%B9%D9%8A%D8%A7%D8%B1+21+%D8%A7%D9%84%D9%8A%D9%88%D9%85&format=rss&setmkt=ar-EG"),
+    ("gold", "Bing News - أسعار الذهب اليوم مصر", "https://www.bing.com/news/search?q=%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1+%D8%A7%D9%84%D8%B0%D9%87%D8%A8+%D8%A7%D9%84%D9%8A%D9%88%D9%85+%D9%85%D8%B5%D8%B1&format=rss&setmkt=ar-EG"),
+    ("dollar", "Bing News - الدولار في البنوك المصرية", "https://www.bing.com/news/search?q=%D8%B3%D8%B9%D8%B1+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1+%D9%81%D9%8A+%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9&format=rss&setmkt=ar-EG"),
+    ("sports", "Bing News - الأهلي والزمالك والدوري المصري", "https://www.bing.com/news/search?q=%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A+%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83+%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A&format=rss&setmkt=ar-EG"),
+    ("sports", "Bing News - منتخب مصر لكرة القدم", "https://www.bing.com/news/search?q=%D9%85%D9%86%D8%AA%D8%AE%D8%A8+%D9%85%D8%B5%D8%B1+%D9%83%D8%B1%D8%A9+%D8%A7%D9%84%D9%82%D8%AF%D9%85&format=rss&setmkt=ar-EG"),
+    ("accidents", "Bing News - حوادث الطرق في مصر", "https://www.bing.com/news/search?q=%D8%AD%D9%88%D8%A7%D8%AF%D8%AB+%D8%A7%D9%84%D8%B7%D8%B1%D9%82+%D9%81%D9%8A+%D9%85%D8%B5%D8%B1&format=rss&setmkt=ar-EG"),
     ("sports", "Bing News - أخبار الرياضة", "https://www.bing.com/news/search?q=%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9&format=rss&setmkt=ar-EG"),
     ("egypt", "اليوم السابع", "https://www.youm7.com/rss"),
     ("accidents", "اليوم السابع - حوادث", "https://www.youm7.com/rss/SectionRss?SectionID=203"),
@@ -183,7 +191,7 @@ def image_from_entry(entry):
     return candidates[0] if candidates else None
 
 
-MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 50
+MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 100
 
 
 def is_google_news_url(url):
