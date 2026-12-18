@@ -69,10 +69,13 @@ test("news images are rendered only when the publisher feed supplies an image UR
   assert.match(feedBuilder, /application\/ld\+json/);
   assert.match(feedBuilder, /image_src/);
   assert.match(feedBuilder, /image_from_article/);
-  assert.match(feedBuilder, /MAX_ARTICLE_IMAGE_LOOKUPS = 40/);
+  assert.match(feedBuilder, /MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS = 8/);
+  assert.match(feedBuilder, /MAX_GOOGLE_NEWS_RESOLVES = 32/);
+  assert.match(feedBuilder, /direct_items\[:MAX_DIRECT_ARTICLE_IMAGE_LOOKUPS\]/);
+  assert.match(feedBuilder, /for item in google_items/);
   assert.match(feedBuilder, /is_google_news_url/);
   assert.match(feedBuilder, /def resolve_google_news_url/);
-  assert.match(feedBuilder, /MAX_GOOGLE_NEWS_RESOLVES = 40/);
+  assert.match(feedBuilder, /MAX_GOOGLE_NEWS_RESOLVES = 32/);
   assert.match(feedBuilder, /data-n-a-sg/);
   assert.match(feedBuilder, /batchexecute/);
   assert.match(feedBuilder, /Fbv4je/);
