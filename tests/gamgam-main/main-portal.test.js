@@ -71,13 +71,19 @@ test("price sections do not fabricate values", () => {
   assert.doesNotMatch(html, /الدولار.{0,30}\d{2}\.\d{2}/);
 });
 
-test("search submission still states that live search is not connected", () => {
-  assert.match(js, /ربط مزود نتائج البحث/);
+test("search filters the loaded publisher-attributed news without pretending to search the whole web", () => {
+  assert.match(js, /let activeQuery = ""/);
+  assert.match(js, /applyCardVisibility\(\)/);
+  assert.match(js, /card\.textContent\.toLocaleLowerCase\("ar"\)/);
+  assert.match(js, /نتائج البحث داخل موجز أخبار GAMGAM/);
+  assert.match(js, /البحث الشامل في مواقع الإنترنت لم يُربط بعد/);
   assert.match(js, /addEventListener\("submit"/);
+  assert.match(js, /searchInput\.addEventListener\("input"/);
+  assert.doesNotMatch(js, /تم استلام عبارة البحث\. ربط مزود نتائج البحث/);
 });
 
 test("category filtering updates visibility and accessible pressed state", () => {
-  assert.match(js, /card\.hidden = category !== "all"/);
+  assert.match(js, /card\.hidden = !matchesCategory \|\| !matchesQuery/);
   assert.match(js, /setAttribute\("aria-pressed"/);
 });
 
