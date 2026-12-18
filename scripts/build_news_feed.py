@@ -8,6 +8,11 @@ import re
 from html.parser import HTMLParser
 import time
 import urllib.request
+
+try:
+    from curl_cffi import requests as browser_requests
+except ImportError:  # Local runs may omit the optional browser-compatible client.
+    browser_requests = None
 import xml.etree.ElementTree as ET
 from html import unescape
 from pathlib import Path
@@ -208,16 +213,31 @@ def image_from_article(url):
     """Resolve a missing image from the publisher article's own metadata."""
     if not valid_http_url(url):
         return None
-    request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; GAMGAM-News/1.0; +https://gmalhmdy.github.io/GamGam-Platform/)",
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml",
-    })
+        "Accept-Language": "ar-EG,ar;q=0.9,en;q=0.8",
+    }
     try:
-        with urllib.request.urlopen(request, timeout=6) as response:
-            final_url = response.geturl()
+        if browser_requests is not None:
+            response = browser_requests.get(
+                url, headers=headers, impersonate="chrome", timeout=6,
+                allow_redirects=True,
+            )
+            response.raise_for_status()
+            final_url = str(response.url)
             if not valid_http_url(final_url) or is_google_news_url(final_url):
                 return None
-            page = response.read(1_500_000).decode("utf-8", errors="replace")
+            page = response.content[:1_500_000].decode(
+                response.encoding or "utf-8", errors="replace"
+            )
+        else:
+            request = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(request, timeout=6) as response:
+                final_url = response.geturl()
+                if not valid_http_url(final_url) or is_google_news_url(final_url):
+                    return None
+                page = response.read(1_500_000).decode("utf-8", errors="replace")
         parser = PublisherImageParser()
         parser.feed(page)
         for candidate in parser.images:
