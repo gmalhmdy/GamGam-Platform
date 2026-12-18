@@ -216,8 +216,8 @@ async function loadMarketPrices() {
       }
       const buy = asset.directions && asset.directions.buy && asset.directions.buy.best;
       const sell = asset.directions && asset.directions.sell && asset.directions.sell.best;
-      setPrice(prefix + "-dealer-sells", buy && buy.value, asset.decimals);
-      setPrice(prefix + "-dealer-buys", sell && sell.value, asset.decimals);
+      setPrice(prefix + "-dealer-sells", sell && sell.value, asset.decimals);
+      setPrice(prefix + "-dealer-buys", buy && buy.value, asset.decimals);
       const stamp = document.getElementById(prefix + "-asof");
       if (stamp) stamp.textContent = asset.asOf ? "تاريخ السعر: " + asset.asOf + (asset.freshness && asset.freshness.stale ? " — آخر سعر متاح، وليس تحديث اليوم" : "") : "تاريخ السعر غير متاح";
       return true;
