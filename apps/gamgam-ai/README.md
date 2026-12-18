@@ -46,3 +46,15 @@
 - [ميثاق المنتج والأمان](../../docs/GAMGAM-AI-PRODUCT-CHARTER.md)
 - [خطة الصوت وتعدد اللغات](../../docs/GAMGAM-AI-VOICE-MULTILINGUAL-PLAN.md)
 - [تقييم مزودي اللغة والصوت](../../docs/GAMGAM-AI-PROVIDER-EVALUATION.md)
+
+
+## بيئة التشغيل المستقلة على Cloudflare Workers
+
+- ملف التشغيل: `server/worker.mjs`، وإعداد النشر: `wrangler.toml`.
+- اسم Worker المستهدف: `gamgam-ai-api`، مستقل عن أي خدمة أخرى.
+- لا تُنشأ قاعدة بيانات أو KV أو Durable Objects في هذه المرحلة.
+- نقطة الفحص `GET /health` تعلن صراحةً أن الخدمة منشورة لكن غير جاهزة، وأنه لا يوجد مزود أو فوترة.
+- نقطة المحادثة `POST /api/ai/v1/chat` مغلقة افتراضيًا وتعيد `BUDGET_PAUSED`؛ لا توجد إجابات وهمية ولا استدعاءات خارجية.
+- أُضيف سير نشر يدوي فقط: `.github/workflows/deploy-gamgam-ai-worker.yml`.
+- قبل تشغيل سير النشر، يلزم إضافة سرّي GitHub `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` بصلاحيات Workers المناسبة. لا تضع القيم في المستودع أو في المحادثة.
+- لا يبدأ النشر تلقائيًا عند الدمج، ولا يتم تفعيل مزود أو إنفاق أو ربط صوت قبل موافقة مستقلة.
