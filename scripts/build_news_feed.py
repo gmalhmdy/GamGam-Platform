@@ -347,11 +347,39 @@ def read_feed(category, source, url):
         output.append(item)
     return output
 
-def select_items(items):
-    """Reserve each section, preferring recent publisher items that include an image."""
+def select_items(items, now=None):
+    """Reserve each section, prioritizing only recent image-bearing stories."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=datetime.timezone.utc)
     selected = []
     selected_urls = set()
     counts = {}
+    image_priority_hours = {
+        "gold": 24,
+        "dollar": 24,
+        "egypt": 72,
+        "sports": 72,
+        "accidents": 72,
+        "world": 72,
+        "arab-currencies": 24,
+        "love": 168,
+    }
+
+    def has_recent_image(item):
+        if not item.get("image_url") or not item.get("published_at"):
+            return False
+        try:
+            published = datetime.datetime.fromisoformat(
+                item["published_at"].replace("Z", "+00:00")
+            )
+            if published.tzinfo is None:
+                published = published.replace(tzinfo=datetime.timezone.utc)
+        except (TypeError, ValueError):
+            return False
+        age = now - published.astimezone(datetime.timezone.utc)
+        max_age = image_priority_hours.get(item.get("category", "egypt"), 72)
+        return datetime.timedelta(0) <= age <= datetime.timedelta(hours=max_age)
 
     def add_if_room(item):
         category = item.get("category", "egypt")
@@ -363,11 +391,10 @@ def select_items(items):
         counts[category] = counts.get(category, 0) + 1
         return True
 
-    # Publisher RSS feeds may contain image metadata while aggregator results
-    # for the same section do not. Reserve illustrated stories first so they
-    # are not crowded out by newer unillustrated aggregator entries.
+    # Never let an old or undated image displace current news, especially
+    # daily gold and currency coverage.
     for item in items:
-        if item.get("image_url"):
+        if has_recent_image(item):
             add_if_room(item)
 
     # Fill each section's remaining capacity with the newest available stories.
