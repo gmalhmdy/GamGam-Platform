@@ -1,0 +1,99 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "../../apps/gamgam-account/server/worker.mjs";
+
+const REQUIRED = [
+  "gamgam_accounts",
+  "gamgam_credentials",
+  "gamgam_sessions",
+  "gamgam_action_tokens",
+  "gamgam_authorization_codes"
+];
+
+function request(path, { method = "GET", origin } = {}) {
+  const headers = origin ? { origin } : {};
+  return new Request(`https://account.example${path}`, { method, headers });
+}
+
+function databaseWithTables(tableNames, shouldThrow = false) {
+  return {
+    prepare(sql) {
+      assert.match(sql, /sqlite_master/);
+      return {
+        bind(...names) {
+          assert.deepEqual(names, REQUIRED);
+          return {
+            async all() {
+              if (shouldThrow) throw new Error("database unavailable");
+              return { results: tableNames.map((name) => ({ name })) };
+            }
+          };
+        }
+      };
+    }
+  };
+}
+
+test("health endpoint reports that authentication remains disabled", async () => {
+  const response = await worker.fetch(request("/health"), {});
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    service: "GAMGAM Account API",
+    status: "deployed",
+    authentication_enabled: false,
+    billing_enabled: false
+  });
+});
+
+test("readiness is true only when all five identity tables exist", async () => {
+  const response = await worker.fetch(request("/ready"), {
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED)
+  });
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.database_connected, true);
+  assert.equal(body.schema_ready, true);
+  assert.equal(body.authentication_enabled, false);
+});
+
+test("readiness fails closed when the schema is incomplete", async () => {
+  const response = await worker.fetch(request("/ready"), {
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED.slice(0, 4))
+  });
+  assert.equal(response.status, 503);
+  const body = await response.json();
+  assert.equal(body.database_connected, true);
+  assert.equal(body.schema_ready, false);
+  assert.equal(body.authentication_enabled, false);
+});
+
+test("readiness fails closed when the D1 binding is absent or unavailable", async () => {
+  const absent = await worker.fetch(request("/ready"), {});
+  assert.equal(absent.status, 503);
+  assert.equal((await absent.json()).database_connected, false);
+
+  const unavailable = await worker.fetch(request("/ready"), {
+    GAMGAM_ACCOUNT_DB: databaseWithTables([], true)
+  });
+  assert.equal(unavailable.status, 503);
+  assert.equal((await unavailable.json()).schema_ready, false);
+});
+
+test("only the configured GAMGAM web origin receives CORS access", async () => {
+  const allowed = await worker.fetch(request("/health", {
+    origin: "https://gmalhmdy.github.io"
+  }), {});
+  assert.equal(allowed.headers.get("access-control-allow-origin"), "https://gmalhmdy.github.io");
+
+  const blocked = await worker.fetch(request("/health", {
+    origin: "https://attacker.example"
+  }), {});
+  assert.equal(blocked.status, 403);
+  assert.equal(blocked.headers.get("access-control-allow-origin"), null);
+});
+
+test("no account authentication route is exposed by the readiness-only worker", async () => {
+  const response = await worker.fetch(request("/api/account/register"), {});
+  assert.equal(response.status, 404);
+  assert.equal((await response.json()).code, "NOT_FOUND");
+});
