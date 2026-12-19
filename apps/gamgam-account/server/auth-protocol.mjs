@@ -1,4 +1,3 @@
-const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/;
 const PKCE_VERIFIER_PATTERN = /^[A-Za-z0-9._~-]{43,128}$/;
 const PKCE_CHALLENGE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 const STATE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
@@ -22,21 +21,6 @@ function encodeBase64Url(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
-}
-
-function decodeBase64Url(value) {
-  if (typeof value !== "string" || !BASE64URL_PATTERN.test(value)) {
-    throw new AccountProtocolError("INVALID_ENCODING", "Expected base64url data.");
-  }
-  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
-  let binary;
-  try {
-    binary = atob(padded);
-  } catch {
-    throw new AccountProtocolError("INVALID_ENCODING", "Expected base64url data.");
-  }
-  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }
 
 export function createRandomToken({ cryptoImpl = globalThis.crypto, byteLength = 32 } = {}) {
