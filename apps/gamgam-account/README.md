@@ -33,6 +33,17 @@ Each relying application remains responsible for its own data, permissions, and 
 - Authentication secrets and email tokens must never appear in logs.
 - Account deletion and data-retention behavior must be documented before launch.
 
+## Account action integration boundary
+
+The server-side orchestration contract now connects action-token consumption to account state changes:
+
+- Email verification calls one transaction-shaped repository operation that must consume the matching `email_verification` token and activate only a pending account together.
+- Password recovery calls one transaction-shaped repository operation that must consume the matching `password_reset` token and replace the credential together.
+- Disabled accounts, wrong account/purpose, expired or replayed tokens must return no transition and must not consume a valid token.
+- Password reset accepts a hash credential from a separately reviewed password-hashing adapter; plaintext passwords are rejected.
+
+The current service is an orchestration contract with test fakes, not a production database adapter or public API. A production repository must implement both transaction methods using one database transaction. The email sender, password hashing implementation, HTTP routes, and production storage remain unconfigured.
+
 ## Not active yet
 
 There is currently no registration endpoint, login endpoint, user database, email verification sender, password reset flow, or production session service in this application directory. This README records the approved product direction; it is not evidence of a working account service.
