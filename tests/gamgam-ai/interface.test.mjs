@@ -18,7 +18,7 @@ test("AI interface declares Arabic RTL and mobile support", () => {
 test("first interface exposes text and disabled push-to-talk controls", () => {
   assert.match(html, /id="message"/);
   assert.match(html, /id="voice-button"/);
-  assert.match(html, /اضغط للتحدث/);
+  assert.match(html, /الصوت غير متاح حاليًا/);
   assert.match(html, /اكتشاف اللغة تلقائيًا/);
 });
 
@@ -49,8 +49,10 @@ test("conversation workspace renders each user and assistant turn separately", (
 });
 
 test("privacy promise is positive and cloud library is not falsely presented as active", () => {
-  assert.match(html, /خصوصيتك محفوظة، ومحادثاتك في مساحتك الخاصة/);
+  assert.match(html, /لا تُحفظ المحادثات على خوادم GAMGAM حاليًا/);
   assert.match(html, /لن نعلن ضمانًا نهائيًا قبل اختبار الصلاحيات والتشفير/);
   assert.match(html, /الحفظ السحابي وتسجيل الدخول والنسخ الاحتياطية غير مفعّلة حاليًا/);
-  assert.doesNotMatch(html, /التجسس|التجسس عليك/);
+  assert.doesNotMatch(html, /التجسس|التجسس عليك|محادثاتك في مساحتك الخاصة/);
 });
+
+test("service status explains that free quota cannot be confirmed by health check", () => { assert.match(app, /لا يمكن معرفة المتبقي من الحصة المجانية إلا عند إرسال طلب/); assert.match(app, /لم يتم إرسال رسالتك/); });

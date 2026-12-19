@@ -32,8 +32,8 @@ function addMessage(role, value, state) {
 }
 newChatButton.addEventListener("click", () => { if (sending) return; messageList.replaceChildren(); welcome.hidden = false; message.value = ""; updateComposerState(); });
 async function checkService() {
- try { const response = await fetch(API_BASE + "/health", { cache: "no-store" }); const health = await response.json(); apiAvailable = response.ok && health.service === "GAMGAM AI API" && health.provider_connected === true; status.textContent = apiAvailable ? "خادم GAMGAM متصل" : "الخدمة غير جاهزة"; }
- catch { apiAvailable = false; status.textContent = "تعذر الاتصال بالخادم"; }
+ try { const response = await fetch(API_BASE + "/health", { cache: "no-store" }); const health = await response.json(); apiAvailable = response.ok && health.service === "GAMGAM AI API" && health.provider_connected === true; status.textContent = apiAvailable ? "الخادم متصل" : "الخدمة غير جاهزة"; availabilityNote.textContent = apiAvailable ? "تم الاتصال بخادم GAMGAM AI. لا يمكن معرفة المتبقي من الحصة المجانية إلا عند إرسال طلب." : "تعذر تأكيد جاهزية خدمة الذكاء الاصطناعي. حاول تحديث الصفحة بعد قليل."; }
+ catch { apiAvailable = false; status.textContent = "تعذر الاتصال بالخادم"; availabilityNote.textContent = "لم نتمكن من الوصول إلى خادم GAMGAM AI. لم يتم إرسال رسالتك."; }
  updateComposerState();
 }
 message.addEventListener("input", updateComposerState);
