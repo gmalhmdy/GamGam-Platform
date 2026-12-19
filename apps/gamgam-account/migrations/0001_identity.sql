@@ -1,7 +1,5 @@
 -- GAMGAM central identity storage.
 -- Apply only to a dedicated GAMGAM D1 database; never reuse Nakla databases.
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS gamgam_accounts (
   subject TEXT PRIMARY KEY NOT NULL,
   email_normalized TEXT NOT NULL UNIQUE,
