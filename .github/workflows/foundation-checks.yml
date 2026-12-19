@@ -56,5 +56,8 @@ jobs:
       - name: Run GAMGAM Account protocol tests
         run: node --test tests/gamgam-account/*.test.mjs
 
+      - name: Validate GAMGAM Account D1 migration with SQLite
+        run: python3 -m unittest discover -s tests/gamgam-account -p 'test_*.py'
+
       - name: Run GAMGAM news feed tests
         run: python3 -m unittest discover -s tests/gamgam-main -p 'test_*.py'
