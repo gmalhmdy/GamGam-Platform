@@ -50,7 +50,7 @@ test("conversation workspace renders each user and assistant turn separately", (
 
 test("privacy promise is positive and cloud library is not falsely presented as active", () => {
   assert.match(html, /خصوصيتك محفوظة، ومحادثاتك في مساحتك الخاصة/);
-  assert.match(html, /الإدارة لا تطّلع على المحتوى افتراضيًا/);
-  assert.match(html, /الحفظ السحابي غير مفعّل/);
+  assert.match(html, /لن نعلن ضمانًا نهائيًا قبل اختبار الصلاحيات والتشفير/);
+  assert.match(html, /الحفظ السحابي وتسجيل الدخول والنسخ الاحتياطية غير مفعّلة حاليًا/);
   assert.doesNotMatch(html, /التجسس|التجسس عليك/);
 });
