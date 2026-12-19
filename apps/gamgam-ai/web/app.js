@@ -37,7 +37,7 @@ composer.addEventListener("submit", async (event) => {
   const response = await fetch(API_BASE + "/api/ai/v1/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ request_id: createRequestId(), message: prompt, locale: navigator.language || "ar-EG", task: "chat" }) });
   const result = await response.json();
   if (response.ok && result.status === "completed" && typeof result.answer === "string") { pending.body.textContent = result.answer; delete pending.article.dataset.state; }
-  else { const code = result && result.error && result.error.code ? result.error.code : "UNKNOWN_ERROR"; pending.body.textContent = code === "QUOTA_EXCEEDED" ? "وصلنا إلى الحد اليومي المجاني. لا توجد ترقية تلقائية." : "تعذر إكمال الطلب. حاول مرة أخرى بعد قليل."; pending.article.dataset.state = "error"; }
+  else { const code = result && result.error && result.error.code ? result.error.code : "UNKNOWN_ERROR"; pending.body.textContent = code === "QUOTA_EXCEEDED" ? "وصلنا إلى الحد اليومي المجاني. لا توجد ترقية تلقائية." : code === "BUDGET_PAUSED" ? "الخدمة متوقفة مؤقتًا لحماية الخطة المجانية." : "تعذر إكمال الطلب. حاول مرة أخرى بعد قليل."; pending.article.dataset.state = "error"; }
  } catch { pending.body.textContent = "انقطع الاتصال أثناء إرسال الرسالة. يمكنك المحاولة مرة أخرى."; pending.article.dataset.state = "error"; }
  finally { sending = false; updateComposerState(); }
 });
