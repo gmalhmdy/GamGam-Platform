@@ -7,7 +7,7 @@ const composer = document.getElementById("composer");
 const status = document.getElementById("service-status");
 const availabilityNote = document.getElementById("availability-note");
 const sendButton = document.getElementById("send-button");
-const voiceButton = document.getElementById("voice-button");
+const voiceButton = document.getElementById("voice-button");\nconst messageList = document.getElementById("message-list");\nconst welcome = document.getElementById("welcome");\nconst newChatButton = document.getElementById("new-chat");
 
 let apiAvailable = false;
 let sending = false;
@@ -29,7 +29,7 @@ function createRequestId() {
   return "gamgam-" + Date.now() + "-" + Math.random().toString(16).slice(2);
 }
 
-async function checkService() {
+function addMessage(role, text, state = "") {\n const article=document.createElement("article"); article.className="chat-message "+(role==="user"?"user-message":"assistant-message"); if(state) article.dataset.state=state;\n const label=document.createElement("span"); label.className="message-label"; label.textContent=role==="user"?"أنت":"GAMGAM AI";\n const body=document.createElement("p"); body.className="message-body"; body.textContent=text; article.append(label,body); messageList.append(article); welcome.hidden=true; return {article,body};\n}\nnewChatButton.addEventListener("click",()=>{if(sending)return;messageList.replaceChildren();welcome.hidden=false;message.value="";availabilityNote.textContent="بدأت محادثة جديدة. هذه الجلسة لا تُحفظ بعد إغلاق الصفحة.";updateComposerState();});\nasync function checkService() {
   try {
     const response = await fetch(API_BASE + "/health", { method: "GET", cache: "no-store" });
     const health = await response.json();
@@ -77,14 +77,14 @@ composer.addEventListener("submit", async (event) => {
     const result = await response.json();
 
     if (response.ok && result.status === "completed" && typeof result.answer === "string") {
-      availabilityNote.textContent = result.answer;
+      pending.body.textContent = result.answer;\n      delete pending.article.dataset.state;
       setStatus("وصل رد GAMGAM AI");
       message.value = "";
     } else if (result.error && result.error.code === "QUOTA_EXCEEDED") {
-      availabilityNote.textContent = "وصلنا إلى الحد اليومي المجاني لدى Cloudflare. ستعود الخدمة بعد إعادة ضبط الحصة اليومية؛ لن يتم تحويلك إلى خطة مدفوعة.";
+      pending.body.textContent = "وصلنا إلى الحد اليومي المجاني. ستعود الخدمة بعد إعادة ضبط الحصة؛ لا توجد ترقية تلقائية."; pending.article.dataset.state = "error";
       setStatus("انتهت الحصة المجانية اليوم");
     } else if (result.error && result.error.code === "BUDGET_PAUSED") {
-      availabilityNote.textContent = "المحادثة متوقفة مؤقتًا لحماية الخطة المجانية. لم يتم استدعاء النموذج.";
+      pending.body.textContent = "المحادثة متوقفة مؤقتًا لحماية الخطة المجانية."; pending.article.dataset.state = "error";
       setStatus("الخدمة متوقفة مؤقتًا");
     } else {
       const error = result && result.error && typeof result.error === "object" ? result.error : {};
@@ -106,11 +106,11 @@ composer.addEventListener("submit", async (event) => {
         "رمز الخطأ: " + errorCode,
         requestId ? "رقم الطلب: " + requestId : ""
       ].filter(Boolean).join("\n");
-      availabilityNote.textContent = diagnostic;
+      pending.body.textContent = diagnostic; pending.article.dataset.state = "error";
       setStatus("لم يكتمل الطلب · " + errorCode);
     }
   } catch {
-    availabilityNote.textContent = "انقطع الاتصال أثناء إرسال الرسالة. لم نتمكن من تأكيد استلامها؛ يمكنك المحاولة مرة أخرى.";
+    pending.body.textContent = "انقطع الاتصال أثناء إرسال الرسالة. يمكنك المحاولة مرة أخرى."; pending.article.dataset.state = "error";
     setStatus("مشكلة في الاتصال");
   } finally {
     sending = false;
