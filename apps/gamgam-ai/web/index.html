@@ -22,12 +22,12 @@
       <div class="language-note"><span aria-hidden="true">◎</span> اكتشاف اللغة تلقائيًا · محادثة نصية ضمن الحصة المجانية</div>
     </section>
 
-    <section class="assistant-card" aria-labelledby="assistant-title">
+    <section class="workspace"><aside class="library-card"><p class="eyebrow">مساحتك الخاصة</p><h2>مكتبة المحادثات</h2><p>المكتبة الشخصية قيد التجهيز. نعمل على ربطها بحساب GAMGAM لحفظ محادثاتك واستكمالها.</p><ul><li>محادثاتك خاصة بحسابك.</li><li>الإدارة لا تطّلع على المحتوى افتراضيًا.</li><li>النسخ الاحتياطية لحماية البيانات واستعادتها.</li></ul><p>الحفظ السحابي غير مفعّل قبل اكتمال اختبارات الحماية والاسترجاع.</p></aside><section class="assistant-card" aria-labelledby="assistant-title">
       <div class="card-head">
         <div><p class="eyebrow">مساحة المحادثة</p><h2 id="assistant-title">ابدأ كلامك</h2></div>
-        <span class="status" id="service-status" role="status"><i></i> جارٍ فحص الاتصال</span>
+        <div class="head-actions"><span class="status" id="service-status" role="status"><i></i> جارٍ فحص الاتصال</span><button id="new-chat" type="button">محادثة جديدة</button></div>
       </div>
-      <div class="conversation" aria-live="polite">
+      <div class="conversation" id="conversation" aria-live="polite"><div class="welcome" id="welcome">
         <div class="welcome-mark">G</div>
         <h3>أهلًا بيك في GAMGAM AI</h3>
         <p>اسأل، افهم، اكتب، ترجم، ونظّم أفكارك بلغتك.</p>
@@ -50,9 +50,9 @@
     <section class="promise-grid" aria-label="مبادئ GAMGAM AI">
       <article><span>01</span><h3>لغتك أولًا</h3><p>نختبر الرد باللغة واللهجة قبل إعلان دعمها الكامل.</p></article>
       <article><span>02</span><h3>حصة مجانية محدودة</h3><p>نستخدم الحصة المجانية المتاحة فقط. عند نفادها تتوقف الطلبات حتى التجديد اليومي؛ لا ترقية ولا فوترة تلقائية.</p></article>
-      <article><span>03</span><h3>خصوصيتك مهمة</h3><p>تُرسل الرسالة إلى نموذج Cloudflare لمعالجتها. لا يحفظ GAMGAM نص المحادثة أو التسجيلات في قاعدة بيانات أو سجل محادثات.</p></article>
+      <article><span>03</span><h3>خصوصيتك أمانة</h3><p>تُرسل رسالتك إلى نموذج Cloudflare لمعالجتها عند الإرسال. لا يحفظ GAMGAM محتوى المحادثة في سجل دائم حاليًا.</p></article>
     </section>
-    <p class="footnote">النموذج النصي متصل عبر Cloudflare Workers AI. لا توجد فوترة أو خطة مدفوعة مفعّلة. الصوت وحفظ المحادثات غير متاحين حاليًا.</p>
+    <p class="privacy-promise">خصوصيتك محفوظة، ومحادثاتك في مساحتك الخاصة. نحرص على حماية بياناتك وتأمينها، لتستخدم GAMGAM AI بثقة واطمئنان.</p><p class="footnote">النموذج النصي متصل عبر Cloudflare Workers AI. لا توجد فوترة أو خطة مدفوعة مفعّلة. الصوت وحفظ المحادثات غير متاحين حاليًا.</p>
   </main>
   <footer><span>GAMGAM AI</span><span>من مصر إلى العالم</span></footer>
 </body>
