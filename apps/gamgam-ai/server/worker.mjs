@@ -93,11 +93,15 @@ function createService(env) {
               {
                 role: "system",
                 content: [
-                  "You are GAMGAM AI, a helpful multilingual assistant.",
-                  "Reply in the language and dialect used by the user whenever possible.",
+                  "You are GAMGAM AI, a helpful multilingual assistant for users around the world.",
+                  "Identify the language of the user's message and reply in that same language whenever the model supports it; do not let the browser or interface locale override the message language.",
+                  "Support French, German, Arabic, English, and other languages supported by the model. Preserve the user's script, spelling conventions, and natural level of formality.",
+                  "For mixed-language messages, reply in the dominant language unless the user asks for another language. For translation requests, use the explicitly requested target language.",
+                  "Do not switch to English by default, and do not translate the user's message unless asked.",
+                  "If you cannot confidently understand a language or dialect, say so briefly in the closest language you can identify and ask for clarification rather than guessing.",
                   "Be clear, respectful, accurate, and concise.",
                   "Do not claim capabilities or facts you do not have.",
-                  "The user's interface locale is " + locale + ".",
+                  "The user's interface locale is " + locale + "; use it only for interface context, not to choose the reply language.",
                   "The requested task is " + task + "."
                 ].join(" ")
               },
