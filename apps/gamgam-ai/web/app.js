@@ -35,8 +35,8 @@ async function checkService() {
     const health = await response.json();
     apiAvailable = response.ok && health.service === "GAMGAM AI API" && health.provider_connected === true;
     if (apiAvailable) {
-      setStatus("النموذج متصل · ضمن الحصة المجانية");
-      availabilityNote.textContent = "GAMGAM AI جاهز للرد النصي. تُرسل رسالتك إلى نموذج Cloudflare لمعالجتها، ولا يحفظ GAMGAM سجل المحادثة.";
+      setStatus("خادم الذكاء الاصطناعي متصل");
+      availabilityNote.textContent = "تم الاتصال بخادم GAMGAM AI. فحص الاتصال لا يضمن نجاح تشغيل النموذج؛ سيتم التحقق عند إرسال أول رسالة."
     } else if (response.ok) {
       setStatus("الخدمة متوقفة مؤقتًا");
       availabilityNote.textContent = "خادم GAMGAM متصل، لكن نموذج الذكاء الاصطناعي غير جاهز حاليًا.";
@@ -87,8 +87,27 @@ composer.addEventListener("submit", async (event) => {
       availabilityNote.textContent = "المحادثة متوقفة مؤقتًا لحماية الخطة المجانية. لم يتم استدعاء النموذج.";
       setStatus("الخدمة متوقفة مؤقتًا");
     } else {
-      availabilityNote.textContent = (result.error && result.error.message) || "تعذر إكمال الطلب. حاول لاحقًا.";
-      setStatus("لم يكتمل الطلب");
+      const error = result && result.error && typeof result.error === "object" ? result.error : {};
+      const requestId = typeof result.request_id === "string" ? result.request_id : "";
+      const errorCode = typeof error.code === "string" ? error.code : "UNKNOWN_ERROR";
+      const safeMessages = {
+        INVALID_REQUEST: "بيانات الرسالة غير مكتملة أو غير صالحة.",
+        MESSAGE_TOO_LARGE: "الرسالة أطول من الحد المسموح.",
+        RATE_LIMITED: "طلبات كثيرة في وقت قصير. انتظر قليلًا ثم حاول.",
+        QUOTA_EXCEEDED: "وصلنا إلى حد الاستخدام المجاني الحالي. لن يتم تحويلك إلى خطة مدفوعة.",
+        BUDGET_PAUSED: "الخدمة متوقفة مؤقتًا لحماية الخطة المجانية.",
+        PROVIDER_TIMEOUT: "تأخر رد نموذج الذكاء الاصطناعي.",
+        PROVIDER_UNAVAILABLE: "وصل الطلب إلى الخادم، لكن نموذج الذكاء الاصطناعي لم يُكمل الرد.",
+        ORIGIN_NOT_ALLOWED: "تم رفض مصدر الطلب بسبب إعدادات الأمان.",
+        UNKNOWN_ERROR: "تعذر إكمال الطلب بسبب خطأ غير معروف."
+      };
+      const diagnostic = [
+        safeMessages[errorCode] || safeMessages.UNKNOWN_ERROR,
+        "رمز الخطأ: " + errorCode,
+        requestId ? "رقم الطلب: " + requestId : ""
+      ].filter(Boolean).join("\\n");
+      availabilityNote.textContent = diagnostic;
+      setStatus("لم يكتمل الطلب · " + errorCode);
     }
   } catch {
     availabilityNote.textContent = "انقطع الاتصال أثناء إرسال الرسالة. لم نتمكن من تأكيد استلامها؛ يمكنك المحاولة مرة أخرى.";
