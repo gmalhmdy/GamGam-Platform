@@ -42,19 +42,29 @@ The server-side orchestration contract now connects action-token consumption to 
 - Disabled accounts, wrong account/purpose, expired or replayed tokens must return no transition and must not consume a valid token.
 - Password reset accepts a hash credential from a separately reviewed password-hashing adapter; plaintext passwords are rejected.
 
-The current service is an orchestration contract with test fakes, not a production database adapter or public API. A production repository must implement both transaction methods using one database transaction. The email sender, password hashing implementation, HTTP routes, and production storage remain unconfigured.
+The orchestration service now has a Cloudflare D1 repository adapter and a dedicated SQL migration. The adapter covers account records, password-hash records, sessions, action tokens, authorization codes, and atomic email-verification/password-reset transitions. Automated tests exercise the adapter against an in-memory SQLite database using the same SQL and transaction shape. This is repository implementation only: it is not connected to a live D1 database or deployed as an authentication API. The email sender, reviewed password-hashing implementation, HTTP routes, and production session transport remain unconfigured.
 
 ## Not active yet
 
-There is currently no registration endpoint, login endpoint, user database, email verification sender, password reset flow, or production session service in this application directory. This README records the approved product direction; it is not evidence of a working account service.
+There is currently no registration endpoint, login endpoint, live user database, email verification sender, public password reset flow, or deployed session service in this application directory. The D1 schema and adapter are ready for isolated validation and subsequent binding to a dedicated GAMGAM database. This README is not evidence of a working account service.
 
 ## Implementation prerequisites
 
 Before production implementation:
-1. Verify a free-tier-compatible database and deployment design; do not enable billing.
+1. Create a dedicated GAMGAM D1 database only after confirming the Cloudflare account remains on the free plan; do not enable billing or reuse any Nakla database.
 2. Select an email delivery provider and confirm its free limits and sender-domain requirements.
 3. Review password hashing, browser sign-in flow, token/session transport, CSRF, replay, rate limits, and account enumeration defenses.
 4. Define schema migrations and automated security tests.
 5. Integrate GAMGAM AI only after the identity service passes its security and isolation tests.
 
 See [ADR 0003 — Central GAMGAM identity](../../docs/decisions/0003-central-gamgam-identity.md).
+
+## D1 storage implementation
+
+- Migration: `migrations/0001_identity.sql`.
+- Adapter: `server/d1-account-repositories.mjs`.
+- Runtime binding name reserved by the adapter: `GAMGAM_ACCOUNT_DB`.
+- The schema stores only password hashes and SHA-256 base64url token/session/code digests; it does not store plaintext passwords or raw bearer secrets.
+- Email verification and password reset use D1 `batch()` so token consumption and account/credential updates are committed together.
+- No remote database has been created or bound by this change. Apply the migration only to a newly created, dedicated GAMGAM D1 database after checking the free-tier account limits and confirming no billing change is required.
+- Local adapter tests run with the repository's Node 22 test workflow; they do not contact Cloudflare.
