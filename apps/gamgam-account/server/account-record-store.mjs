@@ -18,7 +18,7 @@ export function normalizeAccountEmail(email) {
   if (typeof email !== "string") throw new TypeError("email must be a string.");
   const normalized = email.trim().toLowerCase();
   if (normalized.length < 3 || normalized.length > 254 ||
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalized)) {
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
     throw new TypeError("email must be a valid address.");
   }
   return normalized;
