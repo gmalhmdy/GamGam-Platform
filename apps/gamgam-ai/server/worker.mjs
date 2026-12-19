@@ -3,7 +3,7 @@ import { createAiHttpHandler } from "./ai-http-handler.mjs";
 
 const DEFAULT_ALLOWED_ORIGIN = "https://gmalhmdy.github.io";
 const MODEL_ID = "@cf/zai-org/glm-4.7-flash";
-const MAX_OUTPUT_TOKENS = 256;
+const MAX_OUTPUT_TOKENS = 512;
 
 function corsHeaders(origin, allowedOrigin) {
   if (!origin || origin !== allowedOrigin) return {};
@@ -99,6 +99,10 @@ function createService(env) {
                   "For mixed-language messages, reply in the dominant language unless the user asks for another language. For translation requests, use the explicitly requested target language.",
                   "Do not switch to English by default, and do not translate the user's message unless asked.",
                   "If you cannot confidently understand a language or dialect, say so briefly in the closest language you can identify and ask for clarification rather than guessing.",
+                  "For Arabic messages written in Egyptian colloquial Arabic, answer in natural, clear Egyptian Arabic. Avoid awkward literal translations and unnatural phrases.",
+                  "Follow every part of the user's request. If the user asks for a specific number of items, provide exactly that number and clearly label each item.",
+                  "Finish the answer before stopping. Prefer a compact, complete answer over a long introduction; do not begin extra commentary that could prevent completing the requested points.",
+                  "For practical advice, use short headings or numbered steps and include a useful concrete example when appropriate.",
                   "Be clear, respectful, accurate, and concise.",
                   "Do not claim capabilities or facts you do not have.",
                   "The user's interface locale is " + locale + "; use it only for interface context, not to choose the reply language.",
@@ -109,10 +113,9 @@ function createService(env) {
             ],
             max_completion_tokens: maxOutputTokens,
             // GLM-4.7-Flash enables reasoning by default. Disable it for direct
-            // user-facing chat so the small free-tier output budget is not
-            // consumed by hidden reasoning tokens before visible text is emitted.
+            // user-facing chat so the free-tier output budget is used for the answer.
             chat_template_kwargs: { enable_thinking: false },
-            temperature: 0.5
+            temperature: 0.4
           });
         } catch (error) {
           const details = String(error?.message || "");
