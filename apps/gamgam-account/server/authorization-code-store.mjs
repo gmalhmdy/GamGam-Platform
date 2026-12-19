@@ -72,7 +72,7 @@ export function createInMemoryAuthorizationCodeStore() {
       // single JavaScript isolate. Distributed production stores need a
       // transaction or conditional write with the same predicates.
       const record = records.get(codeHash);
-      if (!record || record.consumedAt !== null || now >= record.expiresAt) return null;
+      if (!record || record.consumedAt !== null || record.createdAt > now || now >= record.expiresAt) return null;
       if (record.clientId !== clientId ||
           record.redirectUri !== redirectUri ||
           record.codeChallenge !== codeChallenge) return null;
@@ -104,7 +104,7 @@ export async function redeemAuthorizationCode({
   if (!Number.isSafeInteger(now) || now < 0) throw new TypeError("now must be epoch seconds.");
 
   const candidate = await store.find(codeHash);
-  if (!candidate || candidate.expiresAt <= now || candidate.consumedAt !== null ||
+  if (!candidate || candidate.createdAt > now || candidate.expiresAt <= now || candidate.consumedAt !== null ||
       candidate.clientId !== clientId || candidate.redirectUri !== redirectUri) {
     return null;
   }

@@ -95,3 +95,21 @@ test("store consume operation enforces atomic bindings and one-time use", async 
   ]);
   assert.equal([first, second].filter(Boolean).length, 1);
 });
+
+test("rejects authorization codes created in the future", async () => {
+  const store = createInMemoryAuthorizationCodeStore();
+  const future = createAuthorizationCodeRecord({ ...base, now: base.now + 60 });
+  await store.create(future);
+  const verifyPkce = async () => true;
+  assert.equal(await redeemAuthorizationCode({
+    store, codeHash: future.codeHash, clientId: future.clientId,
+    redirectUri: future.redirectUri, verifier: "valid-verifier",
+    now: base.now, verifyPkce
+  }), null);
+  assert.equal(await store.consumeAuthorizationCode({
+    codeHash: future.codeHash, clientId: future.clientId,
+    redirectUri: future.redirectUri, codeChallenge: future.codeChallenge,
+    now: base.now
+  }), null);
+  assert.equal((await store.find(future.codeHash)).consumedAt, null);
+});
