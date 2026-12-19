@@ -46,6 +46,7 @@ test("D1 repositories persist accounts, credentials, sessions and single-use tok
       new URL("../../apps/gamgam-account/migrations/0001_identity.sql", import.meta.url),
       "utf8"
     );
+    database.exec("PRAGMA foreign_keys = ON;");
     database.exec(migration);
     const repositories = createD1AccountRepositories(createD1TestBinding(database));
     const now = 1_800_000_000;
