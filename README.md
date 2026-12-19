@@ -70,9 +70,9 @@ No service should be described as production-ready until it has been implemented
 
 ## Project status
 
-**Stage:** Search initial release deployed; Help audit and pilot preparation next.
+**Stage:** Search initial release deployed; Help audit and pilot preparation next; GAMGAM Account central-identity foundation approved, implementation pending.
 
-GAMGAM Main is published with an initial Search news experience. The live web-search provider and some news categories are not connected, and news quality improvements remain. GAMGAM Help has an existing static interface and draft guide content; it is not yet approved, device-tested, or production-ready. GAMGAM Share, Video, AI, Account, and Play remain future independent workstreams.
+GAMGAM Main is published with an initial Search news experience. The live web-search provider and some news categories are not connected, and news quality improvements remain. GAMGAM Help has an existing static interface and draft guide content; it is not yet approved, device-tested, or production-ready. GAMGAM Account now has an approved central-identity product foundation; its authentication service is not implemented or deployed yet. GAMGAM Share, Video, AI, and Play remain independent workstreams at their respective stages.
 
 ## Ownership
 
