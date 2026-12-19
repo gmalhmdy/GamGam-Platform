@@ -62,6 +62,7 @@ export function createAiService({
       let result;
       try {
         result = await provider.generate({
+          requestId: request.requestId,
           message: request.message,
           locale: request.locale,
           task: request.task,
