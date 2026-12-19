@@ -72,6 +72,44 @@ test("chat calls the selected model and returns its text", async () => {
   assert.equal(body.answer, "أهلًا! أنا مساعد GAMGAM AI.");
 });
 
+test("French and German messages keep their own language regardless of interface locale", async () => {
+  const captured = [];
+  const env = {
+    ...enabledEnv,
+    AI: {
+      async run(model, input) {
+        captured.push(input);
+        return { response: "language test response" };
+      }
+    }
+  };
+
+  for (const [message, locale] of [
+    ["Bonjour, comment allez-vous ?", "ar-EG"],
+    ["Guten Morgen, wie geht es Ihnen?", "en-US"]
+  ]) {
+    const response = await worker.fetch(new Request("https://ai.example/api/ai/v1/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: pagesOrigin },
+      body: JSON.stringify({
+        request_id: "worker-language-test-" + captured.length,
+        message,
+        locale,
+        task: "chat"
+      })
+    }), env);
+    assert.equal(response.status, 200);
+  }
+
+  assert.equal(captured.length, 2);
+  for (const input of captured) {
+    const systemPrompt = input.messages[0].content;
+    assert.match(systemPrompt, /same language/);
+    assert.match(systemPrompt, /do not let the browser or interface locale override/);
+    assert.match(systemPrompt, /French, German, Arabic, English/);
+    assert.match(systemPrompt, /explicitly requested target language/);
+  }
+});
 test("provider failure logs the request ID without logging the prompt", async () => {
   const requestId = "worker-provider-failure-123";
   const originalError = console.error;
