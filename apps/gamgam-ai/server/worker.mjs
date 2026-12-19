@@ -104,6 +104,10 @@ function createService(env) {
               { role: "user", content: message }
             ],
             max_completion_tokens: maxOutputTokens,
+            // GLM-4.7-Flash enables reasoning by default. Disable it for direct
+            // user-facing chat so the small free-tier output budget is not
+            // consumed by hidden reasoning tokens before visible text is emitted.
+            chat_template_kwargs: { enable_thinking: false },
             temperature: 0.5
           });
         } catch (error) {
