@@ -10,6 +10,7 @@ const enabledEnv = {
     async run(model, input) {
       assert.equal(model, "@cf/zai-org/glm-4.7-flash");
       assert.equal(input.max_completion_tokens, 256);
+      assert.deepEqual(input.chat_template_kwargs, { enable_thinking: false });
       return { response: "أهلًا! أنا مساعد GAMGAM AI." };
     }
   }
