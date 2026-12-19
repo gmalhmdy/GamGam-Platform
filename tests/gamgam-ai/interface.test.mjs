@@ -37,3 +37,20 @@ test("free quota and provider processing disclosures are visible", () => {
   assert.match(html, /تُرسل الرسالة إلى نموذج Cloudflare لمعالجتها/);
   assert.match(html, /لا توجد فوترة أو خطة مدفوعة مفعّلة/);
 });
+
+test("conversation workspace renders each user and assistant turn separately", () => {
+  assert.match(html, /id="message-list"/);
+  assert.match(html, /id="new-chat"/);
+  assert.match(html, /مكتبة المحادثات/);
+  assert.match(app, /function addMessage/);
+  assert.match(app, /pending\.body\.textContent = result\.answer/);
+  assert.match(app, /messageList\.replaceChildren\(\)/);
+  assert.match(css, /\.message-list/);
+});
+
+test("privacy promise is positive and cloud library is not falsely presented as active", () => {
+  assert.match(html, /خصوصيتك محفوظة، ومحادثاتك في مساحتك الخاصة/);
+  assert.match(html, /الإدارة لا تطّلع على المحتوى افتراضيًا/);
+  assert.match(html, /الحفظ السحابي غير مفعّل/);
+  assert.doesNotMatch(html, /التجسس|التجسس عليك/);
+});
