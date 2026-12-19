@@ -9,7 +9,7 @@ const enabledEnv = {
   AI: {
     async run(model, input) {
       assert.equal(model, "@cf/zai-org/glm-4.7-flash");
-      assert.equal(input.max_completion_tokens, 256);
+      assert.equal(input.max_completion_tokens, 512);
       assert.deepEqual(input.chat_template_kwargs, { enable_thinking: false });
       return { response: "أهلًا! أنا مساعد GAMGAM AI." };
     }
@@ -25,7 +25,7 @@ test("health endpoint reports the configured model without enabling billing", as
     status: "ready",
     provider_connected: true,
     model: "@cf/zai-org/glm-4.7-flash",
-    max_output_tokens: 256,
+    max_output_tokens: 512,
     billing_enabled: false
   });
 });
@@ -53,23 +53,39 @@ test("GAMGAM Pages origin can preflight the chat endpoint", async () => {
   assert.match(response.headers.get("access-control-allow-methods"), /POST/);
 });
 
-test("chat calls the selected model and returns its text", async () => {
+test("chat calls the selected model with the expanded complete-answer budget", async () => {
+  let capturedInput;
+  const env = {
+    ...enabledEnv,
+    AI: {
+      async run(model, input) {
+        capturedInput = input;
+        return { response: "أولًا: التسويق بالمحتوى. ثانيًا: مجموعات البيع. ثالثًا: متجر إلكتروني بسيط." };
+      }
+    }
+  };
   const response = await worker.fetch(new Request("https://ai.example/api/ai/v1/chat", {
     method: "POST",
     headers: { "content-type": "application/json", origin: pagesOrigin },
     body: JSON.stringify({
       request_id: "worker-test-123",
-      message: "صباح الخير",
+      message: "اقترح 3 طرق عملية للتسويق واشرحها باللهجة المصرية",
       locale: "ar-EG",
       task: "chat"
     })
-  }), enabledEnv);
+  }), env);
 
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("access-control-allow-origin"), pagesOrigin);
   const body = await response.json();
   assert.equal(body.status, "completed");
-  assert.equal(body.answer, "أهلًا! أنا مساعد GAMGAM AI.");
+  assert.match(body.answer, /أولًا/);
+  assert.match(body.answer, /ثالثًا/);
+  assert.equal(capturedInput.max_completion_tokens, 512);
+  const systemPrompt = capturedInput.messages[0].content;
+  assert.match(systemPrompt, /natural, clear Egyptian Arabic/);
+  assert.match(systemPrompt, /exactly that number/);
+  assert.match(systemPrompt, /Finish the answer before stopping/);
 });
 
 test("French and German messages keep their own language regardless of interface locale", async () => {
