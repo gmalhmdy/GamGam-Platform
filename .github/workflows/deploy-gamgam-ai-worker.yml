@@ -59,7 +59,7 @@ jobs:
             .status == "ready" and
             .provider_connected == true and
             .model == "@cf/zai-org/glm-4.7-flash" and
-            .max_output_tokens == 256 and
+            .max_output_tokens == 512 and
             .billing_enabled == false
           ' >/dev/null
 
