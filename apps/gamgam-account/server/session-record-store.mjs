@@ -16,6 +16,7 @@ export class SessionStoreError extends Error {
 
 const HASH_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 const SUBJECT_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
+const MAX_SESSION_SECONDS = 30 * 24 * 60 * 60;
 
 export function createSessionRecord({
   sessionHash,
@@ -32,7 +33,7 @@ export function createSessionRecord({
   }
   if (!Number.isSafeInteger(createdAt) || createdAt < 0 ||
       !Number.isSafeInteger(expiresAt) || expiresAt <= createdAt ||
-      expiresAt - createdAt > 30 * 24 * 60 * 60) {
+      expiresAt - createdAt > MAX_SESSION_SECONDS) {
     throw new RangeError("Session expiry must be after creation and no more than 30 days later.");
   }
   if (revokedAt !== null &&
@@ -51,19 +52,21 @@ export function createInMemorySessionStore() {
 
   return Object.freeze({
     async create(record, now) {
-      if (!record || !HASH_PATTERN.test(record.sessionHash) ||
-          !SUBJECT_PATTERN.test(record.subject) ||
-          !Number.isSafeInteger(now) || now < 0) {
-        throw new TypeError("A valid session record and current timestamp are required.");
+      if (!Number.isSafeInteger(now) || now < 0) {
+        throw new TypeError("now must be epoch seconds.");
       }
-      if (records.has(record.sessionHash)) {
+      // Re-validate at the repository boundary; callers may bypass the
+      // exported record factory and pass a forged plain object.
+      const validated = createSessionRecord(record);
+      if (validated.createdAt > now || validated.revokedAt !== null ||
+          validated.expiresAt <= now) {
+        throw new SessionStoreError("INACTIVE_SESSION", "A new session must be active and currently valid.");
+      }
+      if (records.has(validated.sessionHash)) {
         throw new SessionStoreError("DUPLICATE_SESSION", "Session already exists.");
       }
-      if (record.revokedAt !== null || record.expiresAt <= now) {
-        throw new SessionStoreError("INACTIVE_SESSION", "A new session must be active and unexpired.");
-      }
-      records.set(record.sessionHash, { ...record });
-      return Object.freeze({ ...record });
+      records.set(validated.sessionHash, { ...validated });
+      return Object.freeze({ ...validated });
     },
 
     async find(sessionHash, now) {
@@ -71,7 +74,8 @@ export function createInMemorySessionStore() {
         throw new TypeError("now must be epoch seconds.");
       }
       const record = records.get(sessionHash);
-      if (!record || record.revokedAt !== null || record.expiresAt <= now) return null;
+      if (!record || record.createdAt > now ||
+          record.revokedAt !== null || record.expiresAt <= now) return null;
       return Object.freeze({ ...record });
     },
 
@@ -80,34 +84,37 @@ export function createInMemorySessionStore() {
         throw new TypeError("now must be epoch seconds.");
       }
       const record = records.get(sessionHash);
-      if (!record || record.revokedAt !== null || record.expiresAt <= now) return null;
+      if (!record || record.createdAt > now ||
+          record.revokedAt !== null || record.expiresAt <= now) return null;
       record.revokedAt = now;
       return Object.freeze({ ...record });
     },
 
     async rotate({ currentSessionHash, replacement, now }) {
-      if (!Number.isSafeInteger(now) || now < 0 ||
-          !replacement || !HASH_PATTERN.test(replacement.sessionHash) ||
-          !SUBJECT_PATTERN.test(replacement.subject)) {
-        throw new TypeError("Valid rotation inputs are required.");
+      if (!Number.isSafeInteger(now) || now < 0) {
+        throw new TypeError("now must be epoch seconds.");
       }
+      // Validate the replacement independently instead of trusting callers
+      // to have used createSessionRecord().
+      const validatedReplacement = createSessionRecord(replacement);
       const current = records.get(currentSessionHash);
-      if (!current || current.revokedAt !== null || current.expiresAt <= now) return null;
-      if (replacement.subject !== current.subject ||
-          replacement.revokedAt !== null ||
-          replacement.createdAt !== now ||
-          replacement.expiresAt <= now ||
-          replacement.expiresAt - replacement.createdAt > 30 * 24 * 60 * 60) {
+      if (!current || current.createdAt > now ||
+          current.revokedAt !== null || current.expiresAt <= now) return null;
+      if (validatedReplacement.subject !== current.subject ||
+          validatedReplacement.sessionHash === currentSessionHash ||
+          validatedReplacement.revokedAt !== null ||
+          validatedReplacement.createdAt !== now ||
+          validatedReplacement.expiresAt <= now) {
         throw new SessionStoreError("INVALID_ROTATION", "Replacement session must be active and belong to the same account.");
       }
-      if (records.has(replacement.sessionHash)) {
+      if (records.has(validatedReplacement.sessionHash)) {
         throw new SessionStoreError("DUPLICATE_SESSION", "Replacement session already exists.");
       }
 
       // No await between checking and changing records: atomic in this test isolate.
       current.revokedAt = now;
-      records.set(replacement.sessionHash, { ...replacement });
-      return Object.freeze({ ...replacement });
+      records.set(validatedReplacement.sessionHash, { ...validatedReplacement });
+      return Object.freeze({ ...validatedReplacement });
     }
   });
 }
