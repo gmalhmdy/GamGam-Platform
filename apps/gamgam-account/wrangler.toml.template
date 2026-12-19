@@ -1,0 +1,14 @@
+name = "gamgam-account-api"
+main = "server/worker.mjs"
+compatibility_date = "2026-12-18"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "GAMGAM_ACCOUNT_DB"
+database_name = "gamgam-account-db"
+database_id = "__GAMGAM_ACCOUNT_D1_DATABASE_ID__"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true
