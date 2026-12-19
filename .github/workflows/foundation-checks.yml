@@ -21,14 +21,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Validate required foundation files
         shell: bash
         run: bash scripts/ci/validate-foundation.sh
 
       - name: Set up Node.js for dependency-free application checks
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
