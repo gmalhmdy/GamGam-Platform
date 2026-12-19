@@ -105,7 +105,7 @@ composer.addEventListener("submit", async (event) => {
         safeMessages[errorCode] || safeMessages.UNKNOWN_ERROR,
         "رمز الخطأ: " + errorCode,
         requestId ? "رقم الطلب: " + requestId : ""
-      ].filter(Boolean).join("\\n");
+      ].filter(Boolean).join("\n");
       availabilityNote.textContent = diagnostic;
       setStatus("لم يكتمل الطلب · " + errorCode);
     }
