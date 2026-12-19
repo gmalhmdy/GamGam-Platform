@@ -71,6 +71,43 @@ test("chat calls the selected model and returns its text", async () => {
   assert.equal(body.answer, "أهلًا! أنا مساعد GAMGAM AI.");
 });
 
+test("provider failure logs the request ID without logging the prompt", async () => {
+  const requestId = "worker-provider-failure-123";
+  const originalError = console.error;
+  const logLines = [];
+  console.error = (line) => logLines.push(String(line));
+  try {
+    const env = {
+      ...enabledEnv,
+      AI: {
+        async run() {
+          throw Object.assign(new Error("provider unavailable"), { code: "UPSTREAM_FAILURE" });
+        }
+      }
+    };
+    const response = await worker.fetch(new Request("https://ai.example/api/ai/v1/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: pagesOrigin },
+      body: JSON.stringify({
+        request_id: requestId,
+        message: "PRIVATE_PROMPT_SHOULD_NOT_BE_LOGGED",
+        locale: "ar-EG",
+        task: "chat"
+      })
+    }), env);
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).error.code, "PROVIDER_UNAVAILABLE");
+    assert.equal(logLines.length, 1);
+    const log = JSON.parse(logLines[0]);
+    assert.equal(log.request_id, requestId);
+    assert.equal(log.event, "gamgam_ai_provider_error");
+    assert.equal(log.message, "provider unavailable");
+    assert.ok(!logLines[0].includes("PRIVATE_PROMPT_SHOULD_NOT_BE_LOGGED"));
+  } finally {
+    console.error = originalError;
+  }
+});
+
 test("daily free allocation errors are returned as a clear quota response", async () => {
   const env = {
     ...enabledEnv,
