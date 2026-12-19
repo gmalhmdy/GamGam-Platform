@@ -66,6 +66,7 @@ function logProviderFailure(event, details = {}) {
   console.error(JSON.stringify({
     event,
     model: MODEL_ID,
+    request_id: details.requestId ? String(details.requestId).slice(0, 100) : null,
     code: details.code ? String(details.code).slice(0, 80) : null,
     name: details.name ? String(details.name).slice(0, 80) : null,
     message: details.message ? String(details.message).slice(0, 300) : null,
@@ -84,7 +85,7 @@ function createService(env) {
       }
     },
     provider: {
-      async generate({ message, locale, task, maxOutputTokens }) {
+      async generate({ requestId, message, locale, task, maxOutputTokens }) {
         let result;
         try {
           result = await env.AI.run(MODEL_ID, {
@@ -109,6 +110,7 @@ function createService(env) {
           const details = String(error?.message || "");
           const code = String(error?.code || error?.status || "");
           logProviderFailure("gamgam_ai_provider_error", {
+            requestId,
             code,
             name: error?.name,
             message: details
@@ -122,6 +124,7 @@ function createService(env) {
         const text = extractModelText(result);
         if (!text) {
           logProviderFailure("gamgam_ai_empty_model_response", {
+            requestId,
             resultKeys: result && typeof result === "object" ? Object.keys(result) : []
           });
         }
