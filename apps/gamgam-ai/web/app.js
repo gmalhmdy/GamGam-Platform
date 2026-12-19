@@ -10,6 +10,14 @@ const voiceButton = document.getElementById("voice-button");
 const messageList = document.getElementById("message-list");
 const welcome = document.getElementById("welcome");
 const newChatButton = document.getElementById("new-chat");
+const libraryPage = document.getElementById("library-page");
+const assistantCard = document.querySelector(".assistant-card");
+const openLibraryButton = document.getElementById("open-library");
+const backToChatButton = document.getElementById("back-to-chat");
+function showLibrary() { assistantCard.hidden = true; libraryPage.hidden = false; window.scrollTo({ top: 0, behavior: "smooth" }); }
+function showChat() { libraryPage.hidden = true; assistantCard.hidden = false; window.scrollTo({ top: assistantCard.getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" }); }
+openLibraryButton.addEventListener("click", showLibrary);
+backToChatButton.addEventListener("click", showChat);
 let apiAvailable = false;
 let sending = false;
 function updateComposerState() { counter.textContent = message.value.length + " / 6000"; sendButton.disabled = !apiAvailable || sending || !message.value.trim(); voiceButton.disabled = true; }
