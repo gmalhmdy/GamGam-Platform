@@ -17,6 +17,13 @@ class AccountSchemaTests(unittest.TestCase):
     def tearDown(self):
         self.db.close()
 
+    def insert_account(self, subject="subject_000000000001", email="user@example.com",
+                       verified_at=110, status="active"):
+        self.db.execute(
+            "INSERT INTO gamgam_accounts VALUES(?,?,?,?,?,?)",
+            (subject, email, verified_at, status, 100, 110),
+        )
+
     def test_migration_creates_all_identity_tables(self):
         names = {row[0] for row in self.db.execute(
             "SELECT name FROM sqlite_master WHERE type='table'"
@@ -46,10 +53,7 @@ class AccountSchemaTests(unittest.TestCase):
 
     def test_credentials_and_sessions_are_cascaded_with_account(self):
         subject = "subject_000000000001"
-        self.db.execute(
-            "INSERT INTO gamgam_accounts VALUES(?,?,?,?,?,?)",
-            (subject, "user@example.com", 110, "active", 100, 110),
-        )
+        self.insert_account(subject=subject)
         self.db.execute(
             "INSERT INTO gamgam_credentials VALUES(?,?,?,?)",
             (subject, "not-a-real-password-hash-for-schema-test", "test-only", 110),
@@ -62,22 +66,41 @@ class AccountSchemaTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM gamgam_credentials").fetchone()[0], 0)
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM gamgam_sessions").fetchone()[0], 0)
 
-    def test_token_and_authorization_code_purposes_are_constrained(self):
+    def test_action_token_purpose_constraint_rejects_unknown_purpose(self):
         subject = "subject_000000000001"
-        self.db.execute(
-            "INSERT INTO gamgam_accounts VALUES(?,?,?,?,?,?)",
-            (subject, "user@example.com", 110, "active", 100, 110),
-        )
+        self.insert_account(subject=subject)
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
                 "INSERT INTO gamgam_action_tokens VALUES(?,?,?,?,?,NULL)",
                 ("B" * 43, subject, "login", 120, 180),
             )
+
+    def test_authorization_code_requires_an_existing_account(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
                 "INSERT INTO gamgam_authorization_codes VALUES(?,?,?,?,?,?,?,NULL)",
-                ("C" * 43, "client", "https://example.com/callback", "challenge",
+                ("C" * 43, "client", "https://example.com/callback", "D" * 43,
                  "missing_subject", 120, 180),
+            )
+
+    def test_sessions_tokens_and_authorization_codes_require_positive_lifetime(self):
+        subject = "subject_000000000001"
+        self.insert_account(subject=subject)
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO gamgam_sessions VALUES(?,?,?,?,NULL)",
+                ("E" * 43, subject, 120, 120),
+            )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO gamgam_action_tokens VALUES(?,?,?,?,?,NULL)",
+                ("F" * 43, subject, "password_reset", 120, 120),
+            )
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(
+                "INSERT INTO gamgam_authorization_codes VALUES(?,?,?,?,?,?,?,NULL)",
+                ("G" * 43, "client", "https://example.com/callback", "H" * 43,
+                 subject, 120, 120),
             )
 
 
