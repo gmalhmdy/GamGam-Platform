@@ -9,7 +9,7 @@ const enabledEnv = {
   AI: {
     async run(model, input) {
       assert.equal(model, "@cf/zai-org/glm-4.7-flash");
-      assert.equal(input.max_tokens, 256);
+      assert.equal(input.max_completion_tokens, 256);
       return { response: "أهلًا! أنا مساعد GAMGAM AI." };
     }
   }
