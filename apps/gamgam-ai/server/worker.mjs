@@ -103,7 +103,7 @@ function createService(env) {
               },
               { role: "user", content: message }
             ],
-            max_tokens: maxOutputTokens,
+            max_completion_tokens: maxOutputTokens,
             temperature: 0.5
           });
         } catch (error) {
