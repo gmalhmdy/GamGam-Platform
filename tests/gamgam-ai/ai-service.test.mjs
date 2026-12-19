@@ -24,6 +24,7 @@ test("passes normalized Arabic requests through the provider-neutral adapter", a
   const response = await service.handleChat(validRequest);
 
   assert.deepEqual(providerInput, {
+    requestId: "request-123456",
     message: "اشرح لي الفكرة ببساطة",
     locale: "ar-EG",
     task: "explain",
