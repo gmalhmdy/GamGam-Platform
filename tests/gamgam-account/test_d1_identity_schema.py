@@ -92,7 +92,7 @@ class AccountSchemaTests(unittest.TestCase):
         self.insert_account(subject=subject)
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
-                "INSERT INTO gamgam_sessions VALUES(?,?,?,?,NULL)",
+                "INSERT INTO gamgam_sessions(session_hash,subject,created_at,expires_at,revoked_at) VALUES(?,?,?,?,NULL)",
                 ("E" * 43, subject, 120, 120),
             )
         with self.assertRaises(sqlite3.IntegrityError):
