@@ -115,6 +115,25 @@ test("D1 repositories persist accounts, credentials, sessions and single-use tok
     assert.equal((await repositories.sessions.revoke(session.sessionHash, now + 2)).revokedAt, now + 2);
     assert.equal(await repositories.sessions.find(session.sessionHash, now + 3), null);
 
+    const rotatingSession = {
+      sessionHash: "F".repeat(43), subject, createdAt: now,
+      expiresAt: now + 86400, revokedAt: null
+    };
+    await repositories.sessions.create(rotatingSession, now);
+    const rotated = await repositories.sessions.rotate({
+      currentSessionHash: rotatingSession.sessionHash,
+      replacement: { sessionHash: "G".repeat(43), subject, createdAt: now + 4, expiresAt: now + 86400, revokedAt: null },
+      now: now + 4
+    });
+    assert.equal(rotated.sessionHash, "G".repeat(43));
+    assert.equal(await repositories.sessions.rotate({
+      currentSessionHash: rotatingSession.sessionHash,
+      replacement: { sessionHash: "H".repeat(43), subject, createdAt: now + 4, expiresAt: now + 86400, revokedAt: null },
+      now: now + 4
+    }), null);
+    assert.equal(await repositories.sessions.find("H".repeat(43), now + 4), null,
+      "a same-second rotation replay must not mint another session");
+
     const authorizationCode = {
       codeHash: "D".repeat(43), clientId: "gamgam-ai",
       redirectUri: "https://gmalhmdy.github.io/gamgam-ai/auth/callback",
