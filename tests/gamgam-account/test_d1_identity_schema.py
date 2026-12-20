@@ -97,7 +97,7 @@ class AccountSchemaTests(unittest.TestCase):
             )
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
-                "INSERT INTO gamgam_action_tokens VALUES(?,?,?,?,?,NULL)",
+                "INSERT INTO gamgam_action_tokens(token_hash,subject,purpose,created_at,expires_at,consumed_at) VALUES(?,?,?,?,?,NULL)",
                 ("F" * 43, subject, "password_reset", 120, 120),
             )
         with self.assertRaises(sqlite3.IntegrityError):
