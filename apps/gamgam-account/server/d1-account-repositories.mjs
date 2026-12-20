@@ -232,7 +232,13 @@ export function createD1AccountRepositories(binding) {
           .bind(now, consumptionId, tokenHash, subject, now, now, subject, subject),
         db.prepare(`UPDATE gamgam_credentials SET password_hash=?, password_algorithm=?, updated_at=?
           WHERE subject=? AND EXISTS (SELECT 1 FROM gamgam_action_tokens t WHERE t.token_hash=? AND t.subject=? AND t.purpose='password_reset' AND t.consumed_at=? AND t.consumption_id=?)`)
-          .bind(passwordCredential.hash, passwordCredential.algorithm, now, subject, tokenHash, subject, now, consumptionId)
+          .bind(passwordCredential.hash, passwordCredential.algorithm, now, subject, tokenHash, subject, now, consumptionId),
+        db.prepare(`UPDATE gamgam_sessions SET revoked_at=?
+          WHERE subject=? AND revoked_at IS NULL AND created_at<=? AND expires_at>?
+            AND EXISTS (SELECT 1 FROM gamgam_action_tokens t
+              WHERE t.token_hash=? AND t.subject=? AND t.purpose='password_reset'
+                AND t.consumed_at=? AND t.consumption_id=?)`)
+          .bind(now, subject, now, now, tokenHash, subject, now, consumptionId)
       ]);
       if (changed(results[0]) !== 1 || changed(results[1]) !== 1) return null;
       return Object.freeze({ subject, credentialUpdatedAt: now });
