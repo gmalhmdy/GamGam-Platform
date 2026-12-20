@@ -18,6 +18,11 @@ test("hashes with versioned PBKDF2-SHA-256 and a unique random salt", async () =
   assert.equal(await verifyPassword("wrong password", first), false);
 });
 
+test("verifies a deterministic PBKDF2-HMAC-SHA-256 reference vector", async () => {
+  const vector = "$pbkdf2-sha256$v=1$i=600000$AAECAwQFBgcICQoLDA0ODw$WrSOul50FjVXeQz6og5bY_perbBeG2RikoiUptO9uAU";
+  assert.equal(await verifyPassword("some password", vector), true);
+});
+
 test("rejects malformed hashes and unsafe work factors without deriving", async () => {
   const valid = "$pbkdf2-sha256$v=1$i=600000$MDEyMzQ1Njc4OWFiY2RlZg$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
   assert.equal(await verifyPassword("some password", ""), false);
