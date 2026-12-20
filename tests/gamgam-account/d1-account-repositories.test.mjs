@@ -73,6 +73,13 @@ test("D1 repositories persist accounts, credentials, sessions and single-use tok
       subject, hash: "argon2id$test-only-hash-value", algorithm: "argon2id", now
     }), true);
 
+    const oldSessionHashes = ["J".repeat(43), "K".repeat(43)];
+    for (const sessionHash of oldSessionHashes) {
+      assert.equal((await repositories.sessions.create({
+        sessionHash, subject, createdAt: now, expiresAt: now + 86400, revokedAt: null
+      }, now)).subject, subject);
+    }
+
     const emailTokenHash = "A".repeat(43);
     assert.equal(await repositories.actionTokens.create({
       tokenHash: emailTokenHash, subject, purpose: "email_verification",
@@ -98,6 +105,11 @@ test("D1 repositories persist accounts, credentials, sessions and single-use tok
       now: now + 1
     }), { subject, credentialUpdatedAt: now + 1 });
     assert.equal((await repositories.credentials.findBySubject(subject)).hash, "argon2id$new-test-hash-value");
+    for (const sessionHash of oldSessionHashes) {
+      assert.equal(await repositories.sessions.find(sessionHash, now + 1), null,
+        "password reset must invalidate every previously active session");
+      assert.equal(database.prepare("SELECT revoked_at FROM gamgam_sessions WHERE session_hash=?").get(sessionHash).revoked_at, now + 1);
+    }
     assert.equal(await repositories.resetPasswordAndConsumeToken({
       tokenHash: resetTokenHash, subject, purpose: "password_reset",
       passwordCredential: { hash: "argon2id$replay-must-not-win", algorithm: "argon2id" },
