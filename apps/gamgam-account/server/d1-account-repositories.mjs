@@ -46,7 +46,8 @@ function rowSession(row) {
 function rowToken(row) {
   return row ? Object.freeze({
     tokenHash: row.token_hash, subject: row.subject, purpose: row.purpose,
-    createdAt: row.created_at, expiresAt: row.expires_at, consumedAt: row.consumed_at
+    createdAt: row.created_at, expiresAt: row.expires_at, consumedAt: row.consumed_at,
+    consumptionId: row.consumption_id ?? null
   }) : null;
 }
 function rowCode(row) {
