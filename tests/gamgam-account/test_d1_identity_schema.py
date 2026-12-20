@@ -63,7 +63,7 @@ class AccountSchemaTests(unittest.TestCase):
             (subject, "not-a-real-password-hash-for-schema-test", "test-only", 110),
         )
         self.db.execute(
-            "INSERT INTO gamgam_sessions VALUES(?,?,?,?,NULL)",
+            "INSERT INTO gamgam_sessions(session_hash,subject,created_at,expires_at,revoked_at) VALUES(?,?,?,?,NULL)",
             ("A" * 43, subject, 110, 200),
         )
         self.db.execute("DELETE FROM gamgam_accounts WHERE subject=?", (subject,))
