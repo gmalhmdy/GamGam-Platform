@@ -1,0 +1,64 @@
+# GAMGAM Account — Security and Integration Gates
+
+This file is the implementation gate for the central GAMGAM identity service. It does not enable authentication and is not a deployment instruction.
+
+## Architecture invariants
+
+- GAMGAM Account remains the only identity authority for the GAMGAM ecosystem.
+- The existing dedicated GAMGAM D1 schema is the identity record store; never use a Nakla database.
+- Relying applications receive a validated identity assertion from GAMGAM Account. They keep their own application data and resource-level authorization.
+- No external identity provider may become a second account system or require users to create duplicate identities.
+- No billing, paid plan, or paid service may be enabled without explicit owner approval.
+- Private application content, including conversations, is not exposed to account administrators by default.
+
+## Required gates before any public authentication route
+
+### 1. Password credentials
+- Select and document a password-hashing scheme supported by the target Cloudflare Workers runtime.
+- Verify the implementation against published test vectors and malformed-input cases.
+- Use a per-password random salt and an explicit, versioned algorithm/parameter identifier.
+- Enforce password length and request-size limits before expensive work.
+- Never log, persist, return, or include plaintext passwords in errors.
+- Add tests for wrong passwords, malformed hashes, parameter upgrades, and timing-sensitive comparison behavior.
+
+### 2. Registration and email verification
+- Normalize and validate email addresses consistently.
+- Create accounts only in the pending-verification state.
+- Generate high-entropy, purpose-bound, expiring tokens; store only token digests.
+- Consume a verification token and activate its pending account atomically.
+- Make replay, expiry, wrong-purpose, wrong-subject, and disabled-account cases fail safely.
+- Do not reveal whether an email address already has an account.
+
+### 3. Sessions and browser security
+- Use opaque, high-entropy session secrets; store only their digests.
+- Set secure, HttpOnly, appropriately scoped SameSite cookies when cookie transport is selected.
+- Define session expiry, rotation, logout, revocation, and concurrent-session behavior.
+- Protect state-changing requests against CSRF and validate Origin/Host as defense in depth.
+- Do not accept a browser-supplied subject/user ID as proof of identity.
+- Add tests for expired, revoked, replayed, and cross-account sessions.
+
+### 4. Abuse controls and privacy
+- Apply rate limits to registration, login, verification, and password reset.
+- Keep response behavior resistant to account enumeration.
+- Redact passwords, tokens, cookies, and authorization codes from logs and diagnostics.
+- Define retention, deletion, and recovery procedures before launch.
+- Keep administrator access to private application content disabled by default.
+
+### 5. Integration and deployment
+- Test the D1 adapter and migration against an isolated local database first.
+- Confirm the target Cloudflare account remains on the free plan; do not enable billing.
+- Bind only a dedicated GAMGAM D1 database after its identity and schema are verified.
+- Keep authentication disabled until all preceding gates have passing automated tests and a reviewed deployment configuration.
+- Integrate GAMGAM Main and GAMGAM AI only after the central identity contract and cross-application authorization tests pass.
+
+## Current verified boundary
+
+The current Worker exposes readiness/health behavior only. It accepts GET and OPTIONS, reports authentication as disabled, and does not implement registration, login, logout, password reset, email delivery, or production sessions. This is intentional until the security gates above are satisfied.
+
+## Completion evidence required
+
+A gate is not complete because a route exists or a deployment succeeds. Completion requires:
+1. Automated tests covering success, failure, replay, expiry, abuse, and isolation cases.
+2. A reviewed diff and passing repository checks.
+3. A deployment check that confirms the intended dedicated GAMGAM resources without enabling billing.
+4. A separate explicit approval before public authentication is enabled.
