@@ -5,14 +5,18 @@ import sqlite3
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-MIGRATION = ROOT / "apps" / "gamgam-account" / "migrations" / "0001_identity.sql"
+MIGRATIONS = [
+    ROOT / "apps" / "gamgam-account" / "migrations" / "0001_identity.sql",
+    ROOT / "apps" / "gamgam-account" / "migrations" / "0002_action_token_consumption_id.sql",
+]
 
 
 class AccountSchemaTests(unittest.TestCase):
     def setUp(self):
         self.db = sqlite3.connect(":memory:")
         self.db.execute("PRAGMA foreign_keys = ON")
-        self.db.executescript(MIGRATION.read_text(encoding="utf-8"))
+        for migration in MIGRATIONS:
+            self.db.executescript(migration.read_text(encoding="utf-8"))
 
     def tearDown(self):
         self.db.close()
@@ -59,7 +63,7 @@ class AccountSchemaTests(unittest.TestCase):
             (subject, "not-a-real-password-hash-for-schema-test", "test-only", 110),
         )
         self.db.execute(
-            "INSERT INTO gamgam_sessions VALUES(?,?,?,?,NULL)",
+            "INSERT INTO gamgam_sessions(session_hash,subject,created_at,expires_at,revoked_at) VALUES(?,?,?,?,NULL)",
             ("A" * 43, subject, 110, 200),
         )
         self.db.execute("DELETE FROM gamgam_accounts WHERE subject=?", (subject,))
@@ -71,7 +75,7 @@ class AccountSchemaTests(unittest.TestCase):
         self.insert_account(subject=subject)
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
-                "INSERT INTO gamgam_action_tokens VALUES(?,?,?,?,?,NULL)",
+                "INSERT INTO gamgam_action_tokens(token_hash,subject,purpose,created_at,expires_at,consumed_at) VALUES(?,?,?,?,?,NULL)",
                 ("B" * 43, subject, "login", 120, 180),
             )
 
@@ -88,12 +92,12 @@ class AccountSchemaTests(unittest.TestCase):
         self.insert_account(subject=subject)
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
-                "INSERT INTO gamgam_sessions VALUES(?,?,?,?,NULL)",
+                "INSERT INTO gamgam_sessions(session_hash,subject,created_at,expires_at,revoked_at) VALUES(?,?,?,?,NULL)",
                 ("E" * 43, subject, 120, 120),
             )
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(
-                "INSERT INTO gamgam_action_tokens VALUES(?,?,?,?,?,NULL)",
+                "INSERT INTO gamgam_action_tokens(token_hash,subject,purpose,created_at,expires_at,consumed_at) VALUES(?,?,?,?,?,NULL)",
                 ("F" * 43, subject, "password_reset", 120, 120),
             )
         with self.assertRaises(sqlite3.IntegrityError):

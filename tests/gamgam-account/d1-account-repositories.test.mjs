@@ -46,8 +46,13 @@ test("D1 repositories persist accounts, credentials, sessions and single-use tok
       new URL("../../apps/gamgam-account/migrations/0001_identity.sql", import.meta.url),
       "utf8"
     );
+    const replayGuardMigration = await readFile(
+      new URL("../../apps/gamgam-account/migrations/0002_action_token_consumption_id.sql", import.meta.url),
+      "utf8"
+    );
     database.exec("PRAGMA foreign_keys = ON;");
     database.exec(migration);
+    database.exec(replayGuardMigration);
     const repositories = createD1AccountRepositories(createD1TestBinding(database));
     const now = 1_800_000_000;
     const subject = "user_opaque_123456";
@@ -93,6 +98,13 @@ test("D1 repositories persist accounts, credentials, sessions and single-use tok
       now: now + 1
     }), { subject, credentialUpdatedAt: now + 1 });
     assert.equal((await repositories.credentials.findBySubject(subject)).hash, "argon2id$new-test-hash-value");
+    assert.equal(await repositories.resetPasswordAndConsumeToken({
+      tokenHash: resetTokenHash, subject, purpose: "password_reset",
+      passwordCredential: { hash: "argon2id$replay-must-not-win", algorithm: "argon2id" },
+      now: now + 1
+    }), null);
+    assert.equal((await repositories.credentials.findBySubject(subject)).hash, "argon2id$new-test-hash-value",
+      "a consumed token must not update credentials again, even at the identical timestamp");
 
     const session = {
       sessionHash: "C".repeat(43), subject, createdAt: now,
@@ -102,6 +114,25 @@ test("D1 repositories persist accounts, credentials, sessions and single-use tok
     assert.equal((await repositories.sessions.find(session.sessionHash, now)).subject, subject);
     assert.equal((await repositories.sessions.revoke(session.sessionHash, now + 2)).revokedAt, now + 2);
     assert.equal(await repositories.sessions.find(session.sessionHash, now + 3), null);
+
+    const rotatingSession = {
+      sessionHash: "F".repeat(43), subject, createdAt: now,
+      expiresAt: now + 86400, revokedAt: null
+    };
+    await repositories.sessions.create(rotatingSession, now);
+    const rotated = await repositories.sessions.rotate({
+      currentSessionHash: rotatingSession.sessionHash,
+      replacement: { sessionHash: "G".repeat(43), subject, createdAt: now + 4, expiresAt: now + 86400, revokedAt: null },
+      now: now + 4
+    });
+    assert.equal(rotated.sessionHash, "G".repeat(43));
+    assert.equal(await repositories.sessions.rotate({
+      currentSessionHash: rotatingSession.sessionHash,
+      replacement: { sessionHash: "H".repeat(43), subject, createdAt: now + 4, expiresAt: now + 86400, revokedAt: null },
+      now: now + 4
+    }), null);
+    assert.equal(await repositories.sessions.find("H".repeat(43), now + 4), null,
+      "a same-second rotation replay must not mint another session");
 
     const authorizationCode = {
       codeHash: "D".repeat(43), clientId: "gamgam-ai",

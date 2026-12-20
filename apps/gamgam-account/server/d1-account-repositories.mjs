@@ -40,13 +40,14 @@ function rowSession(row) {
   return row ? Object.freeze({
     sessionHash: row.session_hash, subject: row.subject,
     createdAt: row.created_at, expiresAt: row.expires_at,
-    revokedAt: row.revoked_at
+    revokedAt: row.revoked_at, rotationId: row.rotation_id ?? null
   }) : null;
 }
 function rowToken(row) {
   return row ? Object.freeze({
     tokenHash: row.token_hash, subject: row.subject, purpose: row.purpose,
-    createdAt: row.created_at, expiresAt: row.expires_at, consumedAt: row.consumed_at
+    createdAt: row.created_at, expiresAt: row.expires_at, consumedAt: row.consumed_at,
+    consumptionId: row.consumption_id ?? null
   }) : null;
 }
 function rowCode(row) {
@@ -161,11 +162,12 @@ export function createD1AccountRepositories(binding) {
       async rotate({ currentSessionHash, replacement, now }) {
         validHash(currentSessionHash, "currentSessionHash"); validSession(replacement, now);
         if (replacement.createdAt !== now || replacement.sessionHash === currentSessionHash) throw new TypeError("Invalid session rotation.");
+        const rotationId = globalThis.crypto.randomUUID();
         const results = await db.batch([
-          db.prepare("UPDATE gamgam_sessions SET revoked_at=? WHERE session_hash=? AND subject=? AND created_at<=? AND expires_at>? AND revoked_at IS NULL")
-            .bind(now, currentSessionHash, replacement.subject, now, now),
-          db.prepare("INSERT INTO gamgam_sessions(session_hash,subject,created_at,expires_at,revoked_at) SELECT ?,subject,?,?,NULL FROM gamgam_sessions WHERE session_hash=? AND revoked_at=?")
-            .bind(replacement.sessionHash, replacement.createdAt, replacement.expiresAt, currentSessionHash, now)
+          db.prepare("UPDATE gamgam_sessions SET revoked_at=?, rotation_id=? WHERE session_hash=? AND subject=? AND created_at<=? AND expires_at>? AND revoked_at IS NULL")
+            .bind(now, rotationId, currentSessionHash, replacement.subject, now, now),
+          db.prepare("INSERT INTO gamgam_sessions(session_hash,subject,created_at,expires_at,revoked_at) SELECT ?,subject,?,?,NULL FROM gamgam_sessions WHERE session_hash=? AND revoked_at=? AND rotation_id=?")
+            .bind(replacement.sessionHash, replacement.createdAt, replacement.expiresAt, currentSessionHash, now, rotationId)
         ]);
         if (changed(results[0]) !== 1 || changed(results[1]) !== 1) return null;
         return rowSession(await first(db, "SELECT * FROM gamgam_sessions WHERE session_hash=?", replacement.sessionHash));
@@ -198,16 +200,17 @@ export function createD1AccountRepositories(binding) {
     async verifyEmailAndConsumeToken({ tokenHash, subject, purpose, now }) {
       validHash(tokenHash, "tokenHash"); validSubject(subject); validNow(now);
       if (purpose !== "email_verification") throw new TypeError("Invalid verification purpose.");
+      const consumptionId = globalThis.crypto.randomUUID();
       const results = await db.batch([
-        db.prepare(`UPDATE gamgam_action_tokens SET consumed_at=?
+        db.prepare(`UPDATE gamgam_action_tokens SET consumed_at=?, consumption_id=?
           WHERE token_hash=? AND subject=? AND purpose='email_verification'
             AND consumed_at IS NULL AND created_at<=? AND expires_at>?
             AND EXISTS (SELECT 1 FROM gamgam_accounts a WHERE a.subject=? AND a.status='pending_verification' AND a.email_verified_at IS NULL)`)
-          .bind(now, tokenHash, subject, now, now, subject),
+          .bind(now, consumptionId, tokenHash, subject, now, now, subject),
         db.prepare(`UPDATE gamgam_accounts SET email_verified_at=?, status='active', updated_at=?
           WHERE subject=? AND status='pending_verification' AND email_verified_at IS NULL
-            AND EXISTS (SELECT 1 FROM gamgam_action_tokens t WHERE t.token_hash=? AND t.subject=? AND t.purpose='email_verification' AND t.consumed_at=?)`)
-          .bind(now, now, subject, tokenHash, subject, now)
+            AND EXISTS (SELECT 1 FROM gamgam_action_tokens t WHERE t.token_hash=? AND t.subject=? AND t.purpose='email_verification' AND t.consumed_at=? AND t.consumption_id=?)`)
+          .bind(now, now, subject, tokenHash, subject, now, consumptionId)
       ]);
       if (changed(results[0]) !== 1 || changed(results[1]) !== 1) return null;
       return rowAccount(await first(db, "SELECT * FROM gamgam_accounts WHERE subject=?", subject));
@@ -219,16 +222,17 @@ export function createD1AccountRepositories(binding) {
           typeof passwordCredential.hash !== "string" || passwordCredential.hash.length < 20 ||
           typeof passwordCredential.algorithm !== "string" || !passwordCredential.algorithm.trim() ||
           Object.hasOwn(passwordCredential, "password")) throw new TypeError("A hashed password credential is required.");
+      const consumptionId = globalThis.crypto.randomUUID();
       const results = await db.batch([
-        db.prepare(`UPDATE gamgam_action_tokens SET consumed_at=?
+        db.prepare(`UPDATE gamgam_action_tokens SET consumed_at=?, consumption_id=?
           WHERE token_hash=? AND subject=? AND purpose='password_reset'
             AND consumed_at IS NULL AND created_at<=? AND expires_at>?
             AND EXISTS (SELECT 1 FROM gamgam_accounts a WHERE a.subject=? AND a.status='active')
             AND EXISTS (SELECT 1 FROM gamgam_credentials c WHERE c.subject=?)`)
-          .bind(now, tokenHash, subject, now, now, subject, subject),
+          .bind(now, consumptionId, tokenHash, subject, now, now, subject, subject),
         db.prepare(`UPDATE gamgam_credentials SET password_hash=?, password_algorithm=?, updated_at=?
-          WHERE subject=? AND EXISTS (SELECT 1 FROM gamgam_action_tokens t WHERE t.token_hash=? AND t.subject=? AND t.purpose='password_reset' AND t.consumed_at=?)`)
-          .bind(passwordCredential.hash, passwordCredential.algorithm, now, subject, tokenHash, subject, now)
+          WHERE subject=? AND EXISTS (SELECT 1 FROM gamgam_action_tokens t WHERE t.token_hash=? AND t.subject=? AND t.purpose='password_reset' AND t.consumed_at=? AND t.consumption_id=?)`)
+          .bind(passwordCredential.hash, passwordCredential.algorithm, now, subject, tokenHash, subject, now, consumptionId)
       ]);
       if (changed(results[0]) !== 1 || changed(results[1]) !== 1) return null;
       return Object.freeze({ subject, credentialUpdatedAt: now });
