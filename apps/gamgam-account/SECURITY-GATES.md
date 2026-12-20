@@ -14,8 +14,9 @@ This file is the implementation gate for the central GAMGAM identity service. It
 ## Required gates before any public authentication route
 
 ### 1. Password credentials
-- Select and document a password-hashing scheme supported by the target Cloudflare Workers runtime.
-- Verify the implementation against published test vectors and malformed-input cases.
+- A standalone Web Crypto PBKDF2-HMAC-SHA-256 adapter is present (600,000 iterations, random 16-byte salt, 32-byte derived key, versioned encoding); it is not wired into authentication.
+- Explicitly treat PBKDF2 as the current compatibility baseline, not Argon2id. Review whether a vetted Argon2id implementation can run safely in the target Workers runtime before production approval.
+- Verify the implementation against published test vectors and malformed-input cases, and benchmark its cost in the actual Workers runtime.
 - Use a per-password random salt and an explicit, versioned algorithm/parameter identifier.
 - Enforce password length and request-size limits before expensive work.
 - Never log, persist, return, or include plaintext passwords in errors.

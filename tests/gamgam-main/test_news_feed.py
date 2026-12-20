@@ -66,7 +66,9 @@ class NewsFeedFetchTests(unittest.TestCase):
             {"category": "sports", "url": "https://publisher.example/photo-1", "published_at": "2026-12-17T20:00:00+00:00", "image_url": "https://publisher.example/photo-1.jpg"},
             {"category": "sports", "url": "https://publisher.example/photo-2", "published_at": "2026-12-17T19:00:00+00:00", "image_url": "https://publisher.example/photo-2.jpg"},
         ]
-        selected = feed.select_items(items)
+        # Pin the clock so the 72-hour sports image-priority window is deterministic.
+        now = feed.datetime.datetime.fromisoformat("2026-12-18T06:00:00+00:00")
+        selected = feed.select_items(items, now=now)
         self.assertEqual(
             {item["url"] for item in selected},
             {"https://news.example/latest", "https://publisher.example/photo-1", "https://publisher.example/photo-2"},
