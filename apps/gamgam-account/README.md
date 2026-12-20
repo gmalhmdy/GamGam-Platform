@@ -42,7 +42,7 @@ The server-side orchestration contract now connects action-token consumption to 
 - Disabled accounts, wrong account/purpose, expired or replayed tokens must return no transition and must not consume a valid token.
 - Password reset accepts a hash credential from a separately reviewed password-hashing adapter; plaintext passwords are rejected.
 
-The orchestration service now has a Cloudflare D1 repository adapter and a dedicated SQL migration. The adapter covers account records, password-hash records, sessions, action tokens, authorization codes, and atomic email-verification/password-reset transitions. Automated tests exercise the adapter against an in-memory SQLite database using the same SQL and transaction shape. This is repository implementation only: it is not connected to a live D1 database or deployed as an authentication API. The email sender, reviewed password-hashing implementation, HTTP routes, and production session transport remain unconfigured.
+The orchestration service now has a Cloudflare D1 repository adapter and a dedicated SQL migration. The adapter covers account records, password-hash records, sessions, action tokens, authorization codes, and atomic email-verification/password-reset transitions. Automated tests exercise the adapter against an in-memory SQLite database using the same SQL and transaction shape. This is repository implementation only: it is not connected to a live D1 database or deployed as an authentication API. The email sender, HTTP routes, and production session transport remain unconfigured. A standalone Web Crypto password-hashing adapter now exists using versioned PBKDF2-HMAC-SHA-256 (600,000 iterations, 16-byte random salt, 32-byte derived key). It is not yet wired to registration/login or deployed. This is an explicit PBKDF2 baseline, not Argon2id; algorithm suitability and Worker-runtime performance still require security review before authentication can be enabled.
 
 ## Not active yet
 
@@ -63,6 +63,7 @@ See [ADR 0003 — Central GAMGAM identity](../../docs/decisions/0003-central-gam
 
 - Migration: `migrations/0001_identity.sql`.
 - Adapter: `server/d1-account-repositories.mjs`.
+- Password hashing: `server/password-hasher.mjs` (Web Crypto PBKDF2-HMAC-SHA-256, versioned format; standalone only).
 - Runtime binding name reserved by the adapter: `GAMGAM_ACCOUNT_DB`.
 - The schema stores only password hashes and SHA-256 base64url token/session/code digests; it does not store plaintext passwords or raw bearer secrets.
 - Email verification and password reset use D1 `batch()` so token consumption and account/credential updates are committed together.
