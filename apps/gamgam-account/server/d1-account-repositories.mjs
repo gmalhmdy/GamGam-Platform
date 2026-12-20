@@ -40,7 +40,7 @@ function rowSession(row) {
   return row ? Object.freeze({
     sessionHash: row.session_hash, subject: row.subject,
     createdAt: row.created_at, expiresAt: row.expires_at,
-    revokedAt: row.revoked_at
+    revokedAt: row.revoked_at, rotationId: row.rotation_id ?? null
   }) : null;
 }
 function rowToken(row) {
@@ -162,11 +162,12 @@ export function createD1AccountRepositories(binding) {
       async rotate({ currentSessionHash, replacement, now }) {
         validHash(currentSessionHash, "currentSessionHash"); validSession(replacement, now);
         if (replacement.createdAt !== now || replacement.sessionHash === currentSessionHash) throw new TypeError("Invalid session rotation.");
+        const rotationId = globalThis.crypto.randomUUID();
         const results = await db.batch([
-          db.prepare("UPDATE gamgam_sessions SET revoked_at=? WHERE session_hash=? AND subject=? AND created_at<=? AND expires_at>? AND revoked_at IS NULL")
-            .bind(now, currentSessionHash, replacement.subject, now, now),
-          db.prepare("INSERT INTO gamgam_sessions(session_hash,subject,created_at,expires_at,revoked_at) SELECT ?,subject,?,?,NULL FROM gamgam_sessions WHERE session_hash=? AND revoked_at=?")
-            .bind(replacement.sessionHash, replacement.createdAt, replacement.expiresAt, currentSessionHash, now)
+          db.prepare("UPDATE gamgam_sessions SET revoked_at=?, rotation_id=? WHERE session_hash=? AND subject=? AND created_at<=? AND expires_at>? AND revoked_at IS NULL")
+            .bind(now, rotationId, currentSessionHash, replacement.subject, now, now),
+          db.prepare("INSERT INTO gamgam_sessions(session_hash,subject,created_at,expires_at,revoked_at) SELECT ?,subject,?,?,NULL FROM gamgam_sessions WHERE session_hash=? AND revoked_at=? AND rotation_id=?")
+            .bind(replacement.sessionHash, replacement.createdAt, replacement.expiresAt, currentSessionHash, now, rotationId)
         ]);
         if (changed(results[0]) !== 1 || changed(results[1]) !== 1) return null;
         return rowSession(await first(db, "SELECT * FROM gamgam_sessions WHERE session_hash=?", replacement.sessionHash));
