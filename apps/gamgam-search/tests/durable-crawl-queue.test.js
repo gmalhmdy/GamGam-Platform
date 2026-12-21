@@ -13,10 +13,13 @@ function setup(enabled=true){
   let clock=10_000;
   let token=0;
   const queue=createD1CrawlerQueue({
-    prepare(sql){return {bind(...values){return {
-      async first(){return db.prepare(sql).get(...values)||null;},
-      async run(){return db.prepare(sql).run(...values);}
-    };}};}
+    prepare(sql){return {
+      async first(){return db.prepare(sql).get()||null;},
+      bind(...values){return {
+        async first(){return db.prepare(sql).get(...values)||null;},
+        async run(){return db.prepare(sql).run(...values);}
+      };}
+    };}
   },{now:()=>clock,random:()=>0.5,leaseMs:2_000,baseDelayMs:100,maxDelayMs:1_000});
   return {db,queue,setClock(value){clock=value;},nextToken(){token++;}};
 }
