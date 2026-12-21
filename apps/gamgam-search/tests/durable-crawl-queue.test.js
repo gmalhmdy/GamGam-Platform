@@ -59,13 +59,13 @@ test("retry uses bounded exponential delay and dead-letters at max attempts",asy
   const {db,queue,setClock}=setup();
   await queue.enqueue({url:"https://example.com/retry",dedupeKey:"retry",maxAttempts:2});
   const first=await queue.claim();
-  const retried=await queue.retry({jobId:first.job_id,leaseToken:first.lease_token,attempts:first.attempts,maxAttempts:first.max_attempts},"network-timeout");
+  const retried=await queue.retry(first,"network-timeout");
   assert.equal(retried.status,"queued");
   assert.equal(retried.available_at_ms,10_200);
   assert.equal(await queue.claim(),null);
   setClock(10_200);
   const second=await queue.claim();
-  const dead=await queue.retry({jobId:second.job_id,leaseToken:second.lease_token,attempts:second.attempts,maxAttempts:second.max_attempts},"repeated-timeout");
+  const dead=await queue.retry(second,"repeated-timeout");
   assert.equal(dead.status,"dead");
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM gamgam_search_crawl_jobs WHERE status='dead'").get().n,1);
   db.close();
