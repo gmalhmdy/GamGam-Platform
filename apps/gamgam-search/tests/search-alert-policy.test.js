@@ -37,5 +37,7 @@ test("backlog, dead letters, and recent errors produce separate alert codes", ()
 test("invalid snapshots and unsafe thresholds fail closed", () => {
   assert.throws(() => evaluateSearchHealth(null), /snapshot-required/);
   assert.throws(() => validateThresholds({ queuedBacklog: 0 }), /threshold-invalid/);
-  const invalid = evaluateSearchHealth({ ...base, queue: { ...base.queue, queued: -1 } });\n  assert.equal(invalid.status, "critical");\n  assert.ok(invalid.alerts.some(item => item.code === "queue-metric-invalid:queued"));
+  const invalid = evaluateSearchHealth({ ...base, queue: { ...base.queue, queued: -1 } });
+  assert.equal(invalid.status, "critical");
+  assert.ok(invalid.alerts.some(item => item.code === "queue-metric-invalid:queued"));
 });
