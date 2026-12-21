@@ -11,7 +11,7 @@ const publicResolver = async () => [{address:"93.184.216.34",family:4}];
 const htmlResponse = (body="<html><title>OK</title></html>",headers={}) => ({
   statusCode:200,headers:{"content-type":"text/html; charset=utf-8",...headers},body:Buffer.from(body)
 });
-const options = extra => ({registry,resolver:publicResolver,consumeHostBudget:budget,getCrawlerControl:async()=>({enabled:true}),getCrawlerControl:async()=>({enabled:true,reason:"test-enabled"}),robotsPolicy:parseRobotsTxt(""),...extra});
+const options = extra => ({registry,resolver:publicResolver,consumeHostBudget:budget,getCrawlerControl:async()=>({enabled:true,reason:"test-enabled"}),robotsPolicy:parseRobotsTxt(""),...extra});
 
 test("public IP classifier rejects private, local, reserved and documentation ranges", () => {
   for (const ip of ["0.1.2.3","10.0.0.1","100.64.0.1","127.0.0.1","169.254.1.1","172.16.0.1","192.168.1.1","198.18.0.1","192.0.2.1","203.0.113.1","224.0.0.1","255.255.255.255","::1","::","::ffff:192.168.1.1","fc00::1","fe80::1","ff02::1","2001:db8::1","2002::1","3fff::1"]) {
@@ -163,7 +163,7 @@ test("robots and page requests share one bounded crawl operation ID", async () =
   const claims=[];
   let requests=0;
   const result=await fetchSafePage("https://example.com/article",{
-    registry,resolver:publicResolver,robotsCache:new Map(),
+    registry,resolver:publicResolver,getCrawlerControl:async()=>({enabled:true}),robotsCache:new Map(),
     consumeHostBudget:async (_host,_source,context)=>{claims.push(context);return true;},
     request:async()=>{
       requests++;
