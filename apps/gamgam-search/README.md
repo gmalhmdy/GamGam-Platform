@@ -2,25 +2,29 @@
 
 This directory is the first executable foundation of the GAMGAM-owned web search engine. It is a distinct backend capability owned by GAMGAM Search, not a third-party metasearch wrapper.
 
-## Implemented in this foundation
+## Implemented
 
 - A deliberately empty source registry. No publisher/domain is implicitly approved for crawling.
-- Strict HTTPS URL syntax checks, rejection of IP literals/local hostnames/non-default ports/embedded credentials, and deterministic URL canonicalization.
+- Strict HTTPS URL syntax checks and deterministic canonicalization.
 - Exact-host source allowlisting; a source must have documented permission approval, an allowed robots state, an enabled status, and a bounded crawl interval.
 - Arabic-aware query normalization and tokenization while retaining original display text in records.
 - A bounded, publisher-attributed index-record contract that rejects pages marked noindex.
+- A Node.js-only safe-fetch adapter with DNS resolution, rejection of mixed public/private DNS answer sets, pinned destination lookup for the HTTPS socket, fresh validation on every redirect, exact-host re-approval after redirects, response byte/time/content-type limits, and a required per-host budget callback.
+- Detection of page-level X-Robots-Tag and HTML robots meta directives.
 
-## Security boundary — not a crawler yet
+## Critical limits — still not a live crawler
 
-These modules do not make network requests and do not implement a crawler, robots.txt retrieval, DNS resolution, indexing storage, or a query API. Do not add a fetch loop on top of URL parsing alone.
+The safe-fetch adapter is a transport primitive, not a production crawler. It has not been connected to a queue, scheduler, durable host-budget store, robots.txt retrieval/cache/parser, HTML extraction pipeline, persistent index, or query API. No live fetch is started by tests. The host-budget callback must be backed by a durable shared limiter before multi-worker crawling; an in-memory counter is not sufficient.
 
-Before any network request, a future fetch adapter MUST resolve DNS, reject all private/loopback/link-local/reserved IPv4 and IPv6 answers, pin the validated destination for the connection, and repeat the complete validation for every redirect. This is required to prevent SSRF and DNS-rebinding attacks. It must also enforce response byte/time/content-type limits, per-host crawl budgets, robots/noindex policy, and a kill switch. Network fetching is intentionally not enabled by this first foundation.
+The adapter is Node.js-specific because it uses a custom HTTPS DNS lookup to pin the validated address. Do not replace it with Workers native fetch unless the runtime can prove equivalent DNS pinning and redirect control. This implementation is not deployed to Cloudflare Workers.
 
-The initial registry is empty until each publisher's permission, terms, robots directives, and crawl budget have been reviewed. No unrestricted crawling is enabled.
+Before any production crawl, add and test robots.txt retrieval and RFC-compatible policy evaluation, persistent crawl budgets, queue backpressure/retries/dead letters, global kill switch, HTML parser/extractor, canonical/noindex/nofollow handling, and observability. Verify publisher permission and site terms; the registry remains empty until review. Never crawl an unapproved host.
+
+The DNS policy is deliberately conservative. If any DNS answer is non-public, the entire resolution is rejected. Every redirect is re-resolved and re-approved before another connection. The transport sends identity encoding and enforces a response byte cap and timeout.
 
 ## Scaling direction
 
-The contracts are provider-neutral and keep source policy, URL policy, language normalization, and index records separate. Future crawler workers must be stateless and schedulable; index storage must be partitionable; query serving must scale independently. Storage adapters can be replaced after measured benchmarks. This commit provisions no Cloudflare resources, paid plans, API subscriptions, or recurring costs.
+Keep crawler workers stateless and schedulable, host budgets durable and shared, index partitions independently scalable, and query serving separate from ingestion. Select storage only after measured throughput/latency benchmarks. This work provisions no Cloudflare resources, paid plans, API subscriptions, or recurring costs.
 
 ## Verify
 
