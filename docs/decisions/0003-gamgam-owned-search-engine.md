@@ -1,6 +1,6 @@
 # ADR 0003: GAMGAM-owned web search engine
 
-- **Status:** Proposed for product-owner review.
+- **Status:** Accepted.
 - **Date:** 2026-12-21
 - **Related:** ADR 0002 (GAMGAM Main and Search/news presentation).
 
