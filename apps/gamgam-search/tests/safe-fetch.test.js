@@ -193,3 +193,18 @@ test("crawler emergency stop blocks all fetches before DNS, robots or page reque
   await assert.rejects(fetchSafePage("https://example.com/blocked",{...stopped,getCrawlerControl:undefined}),/durable crawler control callback required/);
   await assert.rejects(fetchSafePage("https://example.com/blocked",{...stopped,getCrawlerControl:async()=>null}),/crawler-emergency-stop:control-missing-or-invalid/);
 });
+
+
+test("emergency stop is rechecked between robots and page requests", async () => {
+  let enabled=true,requests=0;
+  await assert.rejects(fetchSafePage("https://example.com/stop-mid-flight",{
+    registry,resolver:publicResolver,consumeHostBudget:budget,robotsCache:new Map(),
+    getCrawlerControl:async()=>({enabled,reason:"operator-stop"}),
+    request:async()=>{
+      requests++;
+      if(requests===1){enabled=false;return {statusCode:200,headers:{"content-type":"text/plain"},body:Buffer.from("User-agent: *\\nAllow: /")};}
+      return htmlResponse();
+    }
+  }),/crawler-emergency-stop:operator-stop/);
+  assert.equal(requests,1);
+});
