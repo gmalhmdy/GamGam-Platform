@@ -12,7 +12,7 @@ const DEFAULTS = Object.freeze({
   maxRedirects: 3,
   maxRobotsBytes: 256 * 1024,
   robotsCacheTtlMs: 60 * 60 * 1000,
-  userAgent: "GAMGAMBot/0.1 (+https://gamgam.example/search-crawler-policy)"
+  userAgent: "GAMGAMBot/0.1"
 });
 
 function ipv4Number(address) {
@@ -210,7 +210,7 @@ async function fetchSafePage(input, options = {}) {
     const approved = findEnabledSourceForUrl(current.toString(),config.registry);
     if (!approved.ok) throw new Error("source-not-approved:" + approved.reason);
     if (robotsHost !== current.hostname) {
-      robotsPolicy = config.robotsPolicy || await fetchRobotsPolicy(current,approved.source,config);
+      robotsPolicy = robotsHost === null && config.robotsPolicy ? config.robotsPolicy : await fetchRobotsPolicy(current,approved.source,config);
       robotsHost = current.hostname;
     }
     const robotsDecision = evaluateRobotsPolicy(robotsPolicy,current);
