@@ -1,5 +1,6 @@
 "use strict";
 
+const { randomUUID } = require("node:crypto");
 const dns = require("node:dns").promises;
 const https = require("node:https");
 const net = require("node:net");
@@ -157,7 +158,7 @@ async function fetchRobotsPolicy(pageUrl, source, config) {
     }
     const approved = findEnabledSourceForUrl(current.toString(),config.registry);
     if (!approved.ok) throw new Error("robots-source-not-approved:" + approved.reason);
-    if (!(await config.consumeHostBudget(current.hostname,source,{purpose:"robots"}))) {
+    if (!(await config.consumeHostBudget(current.hostname,source,{purpose:"robots",operationId:config.operationId}))) {
       throw new Error("robots-host-budget-exhausted");
     }
     const pinned = await resolvePublicDestination(current.hostname,resolver);
@@ -201,6 +202,8 @@ async function fetchSafePage(input, options = {}) {
   if (typeof config.consumeHostBudget !== "function") throw new TypeError("per-host crawl budget callback required");
   const resolver = config.resolver || dns.lookup;
   const request = config.request || requestPinned;
+  const operationId = config.operationId || randomUUID();
+  if (typeof operationId !== "string" || !operationId.trim() || operationId.length > 128) throw new TypeError("crawl-operation-id-invalid");
   let current;
   try { current = new URL(input); } catch { throw new TypeError("invalid-url"); }
   let redirects = 0;
@@ -210,7 +213,7 @@ async function fetchSafePage(input, options = {}) {
     const approved = findEnabledSourceForUrl(current.toString(),config.registry);
     if (!approved.ok) throw new Error("source-not-approved:" + approved.reason);
     if (robotsHost !== current.hostname) {
-      robotsPolicy = robotsHost === null && config.robotsPolicy ? config.robotsPolicy : await fetchRobotsPolicy(current,approved.source,config);
+      robotsPolicy = robotsHost === null && config.robotsPolicy ? config.robotsPolicy : await fetchRobotsPolicy(current,approved.source,{...config,operationId});
       robotsHost = current.hostname;
     }
     const robotsDecision = evaluateRobotsPolicy(robotsPolicy,current);
@@ -218,7 +221,7 @@ async function fetchSafePage(input, options = {}) {
       throw new Error("robots-disallowed:" + robotsDecision.matchedRule.path);
     }
     if (!(await config.consumeHostBudget(current.hostname,approved.source,{
-      purpose:"page",crawlDelaySeconds:robotsPolicy.crawlDelaySeconds
+      purpose:"page",crawlDelaySeconds:robotsPolicy.crawlDelaySeconds,operationId
     }))) throw new Error("host-crawl-budget-exhausted");
     const pinned = await resolvePublicDestination(current.hostname,resolver);
     const response = await request(current,pinned,config);

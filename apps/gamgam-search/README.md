@@ -11,6 +11,7 @@ This directory contains the executable foundation of the GAMGAM-owned web search
 - A bounded, publisher-attributed index-record contract that rejects pages marked noindex.
 - A Node.js HTTPS fetch adapter that resolves every hostname, rejects mixed or non-public DNS answer sets, pins the validated IP into the TLS connection, re-resolves and revalidates redirects, and enforces byte/time/content-type limits.
 - A required per-host budget callback before robots and page requests.
+- A D1-backed atomic per-host budget adapter and migration. A single conditional UPSERT claims a host slot across workers, applies the stricter of source interval, robots Crawl-delay, and global minimum, and allows only a bounded request group within one crawl operation (robots + page + redirects).
 - A robots.txt parser and evaluator with user-agent group matching, Allow/Disallow precedence, wildcard/end-anchor support, Crawl-delay, and Sitemap collection.
 - Automatic robots.txt retrieval before each page request, same-host HTTPS redirect checks, in-process caching, 404/410 allow behavior, 401/403 disallow-all behavior, and fail-closed handling for other errors.
 - Detection of page-level noindex/nofollow from meta robots and X-Robots-Tag.
@@ -19,7 +20,7 @@ This directory contains the executable foundation of the GAMGAM-owned web search
 
 The safe-fetch adapter is a low-level Node.js transport module. It is not connected to a scheduler, durable queue, index store, extraction pipeline, or public search API. The source registry remains empty, so no site is currently approved for fetching through the product.
 
-Robots policy is fetched and evaluated before each page request. Its cache is currently process-local and not shared across workers. Crawl-delay is passed to the required host-budget callback; the production implementation of that callback must enforce the delay and persist shared per-host budgets. A durable/shared budget, emergency kill switch, scheduler, retry/dead-letter handling, and monitoring are still required before production crawling.
+Robots policy is fetched and evaluated before each page request. Its cache is currently process-local and not shared across workers. The D1 budget adapter and SQL migration now provide an atomic shared host pacing primitive, but they are not bound to a deployed database and have not been applied to any D1 instance. A deployment must explicitly apply the migration and inject the adapter as `consumeHostBudget`. An emergency kill switch, scheduler, retry/dead-letter handling, distributed robots cache, and monitoring are still required before production crawling.
 
 The adapter must run only in a Node.js runtime where HTTPS requests can use a custom pinned DNS lookup. Do not port it to a runtime whose network API cannot guarantee destination pinning, and do not replace it with an ordinary unpinned fetch call.
 
@@ -34,3 +35,7 @@ Keep crawler workers stateless and schedulable, partition index storage, and sca
 Run from repository root:
 
     node --test apps/gamgam-search/tests/*.test.js
+
+Apply the host-budget migration only to a dedicated GAMGAM Search database after deployment review:
+
+    apps/gamgam-search/migrations/0001_host_crawl_budgets.sql

@@ -157,3 +157,26 @@ test("approved page redirects fetch and apply the destination host robots policy
   }),/robots-disallowed/);
   assert.equal(calls,3);
 });
+
+
+test("robots and page requests share one bounded crawl operation ID", async () => {
+  const claims=[];
+  let requests=0;
+  const result=await fetchSafePage("https://example.com/article",{
+    registry,resolver:publicResolver,robotsCache:new Map(),
+    consumeHostBudget:async (_host,_source,context)=>{claims.push(context);return true;},
+    request:async()=>{
+      requests++;
+      return requests===1
+        ? {statusCode:200,headers:{"content-type":"text/plain"},body:Buffer.from("User-agent: *\\nAllow: /")}
+        : htmlResponse();
+    }
+  });
+  assert.equal(result.statusCode,200);
+  assert.equal(requests,2);
+  assert.equal(claims.length,2);
+  assert.equal(claims[0].purpose,"robots");
+  assert.equal(claims[1].purpose,"page");
+  assert.equal(typeof claims[0].operationId,"string");
+  assert.equal(claims[0].operationId,claims[1].operationId);
+});
