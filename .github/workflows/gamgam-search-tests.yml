@@ -9,13 +9,13 @@ on:
       - "apps/gamgam-search/**"
       - "scripts/build_news_feed.py"
       - "tests/gamgam-main/**"
-      - "apps/gamgam-search/tests/**"
       - ".github/workflows/gamgam-search-tests.yml"
   push:
     branches:
       - main
     paths:
       - "apps/gamgam-main/**"
+      - "apps/gamgam-search/**"
       - "scripts/build_news_feed.py"
       - "tests/gamgam-main/**"
       - ".github/workflows/gamgam-search-tests.yml"
@@ -27,6 +27,7 @@ jobs:
   search-tests:
     name: Test GAMGAM Search and news feed
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
