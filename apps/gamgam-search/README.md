@@ -13,14 +13,14 @@ This directory contains the executable foundation of the GAMGAM-owned web search
 - A required per-host budget callback before robots and page requests.
 - A D1-backed atomic per-host budget adapter and migration. A single conditional UPSERT claims a host slot across workers, applies the stricter of source interval, robots Crawl-delay, and global minimum, and allows only a bounded request group within one crawl operation (robots + page + redirects).
 - A robots.txt parser and evaluator with user-agent group matching, Allow/Disallow precedence, wildcard/end-anchor support, Crawl-delay, and Sitemap collection.
-- Automatic robots.txt retrieval before each page request, same-host HTTPS redirect checks, in-process caching, 404/410 allow behavior, 401/403 disallow-all behavior, and fail-closed handling for other errors.
+- Automatic robots.txt retrieval before each page request, same-host HTTPS redirect checks, in-process caching, 404/410 allow behavior, 401/403 disallow-all behavior, and fail-closed handling for other errors.\n- A durable single-job worker runner that checks the emergency control before claiming and again before processing, releases work without consuming an attempt when paused, and delegates page processing to the guarded fetch pipeline.\n- Bounded structured telemetry in a separate D1 migration: event type, severity, allowlisted error code, job ID, timestamps, queue health counters, and automatic expiry; raw URLs, query strings, headers, and exception messages are never stored.
 - Detection of page-level noindex/nofollow from meta robots and X-Robots-Tag.
 
 ## Security boundary — still not a live crawler
 
 The safe-fetch adapter is a low-level Node.js transport module. It is not connected to a scheduler, durable queue, index store, extraction pipeline, or public search API. The source registry remains empty, so no site is currently approved for fetching through the product.
 
-Robots policy is fetched and evaluated before each page request. Its cache is currently process-local and not shared across workers. The D1 budget adapter and SQL migration now provide an atomic shared host pacing primitive, but they are not bound to a deployed database and have not been applied to any D1 instance. A deployment must explicitly apply the migration and inject the adapter as `consumeHostBudget`. An emergency kill switch, scheduler, retry/dead-letter handling, distributed robots cache, and monitoring are still required before production crawling.
+Robots policy is fetched and evaluated before each page request. Its cache is currently process-local and not shared across workers. The D1 budget adapter and SQL migration now provide an atomic shared host pacing primitive, but they are not bound to a deployed database and have not been applied to any D1 instance. A deployment must explicitly apply the migration and inject the adapter as `consumeHostBudget`. The emergency kill switch and durable queue/retry/dead-letter adapters are implemented but remain unbound to any deployed database. A single-job worker runner and expiring telemetry adapter are implemented as testable components; no scheduled trigger, deployed worker, alert delivery, distributed robots cache, or live index pipeline exists. The telemetry schema is a third migration and has not been applied to a D1 instance.
 
 The adapter must run only in a Node.js runtime where HTTPS requests can use a custom pinned DNS lookup. Do not port it to a runtime whose network API cannot guarantee destination pinning, and do not replace it with an ordinary unpinned fetch call.
 
@@ -36,8 +36,9 @@ Run from repository root:
 
     node --test apps/gamgam-search/tests/*.test.js
 
-The queue adapter is constructed with the dedicated GAMGAM Search D1 binding. Pass `queue.readControl` as `getCrawlerControl` to `fetchSafePage`; do not replace it with a process-local flag. The queue remains paused until the singleton control row is deliberately enabled by an authorized operator.
+The queue and telemetry adapters are constructed with the dedicated GAMGAM Search D1 binding. The single-job runner receives the queue, telemetry adapter, and a page processor that must call `fetchSafePage` with `queue.readControl`; do not replace durable control with a process-local flag. The queue remains paused until the singleton control row is deliberately enabled by an authorized operator. Do not attach a scheduled trigger or deploy this runner before the production runtime, DNS-pinning transport, monitoring alerts, and operational runbook are reviewed.
 
 Apply the host-budget migration only to a dedicated GAMGAM Search database after deployment review:
 
     apps/gamgam-search/migrations/0001_host_crawl_budgets.sql
+\nApply the telemetry migration only to a dedicated GAMGAM Search database after explicit deployment approval:\n\n    apps/gamgam-search/migrations/0003_search_worker_telemetry.sql\n

@@ -85,3 +85,14 @@ test("expired leases are recovered and stale workers cannot complete reclaimed w
   assert.equal(await queue.complete(old.job_id,old.lease_token),false);
   db.close();
 });
+
+test("release returns paused work to the queue without consuming an attempt",async()=>{
+  const {db,queue}=setup();
+  await queue.enqueue({url:"https://example.com/paused",dedupeKey:"paused",maxAttempts:2});
+  const leased=await queue.claim();
+  const released=await queue.release(leased,"crawler-paused-before-processing");
+  assert.equal(released.status,"queued");
+  assert.equal(released.attempts,0);
+  assert.equal(await queue.complete(leased.job_id,leased.lease_token),false);
+  db.close();
+});
