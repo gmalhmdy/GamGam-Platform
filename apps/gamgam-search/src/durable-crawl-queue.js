@@ -107,12 +107,15 @@ function createD1CrawlerQueue(db, options = {}) {
   }
 
   async function retry(job, errorCode) {
-    if (!job || typeof job.jobId !== "string" || typeof job.leaseToken !== "string") throw new TypeError("leased-job-required");
+    const jobId = job && (job.jobId || job.job_id);
+    const leaseToken = job && (job.leaseToken || job.lease_token);
+    const attempts = job && job.attempts;
+    const maxAttempts = job && (job.maxAttempts || job.max_attempts);
+    if (typeof jobId !== "string" || typeof leaseToken !== "string") throw new TypeError("leased-job-required");
     if (typeof errorCode !== "string" || !errorCode.trim() || errorCode.length > 256) throw new TypeError("crawl-error-code-required");
     const timestamp = now();
-    const attempts = job.attempts;
-    if (!Number.isInteger(attempts) || attempts < 1 || attempts > 12) throw new RangeError("crawl-job-attempt-count-invalid");
-    const dead = attempts >= job.maxAttempts;
+    if (!Number.isInteger(attempts) || attempts < 1 || attempts > 12 || !Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 12) throw new RangeError("crawl-job-attempt-count-invalid");
+    const dead = attempts >= maxAttempts;
     const exponential = Math.min(maxDelayMs,baseDelayMs * (2 ** Math.min(attempts-1,20)));
     const sample = random();
     if (typeof sample !== "number" || sample < 0 || sample >= 1) throw new RangeError("random-source-invalid");
@@ -122,7 +125,7 @@ function createD1CrawlerQueue(db, options = {}) {
       SET status=?,available_at_ms=?,lease_token=NULL,lease_until_ms=NULL,last_error=?,updated_at_ms=?
       WHERE job_id=? AND status='leased' AND lease_token=?
       RETURNING job_id,status,available_at_ms,attempts
-    `).bind(dead ? "dead" : "queued",timestamp+delay,errorCode,timestamp,job.jobId,job.leaseToken).first();
+    `).bind(dead ? "dead" : "queued",timestamp+delay,errorCode,timestamp,jobId,leaseToken).first();
     return result ? Object.freeze(result) : null;
   }
 
