@@ -198,6 +198,12 @@ async function fetchRobotsPolicy(pageUrl, source, config) {
 
 async function fetchSafePage(input, options = {}) {
   const config = {...DEFAULTS,...options};
+  if (typeof config.getCrawlerControl !== "function") throw new TypeError("durable crawler control callback required");
+  const control = await config.getCrawlerControl();
+  if (!control || control.enabled !== true) {
+    const reason = control && typeof control.reason === "string" ? control.reason : "control-missing-or-invalid";
+    throw new Error("crawler-emergency-stop:" + reason);
+  }
   if (!config.registry || !Array.isArray(config.registry.sources)) throw new TypeError("approved source registry required");
   if (typeof config.consumeHostBudget !== "function") throw new TypeError("per-host crawl budget callback required");
   const resolver = config.resolver || dns.lookup;
