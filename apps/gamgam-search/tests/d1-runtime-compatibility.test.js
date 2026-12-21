@@ -138,7 +138,7 @@ test("integrated SQLite contract covers disabled control, host budget, queue, wo
       "SELECT host, operation_request_count, next_allowed_at_ms FROM gamgam_search_host_crawl_budgets WHERE host=?"
     ).get("publisher.example");
     assert.equal(budget.operation_request_count, 2);
-    assert.equal(budget.next_allowed_at_ms, 1_030_000);
+    assert.equal(budget.next_allowed_at_ms, 4_600_000);
 
     const events = db.prepare(
       "SELECT event_type FROM gamgam_search_worker_events ORDER BY occurred_at_ms, rowid"
