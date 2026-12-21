@@ -221,7 +221,7 @@ async function fetchSafePage(input, options = {}) {
       throw new Error("robots-disallowed:" + robotsDecision.matchedRule.path);
     }
     if (!(await config.consumeHostBudget(current.hostname,approved.source,{
-      purpose:"page",crawlDelaySeconds:robotsPolicy.crawlDelaySeconds
+      purpose:"page",crawlDelaySeconds:robotsPolicy.crawlDelaySeconds,operationId
     }))) throw new Error("host-crawl-budget-exhausted");
     const pinned = await resolvePublicDestination(current.hostname,resolver);
     const response = await request(current,pinned,config);
