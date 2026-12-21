@@ -106,6 +106,22 @@ function createD1CrawlerQueue(db, options = {}) {
     return Boolean(result);
   }
 
+  async function release(job, reason = "crawler-paused-before-processing") {
+    const jobId = job && (job.jobId || job.job_id);
+    const leaseToken = job && (job.leaseToken || job.lease_token);
+    if (typeof jobId !== "string" || typeof leaseToken !== "string") throw new TypeError("leased-job-required");
+    if (typeof reason !== "string" || !/^[a-z0-9][a-z0-9._:-]{0,95}$/i.test(reason)) throw new TypeError("crawl-release-reason-invalid");
+    const timestamp = now();
+    const result = await db.prepare(`
+      UPDATE gamgam_search_crawl_jobs
+      SET status='queued',attempts=CASE WHEN attempts>0 THEN attempts-1 ELSE 0 END,
+          available_at_ms=?,lease_token=NULL,lease_until_ms=NULL,last_error=?,updated_at_ms=?
+      WHERE job_id=? AND status='leased' AND lease_token=?
+      RETURNING job_id,status,attempts
+    `).bind(timestamp,reason,timestamp,jobId,leaseToken).first();
+    return result ? Object.freeze(result) : null;
+  }
+
   async function retry(job, errorCode) {
     const jobId = job && (job.jobId || job.job_id);
     const leaseToken = job && (job.leaseToken || job.lease_token);
@@ -129,7 +145,7 @@ function createD1CrawlerQueue(db, options = {}) {
     return result ? Object.freeze(result) : null;
   }
 
-  return Object.freeze({ readControl, enqueue, claim, complete, retry });
+  return Object.freeze({ readControl, enqueue, claim, complete, release, retry });
 }
 
 module.exports = { createD1CrawlerQueue, validateJob, CONTROL_SQL, ENQUEUE_SQL, CLAIM_SQL, REAP_SQL };
