@@ -14,7 +14,7 @@ Arabic RTL, mobile-first portal. The news feed is the first section shown when t
 
 ## Not yet connected
 - Live gold quotes, USD/EGP bank rates, a dedicated verified traffic-alert source, and relationship/human-interest editorial feed.
-- Search provider.
+- GAMGAM-owned web-search crawler, index, and query API (foundation started; no live web search yet).
 - No paid service or subscription is used or authorized.
 
 ## Verification

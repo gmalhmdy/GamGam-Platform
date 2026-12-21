@@ -1,4 +1,4 @@
-# ADR 0003: GAMGAM-owned web search engine
+# ADR 0005: GAMGAM-owned web search engine
 
 - **Status:** Accepted.
 - **Date:** 2026-12-21
