@@ -64,7 +64,7 @@ const V4_DENY = [
 ];
 const V6_DENY = [
   ["::",128],["::1",128],["::ffff:0:0",96],["64:ff9b:1::",48],
-  ["100::",64],["2001::",23],["2001:db8::",32],["2002::",16],
+  ["100::",64],["2001::",23],["2001:db8::",32],["2002::",16],["3fff::",20],
   ["fc00::",7],["fe80::",10],["ff00::",8]
 ];
 function isPublicIp(address) {
@@ -96,6 +96,14 @@ function requestPinned(url, pinned, options) {
     }, response => {
       const statusCode = response.statusCode || 0;
       const headers = response.headers || {};
+      if (Number(headers["content-length"]) > options.maxBytes) {
+        req.destroy(new Error("response-too-large"));
+        return;
+      }
+      if (headers["content-encoding"] && headers["content-encoding"] !== "identity") {
+        req.destroy(new Error("content-encoding-not-supported"));
+        return;
+      }
       response.on("data",chunk => {
         bytes += chunk.length;
         if (bytes > options.maxBytes) {
