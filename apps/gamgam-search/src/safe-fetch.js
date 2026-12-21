@@ -139,7 +139,12 @@ function robotsDirectives(headers, body) {
 const defaultRobotsCache = new Map();
 
 async function assertCrawlerRunning(config) {
-  await assertCrawlerRunning(config);
+  if (typeof config.getCrawlerControl !== "function") throw new TypeError("durable crawler control callback required");
+  const control = await config.getCrawlerControl();
+  if (!control || control.enabled !== true) {
+    const reason = control && typeof control.reason === "string" ? control.reason : "control-missing-or-invalid";
+    throw new Error("crawler-emergency-stop:" + reason);
+  }
 }
 
 async function fetchRobotsPolicy(pageUrl, source, config) {
