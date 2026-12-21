@@ -158,7 +158,7 @@ async function fetchRobotsPolicy(pageUrl, source, config) {
     }
     const approved = findEnabledSourceForUrl(current.toString(),config.registry);
     if (!approved.ok) throw new Error("robots-source-not-approved:" + approved.reason);
-    if (!(await config.consumeHostBudget(current.hostname,source,{purpose:"robots"}))) {
+    if (!(await config.consumeHostBudget(current.hostname,source,{purpose:"robots",operationId:config.operationId}))) {
       throw new Error("robots-host-budget-exhausted");
     }
     const pinned = await resolvePublicDestination(current.hostname,resolver);
