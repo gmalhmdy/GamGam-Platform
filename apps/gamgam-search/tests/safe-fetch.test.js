@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { fetchSafePage, isPublicIp, resolvePublicDestination, robotsDirectives } = require("../src/safe-fetch");
+const { parseRobotsTxt } = require("../src/robots-policy");
 
 const source = {id:"approved-source",publisher:"Approved Publisher",host:"example.com",language:"en",permissionStatus:"approved",robotsStatus:"allowed",status:"enabled",crawlIntervalSeconds:3600};
 const registry = {schemaVersion:1,sources:[source]};
@@ -10,7 +11,7 @@ const publicResolver = async () => [{address:"93.184.216.34",family:4}];
 const htmlResponse = (body="<html><title>OK</title></html>",headers={}) => ({
   statusCode:200,headers:{"content-type":"text/html; charset=utf-8",...headers},body:Buffer.from(body)
 });
-const options = extra => ({registry,resolver:publicResolver,consumeHostBudget:budget,...extra});
+const options = extra => ({registry,resolver:publicResolver,consumeHostBudget:budget,robotsPolicy:parseRobotsTxt(""),...extra});
 
 test("public IP classifier rejects private, local, reserved and documentation ranges", () => {
   for (const ip of ["0.1.2.3","10.0.0.1","100.64.0.1","127.0.0.1","169.254.1.1","172.16.0.1","192.168.1.1","198.18.0.1","192.0.2.1","203.0.113.1","224.0.0.1","255.255.255.255","::1","::","::ffff:192.168.1.1","fc00::1","fe80::1","ff02::1","2001:db8::1","2002::1","3fff::1"]) {
@@ -47,7 +48,7 @@ test("redirects are revalidated and cannot escape the approved host registry", a
 test("each same-host redirect is resolved and pinned again", async () => {
   let resolutions=0,requests=0;
   const result=await fetchSafePage("https://example.com/start",{
-    registry,consumeHostBudget:budget,
+    registry,consumeHostBudget:budget,robotsPolicy:parseRobotsTxt(""),
     resolver:async () => { resolutions++; return [{address:"93.184.216.34",family:4}]; },
     request:async () => requests++===0
       ? {statusCode:307,headers:{location:"/final"},body:Buffer.alloc(0)}
@@ -76,4 +77,83 @@ test("safe fetch rejects non-HTML, over-limit bodies and missing host budget", a
   await assert.rejects(fetchSafePage("https://example.com/a",options({
     consumeHostBudget:async()=>false,request:async()=>htmlResponse()
   })),/host-crawl-budget-exhausted/);
+});
+
+
+test("robots.txt is fetched securely and Disallow blocks the page request", async () => {
+  let calls=0;
+  await assert.rejects(fetchSafePage("https://example.com/private/page",{
+    registry,consumeHostBudget:budget,resolver:publicResolver,
+    robotsCache:new Map(),
+    request:async () => {
+      calls++;
+      return {statusCode:200,headers:{"content-type":"text/plain"},body:Buffer.from("User-agent: *\nDisallow: /private")};
+    }
+  }),/robots-disallowed/);
+  assert.equal(calls,1);
+});
+
+test("robots 404 means no published policy; 5xx fails closed", async () => {
+  let calls=0;
+  const result=await fetchSafePage("https://example.com/open",{
+    registry,consumeHostBudget:budget,resolver:publicResolver,robotsCache:new Map(),
+    request:async () => {
+      calls++;
+      return calls===1
+        ? {statusCode:404,headers:{},body:Buffer.alloc(0)}
+        : htmlResponse();
+    }
+  });
+  assert.equal(result.statusCode,200);
+  assert.equal(calls,2);
+
+  await assert.rejects(fetchSafePage("https://example.com/open",{
+    registry,consumeHostBudget:budget,resolver:publicResolver,robotsCache:new Map(),
+    request:async()=>({statusCode:503,headers:{},body:Buffer.alloc(0)})
+  }),/robots-fetch-failed:503/);
+});
+
+test("robots policy is cached and Crawl-delay is passed to the host budget", async () => {
+  const cache=new Map();
+  let calls=0, pageBudgetContext;
+  const consume=async (_host,_source,context) => {
+    if (context?.purpose==="page") pageBudgetContext=context;
+    return true;
+  };
+  const request=async () => {
+    calls++;
+    return calls===1
+      ? {statusCode:200,headers:{"content-type":"text/plain"},body:Buffer.from("User-agent: *\nCrawl-delay: 7\nDisallow: /blocked")}
+      : htmlResponse();
+  };
+  await fetchSafePage("https://example.com/one",{registry,consumeHostBudget:consume,resolver:publicResolver,request,robotsCache:cache});
+  await fetchSafePage("https://example.com/two",{registry,consumeHostBudget:consume,resolver:publicResolver,request,robotsCache:cache});
+  assert.equal(calls,3);
+  assert.equal(pageBudgetContext.crawlDelaySeconds,7);
+});
+
+test("robots redirects cannot escape the approved origin", async () => {
+  await assert.rejects(fetchSafePage("https://example.com/page",{
+    registry,consumeHostBudget:budget,resolver:publicResolver,robotsCache:new Map(),
+    request:async()=>({statusCode:302,headers:{location:"https://other.example/robots.txt"},body:Buffer.alloc(0)})
+  }),/robots-redirect-host-or-scheme-rejected/);
+});
+
+
+test("approved page redirects fetch and apply the destination host robots policy", async () => {
+  const expandedRegistry={schemaVersion:1,sources:[
+    source,
+    {id:"second-source",publisher:"Second Publisher",host:"other.example",language:"en",permissionStatus:"approved",robotsStatus:"allowed",status:"enabled",crawlIntervalSeconds:3600}
+  ]};
+  let calls=0;
+  await assert.rejects(fetchSafePage("https://example.com/start",{
+    registry:expandedRegistry,consumeHostBudget:budget,resolver:publicResolver,robotsCache:new Map(),
+    request:async url => {
+      calls++;
+      if (calls===1) return {statusCode:200,headers:{"content-type":"text/plain"},body:Buffer.from("")};
+      if (calls===2) return {statusCode:302,headers:{location:"https://other.example/blocked/page"},body:Buffer.alloc(0)};
+      return {statusCode:200,headers:{"content-type":"text/plain"},body:Buffer.from("User-agent: *\nDisallow: /blocked")};
+    }
+  }),/robots-disallowed/);
+  assert.equal(calls,3);
 });
