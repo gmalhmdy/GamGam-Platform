@@ -13,7 +13,11 @@ This directory contains the executable foundation of the GAMGAM-owned web search
 - A required per-host budget callback before robots and page requests.
 - A D1-backed atomic per-host budget adapter and migration. A single conditional UPSERT claims a host slot across workers, applies the stricter of source interval, robots Crawl-delay, and global minimum, and allows only a bounded request group within one crawl operation (robots + page + redirects).
 - A robots.txt parser and evaluator with user-agent group matching, Allow/Disallow precedence, wildcard/end-anchor support, Crawl-delay, and Sitemap collection.
-- Automatic robots.txt retrieval before each page request, same-host HTTPS redirect checks, in-process caching, 404/410 allow behavior, 401/403 disallow-all behavior, and fail-closed handling for other errors.\n- A durable single-job worker runner that checks the emergency control before claiming and again before processing, releases work without consuming an attempt when paused, and delegates page processing to the guarded fetch pipeline.\n- Bounded structured telemetry in a separate D1 migration: event type, severity, allowlisted error code, job ID, timestamps, queue health counters, and automatic expiry; raw URLs, query strings, headers, and exception messages are never stored.\n- A deterministic health-alert evaluator for stale enabled workers, queue backlog, dead-letter jobs, and recent errors; alert delivery is intentionally not configured.\n- A pre-production operations runbook covering deployment gates, emergency stop, monitoring, and cost controls.
+- Automatic robots.txt retrieval before each page request, same-host HTTPS redirect checks, in-process caching, 404/410 allow behavior, 401/403 disallow-all behavior, and fail-closed handling for other errors.
+- A durable single-job worker runner that checks the emergency control before claiming and again before processing, releases work without consuming an attempt when paused, and delegates page processing to the guarded fetch pipeline.
+- Bounded structured telemetry in a separate D1 migration: event type, severity, allowlisted error code, job ID, timestamps, queue health counters, and automatic expiry; raw URLs, query strings, headers, and exception messages are never stored.
+- A deterministic health-alert evaluator for stale enabled workers, queue backlog, dead-letter jobs, and recent errors; alert delivery is intentionally not configured.
+- A pre-production operations runbook covering deployment gates, emergency stop, monitoring, and cost controls.
 - Detection of page-level noindex/nofollow from meta robots and X-Robots-Tag.
 
 ## Security boundary — still not a live crawler
@@ -41,4 +45,10 @@ The queue and telemetry adapters are constructed with the dedicated GAMGAM Searc
 Apply the host-budget migration only to a dedicated GAMGAM Search database after deployment review:
 
     apps/gamgam-search/migrations/0001_host_crawl_budgets.sql
-\nApply the telemetry migration only to a dedicated GAMGAM Search database after explicit deployment approval:\n\n    apps/gamgam-search/migrations/0003_search_worker_telemetry.sql\n\n\nOperational readiness and alert thresholds are documented in `apps/gamgam-search/OPERATIONS.md`. The alert policy is a pure evaluator and does not send notifications.
+
+Apply the telemetry migration only to a dedicated GAMGAM Search database after explicit deployment approval:
+
+    apps/gamgam-search/migrations/0003_search_worker_telemetry.sql
+
+
+Operational readiness and alert thresholds are documented in `apps/gamgam-search/OPERATIONS.md`. The alert policy is a pure evaluator and does not send notifications.
