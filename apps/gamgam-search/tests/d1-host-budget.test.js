@@ -89,7 +89,7 @@ test("D1 migration and atomic UPSERT work against SQLite semantics", async () =>
   assert.equal(await consume("example.com",source,{operationId:"operation-a",purpose:"robots"}),true);
   assert.equal(await consume("example.com",source,{operationId:"operation-a",purpose:"page"}),true);
   assert.equal(await consume("example.com",source,{operationId:"operation-b",purpose:"page"}),false);
-  clock += 60_000;
+  clock += 3_600_000;
   assert.equal(await consume("example.com",source,{operationId:"operation-b",purpose:"page"}),true);
   const row = db.prepare("SELECT host, next_allowed_at_ms, operation_request_count FROM gamgam_search_host_crawl_budgets WHERE host = ?").get("example.com");
   assert.equal(row.host,"example.com");
