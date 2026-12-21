@@ -138,3 +138,22 @@ test("robots redirects cannot escape the approved origin", async () => {
     request:async()=>({statusCode:302,headers:{location:"https://other.example/robots.txt"},body:Buffer.alloc(0)})
   }),/robots-redirect-host-or-scheme-rejected/);
 });
+
+
+test("approved page redirects fetch and apply the destination host robots policy", async () => {
+  const expandedRegistry={schemaVersion:1,sources:[
+    source,
+    {id:"second-source",publisher:"Second Publisher",host:"other.example",language:"en",permissionStatus:"approved",robotsStatus:"allowed",status:"enabled",crawlIntervalSeconds:3600}
+  ]};
+  let calls=0;
+  await assert.rejects(fetchSafePage("https://example.com/start",{
+    registry:expandedRegistry,consumeHostBudget:budget,resolver:publicResolver,robotsCache:new Map(),
+    request:async url => {
+      calls++;
+      if (calls===1) return {statusCode:200,headers:{"content-type":"text/plain"},body:Buffer.from("")};
+      if (calls===2) return {statusCode:302,headers:{location:"https://other.example/blocked/page"},body:Buffer.alloc(0)};
+      return {statusCode:200,headers:{"content-type":"text/plain"},body:Buffer.from("User-agent: *\nDisallow: /blocked")};
+    }
+  }),/robots-disallowed/);
+  assert.equal(calls,3);
+});
