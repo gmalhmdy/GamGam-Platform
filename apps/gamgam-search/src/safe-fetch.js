@@ -138,6 +138,15 @@ function robotsDirectives(headers, body) {
 }
 const defaultRobotsCache = new Map();
 
+async function assertCrawlerRunning(config) {
+  if (typeof config.getCrawlerControl !== "function") throw new TypeError("durable crawler control callback required");
+  const control = await config.getCrawlerControl();
+  if (!control || control.enabled !== true) {
+    const reason = control && typeof control.reason === "string" ? control.reason : "control-missing-or-invalid";
+    throw new Error("crawler-emergency-stop:" + reason);
+  }
+}
+
 async function fetchRobotsPolicy(pageUrl, source, config) {
   const cache = config.robotsCache || defaultRobotsCache;
   const userAgent = config.userAgent || DEFAULTS.userAgent;
@@ -158,6 +167,7 @@ async function fetchRobotsPolicy(pageUrl, source, config) {
     }
     const approved = findEnabledSourceForUrl(current.toString(),config.registry);
     if (!approved.ok) throw new Error("robots-source-not-approved:" + approved.reason);
+    await assertCrawlerRunning(config);
     if (!(await config.consumeHostBudget(current.hostname,source,{purpose:"robots",operationId:config.operationId}))) {
       throw new Error("robots-host-budget-exhausted");
     }
@@ -198,6 +208,12 @@ async function fetchRobotsPolicy(pageUrl, source, config) {
 
 async function fetchSafePage(input, options = {}) {
   const config = {...DEFAULTS,...options};
+  if (typeof config.getCrawlerControl !== "function") throw new TypeError("durable crawler control callback required");
+  const control = await config.getCrawlerControl();
+  if (!control || control.enabled !== true) {
+    const reason = control && typeof control.reason === "string" ? control.reason : "control-missing-or-invalid";
+    throw new Error("crawler-emergency-stop:" + reason);
+  }
   if (!config.registry || !Array.isArray(config.registry.sources)) throw new TypeError("approved source registry required");
   if (typeof config.consumeHostBudget !== "function") throw new TypeError("per-host crawl budget callback required");
   const resolver = config.resolver || dns.lookup;
@@ -223,7 +239,9 @@ async function fetchSafePage(input, options = {}) {
     if (!(await config.consumeHostBudget(current.hostname,approved.source,{
       purpose:"page",crawlDelaySeconds:robotsPolicy.crawlDelaySeconds,operationId
     }))) throw new Error("host-crawl-budget-exhausted");
+    await assertCrawlerRunning(config);
     const pinned = await resolvePublicDestination(current.hostname,resolver);
+    await assertCrawlerRunning(config);
     const response = await request(current,pinned,config);
     const status = response.statusCode;
     if ([301,302,303,307,308].includes(status)) {

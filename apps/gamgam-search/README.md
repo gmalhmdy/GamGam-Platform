@@ -24,7 +24,7 @@ Robots policy is fetched and evaluated before each page request. Its cache is cu
 
 The adapter must run only in a Node.js runtime where HTTPS requests can use a custom pinned DNS lookup. Do not port it to a runtime whose network API cannot guarantee destination pinning, and do not replace it with an ordinary unpinned fetch call.
 
-The source registry must stay empty until each publisher's permission, terms, and crawl scope have been reviewed. No unrestricted crawling is enabled.
+The source registry must stay empty until each publisher's permission, terms, and crawl scope have been reviewed. No unrestricted crawling is enabled. The migration does not provision or bind a Cloudflare D1 database; apply it only to a dedicated GAMGAM Search database after explicit deployment approval. Keep the control row disabled until a reviewed production runbook, monitoring, and operator authorization exist.
 
 ## Scaling direction
 
@@ -35,6 +35,8 @@ Keep crawler workers stateless and schedulable, partition index storage, and sca
 Run from repository root:
 
     node --test apps/gamgam-search/tests/*.test.js
+
+The queue adapter is constructed with the dedicated GAMGAM Search D1 binding. Pass `queue.readControl` as `getCrawlerControl` to `fetchSafePage`; do not replace it with a process-local flag. The queue remains paused until the singleton control row is deliberately enabled by an authorized operator.
 
 Apply the host-budget migration only to a dedicated GAMGAM Search database after deployment review:
 
