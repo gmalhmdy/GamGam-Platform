@@ -138,6 +138,10 @@ function robotsDirectives(headers, body) {
 }
 const defaultRobotsCache = new Map();
 
+async function assertCrawlerRunning(config) {
+  await assertCrawlerRunning(config);
+}
+
 async function fetchRobotsPolicy(pageUrl, source, config) {
   const cache = config.robotsCache || defaultRobotsCache;
   const userAgent = config.userAgent || DEFAULTS.userAgent;
@@ -158,6 +162,7 @@ async function fetchRobotsPolicy(pageUrl, source, config) {
     }
     const approved = findEnabledSourceForUrl(current.toString(),config.registry);
     if (!approved.ok) throw new Error("robots-source-not-approved:" + approved.reason);
+    await assertCrawlerRunning(config);
     if (!(await config.consumeHostBudget(current.hostname,source,{purpose:"robots",operationId:config.operationId}))) {
       throw new Error("robots-host-budget-exhausted");
     }
@@ -229,7 +234,9 @@ async function fetchSafePage(input, options = {}) {
     if (!(await config.consumeHostBudget(current.hostname,approved.source,{
       purpose:"page",crawlDelaySeconds:robotsPolicy.crawlDelaySeconds,operationId
     }))) throw new Error("host-crawl-budget-exhausted");
+    await assertCrawlerRunning(config);
     const pinned = await resolvePublicDestination(current.hostname,resolver);
+    await assertCrawlerRunning(config);
     const response = await request(current,pinned,config);
     const status = response.statusCode;
     if ([301,302,303,307,308].includes(status)) {
