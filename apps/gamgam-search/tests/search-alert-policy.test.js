@@ -17,8 +17,8 @@ test("healthy worker with fresh heartbeat produces no alerts", () => {
 
 test("stale heartbeat is critical only while crawler is enabled", () => {
   const stale = { ...base, lastEventAtMs: 1 };
-  assert.equal(evaluateSearchHealth(stale, { now: 100_000 }).status, "critical");
-  assert.equal(evaluateSearchHealth({ ...stale, status: "paused" }, { now: 100_000 }).status, "healthy");
+  assert.equal(evaluateSearchHealth(stale, { now: 600_000 }).status, "critical");
+  assert.equal(evaluateSearchHealth({ ...stale, status: "paused" }, { now: 600_000 }).status, "healthy");
 });
 
 test("backlog, dead letters, and recent errors produce separate alert codes", () => {
@@ -37,5 +37,5 @@ test("backlog, dead letters, and recent errors produce separate alert codes", ()
 test("invalid snapshots and unsafe thresholds fail closed", () => {
   assert.throws(() => evaluateSearchHealth(null), /snapshot-required/);
   assert.throws(() => validateThresholds({ queuedBacklog: 0 }), /threshold-invalid/);
-  assert.throws(() => evaluateSearchHealth({ ...base, queue: { ...base.queue, queued: -1 } }), /invalid/);
+  const invalid = evaluateSearchHealth({ ...base, queue: { ...base.queue, queued: -1 } });\n  assert.equal(invalid.status, "critical");\n  assert.ok(invalid.alerts.some(item => item.code === "queue-metric-invalid:queued"));
 });
