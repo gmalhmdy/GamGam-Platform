@@ -113,3 +113,35 @@ test("telemetry expires old events and health summarizes queue state", async () 
   assert.equal((await telemetry.readHealth()).lastEventAtMs, null);
   db.close();
 });
+
+test("telemetry failure after lease causes retry, not a stranded lease", async () => {
+  const { db, queue, telemetry } = setup();
+  await queue.enqueue({ url: "https://example.com/a", dedupeKey: "telemetry-claim-failure", maxAttempts: 2 });
+  const wrapped = { record: async event => {
+    if (event.type === "job.claimed") throw new Error("storage unavailable");
+    return telemetry.record(event);
+  }};
+  let ran = false;
+  const result = await runSearchWorkerOnce({ queue, telemetry: wrapped, processJob: async () => { ran = true; } });
+  const row = db.prepare("SELECT status,attempts,lease_token FROM gamgam_search_crawl_jobs").get();
+  assert.equal(result.status, "retry");
+  assert.equal(ran, false);
+  assert.equal(row.status, "queued");
+  assert.equal(row.lease_token, null);
+  db.close();
+});
+
+test("completion telemetry outage does not retry already completed work", async () => {
+  const { db, queue, telemetry } = setup();
+  await queue.enqueue({ url: "https://example.com/a", dedupeKey: "telemetry-complete-failure" });
+  const wrapped = { record: async event => {
+    if (event.type === "job.completed") throw new Error("storage unavailable");
+    return telemetry.record(event);
+  }};
+  const result = await runSearchWorkerOnce({ queue, telemetry: wrapped, processJob: async () => {} });
+  const row = db.prepare("SELECT status FROM gamgam_search_crawl_jobs").get();
+  assert.equal(result.status, "completed");
+  assert.equal(result.telemetry, "degraded");
+  assert.equal(row.status, "completed");
+  db.close();
+});

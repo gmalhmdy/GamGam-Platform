@@ -36,24 +36,35 @@ async function runSearchWorkerOnce({ queue, telemetry, processJob }) {
     return Object.freeze({ status: "paused", jobId });
   }
 
-  await telemetry.record({ type: "job.claimed", jobId });
   try {
+    // A telemetry write failure after leasing must not strand the lease.
+    await telemetry.record({ type: "job.claimed", jobId });
     await processJob(job);
-    const completed = await queue.complete(jobId, leaseToken);
-    if (!completed) throw new Error("crawl-job-lease-lost");
-    await telemetry.record({ type: "job.completed", jobId });
-    return Object.freeze({ status: "completed", jobId });
   } catch (error) {
     const code = safeCode(error && error.code, "job-processing-failed");
     const outcome = await queue.retry(job, code);
     if (!outcome) throw new Error("crawl-job-retry-lease-lost");
-    await telemetry.record({
-      type: outcome.status === "dead" ? "job.dead_lettered" : "job.retry_scheduled",
-      severity: outcome.status === "dead" ? "error" : "warning",
-      jobId,
-      code
-    });
+    try {
+      await telemetry.record({
+        type: outcome.status === "dead" ? "job.dead_lettered" : "job.retry_scheduled",
+        severity: outcome.status === "dead" ? "error" : "warning",
+        jobId,
+        code
+      });
+    } catch {
+      // Queue state is already durable; monitoring outage must not undo retry/dead-letter.
+    }
     return Object.freeze({ status: outcome.status === "dead" ? "dead" : "retry", jobId, code });
+  }
+
+  const completed = await queue.complete(jobId, leaseToken);
+  if (!completed) throw new Error("crawl-job-lease-lost");
+  try {
+    await telemetry.record({ type: "job.completed", jobId });
+    return Object.freeze({ status: "completed", jobId, telemetry: "recorded" });
+  } catch {
+    // The job is durably complete; report telemetry degradation without retrying completed work.
+    return Object.freeze({ status: "completed", jobId, telemetry: "degraded" });
   }
 }
 
