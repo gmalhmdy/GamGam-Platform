@@ -6,8 +6,10 @@ on:
       - main
     paths:
       - "apps/gamgam-main/**"
+      - "apps/gamgam-search/**"
       - "scripts/build_news_feed.py"
       - "tests/gamgam-main/**"
+      - "apps/gamgam-search/tests/**"
       - ".github/workflows/gamgam-search-tests.yml"
   push:
     branches:
@@ -40,3 +42,5 @@ jobs:
         run: python -m py_compile scripts/build_news_feed.py
       - name: Test GAMGAM Search portal
         run: node --test tests/gamgam-main/main-portal.test.js
+      - name: Test GAMGAM owned-search foundation
+        run: node --test apps/gamgam-search/tests/*.test.js
