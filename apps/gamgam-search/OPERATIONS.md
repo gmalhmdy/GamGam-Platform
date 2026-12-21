@@ -6,6 +6,8 @@ This runbook describes a **pre-production, non-crawling** service. The source re
 
 No D1 database is provisioned or migrated by this repository change. No credentials, secrets, endpoints, alert destinations, or paid resources are created.
 
+**Runtime boundary:** the current safe-fetch transport depends on Node.js DNS `lookup` and a custom HTTPS `lookup` callback to pin the destination IP. Cloudflare Workers currently does not implement DNS `lookup` and its Node HTTP wrapper does not support the request `lookup` option. Do not deploy the crawler in Workers or replace pinning with ordinary Fetch. See [ADR 0006](../../docs/decisions/0006-gamgam-search-crawler-runtime-boundary.md).
+
 ## Health checks and alert policy
 
 Use `createD1SearchTelemetry(db).readHealth()` to obtain the minimal health snapshot, then pass it to `evaluateSearchHealth(snapshot, { now })`.
@@ -23,12 +25,13 @@ The evaluator is pure and does not deliver notifications. Before production, con
 
 1. A dedicated GAMGAM Search D1 database exists, with migrations 0001–0003 reviewed and applied only after explicit approval.
 2. A deployment adapter is proven compatible with the queue's SQL and D1 semantics using integration tests against the actual target runtime.
-3. The crawler runs only in a runtime that guarantees DNS destination pinning and redirect revalidation. Ordinary unpinned fetch is prohibited.
+3. The crawler runs only in a runtime that guarantees DNS destination pinning and redirect revalidation. Cloudflare Workers' current Node compatibility wrapper does not satisfy the existing custom-lookup contract.
 4. The worker composes durable control, queue, host budget, robots policy, telemetry, and safe-fetch. The kill switch is checked before every outbound request.
 5. A scheduled trigger is bounded (one job per invocation initially), has concurrency limits, and cannot bypass host budgets or control state.
 6. Alert delivery, retention, backups, restore, operator access, and emergency-stop procedures are tested.
 7. Source permissions, terms, robots rules, scope, rate limits, and removal handling are reviewed per publisher. Keep the source registry empty until then.
 8. A no-network dry run and a controlled staging test pass; production enablement requires a separate explicit operator decision.
+9. The runtime provider, data-plane connection, availability, and recurring costs are evaluated and approved separately. Do not provision a paid service by implication.
 
 ## Emergency stop
 
