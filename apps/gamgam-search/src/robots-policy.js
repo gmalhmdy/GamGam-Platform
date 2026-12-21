@@ -52,8 +52,8 @@ function parseRobotsTxt(text,userAgent="GAMGAMBot") {
     candidate,
     specificity:Math.max(-1,...candidate.agents.filter(token => token === "*" || (token && agent.includes(token))).map(token => token === "*" ? 0 : token.length))
   })).filter(item => item.specificity >= 0);
-  const best = matching.length ? Math.max(...matching.map(item => item.specificity)) : -1;
-  const selected = matching.filter(item => item.specificity === best).map(item => item.candidate);
+  const specific = matching.filter(item => item.specificity > 0);
+  const selected = (specific.length ? specific : matching.filter(item => item.specificity === 0)).map(item => item.candidate);
   const rules = selected.flatMap(item => item.rules);
   const delays = selected.map(item => item.crawlDelaySeconds).filter(value => value !== null);
   return Object.freeze({
@@ -69,7 +69,7 @@ function evaluateRobotsPolicy(policy,url) {
   const target = parsed.pathname + parsed.search;
   const matches = policy.rules.filter(rule => rule.regex.test(target));
   if (!matches.length) return Object.freeze({allowed:true,matchedRule:null});
-  matches.sort((a,b) => b.specificity - a.specificity || (a.type === "allow" ? -1 : 1));
+  matches.sort((a,b) => b.specificity - a.specificity || (a.type === b.type ? 0 : a.type === "allow" ? -1 : 1));
   const winner = matches[0];
   return Object.freeze({allowed:winner.type === "allow",matchedRule:{type:winner.type,path:winner.path}});
 }
