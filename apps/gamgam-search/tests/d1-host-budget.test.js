@@ -66,3 +66,34 @@ test("invalid source intervals, operation IDs, delays and clock values fail clos
   const badClock=createD1HostBudget(db,{now:()=>-1});
   await assert.rejects(badClock("example.com",source,{operationId:"x"}),/clock-value-invalid/);
 });
+
+
+test("D1 migration and atomic UPSERT work against SQLite semantics", async () => {
+  const { DatabaseSync } = require("node:sqlite");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const db = new DatabaseSync(":memory:");
+  const migration = fs.readFileSync(path.join(__dirname,"../migrations/0001_host_crawl_budgets.sql"),"utf8");
+  db.exec(migration);
+  let clock = 1_000;
+  const d1 = {
+    prepare(sql) {
+      return { bind(...values) {
+        return { async first() {
+          return db.prepare(sql).get(...values) || null;
+        }};
+      }};
+    }
+  };
+  const consume = createD1HostBudget(d1,{now:()=>clock,maxRequestsPerOperation:2});
+  assert.equal(await consume("example.com",source,{operationId:"operation-a",purpose:"robots"}),true);
+  assert.equal(await consume("example.com",source,{operationId:"operation-a",purpose:"page"}),true);
+  assert.equal(await consume("example.com",source,{operationId:"operation-b",purpose:"page"}),false);
+  clock += 60_000;
+  assert.equal(await consume("example.com",source,{operationId:"operation-b",purpose:"page"}),true);
+  const row = db.prepare("SELECT host, next_allowed_at_ms, operation_request_count FROM gamgam_search_host_crawl_budgets WHERE host = ?").get("example.com");
+  assert.equal(row.host,"example.com");
+  assert.equal(row.next_allowed_at_ms,clock + 3_600_000);
+  assert.equal(row.operation_request_count,1);
+  db.close();
+});
