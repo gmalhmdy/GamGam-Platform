@@ -245,10 +245,12 @@ function renderArabCurrencyPrices(assets) {
     const fresh = asset && asset.freshness && asset.freshness.stale === false &&
       asset.freshness.state === "fresh" && asset.observedAt &&
       !Number.isNaN(new Date(asset.observedAt).getTime());
-    const buyFromBank = asset && asset.directions && asset.directions.buy && asset.directions.buy.best;
-    const bankBuysFromYou = asset && asset.directions && asset.directions.sell && asset.directions.sell.best;
+    // Provider contract: directions.sell is what the customer pays when buying;
+    // directions.buy is what the institution pays when it buys from the customer.
+    const bankSellsToYou = asset && asset.directions && asset.directions.sell && asset.directions.sell.best;
+    const bankBuysFromYou = asset && asset.directions && asset.directions.buy && asset.directions.buy.best;
     const sellLine = document.createElement("span");
-    sellLine.textContent = "بيع البنك لك: " + number(fresh && buyFromBank && buyFromBank.sellerAr ? buyFromBank.value : null, asset && asset.decimals);
+    sellLine.textContent = "بيع البنك لك: " + number(fresh && bankSellsToYou && bankSellsToYou.sellerAr ? bankSellsToYou.value : null, asset && asset.decimals);
     const buyLine = document.createElement("span");
     buyLine.textContent = "شراء البنك منك: " + number(fresh && bankBuysFromYou && bankBuysFromYou.sellerAr ? bankBuysFromYou.value : null, asset && asset.decimals);
     const stamp = document.createElement("small");

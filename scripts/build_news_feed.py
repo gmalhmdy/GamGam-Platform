@@ -304,6 +304,28 @@ def load_feed_root(url, headers):
         raise
 
 
+def classify_story_category(title, summary, fallback):
+    """Correct obvious cross-category feed leakage using headline evidence."""
+    text = clean(f"{title or ''} {summary or ''}").lower()
+    sports_terms = (
+        r"كرة\s+القدم|مباراة|مباريات|دوري|دوريات|بطولة|بطولات|"
+        r"لاعب|مهاجم|مدرب|منتخب|نادي|انتقال|ضم\s+.{0,30}(?:لاعب|مهاجم)|"
+        r"برشلونة|ريال\s+مدريد|روما|ليفربول|مانشستر|أرسنال|الأهلي\s+المصري|الزمالك"
+    )
+    if re.search(sports_terms, text):
+        return "sports"
+    return fallback
+
+
+def normalized_title_key(title):
+    """Build a conservative exact-title key for cross-feed duplicate removal."""
+    value = clean(title).lower()
+    value = re.sub(r"[\u064B-\u065F\u0670]", "", value)
+    value = re.sub(r"[إأآٱ]", "ا", value)
+    value = re.sub(r"[ـ\W_]+", " ", value, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", value).strip()
+
+
 def read_feed(category, source, url):
     headers = {
         "User-Agent": "GAMGAM-News/1.0 (+https://gmalhmdy.github.io/GamGam-Platform/)",
@@ -334,7 +356,7 @@ def read_feed(category, source, url):
         publisher_home = source_node.attrib.get("url", "") if source_node is not None else ""
         link = resolve_bing_news_url(link)
         item = {
-            "category": category,
+            "category": classify_story_category(title, description, category),
             "title": title[:240],
             "url": link,
             "source": publisher_name,
@@ -426,16 +448,21 @@ def main():
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     collected, failures, seen = [], [], set()
+    seen_titles = set()
     feed_diagnostics = []
     for category, source, url in FEEDS:
         try:
             feed_items = read_feed(category, source, url)
             unique_items = 0
             for item in feed_items:
-                if item["url"] not in seen:
-                    seen.add(item["url"])
-                    collected.append(item)
-                    unique_items += 1
+                title_key = normalized_title_key(item.get("title", ""))
+                if item["url"] in seen or (title_key and title_key in seen_titles):
+                    continue
+                seen.add(item["url"])
+                if title_key:
+                    seen_titles.add(title_key)
+                collected.append(item)
+                unique_items += 1
             feed_diagnostics.append({
                 "category": category,
                 "source": source,

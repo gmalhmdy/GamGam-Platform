@@ -154,6 +154,21 @@ test("search filters the loaded publisher-attributed news without pretending to 
   assert.doesNotMatch(js, /تم استلام عبارة البحث\. ربط مزود نتائج البحث/);
 });
 
+test("Arabic bank buy/sell labels follow the provider's documented directions", () => {
+  assert.match(js, /const bankSellsToYou = asset[\s\S]*directions\.sell[\s\S]*directions\.sell\.best/);
+  assert.match(js, /const bankBuysFromYou = asset[\s\S]*directions\.buy[\s\S]*directions\.buy\.best/);
+  assert.match(js, /بيع البنك لك: .*bankSellsToYou/);
+  assert.match(js, /شراء البنك منك: .*bankBuysFromYou/);
+});
+
+test("news builder corrects obvious sports stories and removes exact cross-feed headline duplicates", () => {
+  assert.match(feedBuilder, /def classify_story_category\(/);
+  assert.match(feedBuilder, /return "sports"/);
+  assert.match(feedBuilder, /def normalized_title_key\(/);
+  assert.match(feedBuilder, /seen_titles = set\(\)/);
+  assert.match(feedBuilder, /title_key in seen_titles/);
+});
+
 test("category filtering updates visibility and accessible pressed state", () => {
   assert.match(js, /card\.hidden = !matchesCategory \|\| !matchesQuery/);
   assert.match(js, /setAttribute\("aria-pressed"/);
