@@ -6,9 +6,10 @@ const path=require("node:path");
 const {DatabaseSync}=require("node:sqlite");
 const {createD1CrawlerQueue}=require("../src/durable-crawl-queue");
 
-function setup(){
+function setup(enabled=true){
   const db=new DatabaseSync(":memory:");
   db.exec(fs.readFileSync(path.join(__dirname,"../migrations/0002_crawler_control_and_queue.sql"),"utf8"));
+  if(enabled) db.prepare("UPDATE gamgam_search_crawler_control SET enabled=1,reason='test-enabled' WHERE singleton_id=1").run();
   let clock=10_000;
   let token=0;
   const queue=createD1CrawlerQueue({
@@ -21,7 +22,7 @@ function setup(){
 }
 
 test("crawler control is seeded disabled and missing/invalid state fails closed",async()=>{
-  const {db,queue}=setup();
+  const {db,queue}=setup(false);
   assert.deepEqual(await queue.readControl(),{enabled:false,reason:"disabled-by-default"});
   db.prepare("DELETE FROM gamgam_search_crawler_control").run();
   assert.deepEqual(await queue.readControl(),{enabled:false,reason:"control-missing-or-invalid"});
