@@ -16,7 +16,7 @@ This directory contains the first executable foundation of the GAMGAM-owned web 
 
 The safe-fetch adapter is a low-level Node.js transport module. It is not connected to a scheduler, queue, index store, or public search API. The source registry remains empty, so no site can be fetched through the approved-source path.
 
-**Robots.txt is not yet fetched or parsed automatically.** The registry's \`robotsStatus\` is only a reviewed source-level gate, not proof that every URL path is currently crawlable. Before any production crawl, GAMGAM must add a robots.txt retrieval/cache/parser with fail-closed handling for unavailable or server-error responses, apply Allow/Disallow rules to each path, and enforce crawl-delay where present. Page-level noindex/nofollow is surfaced by the adapter and must be honored by the indexing pipeline.
+**Robots.txt is not yet fetched or parsed automatically.** The registry's \`robotsStatus\` is only a reviewed source-level gate, not proof that every URL path is currently crawlable. Before any production crawl, GAMGAM must add a durable/shared host-budget implementation, kill switch, and scheduler. The source registry must remain empty until publisher permission and terms are reviewed. Page-level noindex/nofollow is surfaced by the adapter and must be honored by the indexing pipeline.
 
 The adapter must run only in a Node.js runtime where the HTTPS request can use a custom pinned DNS lookup. Do not port this code to a runtime whose network API cannot guarantee destination pinning. It must not be replaced with an ordinary unpinned \`fetch(url)\`.
 
