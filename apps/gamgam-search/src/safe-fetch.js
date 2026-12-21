@@ -88,6 +88,8 @@ function requestPinned(url, pinned, options) {
   return new Promise((resolve,reject) => {
     const chunks = [];
     let bytes = 0;
+    let timer;
+    const clearDeadline = () => { if (timer) clearTimeout(timer); };
     const req = https.request({
       protocol:"https:", hostname:url.hostname, port:443, path:url.pathname + url.search,
       method:"GET", agent:false, servername:url.hostname,
@@ -112,11 +114,11 @@ function requestPinned(url, pinned, options) {
         }
         chunks.push(chunk);
       });
-      response.on("end",() => resolve({statusCode,headers,body:Buffer.concat(chunks)}));
-      response.on("error",reject);
+      response.on("end",() => { clearDeadline(); resolve({statusCode,headers,body:Buffer.concat(chunks)}); });
+      response.on("error",error => { clearDeadline(); reject(error); });
     });
-    req.setTimeout(options.timeoutMs,() => req.destroy(new Error("request-timeout")));
-    req.on("error",reject);
+    timer = setTimeout(() => req.destroy(new Error("request-timeout")),options.timeoutMs);
+    req.on("error",error => { clearDeadline(); reject(error); });
     req.end();
   });
 }
