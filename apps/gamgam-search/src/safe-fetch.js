@@ -4,11 +4,14 @@ const dns = require("node:dns").promises;
 const https = require("node:https");
 const net = require("node:net");
 const { findEnabledSourceForUrl } = require("./source-registry");
+const { parseRobotsTxt, evaluateRobotsPolicy } = require("./robots-policy");
 
 const DEFAULTS = Object.freeze({
   timeoutMs: 8000,
   maxBytes: 1024 * 1024,
   maxRedirects: 3,
+  maxRobotsBytes: 256 * 1024,
+  robotsCacheTtlMs: 60 * 60 * 1000,
   userAgent: "GAMGAMBot/0.1 (+https://gamgam.example/search-crawler-policy)"
 });
 
@@ -64,7 +67,7 @@ const V4_DENY = [
 ];
 const V6_DENY = [
   ["::",128],["::1",128],["::ffff:0:0",96],["64:ff9b:1::",48],
-  ["100::",64],["2001::",23],["2001:db8::",32],["2002::",16],["3fff::",20],["3fff::",20],
+  ["100::",64],["2001::",23],["2001:db8::",32],["2002::",16],["3fff::",20],
   ["fc00::",7],["fe80::",10],["ff00::",8]
 ];
 function isPublicIp(address) {
@@ -94,7 +97,7 @@ function requestPinned(url, pinned, options) {
       protocol:"https:", hostname:url.hostname, port:443, path:url.pathname + url.search,
       method:"GET", agent:false, servername:url.hostname,
       lookup:(_host,_opts,callback) => callback(null,pinned.address,pinned.family),
-      headers:{ "user-agent":options.userAgent, "accept":"text/html,application/xhtml+xml;q=0.9", "accept-encoding":"identity", "host":url.host }
+      headers:{ "user-agent":options.userAgent, "accept":"text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1", "accept-encoding":"identity", "host":url.host }
     }, response => {
       const statusCode = response.statusCode || 0;
       const headers = response.headers || {};
@@ -132,6 +135,66 @@ function robotsDirectives(headers, body) {
   return { noindex:directives.includes("noindex") || directives.includes("none"),
     nofollow:directives.includes("nofollow") || directives.includes("none") };
 }
+const defaultRobotsCache = new Map();
+
+async function fetchRobotsPolicy(pageUrl, source, config) {
+  const cache = config.robotsCache || defaultRobotsCache;
+  const userAgent = config.userAgent || DEFAULTS.userAgent;
+  const origin = new URL(pageUrl).origin;
+  const cacheKey = origin + "|" + userAgent.toLowerCase();
+  const now = typeof config.now === "function" ? config.now() : Date.now();
+  const cached = cache.get(cacheKey);
+  if (cached && cached.expiresAt > now) return cached.policy;
+
+  const resolver = config.resolver || dns.lookup;
+  const request = config.request || requestPinned;
+  let current = new URL("/robots.txt",origin);
+  let redirects = 0;
+  let response;
+  while (true) {
+    if (current.protocol !== "https:" || current.hostname !== new URL(origin).hostname) {
+      throw new Error("robots-redirect-host-or-scheme-rejected");
+    }
+    const approved = findEnabledSourceForUrl(current.toString(),config.registry);
+    if (!approved.ok) throw new Error("robots-source-not-approved:" + approved.reason);
+    if (!(await config.consumeHostBudget(current.hostname,source,{purpose:"robots"}))) {
+      throw new Error("robots-host-budget-exhausted");
+    }
+    const pinned = await resolvePublicDestination(current.hostname,resolver);
+    response = await request(current,pinned,{...config,maxBytes:config.maxRobotsBytes || DEFAULTS.maxRobotsBytes});
+    if ([301,302,303,307,308].includes(response.statusCode)) {
+      if (redirects >= 5) throw new Error("robots-redirect-limit-exceeded");
+      if (!response.headers.location) throw new Error("robots-redirect-location-missing");
+      const next = new URL(response.headers.location,current);
+      if (next.protocol !== "https:" || next.hostname !== current.hostname) {
+        throw new Error("robots-redirect-host-or-scheme-rejected");
+      }
+      current = next;
+      redirects += 1;
+      continue;
+    }
+    break;
+  }
+
+  let policy;
+  if (response.statusCode === 404 || response.statusCode === 410) {
+    policy = parseRobotsTxt("",userAgent);
+  } else if (response.statusCode === 401 || response.statusCode === 403) {
+    policy = parseRobotsTxt("User-agent: *\nDisallow: /",userAgent);
+  } else if (response.statusCode >= 200 && response.statusCode < 300) {
+    const contentType = String(response.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+    if (contentType !== "text/plain") throw new Error("robots-content-type-rejected");
+    const body = Buffer.isBuffer(response.body) ? response.body : Buffer.from(response.body || "");
+    if (body.length > (config.maxRobotsBytes || DEFAULTS.maxRobotsBytes)) throw new Error("robots-response-too-large");
+    policy = parseRobotsTxt(body.toString("utf8"),userAgent);
+  } else {
+    // Network errors and server failures must not silently turn into permission to crawl.
+    throw new Error("robots-fetch-failed:" + response.statusCode);
+  }
+  cache.set(cacheKey,{policy,expiresAt:now + (config.robotsCacheTtlMs || DEFAULTS.robotsCacheTtlMs)});
+  return policy;
+}
+
 async function fetchSafePage(input, options = {}) {
   const config = {...DEFAULTS,...options};
   if (!config.registry || !Array.isArray(config.registry.sources)) throw new TypeError("approved source registry required");
@@ -141,10 +204,22 @@ async function fetchSafePage(input, options = {}) {
   let current;
   try { current = new URL(input); } catch { throw new TypeError("invalid-url"); }
   let redirects = 0;
+  let robotsHost = null;
+  let robotsPolicy = null;
   while (true) {
     const approved = findEnabledSourceForUrl(current.toString(),config.registry);
     if (!approved.ok) throw new Error("source-not-approved:" + approved.reason);
-    if (!(await config.consumeHostBudget(current.hostname,approved.source))) throw new Error("host-crawl-budget-exhausted");
+    if (robotsHost !== current.hostname) {
+      robotsPolicy = config.robotsPolicy || await fetchRobotsPolicy(current,approved.source,config);
+      robotsHost = current.hostname;
+    }
+    const robotsDecision = evaluateRobotsPolicy(robotsPolicy,current);
+    if (!robotsDecision.allowed) {
+      throw new Error("robots-disallowed:" + robotsDecision.matchedRule.path);
+    }
+    if (!(await config.consumeHostBudget(current.hostname,approved.source,{
+      purpose:"page",crawlDelaySeconds:robotsPolicy.crawlDelaySeconds
+    }))) throw new Error("host-crawl-budget-exhausted");
     const pinned = await resolvePublicDestination(current.hostname,resolver);
     const response = await request(current,pinned,config);
     const status = response.statusCode;
@@ -172,4 +247,5 @@ async function fetchSafePage(input, options = {}) {
     });
   }
 }
-module.exports = { fetchSafePage, isPublicIp, resolvePublicDestination, robotsDirectives };
+
+module.exports = { fetchSafePage, fetchRobotsPolicy, isPublicIp, resolvePublicDestination, robotsDirectives };
