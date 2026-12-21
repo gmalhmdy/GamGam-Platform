@@ -7,6 +7,8 @@
 
 ## Context
 
+> **Search ownership clarification (ADR 0005):** GAMGAM web search is an independently owned crawler, index, query API, and ranking system. This ADR governs the Main portal and news presentation; it does not authorize a third-party web-search provider. Publisher RSS/news feeds are a separate news-ingestion capability.
+
 The six-product taxonomy establishes GAMGAM Search, Help, Share, Video, AI, and Account as distinct product boundaries. It does not yet state clearly what a person sees first when opening the GAMGAM brand, or where local and international news belongs.
 
 The product owner has directed that the main GAMGAM experience carry the search engine and local and global news. This must be represented without creating a seventh application or weakening the independent ownership of the six products.
@@ -41,7 +43,7 @@ This is a product and architecture target, not a claim that the interface or int
 | Capability | Owner | Notes |
 |---|---|---|
 | Main portal shell and cross-app navigation | GAMGAM platform experience | Shared entry point; not a seventh app |
-| Web/resource search | GAMGAM Search | Provider-backed initially only if licensed and disclosed |
+| Web/resource search | GAMGAM Search | GAMGAM-owned crawler, index, query API, and ranking per ADR 0005; not a third-party search-results provider |
 | Local and international news discovery | GAMGAM Search | Feed aggregation and discovery; not a newsroom or original publisher by default |
 | Digital guidance | GAMGAM Help | Separate product boundary and acceptance criteria |
 | Identity and account controls | GAMGAM Account | Registration remains optional for public search/news unless a justified feature requires it |
@@ -56,7 +58,7 @@ This is a product and architecture target, not a claim that the interface or int
 
 ## Non-decisions
 
-This ADR does not choose a search engine, news aggregator, RSS/API vendor, framework, database, hosting provider, analytics service, monetization model, or launch date. It does not authorize paid services, article republishing, a newsroom, or an independent web index.
+This ADR does not choose a news aggregator, RSS/API vendor, framework, database, hosting provider, analytics service, monetization model, or launch date. The separate web-search ownership and architecture decision is recorded in ADR 0005. This ADR does not authorize paid services, article republishing, or a newsroom.
 
 ## Acceptance checks before live implementation
 
