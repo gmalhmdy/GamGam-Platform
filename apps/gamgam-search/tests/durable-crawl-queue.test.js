@@ -61,9 +61,9 @@ test("retry uses bounded exponential delay and dead-letters at max attempts",asy
   const first=await queue.claim();
   const retried=await queue.retry(first,"network-timeout");
   assert.equal(retried.status,"queued");
-  assert.equal(retried.available_at_ms,10_200);
+  assert.equal(retried.available_at_ms,10_100);
   assert.equal(await queue.claim(),null);
-  setClock(10_200);
+  setClock(10_100);
   const second=await queue.claim();
   const dead=await queue.retry(second,"repeated-timeout");
   assert.equal(dead.status,"dead");
