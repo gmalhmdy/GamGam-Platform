@@ -88,6 +88,19 @@ async function resolvePublicDestination(hostname, resolver = dns.lookup) {
   // Pin one validated answer. No second DNS lookup is permitted by the request adapter.
   return Object.freeze({ address:answers[0].address, family:net.isIP(answers[0].address) });
 }
+function createPinnedLookup(pinned) {
+  if (!pinned || typeof pinned.address !== "string" || ![4,6].includes(pinned.family)) {
+    throw new TypeError("pinned-address-invalid");
+  }
+  return (_hostname, lookupOptions, callback) => {
+    if (lookupOptions && lookupOptions.all === true) {
+      callback(null, [{ address:pinned.address, family:pinned.family }]);
+      return;
+    }
+    callback(null, pinned.address, pinned.family);
+  };
+}
+
 function requestPinned(url, pinned, options) {
   return new Promise((resolve,reject) => {
     const chunks = [];
@@ -97,7 +110,7 @@ function requestPinned(url, pinned, options) {
     const req = https.request({
       protocol:"https:", hostname:url.hostname, port:443, path:url.pathname + url.search,
       method:"GET", agent:false, servername:url.hostname,
-      lookup:(_host,_opts,callback) => callback(null,pinned.address,pinned.family),
+      lookup:createPinnedLookup(pinned),
       headers:{ "user-agent":options.userAgent, "accept":"text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1", "accept-encoding":"identity", "host":url.host }
     }, response => {
       const statusCode = response.statusCode || 0;
@@ -269,4 +282,4 @@ async function fetchSafePage(input, options = {}) {
   }
 }
 
-module.exports = { fetchSafePage, fetchRobotsPolicy, isPublicIp, resolvePublicDestination, robotsDirectives };
+module.exports = { fetchSafePage, fetchRobotsPolicy, isPublicIp, resolvePublicDestination, robotsDirectives, createPinnedLookup };
