@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { fetchSafePage, isPublicIp, resolvePublicDestination, robotsDirectives } = require("../src/safe-fetch");
+const { fetchSafePage, isPublicIp, resolvePublicDestination, robotsDirectives, createPinnedLookup } = require("../src/safe-fetch");
 const { parseRobotsTxt } = require("../src/robots-policy");
 
 const source = {id:"approved-source",publisher:"Approved Publisher",host:"example.com",language:"en",permissionStatus:"approved",robotsStatus:"allowed",status:"enabled",crawlIntervalSeconds:3600};
@@ -18,6 +18,21 @@ test("public IP classifier rejects private, local, reserved and documentation ra
     assert.equal(isPublicIp(ip),false,ip);
   }
   for (const ip of ["8.8.8.8","1.1.1.1","2606:4700:4700::1111"]) assert.equal(isPublicIp(ip),true,ip);
+});
+
+test("pinned DNS lookup supports Node all:true and single-address callback contracts", () => {
+  const lookup = createPinnedLookup({address:"93.184.216.34",family:4});
+  let allResult;
+  lookup("example.com",{all:true},(error,addresses)=>{allResult={error,addresses};});
+  assert.equal(allResult.error,null);
+  assert.deepEqual(allResult.addresses,[{address:"93.184.216.34",family:4}]);
+
+  let singleResult;
+  lookup("example.com",{all:false},(error,address,family)=>{singleResult={error,address,family};});
+  assert.equal(singleResult.error,null);
+  assert.equal(singleResult.address,"93.184.216.34");
+  assert.equal(singleResult.family,4);
+  assert.throws(()=>createPinnedLookup(null), /pinned-address-invalid/);
 });
 
 test("DNS resolution rejects a mixed public/private answer set", async () => {
