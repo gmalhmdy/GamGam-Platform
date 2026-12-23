@@ -4,91 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>إدارة توزيعات GAMGAM Play</title>
+  <title>إدارة إصدارات GAMGAM Play</title>
   <link rel="stylesheet" href="../styles.css">
   <style>
     body{max-width:900px;margin:auto;padding:24px 16px;color:#e9edf5;background:#101d35;font-family:system-ui,sans-serif}
     main{display:grid;gap:18px}.panel{background:#172744;border:1px solid #344664;border-radius:14px;padding:18px}
-    h1,h2{color:#d8ad55}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-    label{display:grid;gap:6px;font-size:14px}input,select,textarea,button{font:inherit;border-radius:8px;padding:10px;border:1px solid #52647f;background:#0d1930;color:#fff;min-width:0}
-    textarea{min-height:80px}button{background:#d8ad55;color:#101d35;font-weight:700;cursor:pointer;border:0}
-    button:disabled{opacity:.5;cursor:not-allowed}.hint{color:#c4cede;font-size:13px;line-height:1.7}
-    #status{white-space:pre-wrap;padding:12px;border-radius:8px;background:#0d1930;min-height:48px}
-    .danger{color:#ffd5a8}.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
+    h1,h2{color:#d8ad55}.hint{color:#c4cede;font-size:14px;line-height:1.9}
+    a{color:#d8ad55;overflow-wrap:anywhere}.steps{padding-right:22px;line-height:2}
+    code{direction:ltr;display:inline-block;overflow-wrap:anywhere;color:#fff}
   </style>
 </head>
 <body>
-  <header><p>GAMGAM / من مصر إلى العالم</p><h1>إدارة التطبيقات وملفات التثبيت</h1></header>
+  <header><p>GAMGAM / من مصر إلى العالم</p><h1>إدارة إصدارات GAMGAM Play</h1></header>
   <main>
     <section class="panel">
-      <h2>اتصال الإدارة</h2>
-      <div class="fields">
-        <label>عنوان API
-          <input id="api" type="url" placeholder="https://اسم-العامل.workers.dev" autocomplete="url">
-        </label>
-        <label>رمز الإدارة
-          <input id="token" type="password" autocomplete="off" placeholder="أدخل الرمز يدويًا">
-        </label>
-      </div>
-      <p class="hint danger">الرمز يظل في ذاكرة الصفحة الحالية فقط ولا يُحفظ في التخزين المحلي أو ملفات الموقع. لا تشارك هذه الصفحة أو الرمز مع أي شخص.</p>
+      <h2>نظام التنزيل بدون فوترة</h2>
+      <p class="hint">يعتمد المتجر على ملفات الإصدارات المنشورة في GitHub Releases. لا توجد خدمة تخزين مدفوعة، ولا بطاقة دفع، ولا تفويض خصم، ولا رمز R2. روابط الإصدارات المنشورة عامة ويمكن لأي شخص الوصول إليها.</p>
+      <p><a href="https://github.com/gmalhmdy/GamGam-Platform/releases" target="_blank" rel="noopener noreferrer">عرض إصدارات GAMGAM Platform</a></p>
     </section>
     <section class="panel">
-      <h2>بيانات التطبيق</h2>
-      <div class="fields">
-        <label>المعرّف الثابت (إنجليزي)
-          <input id="app-id" maxlength="63" placeholder="nakla">
-        </label>
-        <label>اسم التطبيق
-          <input id="app-name" maxlength="100" placeholder="اسم التطبيق">
-        </label>
-        <label>الناشر
-          <input id="publisher" maxlength="120" placeholder="اسم الناشر">
-        </label>
-        <label>القسم
-          <input id="category" maxlength="60" placeholder="logistics-transport">
-        </label>
-        <label>نوع التطبيق
-          <select id="app-type"><option value="native">تطبيق أصلي قابل للتثبيت</option><option value="pwa">تطبيق ويب تقدمي</option><option value="web">تطبيق ويب</option></select>
-        </label>
-        <label>ملكية التطبيق
-          <select id="owner-type"><option value="gamgam">مملوك لـ GAMGAM</option><option value="external_authorized">ناشر خارجي بتصريح</option></select>
-        </label>
-        <label>مرجع إثبات المصدر
-          <input id="provenance" maxlength="500" placeholder="رابط المستودع أو مصدر البناء">
-        </label>
-        <label>مرجع تصريح إعادة التوزيع (للناشر الخارجي)
-          <input id="permission" maxlength="500" placeholder="مرجع موافقة الناشر">
-        </label>
-      </div>
-      <label>وصف مختصر
-        <textarea id="summary" maxlength="500" placeholder="وصف واضح للتطبيق"></textarea>
-      </label>
-      <div class="row"><button id="save-app" type="button">حفظ بيانات التطبيق كمسودة</button><button id="publish-app" type="button">نشر بطاقة التطبيق</button></div>
+      <h2>طريقة إضافة ملف تثبيت لأي تطبيق</h2>
+      <ol class="steps">
+        <li>تأكد أن لديك ملف تثبيت حقيقيًا من مصدر البناء، وليس رابط معاينة ويب.</li>
+        <li>أنشئ إصدارًا منشورًا في GitHub Releases بمستودع التطبيق، وأرفق الملف كأصل (Asset).</li>
+        <li>راجع الناشر وحقوق التوزيع. التطبيقات الخارجية تحتاج تصريحًا موثقًا وصريحًا من صاحبها قبل إعادة الاستضافة أو التوزيع.</li>
+        <li>احسب بصمة SHA-256 وحجم الملف، وسجّل رابط صفحة الإصدار ورابط الملف المباشر.</li>
+        <li>أضف بيانات الإصدار إلى مصفوفة <code>installers</code> داخل كتالوج التطبيق المناسب، ثم افتح طلب سحب لمراجعة التغييرات والاختبارات.</li>
+        <li>لن يظهر زر التنزيل إلا إذا كان الإصدار منشورًا، والرابط من GitHub Releases، والبيانات مكتملة وصالحة.</li>
+      </ol>
+      <p class="hint">الحد الأقصى لكل ملف أقل من 2 جيجابايت حسب حدود GitHub Releases. لا ترفع ملفات سرية أو ملفات لا تملك حق توزيعها. تسجيل SHA-256 لا يُعد فحصًا ضد الفيروسات أو إثباتًا لسلامة الملف.</p>
+      <p><a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases" target="_blank" rel="noopener noreferrer">شرح GitHub Releases وحدود الملفات</a></p>
     </section>
     <section class="panel">
-      <h2>رفع إصدار</h2>
-      <div class="fields">
-        <label>رقم الإصدار
-          <input id="version" maxlength="64" placeholder="1.0.0">
-        </label>
-        <label>النظام
-          <select id="platform"><option value="android">Android — APK</option><option value="windows">Windows — EXE / MSI</option><option value="macos">macOS — DMG / PKG</option><option value="linux">Linux — DEB / RPM / AppImage</option></select>
-        </label>
-        <label>ملف التثبيت
-          <input id="package" type="file">
-        </label>
-      </div>
-      <p class="hint">الحد الأقصى 100 ميجابايت للملف. يتم فحص الامتداد والتوقيع الأولي وحساب SHA-256. هذا ليس فحصًا ضد الفيروسات ولا شهادة أمان. الرفع ينشئ إصدارًا كمسودة ولا ينشره تلقائيًا.</p>
-      <div class="row">
-        <button id="upload" type="button">رفع الإصدار كمسودة</button>
-        <button id="publish" type="button">نشر الإصدار بعد المراجعة</button>
-      </div>
-    </section>
-    <section class="panel">
-      <h2>حالة العملية</h2>
-      <div id="status" role="status" aria-live="polite">لم يتم الاتصال بعد.</div>
+      <h2>نموذج بيانات الإصدار</h2>
+      <pre dir="ltr"><code>{
+  "platform": "android",
+  "version": "1.0.0",
+  "status": "published",
+  "verificationStatus": "verified",
+  "sourceRepository": "OWNER/REPOSITORY",
+  "tag": "v1.0.0",
+  "releaseUrl": "https://github.com/OWNER/REPOSITORY/releases/tag/v1.0.0",
+  "downloadUrl": "https://github.com/OWNER/REPOSITORY/releases/download/v1.0.0/app.apk",
+  "fileName": "app.apk",
+  "sizeBytes": 12345678,
+  "sha256": "64-character-hex-digest"
+}</code></pre>
+      <p class="hint">للتطبيقات غير المملوكة لـ GAMGAM، أضف الحقل <code>redistributionPermissionReference</code> الذي يشير إلى تصريح إعادة التوزيع. لا توجد حاليًا ملفات تثبيت منشورة لنقلة؛ تظل معاينة الويب منفصلة حتى توفير APK رسمي وموافقة الناشر.</p>
     </section>
   </main>
-  <script src="./admin.js" defer></script>
 </body>
 </html>
