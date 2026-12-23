@@ -79,7 +79,7 @@ function verifiedReleaseInstallers(entry) {
         downloadParts[2] === "releases" && downloadParts[3] === "download" &&
         releaseParts[2] === "releases" && releaseParts[3] === "tag" &&
         downloadParts[4] === release.tag && releaseParts[4] === release.tag &&
-        downloadParts.slice(5).join("/") === release.fileName;
+        decodeURIComponent(downloadParts.slice(5).join("/")) === release.fileName;
     } catch { return false; }
   });
 }
