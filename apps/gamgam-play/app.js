@@ -129,7 +129,27 @@ function createCard(entry, region) {
   actions.className = "card-actions";
   const externalPages = verifiedPublisherPages(entry, region);
   const internalUrl = verifiedDestination(entry);
-  if (externalPages.length) {
+  if (entry.downloadMode === "web_app_preview" && entry.verificationStatus === "publisher_page_declared_unverified") {
+    let previewUrl = null;
+    try {
+      const candidate = new URL(entry.officialPage);
+      if (candidate.protocol === "https:" && candidate.hostname === entry.sourceHost &&
+          entry.source === "https://github.com/gmalhmdy/Naklaplatfrom") previewUrl = candidate.href;
+    } catch { /* Invalid or untrusted preview URL: do not render an action. */ }
+    if (previewUrl) {
+      const action = document.createElement("a");
+      action.className = "app-action";
+      action.href = previewUrl;
+      action.target = "_blank";
+      action.rel = "noopener noreferrer";
+      action.textContent = "فتح نسخة الويب (معاينة)";
+      actions.append(action);
+      const source = document.createElement("p");
+      source.className = "source-note";
+      source.textContent = "هذا رابط نسخة الويب المعلنة في مستودع نقلة، ولم يتم التحقق من عمل الصفحة الآن. لا يوجد تنزيل APK Android معتمد حاليًا.";
+      details.append(source);
+    }
+  } else if (externalPages.length) {
     externalPages.forEach((destination) => {
       const action = document.createElement("a");
       action.className = "app-action verified";
