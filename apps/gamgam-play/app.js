@@ -129,7 +129,28 @@ function createCard(entry, region) {
   actions.className = "card-actions";
   const externalPages = verifiedPublisherPages(entry, region);
   const internalUrl = verifiedDestination(entry);
-  if (externalPages.length) {
+  if (entry.preview?.type === "web" && entry.preview.verificationStatus === "declared_unverified") {
+    let previewUrl = null;
+    try {
+      const candidate = new URL(entry.preview.url);
+      const source = new URL(entry.preview.source);
+      if (candidate.protocol === "https:" && candidate.hostname === entry.preview.sourceHost &&
+          source.protocol === "https:" && source.hostname === "github.com") previewUrl = candidate.href;
+    } catch { /* Invalid or untrusted preview URL: do not render an action. */ }
+    if (previewUrl) {
+      const action = document.createElement("a");
+      action.className = "app-action";
+      action.href = previewUrl;
+      action.target = "_blank";
+      action.rel = "noopener noreferrer";
+      action.textContent = "فتح معاينة الويب";
+      actions.append(action);
+      const source = document.createElement("p");
+      source.className = "source-note";
+      source.textContent = "هذه معاينة ويب معلنة من مصدر المشروع ولم يتم التحقق من إتاحتها الحية. لا يوجد ملف تثبيت موثّق لهذا التطبيق.";
+      details.append(source);
+    }
+  } else if (externalPages.length) {
     externalPages.forEach((destination) => {
       const action = document.createElement("a");
       action.className = "app-action verified";
@@ -189,15 +210,18 @@ function render(entries) {
 
 async function start() {
   try {
-    const [internalResponse, externalResponse] = await Promise.all([
+    const [internalResponse, externalResponse, previewResponse] = await Promise.all([
       fetch("catalog.json", { cache: "no-store" }),
       fetch("store-catalog.json", { cache: "no-store" }),
+      fetch("preview-catalog.json", { cache: "no-store" }),
     ]);
-    if (!internalResponse.ok || !externalResponse.ok) throw new Error("catalog unavailable");
+    if (!internalResponse.ok || !externalResponse.ok || !previewResponse.ok) throw new Error("catalog unavailable");
     const internalCatalog = await internalResponse.json();
     const externalCatalog = await externalResponse.json();
-    if (!Array.isArray(internalCatalog.entries) || !Array.isArray(externalCatalog.entries)) throw new Error("invalid catalog");
-    const entries = [...internalCatalog.entries, ...externalCatalog.entries];
+    const previewCatalog = await previewResponse.json();
+    if (!Array.isArray(internalCatalog.entries) || !Array.isArray(externalCatalog.entries) ||
+        !Array.isArray(previewCatalog.entries)) throw new Error("invalid catalog");
+    const entries = [...internalCatalog.entries, ...externalCatalog.entries, ...previewCatalog.entries];
     render(entries);
     [search, filter, categoryFilter, platformFilter, document.getElementById("region-filter")].forEach((control) => {
       control.addEventListener(control.tagName === "INPUT" ? "input" : "change", () => render(entries));

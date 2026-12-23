@@ -363,7 +363,8 @@ test("every software category has at least three entries and unique category fil
   const values = [...select[1].matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]).filter((value) => value !== "all");
   assert.equal(new Set(values).size, values.length);
   const internal = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
-  const allCategories = new Set([...counts.keys(), ...internal.entries.map((entry) => entry.category)]);
+  const previews = JSON.parse(fs.readFileSync(path.join(__dirname, "../../apps/gamgam-play/preview-catalog.json"), "utf8"));
+  const allCategories = new Set([...counts.keys(), ...internal.entries.map((entry) => entry.category), ...previews.entries.map((entry) => entry.category)]);
   assert.deepEqual(new Set(values), allCategories);
 });
 
@@ -516,4 +517,23 @@ test("GAMGAM AI is the first planned product and is not falsely marked available
   assert.match(charter, /لا توجد خدمة ذكاء اصطناعي متصلة/);
   assert.match(charter, /لا تفعيل لخدمة مدفوعة/);
   assert.match(charter, /عدم تخزين نصوص المحادثات/);
+});
+
+
+test("application previews are separate from external software and never masquerade as installers", () => {
+  const previews = JSON.parse(fs.readFileSync(path.join(__dirname, "../../apps/gamgam-play/preview-catalog.json"), "utf8"));
+  const nakla = previews.entries.find((entry) => entry.id === "nakla");
+  assert.ok(nakla);
+  assert.equal(nakla.availability, "preview");
+  assert.equal(nakla.preview.type, "web");
+  assert.equal(nakla.preview.verificationStatus, "declared_unverified");
+  assert.deepEqual(nakla.installers, []);
+  const store = JSON.parse(fs.readFileSync(storeCatalogPath, "utf8"));
+  assert.equal(store.entries.some((entry) => entry.id === "nakla"), false);
+  const script = fs.readFileSync(playScriptPath, "utf8");
+  assert.match(script, /fetch\("preview-catalog\.json"/);
+  assert.match(script, /entry\.preview\?\.type === "web"/);
+  assert.equal(previews.policy.previewsAreNotInstallers, true);
+  assert.equal(previews.policy.installersRequireVerifiedFiles, true);
+  assert.match(script, /لا يوجد ملف تثبيت موثّق لهذا التطبيق/);
 });
