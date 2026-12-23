@@ -42,12 +42,15 @@ jobs:
           python3 -m unittest discover -s tests/gamgam-main -p 'test_*.py'
           node --test tests/gamgam-main/main-portal.test.js
           node --test tests/gamgam-ai/*.test.mjs
+          node --test tests/gamgam-play/*.test.js
           python3 scripts/build_news_feed.py --output _site/data/news.json
           test -s _site/index.html
           test -s _site/help/index.html
           test -s _site/play/index.html
           test -s _site/ai/index.html
           test -s _site/play/catalog.json
+          test -s _site/play/store-catalog.json
+          test -s _site/play/preview-catalog.json
           test -s _site/data/news.json
 
       - name: Upload combined site
