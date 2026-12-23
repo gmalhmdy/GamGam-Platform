@@ -54,6 +54,18 @@
     } catch (error) { status("لم يتم الحفظ: " + error.message); }
   });
 
+
+  byId("publish-app").addEventListener("click", async () => {
+    try {
+      if (!appId()) throw new Error("أدخل معرّف التطبيق واحفظ بياناته أولًا.");
+      if (!window.confirm("هل تحققت من بيانات الناشر والمصدر وحق التوزيع؟")) return;
+      const result = await call("/admin/apps/" + encodeURIComponent(appId()) + "/publish", {
+        method: "POST", headers: { "content-type": "application/json" }, body: "{}"
+      });
+      status("تم نشر بطاقة التطبيق: " + result.app.id + ". لن يظهر زر تنزيل إلا بعد نشر ملف تثبيت موثّق.");
+    } catch (error) { status("لم يتم نشر البطاقة: " + error.message); }
+  });
+
   byId("upload").addEventListener("click", async () => {
     try {
       const file = byId("package").files[0];
