@@ -7,7 +7,6 @@ const categoryFilter = document.getElementById("category-filter");
 const platformFilter = document.getElementById("platform-filter");
 const message = document.getElementById("catalog-message");
 const count = document.getElementById("catalog-count");
-let distributionApiBase = "";
 
 const labels = { preview: "نسخة معاينة", coming_soon: "ضمن خطة التنفيذ", available: "متاح", unavailable: "غير متاح" };
 const symbols = { "gamgam-search": "⌕", "gamgam-help": "؟", "gamgam-share": "↗", "gamgam-video": "▶", "gamgam-ai": "✧", "gamgam-account": "◎", telegram: "➤", signal: "S", vlc: "▶", firefox: "◉", whatsapp: "W", chatgpt: "✧", canva: "C", discord: "D", chrome: "◉", spotify: "♫", zoom: "Z", facebook: "f", tiktok: "♪", instagram: "◎", "cib-mobile": "C", "bm-online": "BM", "nbe-mobile": "N", "nbk-egypt-mobile": "N", "alexbank-mobile": "A", "patch-my-pc-updater": "P", unigetui: "U", "ninite-updater": "N", "microsoft-defender": "M", malwarebytes: "M", "avast-one": "A", "vodafone-cash": "V", "orange-cash": "O", "etisalat-money": "e&", "we-pay": "WE", "instapay-egypt": "IP", myfawry: "F", meeza: "M", payby: "P" };
@@ -52,6 +51,35 @@ function publisherIconUrl(entry) {
     if (page.protocol !== "https:" || page.hostname !== entry.sourceHost) return "";
     return new URL("/favicon.ico", page.origin).href;
   } catch { return ""; }
+}
+
+
+function verifiedReleaseInstallers(entry) {
+  if (!Array.isArray(entry.installers)) return [];
+  return entry.installers.filter((release) => {
+    if (release.status !== "published" || release.verificationStatus !== "verified") return false;
+    if (!/^[a-f0-9]{64}$/i.test(release.sha256 || "")) return false;
+    if (!Number.isSafeInteger(release.sizeBytes) || release.sizeBytes <= 0 || release.sizeBytes >= 2 * 1024 * 1024 * 1024) return false;
+    if (!["android", "windows", "macos", "linux"].includes(release.platform)) return false;
+    if (!release.version || !release.fileName || !release.sourceRepository) return false;
+    if (entry.publisher !== "GAMGAM / JAMALCO" && !release.redistributionPermissionReference) return false;
+    try {
+      const download = new URL(release.downloadUrl);
+      const releasePage = new URL(release.releaseUrl);
+      const [owner, repository] = release.sourceRepository.split("/");
+      const downloadParts = download.pathname.split("/").filter(Boolean);
+      const releaseParts = releasePage.pathname.split("/").filter(Boolean);
+      return download.protocol === "https:" && releasePage.protocol === "https:" &&
+        download.hostname === "github.com" && releasePage.hostname === "github.com" &&
+        owner && repository && downloadParts.length >= 6 && releaseParts.length === 5 &&
+        downloadParts[0] === owner && downloadParts[1] === repository &&
+        releaseParts[0] === owner && releaseParts[1] === repository &&
+        downloadParts[2] === "releases" && downloadParts[3] === "download" &&
+        releaseParts[2] === "releases" && releaseParts[3] === "tag" &&
+        downloadParts[4] === releaseParts[4] &&
+        downloadParts.slice(5).join("/") === release.fileName;
+    } catch { return false; }
+  });
 }
 
 function createIcon(entry) {
@@ -130,24 +158,19 @@ function createCard(entry, region) {
   actions.className = "card-actions";
   const externalPages = verifiedPublisherPages(entry, region);
   const internalUrl = verifiedDestination(entry);
-  if (Array.isArray(entry.r2Installers) && entry.r2Installers.length) {
-    for (const release of entry.r2Installers) {
-      let destination = null;
-      try {
-        const candidate = new URL(release.downloadUrl, distributionApiBase);
-        if (candidate.protocol === "https:" && candidate.origin === new URL(distributionApiBase).origin) destination = candidate.href;
-      } catch { /* Do not expose an untrusted download URL. */ }
-      if (!destination) continue;
+  const releaseInstallers = verifiedReleaseInstallers(entry);
+  if (releaseInstallers.length) {
+    for (const release of releaseInstallers) {
       const action = document.createElement("a");
       action.className = "app-action verified";
-      action.href = destination;
+      action.href = release.downloadUrl;
       action.textContent = "تنزيل " + (platformNames[release.platform] || release.platform) + " — " + release.version;
       action.rel = "noopener noreferrer";
       actions.append(action);
     }
     const integrity = document.createElement("p");
     integrity.className = "source-note";
-    integrity.textContent = "تم تسجيل حجم الملف وبصمة SHA-256. لم يُنفّذ فحص فيروسات تلقائي؛ تحقّق من الناشر والمصدر قبل التثبيت.";
+    integrity.textContent = "ملف إصدار منشور عبر GitHub Releases. بصمة SHA-256 مسجلة للمراجعة؛ لا يعني ذلك إجراء فحص فيروسات أو شهادة أمان.";
     details.append(integrity);
     if (entry.preview?.type === "web") {
       const previewAction = document.createElement("a");
@@ -239,47 +262,16 @@ function render(entries) {
 
 async function start() {
   try {
-    const [internalResponse, externalResponse, previewResponse, distributionConfigResponse] = await Promise.all([
+    const [internalResponse, externalResponse, previewResponse] = await Promise.all([
       fetch("catalog.json", { cache: "no-store" }),
       fetch("store-catalog.json", { cache: "no-store" }),
       fetch("preview-catalog.json", { cache: "no-store" }),
-      fetch("distribution-config.json", { cache: "no-store" }).catch(() => null),
     ]);
     if (!internalResponse.ok || !externalResponse.ok || !previewResponse.ok) throw new Error("catalog unavailable");
     const internalCatalog = await internalResponse.json();
     const externalCatalog = await externalResponse.json();
     const previewCatalog = await previewResponse.json();
-    let distributionCatalog = { apps: [] };
-    if (distributionConfigResponse?.ok) {
-      const config = await distributionConfigResponse.json();
-      if (config.enabled === true && typeof config.apiBase === "string" && config.apiBase.trim()) {
-        const apiUrl = new URL(config.apiBase);
-        if (apiUrl.protocol !== "https:") throw new Error("invalid distribution API origin");
-        distributionApiBase = apiUrl.origin;
-        const apiResponse = await fetch(distributionApiBase + "/api/play/v1/catalog", { cache: "no-store" });
-        if (apiResponse.ok) distributionCatalog = await apiResponse.json();
-      }
-    }
-    if (!Array.isArray(internalCatalog.entries) || !Array.isArray(externalCatalog.entries) ||
-        !Array.isArray(previewCatalog.entries)) throw new Error("invalid catalog");
     const entries = [...internalCatalog.entries, ...externalCatalog.entries, ...previewCatalog.entries];
-    for (const app of (Array.isArray(distributionCatalog.apps) ? distributionCatalog.apps : [])) {
-      const releases = Array.isArray(app.releases) ? app.releases : [];
-      const existing = entries.find((entry) => entry.id === app.id);
-      if (existing) {
-        existing.r2Installers = releases;
-        if (releases.length) {
-          existing.availability = "available";
-          existing.platforms = [...new Set([...(existing.platforms || []), ...releases.map((release) => release.platform)])];
-        }
-      } else {
-        entries.push({
-          id: app.id, name: app.name, publisher: app.publisher, summary: app.summary,
-          category: app.category, availability: releases.length ? "available" : "coming_soon",
-          platforms: releases.map((release) => release.platform), r2Installers: releases
-        });
-      }
-    }
     render(entries);
     [search, filter, categoryFilter, platformFilter, document.getElementById("region-filter")].forEach((control) => {
       control.addEventListener(control.tagName === "INPUT" ? "input" : "change", () => render(entries));
