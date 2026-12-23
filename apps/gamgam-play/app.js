@@ -255,7 +255,7 @@ async function start() {
       if (config.enabled === true && typeof config.apiBase === "string" && config.apiBase.trim()) {
         const apiUrl = new URL(config.apiBase);
         if (apiUrl.protocol !== "https:") throw new Error("invalid distribution API origin");
-        distributionApiBase = apiUrl.href.replace(/\\/$/, "");
+        distributionApiBase = apiUrl.origin;
         const apiResponse = await fetch(distributionApiBase + "/api/play/v1/catalog", { cache: "no-store" });
         if (apiResponse.ok) distributionCatalog = await apiResponse.json();
       }
