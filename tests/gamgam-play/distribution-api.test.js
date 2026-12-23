@@ -1,7 +1,7 @@
 "use strict";
 
 const test = require("node:test");
-const { before } = test;
+const { before } = require("node:test");
 const assert = require("node:assert/strict");
 
 class MemoryR2 {
