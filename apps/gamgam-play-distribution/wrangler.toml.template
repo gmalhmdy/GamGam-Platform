@@ -1,0 +1,17 @@
+name = "gamgam-play-distribution-api"
+main = "worker.mjs"
+compatibility_date = "2026-12-18"
+workers_dev = true
+preview_urls = false
+
+# Create this R2 bucket manually only after the owner confirms the free-tier
+# account setup. Never use Infrequent Access storage for this workload.
+[[r2_buckets]]
+binding = "PLAY_INSTALLERS"
+bucket_name = "__CREATE_AFTER_APPROVAL__"
+
+[vars]
+ALLOWED_ORIGIN = "https://gmalhmdy.github.io"
+
+[observability]
+enabled = true
