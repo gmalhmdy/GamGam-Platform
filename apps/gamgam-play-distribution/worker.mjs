@@ -165,6 +165,8 @@ export default {
     if (downloadMatch && request.method === "GET") {
       const [, id, version, platform] = downloadMatch;
       if (!APP_ID.test(id) || !VERSION.test(version)) return json(400, { status: "error", code: "INVALID_RELEASE" }, corsHeaders);
+      const app = await readJson(bucket, appKey(id));
+      if (!app || app.status !== "published") return json(404, { status: "error", code: "APP_NOT_FOUND" }, corsHeaders);
       const release = await readJson(bucket, releaseKey(id, version, platform));
       if (!release || release.status !== "published") return json(404, { status: "error", code: "RELEASE_NOT_FOUND" }, corsHeaders);
       const object = await bucket.get(release.objectKey);
