@@ -88,7 +88,10 @@ function validApp(body) {
   return body && APP_ID.test(body.id || "") &&
     validText(body.name, 100) && validText(body.publisher, 120) &&
     validText(body.summary, 500) && validText(body.category, 60) &&
-    (body.applicationType === "native" || body.applicationType === "pwa" || body.applicationType === "web");
+    (body.applicationType === "native" || body.applicationType === "pwa" || body.applicationType === "web") &&
+    (body.ownerType === "gamgam" || body.ownerType === "external_authorized") &&
+    validText(body.provenanceReference, 500) &&
+    (body.ownerType !== "external_authorized" || validText(body.permissionReference, 500));
 }
 
 function safeDownloadName(value) {
@@ -195,6 +198,9 @@ export default {
           summary: body.summary.trim(),
           category: body.category.trim(),
           applicationType: body.applicationType,
+          ownerType: body.ownerType,
+          provenanceReference: body.provenanceReference.trim(),
+          permissionReference: body.ownerType === "external_authorized" ? body.permissionReference.trim() : null,
           status: body.status === "published" ? "published" : "draft",
           createdAt: existing?.createdAt || new Date().toISOString(),
           updatedAt: new Date().toISOString(),
@@ -210,6 +216,7 @@ export default {
         if (!APP_ID.test(id) || !VERSION.test(version)) return json(400, { status: "error", code: "INVALID_RELEASE" }, corsHeaders);
         const app = await readJson(bucket, appKey(id));
         if (!app) return json(404, { status: "error", code: "APP_NOT_FOUND" }, corsHeaders);
+        if (app.applicationType !== "native") return json(409, { status: "error", code: "NATIVE_INSTALLER_NOT_ALLOWED_FOR_WEB_APP" }, corsHeaders);
         const filename = url.searchParams.get("filename") || "";
         const length = Number(request.headers.get("content-length") || request.headers.get("x-file-size") || 0);
         if (!safeFilename(filename, platform) || !Number.isSafeInteger(length) || length < 8 || length > MAX_UPLOAD_BYTES) {
