@@ -533,6 +533,7 @@ test("application previews are separate from external software and never masquer
   const script = fs.readFileSync(playScriptPath, "utf8");
   assert.match(script, /fetch\("preview-catalog\.json"/);
   assert.match(script, /entry\.preview\?\.type === "web"/);
-  assert.match(script, /installersRequireVerifiedFiles/);
+  assert.equal(previews.policy.previewsAreNotInstallers, true);
+  assert.equal(previews.policy.installersRequireVerifiedFiles, true);
   assert.match(script, /لا يوجد ملف تثبيت موثّق لهذا التطبيق/);
 });
