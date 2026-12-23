@@ -30,7 +30,7 @@ test("Play exposes an explicit install control and registers its own service wor
 });
 
 test("Play offline worker caches only its own app shell and never intercepts other origins", () => {
-  for (const asset of ["./index.html", "./app.js", "./catalog.json", "./store-catalog.json", "./manifest.webmanifest"]) {
+  for (const asset of ["./index.html", "./app.js", "./catalog.json", "./store-catalog.json", "./preview-catalog.json", "./distribution-config.json", "./admin/index.html", "./admin/admin.js", "./manifest.webmanifest"]) {
     assert.ok(worker.includes(asset), asset);
   }
   assert.match(worker, /url\.origin !== self\.location\.origin/);
