@@ -117,14 +117,14 @@ export default {
     if (url.pathname === "/health" && request.method === "GET") {
       return json(200, {
         service: "GAMGAM Play Distribution API",
-        status: bucket && typeof bucket.get === "function" && typeof bucket.put === "function" ? "ready" : "not_ready",
-        storage_connected: !!bucket,
+        status: bucket && ["get", "put", "head", "list"].every((method) => typeof bucket[method] === "function") ? "ready" : "not_ready",
+        storage_connected: !!bucket && ["get", "put", "head", "list"].every((method) => typeof bucket[method] === "function"),
         admin_configured: validText(env.PLAY_ADMIN_TOKEN, 512),
         billing_enabled: false
       }, corsHeaders);
     }
 
-    if (!bucket || typeof bucket.get !== "function" || typeof bucket.put !== "function") {
+    if (!bucket || !["get", "put", "head", "list"].every((method) => typeof bucket[method] === "function")) {
       return json(503, { status: "error", code: "STORAGE_NOT_CONFIGURED" }, corsHeaders);
     }
 
@@ -239,10 +239,37 @@ export default {
         if (!safeFilename(filename, platform) || !Number.isSafeInteger(length) || length < 8 || length > MAX_UPLOAD_BYTES) {
           return json(413, { status: "error", code: "INVALID_FILE_OR_SIZE", maxBytes: MAX_UPLOAD_BYTES }, corsHeaders);
         }
+        const metadataKey = releaseKey(id, version, platform);
+        if (await bucket.head(metadataKey)) return json(409, { status: "error", code: "RELEASE_ALREADY_EXISTS" }, corsHeaders);
         const key = packageKey(id, version, platform, filename);
-        if (await bucket.head(key)) return json(409, { status: "error", code: "RELEASE_ALREADY_EXISTS" }, corsHeaders);
-        const bytes = new Uint8Array(await request.arrayBuffer());
-        if (bytes.length !== length || bytes.length > MAX_UPLOAD_BYTES || !hasExpectedSignature(bytes, platform, filename)) {
+        if (await bucket.head(key)) return json(409, { status: "error", code: "PACKAGE_ALREADY_EXISTS" }, corsHeaders);
+        const reader = request.body?.getReader();
+        if (!reader) return json(400, { status: "error", code: "EMPTY_UPLOAD" }, corsHeaders);
+        const chunks = [];
+        let received = 0;
+        try {
+          while (true) {
+            const part = await reader.read();
+            if (part.done) break;
+            received += part.value.byteLength;
+            if (received > MAX_UPLOAD_BYTES) {
+              await reader.cancel();
+              return json(413, { status: "error", code: "UPLOAD_TOO_LARGE", maxBytes: MAX_UPLOAD_BYTES }, corsHeaders);
+            }
+            if (received > length) {
+              await reader.cancel();
+              return json(400, { status: "error", code: "FILE_SIZE_MISMATCH" }, corsHeaders);
+            }
+            chunks.push(part.value);
+          }
+        } catch {
+          return json(400, { status: "error", code: "UPLOAD_READ_FAILED" }, corsHeaders);
+        }
+        if (received !== length) return json(400, { status: "error", code: "FILE_SIZE_MISMATCH" }, corsHeaders);
+        const bytes = new Uint8Array(received);
+        let offset = 0;
+        for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+        if (!hasExpectedSignature(bytes, platform, filename)) {
           return json(400, { status: "error", code: "FILE_SIGNATURE_OR_SIZE_INVALID" }, corsHeaders);
         }
         const digest = await crypto.subtle.digest("SHA-256", bytes);
