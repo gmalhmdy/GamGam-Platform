@@ -1854,28 +1854,6 @@
       "regionalAvailability": {
         "EG": "unverified"
       }
-    },
-    {
-      "id": "nakla",
-      "name": "NAKLA — نقلة",
-      "summary": "منصة مصرية مستقلة لتنسيق نقل البضائع والربط بين أصحاب الشحنات والسائقين المستقلين. هذه معاينة لنسخة الويب؛ لا يتوفر حاليًا ملف Android APK معتمد للتنزيل.",
-      "kind": "app",
-      "category": "logistics-transport",
-      "publisher": "NAKLA — نقلة (ناشر مستقل)",
-      "platforms": [
-        "web"
-      ],
-      "languages": [
-        "ar"
-      ],
-      "officialPage": "https://gmalhmdy.github.io/Naklaplatfrom/",
-      "source": "https://github.com/gmalhmdy/Naklaplatfrom",
-      "sourceHost": "gmalhmdy.github.io",
-      "verificationStatus": "publisher_page_declared_unverified",
-      "downloadMode": "web_app_preview",
-      "availability": "preview",
-      "notes": "رابط نسخة الويب مستمد من حقل homepage في مستودع نقلة. لم يتم التحقق من إتاحته الحية في هذه المراجعة. لا يوجد APK Android أو تنزيل مباشر معتمد حتى الآن.",
-      "catalogVisibility": "global"
     }
   ]
 }
