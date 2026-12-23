@@ -61,12 +61,14 @@ function verifiedReleaseInstallers(entry) {
     if (!/^[a-f0-9]{64}$/i.test(release.sha256 || "")) return false;
     if (!Number.isSafeInteger(release.sizeBytes) || release.sizeBytes <= 0 || release.sizeBytes >= 2 * 1024 * 1024 * 1024) return false;
     if (!["android", "windows", "macos", "linux"].includes(release.platform)) return false;
-    if (!release.version || !release.fileName || !release.sourceRepository) return false;
+    if (!release.version || !release.tag || !release.fileName || !release.sourceRepository) return false;
     if (entry.publisher !== "GAMGAM / JAMALCO" && !release.redistributionPermissionReference) return false;
     try {
       const download = new URL(release.downloadUrl);
       const releasePage = new URL(release.releaseUrl);
-      const [owner, repository] = release.sourceRepository.split("/");
+      const repositoryParts = release.sourceRepository.split("/");
+      if (repositoryParts.length !== 2) return false;
+      const [owner, repository] = repositoryParts;
       const downloadParts = download.pathname.split("/").filter(Boolean);
       const releaseParts = releasePage.pathname.split("/").filter(Boolean);
       return download.protocol === "https:" && releasePage.protocol === "https:" &&
@@ -76,7 +78,7 @@ function verifiedReleaseInstallers(entry) {
         releaseParts[0] === owner && releaseParts[1] === repository &&
         downloadParts[2] === "releases" && downloadParts[3] === "download" &&
         releaseParts[2] === "releases" && releaseParts[3] === "tag" &&
-        downloadParts[4] === releaseParts[4] &&
+        downloadParts[4] === release.tag && releaseParts[4] === release.tag &&
         downloadParts.slice(5).join("/") === release.fileName;
     } catch { return false; }
   });
