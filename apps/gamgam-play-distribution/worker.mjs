@@ -211,7 +211,7 @@ export default {
         const app = await readJson(bucket, appKey(id));
         if (!app) return json(404, { status: "error", code: "APP_NOT_FOUND" }, corsHeaders);
         const filename = url.searchParams.get("filename") || "";
-        const length = Number(request.headers.get("content-length") || 0);
+        const length = Number(request.headers.get("content-length") || request.headers.get("x-file-size") || 0);
         if (!safeFilename(filename, platform) || !Number.isSafeInteger(length) || length < 8 || length > MAX_UPLOAD_BYTES) {
           return json(413, { status: "error", code: "INVALID_FILE_OR_SIZE", maxBytes: MAX_UPLOAD_BYTES }, corsHeaders);
         }
@@ -237,6 +237,7 @@ export default {
           sha256,
           objectKey: key,
           status: "draft",
+          malwareScan: "not_performed",
           uploadedAt: new Date().toISOString(),
           publishedAt: null
         };
