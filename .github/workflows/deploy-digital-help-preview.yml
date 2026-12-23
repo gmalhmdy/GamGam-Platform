@@ -10,20 +10,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: gamgam-pages-preview
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
-    name: Publish combined portal preview
+  build:
+    name: Build and upload combined portal preview
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -58,6 +55,18 @@ jobs:
         with:
           path: _site
 
+
+  deploy:
+    name: Deploy combined portal preview
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy preview
         id: deployment
         uses: actions/deploy-pages@v5
