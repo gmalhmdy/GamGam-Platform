@@ -35,6 +35,6 @@ test("admin token is entered at runtime and never persisted in browser storage",
 test("admin workflow separates app publication, draft upload, and release publication", () => {
   assert.match(admin, /\/publish/);
   assert.match(admin, /رفع الإصدار كمسودة/);
-  assert.match(admin, /نشر الإصدار بعد المراجعة/);
+  assert.match(adminHtml, /نشر الإصدار بعد المراجعة/);
   assert.match(admin, /لم يُنفّذ/);
 });
