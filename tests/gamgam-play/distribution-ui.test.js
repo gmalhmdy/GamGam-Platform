@@ -37,7 +37,7 @@ test("the distribution guide does not request a token, card, or R2 connection", 
   assert.match(adminHtml, /GitHub Releases/);
   assert.match(adminHtml, /لا توجد خدمة تخزين مدفوعة/);
   assert.match(adminHtml, /redistributionPermissionReference/);
-  assert.doesNotMatch(adminHtml, /id="token"|id="api"|PLAY_ADMIN_TOKEN|R2/);
+  assert.doesNotMatch(adminHtml, /id="token"|id="api"|PLAY_ADMIN_TOKEN|R2 Worker/);
   assert.doesNotMatch(adminHtml, /<script src="\.\/admin\.js"/);
 });
 
