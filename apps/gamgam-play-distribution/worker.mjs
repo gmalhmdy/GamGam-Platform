@@ -210,6 +210,18 @@ export default {
         return json(existing ? 200 : 201, { status: "ok", app }, corsHeaders);
       }
 
+      const appStatusMatch = url.pathname.match(/^\\/admin\\/apps\\/([a-z0-9-]+)\\/(publish|unpublish)$/);
+      if (appStatusMatch && request.method === "POST") {
+        const [, id, action] = appStatusMatch;
+        const key = appKey(id);
+        const app = await readJson(bucket, key);
+        if (!app) return json(404, { status: "error", code: "APP_NOT_FOUND" }, corsHeaders);
+        app.status = action === "publish" ? "published" : "draft";
+        app.updatedAt = new Date().toISOString();
+        await writeJson(bucket, key, app);
+        return json(200, { status: "ok", app }, corsHeaders);
+      }
+
       const uploadMatch = url.pathname.match(/^\/admin\/apps\/([a-z0-9-]+)\/releases\/([0-9A-Za-z.+_-]+)\/(android|windows|macos|linux)$/);
       if (uploadMatch && request.method === "PUT") {
         const [, id, version, platform] = uploadMatch;
