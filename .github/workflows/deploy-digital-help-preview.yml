@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
   schedule:
     - cron: '*/30 * * * *'
@@ -42,6 +45,7 @@ jobs:
           python3 -m unittest discover -s tests/gamgam-main -p 'test_*.py'
           node --test tests/gamgam-main/main-portal.test.js
           node --test tests/gamgam-ai/*.test.mjs
+          node --test tests/gamgam-play/*.test.js
           python3 scripts/build_news_feed.py --output _site/data/news.json
           test -s _site/index.html
           test -s _site/help/index.html
@@ -58,6 +62,7 @@ jobs:
 
   deploy:
     name: Deploy combined portal preview
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
