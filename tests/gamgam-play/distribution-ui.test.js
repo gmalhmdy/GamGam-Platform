@@ -18,6 +18,7 @@ test("installer distribution uses GitHub Releases without R2 or billing", () => 
   assert.doesNotMatch(script, /distributionApiBase|distributionConfigResponse|r2Installers|PLAY_INSTALLERS/);
   assert.match(script, /verifiedReleaseInstallers/);
   assert.match(script, /release\.status !== "published"/);
+  assert.match(script, /!release\.tag/);
   assert.match(script, /release\.verificationStatus !== "verified"/);
 });
 
@@ -27,8 +28,8 @@ test("Play accepts only complete, published GitHub release assets under the file
   assert.match(script, /2 \* 1024 \* 1024 \* 1024/);
   assert.match(script, /download\.hostname === "github\.com"/);
   assert.match(script, /releasePage\.hostname === "github\.com"/);
-  assert.match(script, /downloadParts\[4\] === releaseParts\[4\]/);
-  assert.match(script, /downloadParts\.slice\(5\)\.join\("\/"\) === release\.fileName/);
+  assert.match(script, /downloadParts\[4\] === release\.tag && releaseParts\[4\] === release\.tag/);
+  assert.match(script, /decodeURIComponent\(downloadParts\.slice\(5\)\.join\("\/"\)\) === release\.fileName/);
   assert.match(script, /release\.redistributionPermissionReference/);
   assert.match(script, /action\.rel = "noopener noreferrer"/);
 });
