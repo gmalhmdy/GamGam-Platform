@@ -37,7 +37,7 @@ const validInstaller = (overrides = {}) => ({
 
 test("accepts a complete GitHub Release asset with an encoded filename", () => {
   const accepted = verify({
-    publisher: "NAKLA — نقلة",
+    publisher: "GAMGAM / JAMALCO",
     installers: [validInstaller()]
   });
   assert.equal(accepted.length, 1);
@@ -54,7 +54,7 @@ test("rejects draft or unverified release metadata", () => {
     { platform: "web" }
   ]) {
     assert.deepEqual(
-      verify({ publisher: "NAKLA — نقلة", installers: [validInstaller(overrides)] }),
+      verify({ publisher: "GAMGAM / JAMALCO", installers: [validInstaller(overrides)] }),
       [],
       JSON.stringify(overrides)
     );
@@ -70,7 +70,7 @@ test("rejects URLs outside github.com and repository or tag mismatches", () => {
     { releaseUrl: "https://github.com/gmalhmdy/Naklaplatfrom/releases/tag/v9.9.9" }
   ]) {
     assert.deepEqual(
-      verify({ publisher: "NAKLA — نقلة", installers: [validInstaller(overrides)] }),
+      verify({ publisher: "GAMGAM / JAMALCO", installers: [validInstaller(overrides)] }),
       [],
       JSON.stringify(overrides)
     );
@@ -83,7 +83,7 @@ test("rejects mismatched asset names and malformed encoded filenames", () => {
     { downloadUrl: "https://github.com/gmalhmdy/Naklaplatfrom/releases/download/v1.2.3/bad%ZZ.apk" }
   ]) {
     assert.deepEqual(
-      verify({ publisher: "NAKLA — نقلة", installers: [validInstaller(overrides)] }),
+      verify({ publisher: "GAMGAM / JAMALCO", installers: [validInstaller(overrides)] }),
       [],
       JSON.stringify(overrides)
     );
