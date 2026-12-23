@@ -95,6 +95,11 @@ test("APK upload is signature checked, staged, then published before download", 
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.equal(response.headers.get("x-gamgam-sha256"), staged.release.sha256);
   assert.deepEqual(new Uint8Array(await response.arrayBuffer()), apkHeader);
+
+  response = await worker.fetch(request("/admin/apps/nakla/unpublish", "POST", "{}", auth), bindings);
+  assert.equal(response.status, 200);
+  response = await worker.fetch(request("/api/play/v1/download/nakla/1.0.0/android"), bindings);
+  assert.equal(response.status, 404);
 });
 
 
