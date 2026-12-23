@@ -28,7 +28,7 @@ function cors(origin, allowedOrigin) {
   return {
     "access-control-allow-origin": allowedOrigin,
     "access-control-allow-methods": "GET, POST, PUT, OPTIONS",
-    "access-control-allow-headers": "content-type, authorization",
+    "access-control-allow-headers": "content-type, authorization, x-file-size",
     "access-control-max-age": "600",
     "vary": "Origin"
   };
