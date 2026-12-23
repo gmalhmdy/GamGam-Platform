@@ -59,7 +59,7 @@ test("catalog never exposes draft apps or draft packages", async () => {
 test("APK upload is signature checked, staged, then published before download", async () => {
   const bindings = env();
   const auth = { authorization: "Bearer " + token, "content-type": "application/json" };
-  const app = { id: "nakla", name: "نقلة", publisher: "NAKLA — نقلة", summary: "معاينة واختبار", category: "logistics-transport", applicationType: "native", status: "published" };
+  const app = { id: "nakla", name: "نقلة", publisher: "NAKLA — نقلة", summary: "معاينة واختبار", category: "logistics-transport", applicationType: "native", ownerType: "gamgam", provenanceReference: "https://github.com/gmalhmdy/Naklaplatfrom", status: "published" };
   let response = await worker.fetch(request("/admin/apps/nakla", "POST", JSON.stringify(app), auth), bindings);
   assert.equal(response.status, 201);
 
