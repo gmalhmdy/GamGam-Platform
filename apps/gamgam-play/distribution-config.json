@@ -1,0 +1,5 @@
+{
+  "enabled": false,
+  "apiBase": "",
+  "note": "Distribution remains disabled until the owner provisions private R2 Standard storage and deploys the Worker."
+}
