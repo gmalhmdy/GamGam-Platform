@@ -149,7 +149,11 @@ export default {
               downloadUrl: "/api/play/v1/download/" + app.id + "/" + release.version + "/" + release.platform
             });
           }
-          apps.push({ ...app, releases });
+          apps.push({
+            id: app.id, name: app.name, publisher: app.publisher, summary: app.summary,
+            category: app.category, applicationType: app.applicationType, ownerType: app.ownerType,
+            status: app.status, releases
+          });
         }
         return json(200, { schemaVersion: 1, generatedAt: new Date().toISOString(), apps }, corsHeaders);
       } catch {
