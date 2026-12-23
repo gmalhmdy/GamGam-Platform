@@ -1,5 +1,7 @@
 {
-  "enabled": false,
-  "apiBase": "",
-  "note": "Distribution remains disabled until the owner provisions private R2 Standard storage and deploys the Worker."
+  "provider": "github-releases",
+  "enabled": true,
+  "publicDownloads": true,
+  "maxAssetBytes": 2147483647,
+  "note": "Installer files are attached to published GitHub Releases. GAMGAM Play shows only catalog entries with verified HTTPS release URLs, SHA-256, size, and required redistribution permission. No R2, Worker, API token, payment card, or billing authorization is used."
 }
