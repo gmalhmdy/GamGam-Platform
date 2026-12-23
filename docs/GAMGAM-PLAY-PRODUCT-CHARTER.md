@@ -1,6 +1,6 @@
 # GAMGAM Play — Product Charter
 
-**Status:** Approved direction for product discovery and foundation planning; not a production release authorization.
+**Status:** Approved direction for product discovery and foundation planning; installer distribution foundation is authorized for implementation, but not production activation or release.
 **Product family:** GAMGAM, a JAMALCO initiative.
 **Positioning:** From Egypt to the world.
 
@@ -10,7 +10,7 @@ GAMGAM Play is a proposed **seventh independent top-level GAMGAM application**. 
 
 GAMGAM Main remains the shared entry portal; it is not counted as an application. GAMGAM Play is not a rename or sub-section of GAMGAM Video, and it is not intended to replace Google Play or Apple's App Store.
 
-The product is a curated application discovery directory for both GAMGAM-owned applications and selected external applications from established publishers. External entries link only to verified official publisher pages or official platform stores. This is not an open developer marketplace: third-party uploads, developer accounts, package hosting, and redistribution are not allowed.
+The product is a curated application discovery directory for both GAMGAM-owned applications and selected external applications from established publishers. External entries link only to verified official publisher pages or official platform stores. This is not an open developer marketplace. Installer hosting is restricted to GAMGAM-owned applications and third-party publishers for whom explicit redistribution permission and provenance are recorded; public self-service uploads and developer accounts are not allowed.
 
 ## 2. Initial release boundary
 
@@ -35,7 +35,7 @@ GAMGAM Play may list selected third-party applications from their established pu
 - No unsupported claims about malware scanning, ratings, popularity, downloads, versions, or security.
 - A way to report a broken or suspicious listing.
 
-No third-party uploads, public developer accounts, package hosting, APK mirrors, or redistribution are authorized by this charter.
+No anonymous or public third-party uploads, public developer accounts, APK mirrors, or redistribution without documented ownership/permission are authorized. A restricted operator-managed package repository may host approved GAMGAM-owned builds and explicitly authorized publisher packages after provenance, format, integrity, and legal checks.
 
 ## 4. Relationship to other GAMGAM applications
 
@@ -103,4 +103,4 @@ This charter records the agreed direction, not every implementation choice. The 
 - Support and incident-reporting ownership.
 - Any external service, analytics, storage, or recurring cost.
 
-**No paid service, third-party marketplace, package hosting, or production release is authorized by this document.**
+**R2 Standard implementation may be prepared against its published free allowance only. No bucket, API token, secret, billing setting, paid tier, or production deployment is activated by this document. Usage beyond the free allowance is not authorized. Package hosting remains disabled until the owner completes the Cloudflare setup and confirms the cost controls.**
