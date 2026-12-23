@@ -22,7 +22,7 @@ This is the free, public installer distribution path. It replaces the inactive R
 
 ## Required release object
 
-See `apps/gamgam-play-distribution/README.md` for the JSON shape. The validator requires a published state, verified status, supported platform, matching GitHub repository and release tag, exact filename, SHA-256, and file size. Third-party entries additionally require `redistributionPermissionReference`.
+See `apps/gamgam-play-distribution/README.md` for the JSON shape. The validator requires a published state, verified status, supported platform, matching GitHub repository and exact release tag, exact filename, SHA-256, and file size. Third-party entries additionally require `redistributionPermissionReference`.
 
 ## Important
 
