@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
   schedule:
     - cron: '*/30 * * * *'
@@ -58,9 +61,9 @@ jobs:
         with:
           path: _site
 
-
   deploy:
     name: Deploy combined portal preview
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
