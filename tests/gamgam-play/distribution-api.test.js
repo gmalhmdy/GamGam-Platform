@@ -79,6 +79,12 @@ test("APK upload is signature checked, staged, then published before download", 
   assert.equal(staged.release.malwareScan, "not_performed");
   assert.match(staged.release.sha256, /^[a-f0-9]{64}$/);
 
+  response = await worker.fetch(request("/admin/apps/nakla/releases/1.0.0/android?filename=nakla-renamed.apk", "PUT", apkHeader, {
+    authorization: "Bearer " + token, "content-type": "application/octet-stream", "content-length": "8"
+  }), bindings);
+  assert.equal(response.status, 409);
+  assert.equal(bindings.PLAY_INSTALLERS.objects.has("packages/nakla/1.0.0/android/nakla-renamed.apk"), false);
+
   response = await worker.fetch(request("/api/play/v1/download/nakla/1.0.0/android"), bindings);
   assert.equal(response.status, 404);
 
