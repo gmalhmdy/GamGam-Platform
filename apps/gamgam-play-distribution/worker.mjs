@@ -2,7 +2,6 @@ const DEFAULT_ALLOWED_ORIGIN = "https://gmalhmdy.github.io";
 const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
 const APP_ID = /^[a-z0-9][a-z0-9-]{1,62}$/;
 const VERSION = /^[0-9A-Za-z][0-9A-Za-z.+_-]{0,63}$/;
-const PLATFORMS = new Set(["android", "windows", "macos", "linux"]);
 const EXTENSIONS = {
   android: new Set([".apk"]),
   windows: new Set([".exe", ".msi"]),
@@ -216,7 +215,7 @@ export default {
         return json(existing ? 200 : 201, { status: "ok", app }, corsHeaders);
       }
 
-      const appStatusMatch = url.pathname.match(/^\\/admin\\/apps\\/([a-z0-9-]+)\\/(publish|unpublish)$/);
+      const appStatusMatch = url.pathname.match(/^\/admin\/apps\/([a-z0-9-]+)\/(publish|unpublish)$/);
       if (appStatusMatch && request.method === "POST") {
         const [, id, action] = appStatusMatch;
         const key = appKey(id);
