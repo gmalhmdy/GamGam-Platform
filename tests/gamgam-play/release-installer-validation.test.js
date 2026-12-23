@@ -18,7 +18,7 @@ const validatorSource = source.slice(start, end) +
   "\nglobalThis.verifyReleaseInstallers = verifiedReleaseInstallers;";
 const context = vm.createContext({ URL });
 vm.runInContext(validatorSource, context);
-const verify = context.verifyReleaseInstallers;
+const verify = (entry) => Array.from(context.verifyReleaseInstallers(entry));
 
 const validInstaller = (overrides = {}) => ({
   status: "published",
