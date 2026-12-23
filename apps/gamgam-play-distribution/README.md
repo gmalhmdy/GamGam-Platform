@@ -1,51 +1,50 @@
-# GAMGAM Play Distribution API — restricted R2 foundation
+# GAMGAM Play installer distribution
 
-This Worker is an operator-managed installer repository for GAMGAM-owned applications and third-party packages only when explicit redistribution permission is recorded. It is not an open marketplace.
+## Current provider: GitHub Releases (no billing setup)
 
-## Current state
-- Source code and a Wrangler template only.
-- No R2 bucket has been created or bound.
-- No API token or `PLAY_ADMIN_TOKEN` secret exists in this repository.
-- No Worker has been deployed.
-- The Worker reports `not_ready` until the private R2 binding exists.
-- The admin page is included at `/play/admin/`; it requires the operator to enter the Worker URL and admin token manually. The token is held in page memory only.
+GAMGAM Play uses public GitHub Releases assets as the installer file host. This path does not require Cloudflare R2, a Cloudflare Worker, an API token, a payment card, or billing authorization.
 
-## R2 configuration — do not activate automatically
-1. Use R2 **Standard** storage only. Do not select Infrequent Access.
-2. Create a private bucket only after checking the account billing state and confirming the free allowance.
-3. Bind the bucket as `PLAY_INSTALLERS` using this template.
-4. Set the Worker secret `PLAY_ADMIN_TOKEN` through Cloudflare's secret interface. Never commit it or put it in Pages JavaScript.
-5. Set `ALLOWED_ORIGIN` to the exact GAMGAM Pages origin.
-6. Keep public bucket access disabled. All public downloads must pass through the Worker.
-7. Verify health, upload a test fixture, publish it, download it, and verify SHA-256 before adding any real application build.
+- GAMGAM Platform is a public GitHub repository.
+- Each individual release asset must be smaller than 2 GiB.
+- GitHub documents no total release-size limit and no release-asset bandwidth limit.
+- Release assets are public. Never upload private, confidential, or unauthorized files.
+- The app catalog accepts only HTTPS GitHub release download URLs whose repository and tag match the release page.
+- A download action is shown only for a published entry with a supported platform, version, exact filename, positive size under 2 GiB, and a 64-character SHA-256 value.
+- External applications require a documented redistribution permission reference before a hosted installer can appear.
+- SHA-256 is an integrity reference, not malware scanning, code-signing verification, or a safety certification.
 
-Cloudflare's published R2 Standard free allowance is 10 GB-month storage, 1 million Class A operations, and 10 million Class B operations per month. Egress is free. Usage above those allowances can be billed. The free allowance is not a hard usage cap. Therefore the Worker is intentionally not provisioned or deployed by this change. An owner-controlled stop/monitoring procedure is required before activation.
+## Add an installer
 
-## API
-- `GET /health` — reports storage and admin configuration state.
-- `GET /api/play/v1/catalog` — lists published apps and published releases only.
-- `GET /api/play/v1/download/:appId/:version/:platform` — streams a published package as an attachment.
-- `POST /admin/apps/:appId` — create/update application metadata. Requires `Authorization: Bearer <PLAY_ADMIN_TOKEN>`.
-- `POST /admin/apps/:appId/publish` or `/unpublish` — publish or hide the app listing.
-- `PUT /admin/apps/:appId/releases/:version/:platform?filename=...` — upload an immutable draft package.
-- `POST /admin/apps/:appId/releases/:version/:platform/publish` or `/unpublish` — publish/hide a release.
+1. Obtain a real distributable build from the app's source/build pipeline.
+2. Create a published GitHub Release in the application's source repository and attach the installer as a release asset.
+3. Verify the publisher, source, file, platform, and redistribution rights.
+4. Record the release page URL, direct asset URL, exact filename, byte size, and SHA-256.
+5. Add the release object to the app's `installers` array in `catalog.json` or `preview-catalog.json`.
+6. Open a pull request. Foundation checks must pass before merging.
 
-Supported installer formats in this initial implementation:
-- Android: APK
-- Windows: EXE, MSI
-- macOS: DMG, PKG
-- Linux: DEB, RPM, AppImage
+Example:
 
-iOS remains an official App Store / publisher destination; IPA direct installation is not offered. Maximum upload size is 100 MiB.
+```json
+{
+  "platform": "android",
+  "version": "1.0.0",
+  "status": "published",
+  "verificationStatus": "verified",
+  "sourceRepository": "OWNER/REPOSITORY",
+  "releaseUrl": "https://github.com/OWNER/REPOSITORY/releases/tag/v1.0.0",
+  "downloadUrl": "https://github.com/OWNER/REPOSITORY/releases/download/v1.0.0/app.apk",
+  "fileName": "app.apk",
+  "sizeBytes": 12345678,
+  "sha256": "64-character-hex-digest"
+}
+```
 
-## Safety limitations
-- The Worker checks filename extension, file signature, size, and SHA-256. These are format/integrity checks only.
-- No antivirus, malware sandbox, code-signing verification, publisher certificate validation, or legal rights verification is performed automatically.
-- Every package must be manually reviewed and its ownership/provenance documented. For external packages, a permission reference is mandatory.
-- A release is stored as a draft and cannot be downloaded until an operator explicitly publishes it.
-- Do not upload NAKLA or another publisher's binary without a distributable build and documented redistribution rights. NAKLA remains an independent project; no NAKLA credentials, database, or API are used.
+For an app not published by GAMGAM, also include `redistributionPermissionReference` with a durable reference to the publisher's explicit permission.
 
-## Operational boundaries
-- No billing, paid tier, public bucket, or production deployment is enabled by these files.
-- R2 free tier does not prevent overage charges. Do not enable production until Cloudflare account controls and an owner-approved usage cap/alert procedure are confirmed.
-- No iOS or app-store signing / automatic update support is implied.
+## NAKLA boundary
+
+NAKLA remains an independent project. GAMGAM Play may list its web preview, but it must not build, sign, or upload an APK on NAKLA's behalf. A NAKLA installer can be listed only after the NAKLA publisher provides a real release asset and explicitly authorizes redistribution. No NAKLA credentials, database, or API are shared with GAMGAM.
+
+## Legacy R2 Worker
+
+The former R2 Worker source and tests remain in the repository as inactive legacy code for audit/history only. Do not create an R2 bucket, configure an R2 binding, create an R2 token, set `PLAY_ADMIN_TOKEN`, or deploy this Worker. The active Play UI does not call it.
