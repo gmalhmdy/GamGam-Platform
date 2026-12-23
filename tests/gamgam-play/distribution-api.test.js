@@ -1,6 +1,7 @@
 "use strict";
 
 const test = require("node:test");
+const { before } = test;
 const assert = require("node:assert/strict");
 
 class MemoryR2 {
@@ -29,7 +30,8 @@ class MemoryR2 {
   }
 }
 
-const { default: worker } = await import("../../apps/gamgam-play-distribution/worker.mjs");
+let worker;
+before(async () => { ({ default: worker } = await import("../../apps/gamgam-play-distribution/worker.mjs")); });
 const token = "test-admin-secret";
 const env = () => ({ PLAY_INSTALLERS: new MemoryR2(), PLAY_ADMIN_TOKEN: token, ALLOWED_ORIGIN: "https://gmalhmdy.github.io" });
 const request = (path, method = "GET", body, headers = {}) => new Request("https://play-api.example" + path, { method, body, headers });
