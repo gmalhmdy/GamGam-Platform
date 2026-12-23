@@ -97,6 +97,17 @@ test("APK upload is signature checked, staged, then published before download", 
   assert.deepEqual(new Uint8Array(await response.arrayBuffer()), apkHeader);
 });
 
+
+test("external publisher metadata requires a redistribution permission reference", async () => {
+  const bindings = env();
+  const body = { id: "external-app", name: "External", publisher: "Publisher", summary: "Description", category: "tools", applicationType: "native", ownerType: "external_authorized", provenanceReference: "https://publisher.example" };
+  const response = await worker.fetch(request("/admin/apps/external-app", "POST", JSON.stringify(body), {
+    authorization: "Bearer " + token, "content-type": "application/json"
+  }), bindings);
+  assert.equal(response.status, 400);
+  assert.equal(bindings.PLAY_INSTALLERS.objects.size, 0);
+});
+
 test("cross-origin browser requests are rejected", async () => {
   const response = await worker.fetch(request("/api/play/v1/catalog", "GET", undefined, { origin: "https://evil.example" }), env());
   assert.equal(response.status, 403);
