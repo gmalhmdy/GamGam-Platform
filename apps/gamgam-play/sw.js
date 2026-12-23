@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "gamgam-play-shell-v1";
+const CACHE_NAME = "gamgam-play-shell-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,7 +11,11 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./icon.svg",
   "./catalog.json",
-  "./store-catalog.json"
+  "./store-catalog.json",
+  "./preview-catalog.json",
+  "./distribution-config.json",
+  "./admin/index.html",
+  "./admin/admin.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -45,8 +49,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isCatalog = url.pathname.endsWith("/catalog.json") ||
-    url.pathname.endsWith("/store-catalog.json");
+  const isCatalog = ["/catalog.json", "/store-catalog.json", "/preview-catalog.json", "/distribution-config.json"]
+    .some((suffix) => url.pathname.endsWith(suffix));
   if (request.mode === "navigate" || isCatalog) {
     event.respondWith((async () => {
       try {
