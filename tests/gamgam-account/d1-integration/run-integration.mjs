@@ -137,7 +137,6 @@ try {
   const sessionCookie = cookiePair(login.headers, "__Host-gamgam_session");
   const csrfCookie = cookiePair(login.headers, "__Host-gamgam_csrf");
   assert(sessionCookie && csrfCookie, "Login did not issue both session and CSRF cookies.");
-  assert(sessionCookie.includes(""), "Session cookie parse failed.");
   const cookieHeader = sessionCookie + "; " + csrfCookie;
 
   const inspectionBeforeLogout = await requestJson("/__test/inspect-session", {
