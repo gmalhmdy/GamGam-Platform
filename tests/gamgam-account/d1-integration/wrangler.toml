@@ -1,0 +1,10 @@
+name = "gamgam-account-local-d1-integration"
+main = "./worker.mjs"
+compatibility_date = "2026-12-18"
+workers_dev = false
+
+[[d1_databases]]
+binding = "GAMGAM_ACCOUNT_DB"
+database_name = "gamgam-account-local-integration"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "../../../apps/gamgam-account/migrations"
