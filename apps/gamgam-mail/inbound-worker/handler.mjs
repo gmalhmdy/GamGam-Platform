@@ -136,6 +136,14 @@ export function createInboundEmailHandler({
       return reject(message, "Message exceeds the GAMGAM Mail size limit");
     }
 
+    const repository = createRepository(env.GAMGAM_MAIL_DB);
+    if (typeof repository.hasActiveMailboxAddress !== "function") {
+      throw new TypeError("Mail repository must support active-recipient lookup.");
+    }
+    if (!await repository.hasActiveMailboxAddress(recipient)) {
+      return reject(message, "Unknown or inactive GAMGAM Mail recipient");
+    }
+
     const raw = await readBounded(message.raw, maxRawBytes);
     if (!raw) return reject(message, "Message exceeds the GAMGAM Mail size limit");
 
@@ -168,7 +176,6 @@ export function createInboundEmailHandler({
     const providerMessageId = await idempotencyKey({
       recipient, sender, email: parsed, cryptoProvider
     });
-    const repository = createRepository(env.GAMGAM_MAIL_DB);
     const stored = await repository.ingestInbound({
       mailboxAddress: recipient,
       providerMessageId,
