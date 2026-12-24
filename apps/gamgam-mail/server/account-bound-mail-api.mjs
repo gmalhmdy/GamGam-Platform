@@ -25,7 +25,7 @@ function response(status, payload) {
 async function readJson(request, maxBytes = 2048) {
   const declaredHeader = request.headers.get("content-length");
   if (declaredHeader !== null) {
-    if (!/^\\d+$/.test(declaredHeader.trim()) || Number(declaredHeader) > maxBytes) return null;
+    if (!/^\d+$/.test(declaredHeader.trim()) || Number(declaredHeader) > maxBytes) return null;
   }
   if (!request.body || typeof request.body.getReader !== "function") return null;
 
