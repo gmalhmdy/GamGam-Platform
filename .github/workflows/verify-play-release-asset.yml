@@ -1,0 +1,68 @@
+name: Verify GAMGAM Play GitHub Release asset
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: "مستودع الملف بصيغة owner/repository"
+        required: true
+        type: string
+      tag:
+        description: "وسم الإصدار المنشور مثل v1.2.3"
+        required: true
+        type: string
+      asset_name:
+        description: "اسم ملف التثبيت كما يظهر في GitHub Release"
+        required: true
+        type: string
+      platform:
+        description: "نظام التشغيل"
+        required: true
+        type: choice
+        options:
+          - android
+          - windows
+          - macos
+          - linux
+      version:
+        description: "رقم الإصدار الظاهر للمستخدم (اختياري)"
+        required: false
+        type: string
+      permission_reference:
+        description: "رابط إذن إعادة التوزيع HTTPS للتطبيقات خارج GAMGAM"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release-asset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out GAMGAM Play verifier
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Verify published release and hash the actual downloaded asset
+        env:
+          REPOSITORY: \${{ inputs.repository }}
+          RELEASE_TAG: \${{ inputs.tag }}
+          ASSET_NAME: \${{ inputs.asset_name }}
+          PLATFORM: \${{ inputs.platform }}
+          APP_VERSION: \${{ inputs.version }}
+          PERMISSION_REFERENCE: \${{ inputs.permission_reference }}
+        run: |
+          node scripts/gamgam-play/verify-github-release.mjs \
+            "$REPOSITORY" "$RELEASE_TAG" "$ASSET_NAME" "$PLATFORM" \
+            "$APP_VERSION" "$PERMISSION_REFERENCE"
+      - name: Upload verified installer metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-installer-metadata
+          path: installer.json
+          if-no-files-found: error
+          retention-days: 7
