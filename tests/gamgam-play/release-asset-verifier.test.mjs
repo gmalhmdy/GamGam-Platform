@@ -95,12 +95,12 @@ test("rejects unsafe repositories, filenames, platforms, and missing external pe
 test("rejects a release asset URL outside the requested repository and tag", async () => {
   const bad = release();
   bad.assets[0].browser_download_url = "https://evil.example/file.apk";
-  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(bad) }), /does not match the requested GitHub repository and tag/);
+  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(bad) }), /not an allowed HTTPS GitHub download URL/);
 });
 
 test("rejects a download redirected to an untrusted host", async () => {
   const response = streamResponse(bytes, { url: "https://evil.example/malware.apk" });
-  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(release(), response) }), /untrusted host/);
+  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(release(), response) }), /not an allowed HTTPS GitHub download URL/);
 });
 
 test("rejects truncated or changed download bytes", async () => {
@@ -108,11 +108,21 @@ test("rejects truncated or changed download bytes", async () => {
   await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(release(), streamResponse(short)) }), /Content-Length|size does not match/);
 });
 
-test("rejects a downloaded stream that exceeds the configured limit", async () => {
+test("cancels a streamed download when actual bytes exceed the declared size and limit", async () => {
   const large = new Uint8Array(20);
   const changedRelease = release();
-  changedRelease.assets[0].size = 20;
-  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, maxBytes: 10, fetchImpl: mockFetch(changedRelease, streamResponse(large)) }), /outside the allowed limit/);
+  changedRelease.assets[0].size = 10;
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) { controller.enqueue(large); },
+    cancel() { cancelled = true; },
+  });
+  const response = streamResponse(large, { body, headers: new Headers() });
+  await assert.rejects(
+    verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, maxBytes: 10, fetchImpl: mockFetch(changedRelease, response) }),
+    /exceeded its declared size or the configured file limit/,
+  );
+  assert.equal(cancelled, true);
 });
 
 test("blocks an untrusted redirect before requesting the redirect target", async () => {
@@ -129,7 +139,84 @@ test("blocks an untrusted redirect before requesting the redirect target", async
   };
   await assert.rejects(
     verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl }),
-    /untrusted host/,
+    /not an allowed HTTPS GitHub download URL/,
   );
   assert.equal(calls.length, 2);
+});
+
+
+test("rejects a short stream even when Content-Length is absent", async () => {
+  const short = new TextEncoder().encode("short");
+  const response = streamResponse(short, { headers: new Headers() });
+  await assert.rejects(
+    verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(release(), response) }),
+    /size does not match/,
+  );
+});
+
+test("rejects redirect URLs with non-standard ports or embedded credentials", async (t) => {
+  for (const location of [
+    "https://release-assets.githubusercontent.com:8443/file.apk",
+    "https://user:password@release-assets.githubusercontent.com/file.apk",
+  ]) {
+    await t.test(location, async () => {
+      const fetchImpl = async (url) => {
+        if (String(url).startsWith("https://api.github.com/")) return { ok: true, status: 200, json: async () => release() };
+        return { ok: false, status: 302, headers: new Headers({ location }), body: null };
+      };
+      await assert.rejects(
+        verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl }),
+        /not an allowed HTTPS GitHub download URL/,
+      );
+    });
+  }
+});
+
+test("follows a valid HTTPS GitHub asset redirect and hashes the final bytes", async () => {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(String(url));
+    if (String(url).startsWith("https://api.github.com/")) return { ok: true, status: 200, json: async () => release() };
+    if (String(url).startsWith("https://github.com/")) {
+      return { ok: false, status: 302, headers: new Headers({ location: "https://release-assets.githubusercontent.com/file.apk" }), body: null };
+    }
+    return streamResponse();
+  };
+  const result = await verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl });
+  assert.equal(calls.length, 3);
+  assert.equal(result.sha256, sha256);
+});
+
+test("rejects more than five redirects without requesting a sixth target", async () => {
+  let assetRequests = 0;
+  const fetchImpl = async (url) => {
+    if (String(url).startsWith("https://api.github.com/")) return { ok: true, status: 200, json: async () => release() };
+    assetRequests += 1;
+    return {
+      ok: false,
+      status: 302,
+      headers: new Headers({ location: "https://release-assets.githubusercontent.com/redirect-" + assetRequests }),
+      body: null,
+    };
+  };
+  await assert.rejects(
+    verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl }),
+    /redirect limit/,
+  );
+  assert.equal(assetRequests, 6);
+});
+
+test("rejects a final response URL containing credentials or a non-standard port", async (t) => {
+  for (const url of [
+    "https://user:pass@release-assets.githubusercontent.com/file.apk",
+    "https://release-assets.githubusercontent.com:9443/file.apk",
+  ]) {
+    await t.test(url, async () => {
+      const response = streamResponse(bytes, { url });
+      await assert.rejects(
+        verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(release(), response) }),
+        /not an allowed HTTPS GitHub download URL/,
+      );
+    });
+  }
 });
