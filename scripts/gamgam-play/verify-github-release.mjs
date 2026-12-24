@@ -64,7 +64,7 @@ async function hashDownloadedAsset(response, expectedSize, maxBytes = MAX_ASSET_
   let sizeBytes = 0;
   try {
     const contentLength = response.headers?.get?.("content-length");
-    if (contentLength && (!/^\\d+$/.test(contentLength) || Number(contentLength) !== expectedSize)) {
+    if (contentLength && (!/^\d+$/.test(contentLength) || Number(contentLength) !== expectedSize)) {
       fail("Downloaded asset Content-Length does not match GitHub release metadata");
     }
     while (true) {
@@ -123,9 +123,9 @@ export async function verifyGitHubReleaseAsset({
       redirect: "manual",
     });
     if (![301, 302, 303, 307, 308].includes(downloadResponse.status)) break;
+    await downloadResponse.body?.cancel?.().catch(() => {});
     if (redirectCount === 5) fail("Release asset exceeded the redirect limit");
     const location = downloadResponse.headers?.get?.("location");
-    await downloadResponse.body?.cancel?.().catch(() => {});
     if (!location) fail("Release asset redirect did not include a Location header");
     let nextUrl;
     try { nextUrl = new URL(location, currentDownloadUrl); }
