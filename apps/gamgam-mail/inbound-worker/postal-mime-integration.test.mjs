@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { webcrypto } from "node:crypto";
 import PostalMime from "postal-mime";
-import { createInboundEmailHandler } from "../../apps/gamgam-mail/inbound-worker/handler.mjs";
+import { createInboundEmailHandler } from "./handler.mjs";
 
 test("pinned PostalMime parses a real MIME message and feeds the inbound handler", async () => {
   const raw = [
