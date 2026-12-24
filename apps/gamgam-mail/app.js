@@ -91,8 +91,7 @@ function renderDetail() {
   const sender = message.fromName ? `${message.fromName} · ${message.from}` : message.from;
   detail.innerHTML = `
     <div class="detail-toolbar">
-      <button type="button" data-action="reply">رد تجريبي</button>
-      <button type="button" data-action="forward">تحويل تجريبي</button>
+      ${message.folder === "drafts" ? '<button type="button" data-action="edit">تعديل المسودة</button>' : '<button type="button" data-action="reply">رد تجريبي</button><button type="button" data-action="forward">تحويل تجريبي</button>'}
       <button type="button" data-action="trash">حذف</button>
       <button type="button" data-action="spam">إبلاغ كرسالة مزعجة</button>
     </div>
@@ -107,6 +106,10 @@ function renderDetail() {
     </article>`;
   detail.querySelectorAll("[data-action]").forEach((button) => button.addEventListener("click", () => {
     const action = button.dataset.action;
+    if (action === "edit") {
+      openCompose({ id: message.id, to: message.to.join(", "), subject: message.subject, body: message.body });
+      return;
+    }
     if (action === "trash" || action === "spam") {
       moveDemoMessage(state, message.id, action === "trash" ? "trash" : "spam");
       setStatus(action === "trash" ? "نُقلت الرسالة إلى المحذوفات التجريبية." : "نُقلت الرسالة إلى الرسائل المزعجة التجريبية.");
