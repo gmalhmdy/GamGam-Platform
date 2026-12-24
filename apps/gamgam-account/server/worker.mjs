@@ -52,7 +52,12 @@ function parseCookies(header = "") {
 }
 
 function cookie(name, value, maxAge, httpOnly) {
-  return `${name}=${value}; Path=/; Max-Age=${maxAge}; Secure; SameSite=None${httpOnly ? "; HttpOnly" : ""}`;
+  return `${name}=${value}; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax${httpOnly ? "; HttpOnly" : ""}`;
+}
+
+function createCsrfToken() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return base64url(bytes);
 }
 
 function equalSecret(left, right) {
@@ -89,12 +94,33 @@ function authEnabled(env) {
     typeof env.GAMGAM_AUTH_RATE_LIMITER?.limit === "function";
 }
 
-async function limitedLogin(env, request) {
+function base64url(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+async function limitedLogin(env, request, email) {
   const limiter = env.GAMGAM_AUTH_RATE_LIMITER;
   if (!limiter || typeof limiter.limit !== "function") return false;
+
   const address = request.headers.get("cf-connecting-ip") || "unknown";
-  const result = await limiter.limit({ key: `gamgam-account-login:${address}` });
-  return result?.success === true;
+  const normalizedEmail = email.trim().toLowerCase();
+  const emailDigest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(normalizedEmail)
+  );
+  const emailKey = base64url(new Uint8Array(emailDigest));
+
+  const ipResult = await limiter.limit({
+    key: "gamgam-account-login:ip:" + address
+  });
+  if (ipResult?.success !== true) return false;
+
+  const accountResult = await limiter.limit({
+    key: "gamgam-account-login:account:" + emailKey
+  });
+  return accountResult?.success === true;
 }
 
 async function readLoginBody(request) {
@@ -199,7 +225,7 @@ export function createAccountWorker({ createAuthenticationService = authService 
       const credentials = await readLoginBody(request);
       if (!credentials) return json(400, { status: "error", code: "INVALID_REQUEST" }, origin, webOrigin);
       try {
-        if (!await limitedLogin(env, request)) {
+        if (!await limitedLogin(env, request, credentials.email)) {
           return json(env.GAMGAM_AUTH_RATE_LIMITER ? 429 : 503, {
             status: "error",
             code: env.GAMGAM_AUTH_RATE_LIMITER ? "RATE_LIMITED" : "RATE_LIMITER_UNAVAILABLE"
@@ -211,16 +237,12 @@ export function createAccountWorker({ createAuthenticationService = authService 
           code: "INVALID_CREDENTIALS",
           message: "تعذر تسجيل الدخول. راجع البيانات أو حالة توثيق البريد."
         }, origin, webOrigin);
-        const csrf = (() => {
-          const bytes = crypto.getRandomValues(new Uint8Array(32));
-          let binary = "";
-          for (const byte of bytes) binary += String.fromCharCode(byte);
-          return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-        })();
+        const csrf = createCsrfToken();
         return json(200, {
           status: "authenticated",
           account: result.account,
-          expiresAt: result.expiresAt
+          expiresAt: result.expiresAt,
+          csrfToken: csrf
         }, origin, webOrigin, {
           "set-cookie": [
             cookie(SESSION_COOKIE, result.sessionToken, SESSION_TTL_SECONDS, true),
@@ -237,13 +259,27 @@ export function createAccountWorker({ createAuthenticationService = authService 
 
     if (url.pathname === "/api/auth/session" && request.method === "GET") {
       try {
-        const sessionToken = parseCookies(request.headers.get("cookie") || "").get(SESSION_COOKIE);
+        const cookies = parseCookies(request.headers.get("cookie") || "");
+        const sessionToken = cookies.get(SESSION_COOKIE);
         if (!sessionToken) return json(200, { status: "anonymous", authenticated: false }, origin, webOrigin);
         const account = await createAuthenticationService(env).authenticate(sessionToken);
         if (!account) return json(200, { status: "anonymous", authenticated: false }, origin, webOrigin, {
-          "set-cookie": cookie(SESSION_COOKIE, "", 0, true)
+          "set-cookie": [
+            cookie(SESSION_COOKIE, "", 0, true),
+            cookie(CSRF_COOKIE, "", 0, false)
+          ]
         });
-        return json(200, { status: "authenticated", authenticated: true, account }, origin, webOrigin);
+        const csrfToken = cookies.get(CSRF_COOKIE) || createCsrfToken();
+        return json(200, {
+          status: "authenticated",
+          authenticated: true,
+          account,
+          csrfToken
+        }, origin, webOrigin, {
+          "set-cookie": cookies.has(CSRF_COOKIE)
+            ? []
+            : cookie(CSRF_COOKIE, csrfToken, SESSION_TTL_SECONDS, false)
+        });
       } catch {
         return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
       }

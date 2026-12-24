@@ -17,7 +17,7 @@ concurrency:
 jobs:
   validate-foundation:
     name: Validate repository foundation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Check out source
@@ -55,6 +55,15 @@ jobs:
 
       - name: Run GAMGAM Account protocol tests
         run: node --test tests/gamgam-account/*.test.mjs
+
+      - name: Install temporary Playwright browser-test dependency
+        run: npm install --no-save --package-lock=false playwright@1.57.0
+
+      - name: Install Chromium for GAMGAM Account browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run GAMGAM Account Chromium browser tests
+        run: node --test tests/gamgam-account/browser/*.test.mjs
 
       - name: Check and test GAMGAM Mail fake adapter
         run: |

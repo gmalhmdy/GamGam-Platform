@@ -63,7 +63,7 @@ See [ADR 0003 — Central GAMGAM identity](../../docs/decisions/0003-central-gam
 
 - Migration: `migrations/0001_identity.sql`.
 - Adapter: `server/d1-account-repositories.mjs`.
-- Password hashing: `server/password-hasher.mjs` (Web Crypto PBKDF2-HMAC-SHA-256, versioned format; standalone only).
+- Password hashing: `server/password-hasher.mjs` (Web Crypto PBKDF2-HMAC-SHA-256, versioned format; wired into Worker login, with runtime performance review still pending).
 - Runtime binding name reserved by the adapter: `GAMGAM_ACCOUNT_DB`.
 - The schema stores only password hashes and SHA-256 base64url token/session/code digests; it does not store plaintext passwords or raw bearer secrets.
 - Email verification and password reset use D1 `batch()` so token consumption and account/credential updates are committed together.
@@ -75,11 +75,11 @@ See [ADR 0003 — Central GAMGAM identity](../../docs/decisions/0003-central-gam
 
 The Worker now wires the existing D1 repositories, PBKDF2 verifier, dummy credential, and account authentication service into these server routes:
 
-- `POST /api/auth/login`: validates a bounded JSON body, applies the distributed login rate-limit binding, and issues an opaque HttpOnly session cookie plus a separate CSRF cookie.
-- `GET /api/auth/session`: validates the opaque session against the D1 digest and current account status.
+- `POST /api/auth/login`: validates a bounded JSON body, applies separate distributed IP and hashed-account rate limits, and issues an opaque HttpOnly session cookie plus a separate CSRF cookie and CSRF token for the trusted web origin.
+- `GET /api/auth/session`: validates the opaque session against the D1 digest and current account status, and returns the CSRF token to the trusted web origin so a refreshed page can safely log out.
 - `POST /api/auth/logout`: requires the CSRF cookie/header pair and revokes the D1 session.
 - Browser requests are restricted to the configured exact web origin; credentialed CORS is explicit and response caching is disabled.
 
-The routes remain fail-closed. They are unavailable unless `GAMGAM_AUTH_ENABLED=true`, `GAMGAM_AUTH_SCHEMA_READY=true`, `GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY=true`, the dedicated `GAMGAM_ACCOUNT_DB` binding exists, and `GAMGAM_AUTH_RATE_LIMITER` is bound. No such activation setting or rate-limiter binding is added by this change. The current GitHub Pages origin and `workers.dev` API are cross-site; browser third-party-cookie restrictions mean this is not yet a verified browser sign-in deployment. A first-party same-site account/API origin and browser integration test are still required before enabling the flag.
+The routes remain fail-closed. They are unavailable unless `GAMGAM_AUTH_ENABLED=true`, `GAMGAM_AUTH_SCHEMA_READY=true`, `GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY=true`, the dedicated `GAMGAM_ACCOUNT_DB` binding exists, and `GAMGAM_AUTH_RATE_LIMITER` is bound. No such activation setting or rate-limiter binding is added by this change. The current GitHub Pages origin and `workers.dev` API are cross-site; browser third-party-cookie restrictions mean this is not yet a verified production browser sign-in deployment. A Chromium integration test now exercises the login/session/logout lifecycle on separate same-site local origins using a fake authentication service; a first-party production origin and live D1/browser verification are still required before enabling the flag.
 
 Registration, email verification delivery, and password-reset HTTP flows are intentionally not exposed. Existing account login accepts only active accounts with verified email. No Cloudflare settings, DNS, billing, or public-auth activation are changed by this code change.
