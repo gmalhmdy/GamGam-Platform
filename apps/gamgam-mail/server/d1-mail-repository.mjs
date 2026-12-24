@@ -154,10 +154,9 @@ export function createD1MailRepository(binding, { createId = () => crypto.random
         "SELECT m.* FROM gamgam_mail_messages m " +
         "INNER JOIN gamgam_mailboxes b ON b.id=m.mailbox_id " +
         "WHERE b.owner_subject=? AND m.folder=? " +
-        "AND (?='' OR m.subject LIKE ? ESCAPE '\\\\' OR m.from_address LIKE ? ESCAPE '\\\\') " +
+        "AND (?='' OR instr(lower(m.subject),lower(?))>0 OR instr(lower(m.from_address),lower(?))>0) " +
         "ORDER BY m.received_at DESC,m.id DESC LIMIT ? OFFSET ?"
-      ).bind(ownerSubject, folder, term, "%" + term.replace(/[\\%_]/g, "\\$&") + "%",
-        "%" + term.replace(/[\\%_]/g, "\\$&") + "%", limit, offset).all();
+      ).bind(ownerSubject, folder, term, term, term, limit, offset).all();
       return Object.freeze({
         items: (rows.results || []).map((row) => rowMessage(row, false)),
         limit, offset
