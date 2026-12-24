@@ -22,6 +22,7 @@ test("folder listing and search are scoped to selected folder", () => {
 
 test("draft validation rejects invalid recipient and accepts comma-separated recipients", () => {
   assert.equal(validateDemoDraft({ to: "bad", subject: "x", body: "y" }).code, "INVALID_RECIPIENTS");
+  assert.equal(validateDemoDraft({ to: "bad address@example.test", subject: "x", body: "y" }).code, "INVALID_RECIPIENTS");
   const result = validateDemoDraft({ to: "one@example.test, two@example.test", subject: "Hi", body: "Hello" });
   assert.equal(result.ok, true);
   assert.deepEqual(result.value.to, ["one@example.test", "two@example.test"]);
