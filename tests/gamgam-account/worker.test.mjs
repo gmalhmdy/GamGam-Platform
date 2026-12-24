@@ -215,6 +215,29 @@ test("login fails closed when the distributed rate limiter denies a request", as
   assert.equal((await response.json()).code, "RATE_LIMITED");
 });
 
+test("login rate limits both the source IP and a hashed normalized account identifier", async () => {
+  const keys = [];
+  const env = enabledAuthEnv(async ({ key }) => {
+    keys.push(key);
+    return { success: !key.includes(":account:") };
+  });
+  const response = await worker.fetch(new Request("https://account.example/api/auth/login", {
+    method: "POST",
+    headers: {
+      origin: "https://gmalhmdy.github.io",
+      "content-type": "application/json",
+      "cf-connecting-ip": "203.0.113.10"
+    },
+    body: JSON.stringify({ email: " Person@Example.com ", password: "password" })
+  }), env);
+
+  assert.equal(response.status, 429);
+  assert.equal(keys.length, 2);
+  assert.equal(keys[0], "gamgam-account-login:ip:203.0.113.10");
+  assert.match(keys[1], /^gamgam-account-login:account:[A-Za-z0-9_-]{43}$/);
+  assert.equal(keys[1].includes("person@example.com"), false);
+});
+
 test("logout rejects a missing or mismatched CSRF cookie/header pair", async () => {
   const response = await worker.fetch(new Request("https://account.example/api/auth/logout", {
     method: "POST",
