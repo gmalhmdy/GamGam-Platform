@@ -108,12 +108,12 @@ async function limitedLogin(env, request, email) {
   const emailKey = base64url(new Uint8Array(emailDigest));
 
   const ipResult = await limiter.limit({
-    key: \`gamgam-account-login:ip:\${address}\`
+    key: "gamgam-account-login:ip:" + address
   });
   if (ipResult?.success !== true) return false;
 
   const accountResult = await limiter.limit({
-    key: \`gamgam-account-login:account:\${emailKey}\`
+    key: "gamgam-account-login:account:" + emailKey
   });
   return accountResult?.success === true;
 }
