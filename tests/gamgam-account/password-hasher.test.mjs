@@ -39,3 +39,9 @@ test("rejects empty, non-string, and oversized passwords", async () => {
   await assert.rejects(hashPassword(null), TypeError);
   await assert.rejects(verifyPassword("", "$pbkdf2-sha256$v=1$i=600000$MDEyMzQ1Njc4OWFiY2RlZg$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"), RangeError);
 });
+
+test("dummy credential is a valid-cost PBKDF2 hash and never authenticates", async () => {
+  const { DUMMY_PASSWORD_HASH } = await import("../../apps/gamgam-account/server/password-hasher.mjs");
+  assert.match(DUMMY_PASSWORD_HASH, /^\$pbkdf2-sha256\$v=1\$i=600000\$[A-Za-z0-9_-]{22}\$[A-Za-z0-9_-]{43}$/);
+  assert.equal(await verifyPassword("any supplied password", DUMMY_PASSWORD_HASH), false);
+});

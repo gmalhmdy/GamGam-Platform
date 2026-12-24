@@ -116,3 +116,12 @@ export async function verifyPassword(password, encodedHash) {
 
 export const PASSWORD_HASH_ALGORITHM = ALGORITHM;
 export const PASSWORD_HASH_ITERATIONS = ITERATIONS;
+
+/**
+ * Public, precomputed dummy credential used for unknown-email login checks.
+ * It is structurally valid so verifyPassword performs the same PBKDF2 work
+ * as it does for a real credential. Its zero digest is not a usable password
+ * hash and must never be stored on an account.
+ */
+export const DUMMY_PASSWORD_HASH =
+  "$pbkdf2-sha256$v=1$i=600000$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
