@@ -54,7 +54,7 @@ This file is the implementation gate for the central GAMGAM identity service. It
 
 ## Current verified boundary
 
-The current Worker exposes readiness/health behavior only. It accepts GET and OPTIONS, reports authentication as disabled, and does not implement registration, login, logout, password reset, email delivery, or production sessions. This is intentional until the security gates above are satisfied.
+The Worker exposes health/readiness plus gated login/session/logout routes. The dedicated GAMGAM D1 schema is deployed and verified. Authentication remains disabled unless all required feature flags, the dedicated D1 binding, first-party origin readiness, and distributed rate-limit binding are present. Registration, verification-email delivery, and password-reset HTTP routes are not implemented. This is intentional until the security gates above are satisfied.
 
 ## Completion evidence required
 
