@@ -52,7 +52,7 @@ function parseCookies(header = "") {
 }
 
 function cookie(name, value, maxAge, httpOnly) {
-  return `${name}=${value}; Path=/; Max-Age=${maxAge}; Secure; SameSite=None${httpOnly ? "; HttpOnly" : ""}`;
+  return `${name}=${value}; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax${httpOnly ? "; HttpOnly" : ""}`;
 }
 
 function equalSecret(left, right) {
@@ -89,12 +89,33 @@ function authEnabled(env) {
     typeof env.GAMGAM_AUTH_RATE_LIMITER?.limit === "function";
 }
 
-async function limitedLogin(env, request) {
+function base64url(bytes) {
+  let binary = "";
+  for ( (const byte of bytes) ) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+}
+
+async function limitedLogin(env, request, email) {
   const limiter = env.GAMGAM_AUTH_RATE_LIMITER;
   if (!limiter || typeof limiter.limit !== "function") return false;
+
   const address = request.headers.get("cf-connecting-ip") || "unknown";
-  const result = await limiter.limit({ key: `gamgam-account-login:${address}` });
-  return result?.success === true;
+  const normalizedEmail = email.trim().toLowerCase();
+  const emailDigest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(normalizedEmail)
+  );
+  const emailKey = base64url(new Uint8Array(emailDigest));
+
+  const ipResult = await limiter.limit({
+    key: `gamgam-account-login:ip:${address}`
+  });
+  if (ipResult?.success !== true) return false;
+
+  const accountResult = await limiter.limit({
+    key: `gamgam-account-login:account:${emailKey}`
+  });
+  return accountResult?.success === true;
 }
 
 async function readLoginBody(request) {
@@ -199,7 +220,7 @@ export function createAccountWorker({ createAuthenticationService = authService 
       const credentials = await readLoginBody(request);
       if (!credentials) return json(400, { status: "error", code: "INVALID_REQUEST" }, origin, webOrigin);
       try {
-        if (!await limitedLogin(env, request)) {
+        if (!await limitedLogin(env, request, credentials.email)) {
           return json(env.GAMGAM_AUTH_RATE_LIMITER ? 429 : 503, {
             status: "error",
             code: env.GAMGAM_AUTH_RATE_LIMITER ? "RATE_LIMITED" : "RATE_LIMITER_UNAVAILABLE"
