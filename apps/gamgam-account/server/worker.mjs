@@ -1,6 +1,7 @@
 import { createD1AccountRepositories } from "./d1-account-repositories.mjs";
 import { createAccountAuthenticationService } from "./authentication-service.mjs";
 import { DUMMY_PASSWORD_HASH, verifyPassword } from "./password-hasher.mjs";
+import { handleAccountBoundMailRequest } from "../../gamgam-mail/server/account-bound-mail-api.mjs";
 
 const DEFAULT_ALLOWED_ORIGIN = "https://gmalhmdy.github.io";
 const SESSION_COOKIE = "__Host-gamgam_session";
@@ -92,6 +93,25 @@ function authEnabled(env) {
     env.GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY === "true" &&
     typeof env.GAMGAM_ACCOUNT_DB?.prepare === "function" &&
     typeof env.GAMGAM_AUTH_RATE_LIMITER?.limit === "function";
+}
+
+function hasExplicitHttpsOrigin(env) {
+  if (typeof env.GAMGAM_WEB_ORIGIN !== "string" || !env.GAMGAM_WEB_ORIGIN) return false;
+  try {
+    const parsed = new URL(env.GAMGAM_WEB_ORIGIN);
+    return parsed.protocol === "https:" &&
+      parsed.origin === env.GAMGAM_WEB_ORIGIN &&
+      !parsed.username && !parsed.password;
+  } catch {
+    return false;
+  }
+}
+
+function mailApiEnabled(env) {
+  return env.GAMGAM_MAIL_ENABLED === "true" &&
+    env.GAMGAM_MAIL_SCHEMA_READY === "true" &&
+    hasExplicitHttpsOrigin(env) &&
+    typeof env.GAMGAM_MAIL_DB?.prepare === "function";
 }
 
 function base64url(bytes) {
@@ -301,6 +321,43 @@ export function createAccountWorker({ createAuthenticationService = authService 
             cookie(CSRF_COOKIE, "", 0, false)
           ]
         });
+      } catch {
+        return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
+      }
+    }
+
+    if (url.pathname === "/api/mail" || url.pathname.startsWith("/api/mail/")) {
+      if (!authEnabled(env)) {
+        return json(503, { status: "disabled", code: "AUTHENTICATION_DISABLED" }, origin, webOrigin);
+      }
+      if (!mailApiEnabled(env)) {
+        return json(503, { status: "disabled", code: "MAIL_API_NOT_READY" }, origin, webOrigin);
+      }
+      if (request.method !== "GET" && request.method !== "POST") {
+        return json(405, { status: "error", code: "METHOD_NOT_ALLOWED" }, origin, webOrigin);
+      }
+      if (request.method === "POST") {
+        const cookies = parseCookies(request.headers.get("cookie") || "");
+        const csrfCookie = cookies.get(CSRF_COOKIE);
+        const csrfHeader = request.headers.get("x-gamgam-csrf");
+        if (!origin || origin !== webOrigin) {
+          return json(403, { status: "error", code: "ORIGIN_REQUIRED" }, origin, webOrigin);
+        }
+        if (!csrfCookie || !equalSecret(csrfCookie, csrfHeader)) {
+          return json(403, { status: "error", code: "CSRF_REJECTED" }, origin, webOrigin);
+        }
+      }
+      try {
+        const cookies = parseCookies(request.headers.get("cookie") || "");
+        const sessionToken = cookies.get(SESSION_COOKIE);
+        if (!sessionToken) {
+          return json(401, { status: "error", code: "AUTHENTICATION_REQUIRED" }, origin, webOrigin);
+        }
+        const account = await createAuthenticationService(env).authenticate(sessionToken);
+        if (!account) {
+          return json(401, { status: "error", code: "AUTHENTICATION_REQUIRED" }, origin, webOrigin);
+        }
+        return await handleAccountBoundMailRequest(request, env, account);
       } catch {
         return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
       }
