@@ -82,7 +82,7 @@ test("HTTP login, session lookup and logout complete one authenticated lifecycle
   assert.ok(csrfCookie);
   assert.match(sessionCookie, /; Secure(?:;|$)/);
   assert.match(sessionCookie, /; HttpOnly(?:;|$)/);
-  assert.match(sessionCookie, /; SameSite=None(?:;|$)/);
+  assert.match(sessionCookie, /; SameSite=Lax(?:;|$)/);
   assert.match(csrfCookie, /; Secure(?:;|$)/);
   assert.doesNotMatch(csrfCookie, /; HttpOnly(?:;|$)/);
 
