@@ -181,7 +181,7 @@ function loginRequest({ contentType = "application/json", body = "{}" } = {}) {
   return new Request("https://account.example/api/auth/login", {
     method: "POST",
     headers: {
-      origin: "https://gmalhmdy.github.io",
+      origin: "https://gamgam.com",
       ...(contentType ? { "content-type": contentType } : {})
     },
     body
@@ -255,7 +255,7 @@ test("login rate limits both the source IP and a hashed normalized account ident
   const response = await worker.fetch(new Request("https://account.example/api/auth/login", {
     method: "POST",
     headers: {
-      origin: "https://gmalhmdy.github.io",
+      origin: "https://gamgam.com",
       "content-type": "application/json",
       "cf-connecting-ip": "203.0.113.10"
     },
@@ -273,7 +273,7 @@ test("logout rejects a missing or mismatched CSRF cookie/header pair", async () 
   const response = await worker.fetch(new Request("https://account.example/api/auth/logout", {
     method: "POST",
     headers: {
-      origin: "https://gmalhmdy.github.io",
+      origin: "https://gamgam.com",
       cookie: "__Host-gamgam_csrf=expected-token",
       "x-gamgam-csrf": "different-token"
     }
@@ -285,7 +285,7 @@ test("logout rejects a missing or mismatched CSRF cookie/header pair", async () 
 test("authentication routes reject unsupported HTTP methods", async () => {
   const response = await worker.fetch(new Request("https://account.example/api/auth/session", {
     method: "POST",
-    headers: { origin: "https://gmalhmdy.github.io" }
+    headers: { origin: "https://gamgam.com" }
   }), enabledAuthEnv());
   assert.equal(response.status, 405);
   assert.equal((await response.json()).code, "METHOD_NOT_ALLOWED");
