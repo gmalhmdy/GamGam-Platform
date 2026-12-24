@@ -95,12 +95,12 @@ test("rejects unsafe repositories, filenames, platforms, and missing external pe
 test("rejects a release asset URL outside the requested repository and tag", async () => {
   const bad = release();
   bad.assets[0].browser_download_url = "https://evil.example/file.apk";
-  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(bad) }), /does not match the requested GitHub repository and tag/);
+  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(bad) }), /not an allowed HTTPS GitHub download URL/);
 });
 
 test("rejects a download redirected to an untrusted host", async () => {
   const response = streamResponse(bytes, { url: "https://evil.example/malware.apk" });
-  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(release(), response) }), /untrusted host/);
+  await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl: mockFetch(release(), response) }), /not an allowed HTTPS GitHub download URL/);
 });
 
 test("rejects truncated or changed download bytes", async () => {
@@ -139,7 +139,7 @@ test("blocks an untrusted redirect before requesting the redirect target", async
   };
   await assert.rejects(
     verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl }),
-    /untrusted host/,
+    /not an allowed HTTPS GitHub download URL/,
   );
   assert.equal(calls.length, 2);
 });
