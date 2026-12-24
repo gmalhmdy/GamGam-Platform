@@ -112,7 +112,8 @@ async function readLoginBody(request) {
   }
 }
 
-export default {
+export function createAccountWorker({ createAuthenticationService = authService } = {}) {
+  return {
   async fetch(request, env = {}) {
     const url = new URL(request.url);
     const origin = request.headers.get("origin");
@@ -204,7 +205,7 @@ export default {
             code: env.GAMGAM_AUTH_RATE_LIMITER ? "RATE_LIMITED" : "RATE_LIMITER_UNAVAILABLE"
           }, origin, webOrigin);
         }
-        const result = await authService(env).login(credentials);
+        const result = await createAuthenticationService(env).login(credentials);
         if (!result) return json(401, {
           status: "error",
           code: "INVALID_CREDENTIALS",
@@ -238,7 +239,7 @@ export default {
       try {
         const sessionToken = parseCookies(request.headers.get("cookie") || "").get(SESSION_COOKIE);
         if (!sessionToken) return json(200, { status: "anonymous", authenticated: false }, origin, webOrigin);
-        const account = await authService(env).authenticate(sessionToken);
+        const account = await createAuthenticationService(env).authenticate(sessionToken);
         if (!account) return json(200, { status: "anonymous", authenticated: false }, origin, webOrigin, {
           "set-cookie": cookie(SESSION_COOKIE, "", 0, true)
         });
@@ -257,7 +258,7 @@ export default {
       }
       try {
         const sessionToken = cookies.get(SESSION_COOKIE);
-        if (sessionToken) await authService(env).logout(sessionToken);
+        if (sessionToken) await createAuthenticationService(env).logout(sessionToken);
         return json(200, { status: "signed_out" }, origin, webOrigin, {
           "set-cookie": [
             cookie(SESSION_COOKIE, "", 0, true),
@@ -274,4 +275,7 @@ export default {
     }
     return json(404, { status: "error", code: "NOT_FOUND" }, origin, webOrigin);
   }
-};
+  };
+}
+
+export default createAccountWorker();
