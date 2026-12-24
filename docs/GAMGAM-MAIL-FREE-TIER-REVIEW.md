@@ -1,7 +1,7 @@
 # GAMGAM Mail — Free-tier provider and foundation review
 
 - **Date:** 2026-12-24
-- **Status:** Discovery and architecture preparation; no provider selected for production.
+- **Status:** Fake adapter test foundation implemented; no provider selected for production.
 - **Scope:** GAMGAM-owned email product and its integration boundaries.
 - **Out of scope:** NAKLA systems, credentials, data, domains, and infrastructure.
 
@@ -118,6 +118,14 @@ This recommendation does not authorize account creation, DNS edits, mailbox prov
 
 Email Routing is forwarding, not a complete mailbox service. It must not be represented as providing inbox storage or general outbound SMTP. It may be considered only as an optional inbound forwarding feature, not as GAMGAM Mail itself.
 
+## Implemented fake-adapter foundation
+
+A test-only adapter now exists at `apps/gamgam-mail/server/fake-mail-adapter.mjs`, with contract tests in `tests/gamgam-mail/fake-mail-adapter.test.mjs`.
+
+It uses synthetic in-memory mailboxes and messages only. It performs no network requests, DNS lookups, provider calls, durable storage, or real email delivery. Its simulated send operation requires explicit confirmation and returns `simulated_not_delivered`. This is not a production mail service and must not be shown as an active mailbox.
+
+The Foundation workflow runs syntax validation and the fake-adapter test suite. Passing these checks proves only the local contract behavior; it does not prove real provider interoperability or deliverability.
+
 ## Required acceptance tests before any production decision
 
 1. Create a provider test workspace only after domain ownership and provider terms are accepted.
@@ -144,4 +152,4 @@ Email Routing is forwarding, not a complete mailbox service. It must not be repr
 
 ## Current gate
 
-**Domain owner confirmation received; technical DNS verification and provider due diligence remain pending.** No DNS changes, mailbox creation, API credentials, production mail sending, billing, or public launch are authorized by this review.
+**Fake adapter and source-level contract tests implemented; technical DNS verification, provider due diligence, real provider approval, and production acceptance tests remain pending.** No DNS changes, mailbox creation, API credentials, production mail sending, billing, or public launch are authorized by this review.
