@@ -27,7 +27,8 @@ function validSubject(value) {
 function validId(value, name = "id") {
   if (typeof value !== "string" || !ID.test(value)) throw new TypeError(name + " is invalid.");
 }
-function normalizeEmail(value, name = "email") {
+function normalizeEmail(value, name = "email", { allowEmpty = false } = {}) {
+  if (allowEmpty && value === "") return "";
   if (typeof value !== "string" || value.length > 254 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
     throw new TypeError(name + " must be a valid email address.");
@@ -109,7 +110,7 @@ export function createD1MailRepository(binding, { createId = () => crypto.random
       textBody = "", receivedAt
     }) {
       const address = normalizeEmail(mailboxAddress, "mailboxAddress");
-      const sender = normalizeEmail(from, "from");
+      const sender = normalizeEmail(from, "from", { allowEmpty: true });
       if (typeof providerMessageId !== "string" || providerMessageId.length < 1 ||
           providerMessageId.length > 255) throw new TypeError("providerMessageId is invalid.");
       if (!Array.isArray(to) || to.length > 50) throw new TypeError("to must be an address array.");
