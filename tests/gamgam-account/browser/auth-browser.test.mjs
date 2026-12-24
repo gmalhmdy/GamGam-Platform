@@ -30,8 +30,8 @@ async function close(server) {
   });
 }
 
-function createWorkerHttpServer(worker, env) {
-  return createServer(async (incoming, outgoing) => {
+function createWorkerHttpServer(worker, env, serverFactory = createServer) {
+  return serverFactory(async (incoming, outgoing) => {
     try {
       const headers = new Headers();
       const forwardedHeaders = ["origin", "content-type", "cookie", "x-gamgam-csrf", "cf-connecting-ip"];
@@ -114,9 +114,7 @@ test("Chromium preserves same-site account cookies across login, refresh and log
     GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
   };
   const worker = createAccountWorker({ createAuthenticationService: () => service });
-  const accountServer = createHttpsServer(tlsOptions, (incoming, outgoing) => {
-    createWorkerHttpServer(worker, env).emit("request", incoming, outgoing);
-  });
+  const accountServer = createWorkerHttpServer(worker, env, (handler) => createHttpsServer(tlsOptions, handler));
   const accountPort = await listen(accountServer);
   const accountOrigin = "https://account.gamgam.localhost:" + accountPort;
 
