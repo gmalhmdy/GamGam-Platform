@@ -71,7 +71,7 @@ A gate is not complete because a route exists or a deployment succeeds. Completi
 - Login uses the D1 account/credential/session repositories and the real PBKDF2 verifier with the valid dummy hash for unknown email.
 - Login is blocked unless a Cloudflare distributed rate-limit binding is present. The route also requires an exact allowed Origin and JSON request body.
 - Session secrets are sent only in Secure, HttpOnly, host-only cookies; logout uses a separate CSRF cookie/header pair. Responses use no-store.
-- The effective authentication gate requires all three: `GAMGAM_AUTH_ENABLED=true`, the dedicated `GAMGAM_ACCOUNT_DB` binding, and `GAMGAM_AUTH_RATE_LIMITER.limit()`. Without all three, `/health` reports authentication disabled and auth routes return 503.
+- The effective authentication gate requires all five: `GAMGAM_AUTH_ENABLED=true`, `GAMGAM_AUTH_SCHEMA_READY=true`, `GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY=true`, the dedicated `GAMGAM_ACCOUNT_DB` binding, and `GAMGAM_AUTH_RATE_LIMITER.limit()`. Without all three, `/health` reports authentication disabled and auth routes return 503.
 - No rate-limit binding or enable flag is configured in this PR. Do not enable public authentication yet.
 - GitHub Pages and the current `workers.dev` endpoint are cross-site. Third-party-cookie blocking makes the browser session unverified; establish a first-party same-site origin and test real browser cookie behavior before activation.
 - Registration, verification-email sending, password reset HTTP routes, and public signup remain out of scope until a real sender and abuse controls are configured.
