@@ -63,7 +63,7 @@ See [ADR 0003 — Central GAMGAM identity](../../docs/decisions/0003-central-gam
 
 - Migration: `migrations/0001_identity.sql`.
 - Adapter: `server/d1-account-repositories.mjs`.
-- Password hashing: `server/password-hasher.mjs` (Web Crypto PBKDF2-HMAC-SHA-256, versioned format; standalone only).
+- Password hashing: `server/password-hasher.mjs` (Web Crypto PBKDF2-HMAC-SHA-256, versioned format; wired into Worker login, with runtime performance review still pending).
 - Runtime binding name reserved by the adapter: `GAMGAM_ACCOUNT_DB`.
 - The schema stores only password hashes and SHA-256 base64url token/session/code digests; it does not store plaintext passwords or raw bearer secrets.
 - Email verification and password reset use D1 `batch()` so token consumption and account/credential updates are committed together.
