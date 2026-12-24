@@ -49,12 +49,12 @@ jobs:
           node-version: 22
       - name: Verify published release and hash the actual downloaded asset
         env:
-          REPOSITORY: \${{ inputs.repository }}
-          RELEASE_TAG: \${{ inputs.tag }}
-          ASSET_NAME: \${{ inputs.asset_name }}
-          PLATFORM: \${{ inputs.platform }}
-          APP_VERSION: \${{ inputs.version }}
-          PERMISSION_REFERENCE: \${{ inputs.permission_reference }}
+          REPOSITORY: ${{ inputs.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          PLATFORM: ${{ inputs.platform }}
+          APP_VERSION: ${{ inputs.version }}
+          PERMISSION_REFERENCE: ${{ inputs.permission_reference }}
         run: |
           node scripts/gamgam-play/verify-github-release.mjs \
             "$REPOSITORY" "$RELEASE_TAG" "$ASSET_NAME" "$PLATFORM" \
