@@ -126,6 +126,8 @@ test("auth preflight permits credentialed requests only from the configured web 
 test("auth routes reject requests without an Origin header", async () => {
   const response = await worker.fetch(request("/api/auth/session"), {
     GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_AUTH_SCHEMA_READY: "true",
+    GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY: "true",
     GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
     GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
   });
