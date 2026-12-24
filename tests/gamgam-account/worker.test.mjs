@@ -207,7 +207,9 @@ test("authentication stays disabled when first-party readiness is asserted witho
     if (GAMGAM_WEB_ORIGIN !== undefined) env.GAMGAM_WEB_ORIGIN = GAMGAM_WEB_ORIGIN;
     const health = await worker.fetch(request("/health"), env);
     assert.equal((await health.json()).authentication_enabled, false);
-    const login = await worker.fetch(loginRequest({
+    const login = await worker.fetch(new Request("https://account.example/api/auth/login", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({ email: "person@example.com", password: "password" })
     }), env);
     assert.equal(login.status, 503);
