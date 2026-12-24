@@ -77,3 +77,8 @@ A gate is not complete because a route exists or a deployment succeeds. Completi
 - Registration, verification-email sending, password reset HTTP routes, and public signup remain out of scope until a real sender and abuse controls are configured.
 - A Chromium browser test now exercises same-site cross-origin login, cookie persistence, session restoration, CSRF-protected logout, and anonymous state after logout using a fake authentication service; it does not exercise live D1 or the production domain.
 - This PR does not change Cloudflare, D1 data, DNS, billing, or deploy settings.
+
+
+## PBKDF2 local Workers-runtime benchmark
+
+A Wrangler/workerd-only benchmark runs in Foundation checks. It reports warm measurements for hashing, verification, round trips, and two concurrent hashes. The local workerd result is diagnostic only: it is not a Cloudflare production CPU measurement and does not establish production CPU limits or suitability. Public authentication remains disabled pending a controlled production-runtime review.
