@@ -29,7 +29,7 @@ function createWorkerHttpServer(worker, env) {
   return createServer(async (incoming, outgoing) => {
     try {
       const headers = new Headers();
-      const forwardedHeaders = ["origin", "content-type", "content-length", "cookie", "x-gamgam-csrf", "cf-connecting-ip"];
+      const forwardedHeaders = ["origin", "content-type", "cookie", "x-gamgam-csrf", "cf-connecting-ip"];
       for (const name of forwardedHeaders) {
         const value = incoming.headers[name];
         if (value !== undefined) headers.set(name, Array.isArray(value) ? value.join(", ") : value);
