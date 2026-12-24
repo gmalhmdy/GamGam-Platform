@@ -160,7 +160,7 @@ test("Mail API changes read state only for the authenticated account", async () 
   try {
     const response = await state.worker.fetch(request(`/api/mail/messages/${state.messageId}/read`, {
       method: "POST",
-      body: { unread: false },
+      body: { unread: false, ownerSubject: OWNER_B },
       csrf: true
     }), state.env);
     assert.equal(response.status, 200);
