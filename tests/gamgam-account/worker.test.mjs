@@ -97,3 +97,50 @@ test("no account authentication route is exposed by the readiness-only worker", 
   assert.equal(response.status, 404);
   assert.equal((await response.json()).code, "NOT_FOUND");
 });
+
+
+test("authentication routes stay disabled until database and distributed rate limiter are bound", async () => {
+  const env = { GAMGAM_AUTH_ENABLED: "true" };
+  const health = await worker.fetch(request("/health"), env);
+  assert.equal((await health.json()).authentication_enabled, false);
+
+  const login = await worker.fetch(request("/api/auth/login", {
+    method: "POST",
+    origin: "https://gmalhmdy.github.io"
+  }), env);
+  assert.equal(login.status, 503);
+  assert.equal((await login.json()).code, "AUTHENTICATION_DISABLED");
+});
+
+test("auth preflight permits credentialed requests only from the configured web origin", async () => {
+  const response = await worker.fetch(request("/api/auth/login", {
+    method: "OPTIONS",
+    origin: "https://gmalhmdy.github.io"
+  }), {});
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://gmalhmdy.github.io");
+  assert.equal(response.headers.get("access-control-allow-credentials"), "true");
+  assert.match(response.headers.get("access-control-allow-methods"), /POST/);
+});
+
+test("auth routes reject requests without an Origin header", async () => {
+  const response = await worker.fetch(request("/api/auth/session"), {
+    GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
+    GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
+  });
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "ORIGIN_REQUIRED");
+});
+
+test("auth routes reject an untrusted browser origin", async () => {
+  const response = await worker.fetch(request("/api/auth/session", {
+    origin: "https://attacker.example"
+  }), {
+    GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
+    GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
+  });
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "ORIGIN_NOT_ALLOWED");
+});
