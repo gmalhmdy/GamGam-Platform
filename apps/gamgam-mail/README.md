@@ -11,7 +11,7 @@ Open through the GAMGAM Pages preview at `/mail/`.
 - Folder navigation and search operate on in-memory demo data.
 - Draft saving and send simulation do not contact SMTP, a provider, or any network endpoint.
 - File selection is not uploaded or retained.
-- No live login is connected to this preview. The Account Worker has gated login/session/logout routes, but public authentication remains disabled.
+- No live login is connected to this preview. The Account Worker has gated login/session/logout routes and a separate gated Mail API path; public authentication remains disabled.
 - Do not collect real passwords, private messages, or attachments in this preview.
 
 ## Server-side fake adapter
@@ -37,11 +37,11 @@ The first persistent-storage slice is now implemented in code:
 - Message list responses omit message bodies; full bodies are returned only by the owner-scoped message lookup.
 - The repository does not authenticate browser input. Its `ownerSubject` must come from a validated GAMGAM Account session. Inbound ingestion must be called only after a trusted provider webhook/signature has been verified.
 
-**Not deployed or active:** no D1 Mail database has been created or migrated, no Worker/API route is connected, no provider webhook is configured, and no mailbox address is provisioned. This code does not receive email by itself. It also does not parse MIME, store attachment bytes, or send outbound email. No Cloudflare resources, DNS records, billing, or production credentials are changed by this implementation.
+**Not deployed or active:** no D1 Mail database has been created or migrated, no production Mail binding or route is configured, no provider webhook is configured, and no mailbox address is provisioned. A gated same-origin API handler now lives inside the Account Worker: it validates the existing host-only Account session on the server, derives the owner subject from that verified session, and never accepts an owner subject from browser input. The gate requires both `GAMGAM_WEB_ORIGIN=https://gamgam.com` and `GAMGAM_ACCOUNT_ORIGIN=https://account.gamgam.com`, plus explicit Mail enable/schema flags and a dedicated `GAMGAM_MAIL_DB` binding. This same-site subdomain requirement is intentional: it keeps the `__Host-` session cookie on the Account host while allowing the GAMGAM web app to make credentialed same-site requests. The current GitHub Pages preview is not that first-party origin and is not connected to this API. This code does not receive email by itself. It also does not parse MIME, store attachment bytes, or send outbound email. No Cloudflare resources, DNS records, billing, or production credentials are changed by this implementation.
 
 ## Remaining activation gates
 
-1. Establish a same-site first-party Account session path that Mail can validate without exposing session secrets to the browser or trusting a browser-supplied subject.
+1. Configure the first-party `gamgam.com` app and `account.gamgam.com` Account Worker route only after explicit approval; keep public auth and Mail gates disabled until then.
 2. Approve and provision a dedicated free-plan GAMGAM Mail D1 database, then apply the migration and verify readiness.
 3. Select an inbound provider or Cloudflare Email Routing path and implement authenticated webhook/Email Worker ingestion plus safe MIME parsing.
 4. Define attachment storage, limits, malware handling, retention, export, and deletion before accepting attachments.
