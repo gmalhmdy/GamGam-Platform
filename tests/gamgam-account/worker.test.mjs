@@ -128,6 +128,7 @@ test("auth routes reject requests without an Origin header", async () => {
     GAMGAM_AUTH_ENABLED: "true",
     GAMGAM_AUTH_SCHEMA_READY: "true",
     GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY: "true",
+    GAMGAM_WEB_ORIGIN: "https://gamgam.com",
     GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
     GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
   });
@@ -170,6 +171,7 @@ function enabledAuthEnv(rateLimit = async () => ({ success: true })) {
     GAMGAM_AUTH_ENABLED: "true",
     GAMGAM_AUTH_SCHEMA_READY: "true",
     GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY: "true",
+    GAMGAM_WEB_ORIGIN: "https://gamgam.com",
     GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
     GAMGAM_AUTH_RATE_LIMITER: { limit: rateLimit }
   };
@@ -185,6 +187,33 @@ function loginRequest({ contentType = "application/json", body = "{}" } = {}) {
     body
   });
 }
+
+test("authentication stays disabled when first-party readiness is asserted without an explicit valid HTTPS web origin", async () => {
+  const base = {
+    GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_AUTH_SCHEMA_READY: "true",
+    GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY: "true",
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
+    GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
+  };
+
+  for (const GAMGAM_WEB_ORIGIN of [
+    undefined,
+    "http://gamgam.com",
+    "https://gamgam.com/path",
+    "not-a-url"
+  ]) {
+    const env = { ...base };
+    if (GAMGAM_WEB_ORIGIN !== undefined) env.GAMGAM_WEB_ORIGIN = GAMGAM_WEB_ORIGIN;
+    const health = await worker.fetch(request("/health"), env);
+    assert.equal((await health.json()).authentication_enabled, false);
+    const login = await worker.fetch(loginRequest({
+      body: JSON.stringify({ email: "person@example.com", password: "password" })
+    }), env);
+    assert.equal(login.status, 503);
+    assert.equal((await login.json()).code, "AUTHENTICATION_DISABLED");
+  }
+});
 
 test("login rejects non-JSON requests before accessing credentials", async () => {
   const response = await worker.fetch(loginRequest({
