@@ -60,7 +60,7 @@ export function validateDemoDraft(input) {
   if (!input || typeof input !== "object") return { ok: false, code: "INVALID_INPUT" };
   const recipients = String(input.to || "").split(",").map((value) => value.trim()).filter(Boolean);
   if (!recipients.length || recipients.length > 20 ||
-      !recipients.every((value) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value))) {
+      !recipients.every((value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
     return { ok: false, code: "INVALID_RECIPIENTS" };
   }
   if (typeof input.subject !== "string" || input.subject.length > 998) {
