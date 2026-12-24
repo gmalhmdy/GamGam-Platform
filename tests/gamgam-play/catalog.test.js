@@ -90,10 +90,11 @@ test("Play only creates an external action for verified actionable HTTPS destina
   assert.match(script, /action\.rel = "noopener noreferrer"/);
 });
 
-test("Main portal exposes the seventh Play application", () => {
+test("Main portal exposes Play and the new Mail preview entry", () => {
   const mainPath = path.join(__dirname, "../../apps/gamgam-main/index.html");
   const html = fs.readFileSync(mainPath, "utf8");
-  assert.match(html, /تطبيقات GAMGAM السبعة/);
+  assert.match(html, /تطبيقات GAMGAM/);
+  assert.match(html, /href="mail\//);
   assert.match(html, /href="play\/"/);
 });
 
