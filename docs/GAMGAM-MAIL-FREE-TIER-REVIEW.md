@@ -38,48 +38,54 @@ The following are vendor-advertised claims, not acceptance-test results. Free pl
 Advertised free tier:
 - Up to 10 mailboxes per domain, 1 GB per mailbox.
 - Webmail, IMAP, SMTP, REST API, 5 aliases, and catch-all.
-- Advertised EU hosting and no credit card.
+- Advertised EU hosting in Germany and no credit card.
+- Up to 25 MB per message including attachments.
+- Mailbox export as MBOX; admin activity log export is also advertised.
+- Sending limits are advertised as up to 500 external recipients per mailbox per day (up to 3,000 per domain once established); lower limits apply during the first 60 days.
+- Automatic forwarding to external addresses is not included in Free.
 
 Important contractual risks:
-- The terms state that free service may be interrupted or discontinued without notice.
+- The terms state that free service may be unavailable, interrupted, or discontinued without notice.
 - No uptime, backup, or data-recovery commitment is provided.
-- Message delivery, preservation, and security are not guaranteed.
-- The provider can change free-plan limits and terms.
+- Messages may be delayed, undelivered, duplicated, classified as spam, corrupted, or lost.
+- Features, limits, and terms may change.
 
 Official references:
 - https://polpomail.com/pricing
 - https://polpomail.com/terms
 - https://polpomail.com/about
 
-Decision: suitable only for a non-critical pilot after domain ownership, privacy/DPA review, export testing, and real send/receive tests. Not approved as production dependency.
+Decision: strongest technical fit among the reviewed free candidates for a controlled, non-critical pilot because IMAP, SMTP, REST API, MBOX export, and admin controls are advertised in Free. Still **not approved for production**: service continuity and data recovery are explicitly not guaranteed. Do not place critical or sole-copy mail there.
 
 ### Mailbux — alternative candidate
 
 Advertised free tier:
 - Up to 7 mailboxes, 7 GB total, one domain.
-- Webmail, JMAP, SMTP, mobile apps, and SPF/DKIM/DMARC.
-- IMAP/POP3 and API access are paid features.
+- Webmail, mobile apps, JMAP, and SMTP.
+- IMAP/POP3 and the provider's account-management REST API are paid features; JMAP is advertised on Free for mailbox access.
 - Outbound mail includes a “Sent via Mailbux” footer.
+- The provider advertises SPF, DKIM, DMARC, and spam/virus filtering.
 
 Official references:
 - https://mailbux.com/free-business-email
 - https://mailbux.com/terms
 - https://mailbux.com/pricing
+- https://mailbux.com/smtp-api
 
-Decision: not preferred for a provider-neutral GAMGAM integration because API and IMAP are not included in the free tier.
+Decision: plausible secondary candidate for a webmail/JMAP pilot, but weaker for a clean branded product because of the outbound footer and because IMAP and account-management API are not in Free. JMAP and SMTP claims still require hands-on interoperability and delivery tests.
 
 ### Zoho Mail — conditional alternative
 
 Advertised free tier:
 - Up to 5 users and 5 GB per user on one custom domain.
 - Web-only access; IMAP/POP/ActiveSync are not included.
-- Availability is limited to selected data centers and may not be offered in the user's region.
+- Availability is limited to selected data centers (Zoho currently identifies US, EU, and India) and may not be offered in the user's region.
 
 Official references:
 - https://www.zoho.com/mail/compare/overview.html
 - https://www.zoho.com/mail/help/adminconsole/subscription.html
 
-Decision: do not assume eligibility in Egypt; test signup eligibility before considering it.
+Decision: do not assume eligibility in Egypt; test signup eligibility before considering it. Not a good fit if standard IMAP integration is required on the free tier.
 
 ### DNSExit — small-scale fallback only
 
@@ -91,6 +97,22 @@ Official reference:
 - https://dnsexit.com/services/free-email-hosting/
 
 Decision: storage is too limited for the intended product except for a disposable proof of concept.
+
+## Current comparison and recommendation
+
+| Requirement | Polpo Free | Mailbux Free | Zoho Free |
+|---|---|---|---|
+| Mailboxes / storage | 10 × 1 GB | Up to 7 / 7 GB total | Up to 5 × 5 GB |
+| Webmail | Yes | Yes | Yes |
+| SMTP send | Yes | Yes | Web interface; verify regional plan |
+| IMAP | Yes | No | No |
+| App/API integration | REST API | JMAP; management REST API paid | Limited; web-only plan |
+| Export | MBOX advertised | Migration advertised; export needs verification | Verify before selection |
+| Main concern | No uptime/backup/recovery promise | Footer; IMAP and management API paid | Regional availability |
+
+**Provisional recommendation:** keep Polpo as the first candidate for a tightly controlled technical pilot, not as a production commitment. Keep Mailbux as a JMAP-based fallback only if its footer and protocol limits are acceptable. Do not build a provider-specific frontend or hard-code either provider into GAMGAM Account.
+
+This recommendation does not authorize account creation, DNS edits, mailbox provisioning, or credential creation.
 
 ## Cloudflare Email Routing
 
@@ -107,6 +129,7 @@ Email Routing is forwarding, not a complete mailbox service. It must not be repr
 7. Verify two-factor authentication, administrator role boundaries, mailbox deletion, and recovery procedures.
 8. Confirm data location, subprocessors, retention, deletion, incident contact, and applicable data-processing terms.
 9. Record actual free-tier limits and ensure there is no card, billing authorization, or automatic paid conversion.
+10. Test rate limits, account suspension behavior, password/app-token revocation, and whether mailbox provisioning can be automated without paid-only management APIs.
 
 ## Architecture boundary for future implementation
 
