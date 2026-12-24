@@ -50,7 +50,7 @@ try {
     if (spawnError) throw spawnError;
     if (child.exitCode !== null || child.signalCode !== null) {
       const exit = await closed;
-      throw new Error(`Wrangler exited before becoming ready (code=${exit.code}, signal=${exit.signal}).\\n${logs}`);
+      throw new Error(`Wrangler exited before becoming ready (code=${exit.code}, signal=${exit.signal}).\n${logs}`);
     }
 
     try {
@@ -66,14 +66,14 @@ try {
   }
 
   if (!response) {
-    throw new Error(`Wrangler did not start within 90 seconds.\\n${logs}`);
+    throw new Error(`Wrangler did not start within 90 seconds.\n${logs}`);
   }
 
   const result = await response.json();
   if (!response.ok || result.status !== "ok" ||
       result.checks?.all_round_trips_valid !== true ||
       result.checks?.concurrent_hashes_distinct !== true) {
-    throw new Error(`PBKDF2 Workers-runtime benchmark failed: ${JSON.stringify(result)}\\n${logs}`);
+    throw new Error(`PBKDF2 Workers-runtime benchmark failed: ${JSON.stringify(result)}\n${logs}`);
   }
 
   console.log("GAMGAM PBKDF2 local Workers-runtime benchmark");
@@ -95,5 +95,5 @@ try {
 }
 
 if (failure) {
-  throw new Error(`${failure.message}\\nWrangler/workerd process-tree cleanup was attempted.\\n${logs}`, { cause: failure });
+  throw new Error(`${failure.message}\nWrangler/workerd process-tree cleanup was attempted.\n${logs}`, { cause: failure });
 }
