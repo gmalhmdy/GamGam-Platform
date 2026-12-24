@@ -15,13 +15,19 @@ const REQUIRED_TABLES = Object.freeze([
 ]);
 
 function json(status, payload, origin, allowedOrigin, extraHeaders = {}) {
-  const headers = {
+  const { "set-cookie": setCookies, ...ordinaryHeaders } = extraHeaders;
+  const headers = new Headers({
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
     "x-content-type-options": "nosniff",
     "referrer-policy": "no-referrer",
-    ...extraHeaders
-  };
+    ...ordinaryHeaders
+  });
+  if (Array.isArray(setCookies)) {
+    for (const value of setCookies) headers.append("set-cookie", value);
+  } else if (typeof setCookies === "string") {
+    headers.set("set-cookie", setCookies);
+  }
   if (origin && origin === allowedOrigin) {
     headers["access-control-allow-origin"] = allowedOrigin;
     headers["access-control-allow-credentials"] = "true";
@@ -73,6 +79,12 @@ function allowedOrigin(env) {
   return typeof env.GAMGAM_WEB_ORIGIN === "string" && env.GAMGAM_WEB_ORIGIN.length > 0
     ? env.GAMGAM_WEB_ORIGIN
     : DEFAULT_ALLOWED_ORIGIN;
+}
+
+function authEnabled(env) {
+  return authEnabled(env) &&
+    Boolean(env.GAMGAM_ACCOUNT_DB) &&
+    typeof env.GAMGAM_AUTH_RATE_LIMITER?.limit === "function";
 }
 
 async function limitedLogin(env, request) {
@@ -127,7 +139,7 @@ export default {
       return json(200, {
         service: "GAMGAM Account API",
         status: "deployed",
-        authentication_enabled: env.GAMGAM_AUTH_ENABLED === "true",
+        authentication_enabled: authEnabled(env),
         billing_enabled: false
       }, origin, webOrigin);
     }
@@ -140,7 +152,7 @@ export default {
           status: "not_ready",
           database_connected: false,
           schema_ready: false,
-          authentication_enabled: env.GAMGAM_AUTH_ENABLED === "true"
+          authentication_enabled: authEnabled(env)
         }, origin, webOrigin);
       }
       try {
@@ -155,7 +167,7 @@ export default {
           status: schemaReady ? "ready" : "not_ready",
           database_connected: true,
           schema_ready: schemaReady,
-          authentication_enabled: env.GAMGAM_AUTH_ENABLED === "true"
+          authentication_enabled: authEnabled(env)
         }, origin, webOrigin);
       } catch {
         return json(503, {
@@ -163,13 +175,13 @@ export default {
           status: "not_ready",
           database_connected: false,
           schema_ready: false,
-          authentication_enabled: env.GAMGAM_AUTH_ENABLED === "true"
+          authentication_enabled: authEnabled(env)
         }, origin, webOrigin);
       }
     }
 
     const authRoute = url.pathname.startsWith("/api/auth/");
-    if (authRoute && env.GAMGAM_AUTH_ENABLED !== "true") {
+    if (authRoute && !authEnabled(env)) {
       return json(503, { status: "disabled", code: "AUTHENTICATION_DISABLED" }, origin, webOrigin);
     }
 
