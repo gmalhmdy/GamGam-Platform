@@ -73,6 +73,7 @@ test("HTTP login, session lookup and logout complete one authenticated lifecycle
   assert.equal(loginBody.status, "authenticated");
   assert.deepEqual(loginBody.account, ACCOUNT);
   assert.equal("sessionToken" in loginBody, false);
+  assert.match(loginBody.csrfToken, /^[A-Za-z0-9_-]{43}$/);
 
   const issuedCookies = cookieHeaders(login);
   assert.equal(issuedCookies.length, 2);
@@ -94,10 +95,12 @@ test("HTTP login, session lookup and logout complete one authenticated lifecycle
     headers: { origin: ORIGIN, cookie: browserCookies }
   }), env);
   assert.equal(session.status, 200);
-  assert.deepEqual(await session.json(), {
+  const sessionBody = await session.json();
+  assert.deepEqual(sessionBody, {
     status: "authenticated",
     authenticated: true,
-    account: { ...ACCOUNT, sessionExpiresAt: 2_000_000_000 }
+    account: { ...ACCOUNT, sessionExpiresAt: 2_000_000_000 },
+    csrfToken: loginBody.csrfToken
   });
 
   const logout = await app.fetch(new Request("https://account.example/api/auth/logout", {
