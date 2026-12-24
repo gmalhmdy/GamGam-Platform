@@ -1,0 +1,9 @@
+{
+  "name": "@gamgam/mail-inbound-worker",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "postal-mime": "4.2.1"
+  }
+}
