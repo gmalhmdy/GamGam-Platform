@@ -50,6 +50,8 @@ jobs:
           node --check apps/gamgam-mail/server/fake-mail-adapter.mjs
           node --check apps/gamgam-mail/server/d1-mail-repository.mjs
           node --check apps/gamgam-mail/server/account-bound-mail-api.mjs
+          node --check apps/gamgam-mail/inbound-worker/handler.mjs
+          node --check apps/gamgam-mail/inbound-worker/index.mjs
           node --test tests/gamgam-account/mail-api.test.mjs
           node --check apps/gamgam-mail/mail-demo-model.mjs
           node --input-type=module --check < apps/gamgam-mail/app.js
