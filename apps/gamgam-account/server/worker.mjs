@@ -55,6 +55,11 @@ function cookie(name, value, maxAge, httpOnly) {
   return `${name}=${value}; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax${httpOnly ? "; HttpOnly" : ""}`;
 }
 
+function createCsrfToken() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return base64url(bytes);
+}
+
 function equalSecret(left, right) {
   if (typeof left !== "string" || typeof right !== "string" || left.length !== right.length) return false;
   let difference = 0;
@@ -232,16 +237,12 @@ export function createAccountWorker({ createAuthenticationService = authService 
           code: "INVALID_CREDENTIALS",
           message: "تعذر تسجيل الدخول. راجع البيانات أو حالة توثيق البريد."
         }, origin, webOrigin);
-        const csrf = (() => {
-          const bytes = crypto.getRandomValues(new Uint8Array(32));
-          let binary = "";
-          for (const byte of bytes) binary += String.fromCharCode(byte);
-          return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-        })();
+        const csrf = createCsrfToken();
         return json(200, {
           status: "authenticated",
           account: result.account,
-          expiresAt: result.expiresAt
+          expiresAt: result.expiresAt,
+          csrfToken: csrf
         }, origin, webOrigin, {
           "set-cookie": [
             cookie(SESSION_COOKIE, result.sessionToken, SESSION_TTL_SECONDS, true),
@@ -258,13 +259,27 @@ export function createAccountWorker({ createAuthenticationService = authService 
 
     if (url.pathname === "/api/auth/session" && request.method === "GET") {
       try {
-        const sessionToken = parseCookies(request.headers.get("cookie") || "").get(SESSION_COOKIE);
+        const cookies = parseCookies(request.headers.get("cookie") || "");
+        const sessionToken = cookies.get(SESSION_COOKIE);
         if (!sessionToken) return json(200, { status: "anonymous", authenticated: false }, origin, webOrigin);
         const account = await createAuthenticationService(env).authenticate(sessionToken);
         if (!account) return json(200, { status: "anonymous", authenticated: false }, origin, webOrigin, {
-          "set-cookie": cookie(SESSION_COOKIE, "", 0, true)
+          "set-cookie": [
+            cookie(SESSION_COOKIE, "", 0, true),
+            cookie(CSRF_COOKIE, "", 0, false)
+          ]
         });
-        return json(200, { status: "authenticated", authenticated: true, account }, origin, webOrigin);
+        const csrfToken = cookies.get(CSRF_COOKIE) || createCsrfToken();
+        return json(200, {
+          status: "authenticated",
+          authenticated: true,
+          account,
+          csrfToken
+        }, origin, webOrigin, {
+          "set-cookie": cookies.has(CSRF_COOKIE)
+            ? []
+            : cookie(CSRF_COOKIE, csrfToken, SESSION_TTL_SECONDS, false)
+        });
       } catch {
         return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
       }
