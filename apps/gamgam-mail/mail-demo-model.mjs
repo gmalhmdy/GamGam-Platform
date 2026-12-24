@@ -108,7 +108,7 @@ export function simulateDemoSend(state, input, now = () => new Date().toISOStrin
   return {
     ok: true,
     message,
-    delivery: "simulated-not-delivered",
+    delivery: "simulated_not_delivered",
     notice: "لم يتم إرسال أي بريد حقيقي. هذه عملية محاكاة محلية فقط."
   };
 }
