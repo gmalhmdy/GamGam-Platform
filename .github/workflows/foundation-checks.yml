@@ -56,6 +56,9 @@ jobs:
       - name: Run GAMGAM Account protocol tests
         run: node --test tests/gamgam-account/*.test.mjs
 
+      - name: Benchmark PBKDF2 in local Cloudflare Workers-compatible runtime
+        run: node tests/gamgam-account/worker-runtime/run-benchmark.mjs
+
       - name: Install temporary Playwright browser-test dependency
         run: npm install --no-save --package-lock=false playwright@1.57.0
 
