@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -10,6 +10,17 @@ const port = 8791;
 const endpoint = `http://${host}:${port}`;
 const config = "tests/gamgam-account/d1-integration/wrangler.toml";
 const persistDir = await mkdtemp(path.join(os.tmpdir(), "gamgam-account-d1-"));
+const migration = spawnSync("npx", [
+  "--yes", "wrangler@4", "d1", "migrations", "apply",
+  "gamgam-account-local-integration", "--local",
+  "--persist-to", persistDir,
+  "--config", config
+], { encoding: "utf8", timeout: 120_000 });
+if (migration.error || migration.status !== 0) {
+  await rm(persistDir, { recursive: true, force: true });
+  throw new Error(`Applying GAMGAM local D1 migrations failed (status=${migration.status}).\\n${migration.stdout || ""}\\n${migration.stderr || ""}`);
+}
+
 const child = spawn("npx", [
   "--yes", "wrangler@4", "dev", "--local",
   "--ip", host, "--port", String(port),
@@ -70,7 +81,7 @@ let failure;
 const seededSubjects = [];
 try {
   const deadline = Date.now() + 120_000;
-  let ready = false;
+  let ready = false;\n  let lastReady = null;
   while (Date.now() < deadline) {
     if (spawnError) throw spawnError;
     if (child.exitCode !== null || child.signalCode !== null) {
