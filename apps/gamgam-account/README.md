@@ -1,6 +1,6 @@
 # GAMGAM Account
 
-**Status:** Product foundation approved; authentication is not implemented or deployed.
+**Status:** Server-side login/session routes are implemented behind a fail-closed feature gate; public authentication is not enabled.
 
 GAMGAM Account is the central identity application for the GAMGAM ecosystem. A person creates one account and uses it across GAMGAM applications that support sign-in.
 
@@ -69,3 +69,17 @@ See [ADR 0003 — Central GAMGAM identity](../../docs/decisions/0003-central-gam
 - Email verification and password reset use D1 `batch()` so token consumption and account/credential updates are committed together.
 - No remote database has been created or bound by this change. Apply the migration only to a newly created, dedicated GAMGAM D1 database after checking the free-tier account limits and confirming no billing change is required.
 - Local adapter tests run with the repository's Node 22 test workflow; they do not contact Cloudflare.
+
+
+## Worker authentication integration (gated)
+
+The Worker now wires the existing D1 repositories, PBKDF2 verifier, dummy credential, and account authentication service into these server routes:
+
+- `POST /api/auth/login`: validates a bounded JSON body, applies the distributed login rate-limit binding, and issues an opaque HttpOnly session cookie plus a separate CSRF cookie.
+- `GET /api/auth/session`: validates the opaque session against the D1 digest and current account status.
+- `POST /api/auth/logout`: requires the CSRF cookie/header pair and revokes the D1 session.
+- Browser requests are restricted to the configured exact web origin; credentialed CORS is explicit and response caching is disabled.
+
+The routes remain fail-closed. They are unavailable unless `GAMGAM_AUTH_ENABLED=true`, `GAMGAM_AUTH_SCHEMA_READY=true`, `GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY=true`, the dedicated `GAMGAM_ACCOUNT_DB` binding exists, and `GAMGAM_AUTH_RATE_LIMITER` is bound. No such activation setting or rate-limiter binding is added by this change. The current GitHub Pages origin and `workers.dev` API are cross-site; browser third-party-cookie restrictions mean this is not yet a verified browser sign-in deployment. A first-party same-site account/API origin and browser integration test are still required before enabling the flag.
+
+Registration, email verification delivery, and password-reset HTTP flows are intentionally not exposed. Existing account login accepts only active accounts with verified email. No Cloudflare settings, DNS, billing, or public-auth activation are changed by this code change.

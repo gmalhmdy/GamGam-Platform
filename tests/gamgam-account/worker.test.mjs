@@ -97,3 +97,142 @@ test("no account authentication route is exposed by the readiness-only worker", 
   assert.equal(response.status, 404);
   assert.equal((await response.json()).code, "NOT_FOUND");
 });
+
+
+test("authentication routes stay disabled until database and distributed rate limiter are bound", async () => {
+  const env = { GAMGAM_AUTH_ENABLED: "true" };
+  const health = await worker.fetch(request("/health"), env);
+  assert.equal((await health.json()).authentication_enabled, false);
+
+  const login = await worker.fetch(request("/api/auth/login", {
+    method: "POST",
+    origin: "https://gmalhmdy.github.io"
+  }), env);
+  assert.equal(login.status, 503);
+  assert.equal((await login.json()).code, "AUTHENTICATION_DISABLED");
+});
+
+test("auth preflight permits credentialed requests only from the configured web origin", async () => {
+  const response = await worker.fetch(request("/api/auth/login", {
+    method: "OPTIONS",
+    origin: "https://gmalhmdy.github.io"
+  }), {});
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://gmalhmdy.github.io");
+  assert.equal(response.headers.get("access-control-allow-credentials"), "true");
+  assert.match(response.headers.get("access-control-allow-methods"), /POST/);
+});
+
+test("auth routes reject requests without an Origin header", async () => {
+  const response = await worker.fetch(request("/api/auth/session"), {
+    GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_AUTH_SCHEMA_READY: "true",
+    GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY: "true",
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
+    GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
+  });
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "ORIGIN_REQUIRED");
+});
+
+test("auth routes reject an untrusted browser origin", async () => {
+  const response = await worker.fetch(request("/api/auth/session", {
+    origin: "https://attacker.example"
+  }), {
+    GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
+    GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
+  });
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "ORIGIN_NOT_ALLOWED");
+});
+
+
+test("authentication stays disabled until schema and first-party origin are explicitly approved", async () => {
+  const env = {
+    GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
+    GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
+  };
+  const health = await worker.fetch(request("/health"), env);
+  assert.equal((await health.json()).authentication_enabled, false);
+  const login = await worker.fetch(request("/api/auth/login", {
+    method: "POST",
+    origin: "https://gmalhmdy.github.io"
+  }), env);
+  assert.equal(login.status, 503);
+  assert.equal((await login.json()).code, "AUTHENTICATION_DISABLED");
+});
+
+
+function enabledAuthEnv(rateLimit = async () => ({ success: true })) {
+  return {
+    GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_AUTH_SCHEMA_READY: "true",
+    GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY: "true",
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
+    GAMGAM_AUTH_RATE_LIMITER: { limit: rateLimit }
+  };
+}
+
+function loginRequest({ contentType = "application/json", body = "{}" } = {}) {
+  return new Request("https://account.example/api/auth/login", {
+    method: "POST",
+    headers: {
+      origin: "https://gmalhmdy.github.io",
+      ...(contentType ? { "content-type": contentType } : {})
+    },
+    body
+  });
+}
+
+test("login rejects non-JSON requests before accessing credentials", async () => {
+  const response = await worker.fetch(loginRequest({
+    contentType: "text/plain",
+    body: "email=a@example.com"
+  }), enabledAuthEnv());
+  assert.equal(response.status, 415);
+  assert.equal((await response.json()).code, "JSON_REQUIRED");
+});
+
+test("login rejects malformed and oversized JSON bodies", async () => {
+  const malformed = await worker.fetch(loginRequest({ body: "{" }), enabledAuthEnv());
+  assert.equal(malformed.status, 400);
+  assert.equal((await malformed.json()).code, "INVALID_REQUEST");
+
+  const oversized = await worker.fetch(loginRequest({
+    body: JSON.stringify({ email: "a@example.com", password: "x".repeat(4100) })
+  }), enabledAuthEnv());
+  assert.equal(oversized.status, 400);
+  assert.equal((await oversized.json()).code, "INVALID_REQUEST");
+});
+
+test("login fails closed when the distributed rate limiter denies a request", async () => {
+  const response = await worker.fetch(loginRequest({
+    body: JSON.stringify({ email: "person@example.com", password: "password" })
+  }), enabledAuthEnv(async () => ({ success: false })));
+  assert.equal(response.status, 429);
+  assert.equal((await response.json()).code, "RATE_LIMITED");
+});
+
+test("logout rejects a missing or mismatched CSRF cookie/header pair", async () => {
+  const response = await worker.fetch(new Request("https://account.example/api/auth/logout", {
+    method: "POST",
+    headers: {
+      origin: "https://gmalhmdy.github.io",
+      cookie: "__Host-gamgam_csrf=expected-token",
+      "x-gamgam-csrf": "different-token"
+    }
+  }), enabledAuthEnv());
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, "CSRF_REJECTED");
+});
+
+test("authentication routes reject unsupported HTTP methods", async () => {
+  const response = await worker.fetch(new Request("https://account.example/api/auth/session", {
+    method: "POST",
+    headers: { origin: "https://gmalhmdy.github.io" }
+  }), enabledAuthEnv());
+  assert.equal(response.status, 405);
+  assert.equal((await response.json()).code, "METHOD_NOT_ALLOWED");
+});
