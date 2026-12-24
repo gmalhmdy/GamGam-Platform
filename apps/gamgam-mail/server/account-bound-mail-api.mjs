@@ -23,10 +23,48 @@ function response(status, payload) {
 }
 
 async function readJson(request, maxBytes = 2048) {
-  const declared = Number(request.headers.get("content-length") || 0);
-  if (declared > maxBytes) return null;
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).length > maxBytes) return null;
+  const declaredHeader = request.headers.get("content-length");
+  if (declaredHeader !== null) {
+    if (!/^\\d+$/.test(declaredHeader.trim()) || Number(declaredHeader) > maxBytes) return null;
+  }
+  if (!request.body || typeof request.body.getReader !== "function") return null;
+
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!(value instanceof Uint8Array)) {
+        await reader.cancel();
+        return null;
+      }
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return null;
+  } finally {
+    try { reader.releaseLock(); } catch {}
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  let raw;
+  try {
+    raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return null;
+  }
   try {
     const value = JSON.parse(raw);
     return value && typeof value === "object" && !Array.isArray(value) ? value : null;
