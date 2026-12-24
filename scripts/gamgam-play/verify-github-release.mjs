@@ -23,16 +23,28 @@ function validateInputs({ repository, tag, fileName, platform, permissionReferen
   }
 }
 
-function assertGitHubAssetUrl(rawUrl, repository, tag, fileName) {
+function parseAllowedDownloadUrl(rawUrl, label) {
   let url;
-  try { url = new URL(rawUrl); } catch { fail("GitHub returned an invalid asset URL"); }
+  try { url = new URL(rawUrl); } catch { fail(label + " URL is invalid"); }
+  if (url.protocol !== "https:" || !ALLOWED_DOWNLOAD_HOSTS.has(url.hostname) ||
+      url.port !== "" || url.username || url.password || url.hash) {
+    fail(label + " URL is not an allowed HTTPS GitHub download URL");
+  }
+  return url;
+}
+
+function assertGitHubAssetUrl(rawUrl, repository, tag, fileName) {
+  const url = parseAllowedDownloadUrl(rawUrl, "GitHub release asset");
   const [owner, name] = repository.split("/");
   const parts = url.pathname.split("/").filter(Boolean);
-  if (url.protocol !== "https:" || url.hostname !== "github.com" || parts.length < 6 ||
+  if (url.hostname !== "github.com" || parts.length < 6 ||
       parts[0] !== owner || parts[1] !== name || parts[2] !== "releases" ||
-      parts[3] !== "download" || parts[4] !== tag) fail("Release asset URL does not match the requested GitHub repository and tag");
+      parts[3] !== "download" || parts[4] !== tag) {
+    fail("Release asset URL does not match the requested GitHub repository and tag");
+  }
   let decodedName;
-  try { decodedName = decodeURIComponent(parts.slice(5).join("/")); } catch { fail("Release asset URL has invalid filename encoding"); }
+  try { decodedName = decodeURIComponent(parts.slice(5).join("/")); }
+  catch { fail("Release asset URL has invalid filename encoding"); }
   if (decodedName !== fileName) fail("Release asset URL filename does not match the requested asset");
   return url.href;
 }
@@ -45,29 +57,34 @@ async function readResponseJson(response, label) {
 async function hashDownloadedAsset(response, expectedSize, maxBytes = MAX_ASSET_BYTES) {
   if (!response || response.ok !== true || response.status !== 200) fail("Release asset download failed with HTTP " + (response?.status ?? "unknown"));
   if (!response.body || typeof response.body.getReader !== "function") fail("Release asset response has no readable body");
-  const finalUrl = response.url ? new URL(response.url) : null;
-  if (finalUrl && (finalUrl.protocol !== "https:" || !ALLOWED_DOWNLOAD_HOSTS.has(finalUrl.hostname))) fail("Release asset redirected to an untrusted host");
-  const contentLength = response.headers?.get?.("content-length");
-  if (contentLength && (!/^\d+$/.test(contentLength) || Number(contentLength) !== expectedSize)) fail("Downloaded asset Content-Length does not match GitHub release metadata");
+  if (response.url) parseAllowedDownloadUrl(response.url, "Final release asset response");
 
   const hash = createHash("sha256");
   const reader = response.body.getReader();
   let sizeBytes = 0;
   try {
+    const contentLength = response.headers?.get?.("content-length");
+    if (contentLength && (!/^\\d+$/.test(contentLength) || Number(contentLength) !== expectedSize)) {
+      fail("Downloaded asset Content-Length does not match GitHub release metadata");
+    }
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
       if (!(value instanceof Uint8Array)) fail("Release asset stream returned invalid bytes");
       sizeBytes += value.byteLength;
       if (sizeBytes > maxBytes || sizeBytes > expectedSize) {
-        await reader.cancel().catch(() => {});
         fail("Release asset exceeded its declared size or the configured file limit");
       }
       hash.update(value);
     }
-  } finally { reader.releaseLock(); }
-  if (sizeBytes !== expectedSize) fail("Downloaded asset size does not match GitHub release metadata");
-  return { sizeBytes, sha256: hash.digest("hex") };
+    if (sizeBytes !== expectedSize) fail("Downloaded asset size does not match GitHub release metadata");
+    return { sizeBytes, sha256: hash.digest("hex") };
+  } catch (error) {
+    await reader.cancel().catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 export async function verifyGitHubReleaseAsset({
@@ -108,19 +125,15 @@ export async function verifyGitHubReleaseAsset({
     if (![301, 302, 303, 307, 308].includes(downloadResponse.status)) break;
     if (redirectCount === 5) fail("Release asset exceeded the redirect limit");
     const location = downloadResponse.headers?.get?.("location");
+    await downloadResponse.body?.cancel?.().catch(() => {});
     if (!location) fail("Release asset redirect did not include a Location header");
     let nextUrl;
-    try { nextUrl = new URL(location, currentDownloadUrl); } catch { fail("Release asset redirect URL is invalid"); }
-    if (nextUrl.protocol !== "https:" || !ALLOWED_DOWNLOAD_HOSTS.has(nextUrl.hostname) || nextUrl.username || nextUrl.password) {
-      fail("Release asset redirected to an untrusted host");
-    }
-    await downloadResponse.body?.cancel?.().catch(() => {});
+    try { nextUrl = new URL(location, currentDownloadUrl); }
+    catch { fail("Release asset redirect URL is invalid"); }
+    nextUrl = parseAllowedDownloadUrl(nextUrl.href, "Release asset redirect");
     currentDownloadUrl = nextUrl.href;
   }
-  if (downloadResponse?.url) {
-    const finalUrl = new URL(downloadResponse.url);
-    if (finalUrl.protocol !== "https:" || !ALLOWED_DOWNLOAD_HOSTS.has(finalUrl.hostname)) fail("Release asset response came from an untrusted host");
-  }
+  if (downloadResponse?.url) parseAllowedDownloadUrl(downloadResponse.url, "Final release asset response");
   const integrity = await hashDownloadedAsset(downloadResponse, asset.size, maxBytes);
   return {
     status: "published",
