@@ -100,7 +100,7 @@ export function simulateDemoSend(state, input, now = () => new Date().toISOStrin
     date: now(),
     unread: false,
     attachments: [],
-    delivery: "simulated-not-delivered"
+    delivery: "simulated_not_delivered"
   };
   state.messages.push(message);
   state.activeFolder = "sent";
