@@ -97,11 +97,30 @@ export async function verifyGitHubReleaseAsset({
   if (asset.state !== "uploaded" || !Number.isSafeInteger(asset.size) || asset.size < 1 || asset.size > maxBytes) fail("The selected GitHub asset is not uploaded or its size is outside the allowed limit");
   const downloadUrl = assertGitHubAssetUrl(asset.browser_download_url, repository, tag, fileName);
 
-  const downloadResponse = await fetchImpl(downloadUrl, {
-    method: "GET",
-    headers: { accept: "application/octet-stream", "user-agent": "GAMGAM-Play-Release-Verifier" },
-    redirect: "follow",
-  });
+  let currentDownloadUrl = downloadUrl;
+  let downloadResponse;
+  for (let redirectCount = 0; redirectCount <= 5; redirectCount += 1) {
+    downloadResponse = await fetchImpl(currentDownloadUrl, {
+      method: "GET",
+      headers: { accept: "application/octet-stream", "user-agent": "GAMGAM-Play-Release-Verifier" },
+      redirect: "manual",
+    });
+    if (![301, 302, 303, 307, 308].includes(downloadResponse.status)) break;
+    if (redirectCount === 5) fail("Release asset exceeded the redirect limit");
+    const location = downloadResponse.headers?.get?.("location");
+    if (!location) fail("Release asset redirect did not include a Location header");
+    let nextUrl;
+    try { nextUrl = new URL(location, currentDownloadUrl); } catch { fail("Release asset redirect URL is invalid"); }
+    if (nextUrl.protocol !== "https:" || !ALLOWED_DOWNLOAD_HOSTS.has(nextUrl.hostname) || nextUrl.username || nextUrl.password) {
+      fail("Release asset redirected to an untrusted host");
+    }
+    await downloadResponse.body?.cancel?.().catch(() => {});
+    currentDownloadUrl = nextUrl.href;
+  }
+  if (downloadResponse?.url) {
+    const finalUrl = new URL(downloadResponse.url);
+    if (finalUrl.protocol !== "https:" || !ALLOWED_DOWNLOAD_HOSTS.has(finalUrl.hostname)) fail("Release asset response came from an untrusted host");
+  }
   const integrity = await hashDownloadedAsset(downloadResponse, asset.size, maxBytes);
   return {
     status: "published",
