@@ -29,12 +29,12 @@ function json(status, payload, origin, allowedOrigin, extraHeaders = {}) {
     headers.set("set-cookie", setCookies);
   }
   if (origin && origin === allowedOrigin) {
-    headers["access-control-allow-origin"] = allowedOrigin;
-    headers["access-control-allow-credentials"] = "true";
-    headers["access-control-allow-methods"] = "GET, POST, OPTIONS";
-    headers["access-control-allow-headers"] = "content-type, x-gamgam-csrf";
-    headers["access-control-max-age"] = "600";
-    headers.vary = "Origin";
+    headers.set("access-control-allow-origin", allowedOrigin);
+    headers.set("access-control-allow-credentials", "true");
+    headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+    headers.set("access-control-allow-headers", "content-type, x-gamgam-csrf");
+    headers.set("access-control-max-age", "600");
+    headers.set("vary", "Origin");
   }
   return new Response(JSON.stringify(payload), { status, headers });
 }
