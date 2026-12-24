@@ -100,6 +100,14 @@ export function createD1MailRepository(binding, { createId = () => crypto.random
         "SELECT * FROM gamgam_mailboxes WHERE owner_subject=?", ownerSubject));
     },
 
+    async hasActiveMailboxAddress(address) {
+      const normalizedAddress = normalizeEmail(address, "address");
+      const row = await first(db,
+        "SELECT id FROM gamgam_mailboxes WHERE address_normalized=? AND status='active'",
+        normalizedAddress);
+      return Boolean(row);
+    },
+
     /**
      * Store a provider-accepted inbound message. mailboxAddress is the actual
      * envelope recipient selected by the trusted inbound adapter, not a
