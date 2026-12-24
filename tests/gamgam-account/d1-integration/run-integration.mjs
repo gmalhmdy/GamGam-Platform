@@ -91,6 +91,7 @@ try {
     try {
       const response = await fetch(endpoint + "/ready", { signal: AbortSignal.timeout(5_000) });
       const payload = await response.json();
+      lastReady = { status: response.status, payload };
       if (response.status === 200 && payload.database_connected === true && payload.schema_ready === true) {
         ready = true;
         break;
