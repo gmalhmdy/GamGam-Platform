@@ -57,12 +57,12 @@ async function readResponseJson(response, label) {
 async function hashDownloadedAsset(response, expectedSize, maxBytes = MAX_ASSET_BYTES) {
   if (!response || response.ok !== true || response.status !== 200) fail("Release asset download failed with HTTP " + (response?.status ?? "unknown"));
   if (!response.body || typeof response.body.getReader !== "function") fail("Release asset response has no readable body");
-  if (response.url) parseAllowedDownloadUrl(response.url, "Final release asset response");
 
   const hash = createHash("sha256");
   const reader = response.body.getReader();
   let sizeBytes = 0;
   try {
+    if (response.url) parseAllowedDownloadUrl(response.url, "Final release asset response");
     const contentLength = response.headers?.get?.("content-length");
     if (contentLength && (!/^\d+$/.test(contentLength) || Number(contentLength) !== expectedSize)) {
       fail("Downloaded asset Content-Length does not match GitHub release metadata");
