@@ -42,11 +42,11 @@ The server-side orchestration contract now connects action-token consumption to 
 - Disabled accounts, wrong account/purpose, expired or replayed tokens must return no transition and must not consume a valid token.
 - Password reset accepts a hash credential from a separately reviewed password-hashing adapter; plaintext passwords are rejected.
 
-The orchestration service now has a Cloudflare D1 repository adapter and a dedicated SQL migration. The adapter covers account records, password-hash records, sessions, action tokens, authorization codes, and atomic email-verification/password-reset transitions. Automated tests exercise the adapter against an in-memory SQLite database using the same SQL and transaction shape. This is repository implementation only: it is not connected to a live D1 database or deployed as an authentication API. The email sender, HTTP routes, and production session transport remain unconfigured. A standalone Web Crypto password-hashing adapter now exists using versioned PBKDF2-HMAC-SHA-256 (600,000 iterations, 16-byte random salt, 32-byte derived key). It is not yet wired to registration/login or deployed. This is an explicit PBKDF2 baseline, not Argon2id; algorithm suitability and Worker-runtime performance still require security review before authentication can be enabled.
+The orchestration service has a Cloudflare D1 repository adapter and dedicated SQL migrations. The adapter covers account records, password-hash records, sessions, action tokens, authorization codes, and atomic email-verification/password-reset transitions. The dedicated `gamgam-account-db` schema has been applied remotely and verified by the deployment workflow. The Worker is deployed at `https://gamgam-account-api.gmalhmedy201077.workers.dev`; its health and readiness checks passed while authentication remained disabled. Server-side login/session/logout routes are implemented behind fail-closed gates, but browser sign-in is not yet verified and public authentication is not enabled. The email sender and registration/password-reset HTTP flows remain unconfigured. The password adapter uses versioned PBKDF2-HMAC-SHA-256 (600,000 iterations, 16-byte random salt, 32-byte derived key). This is a PBKDF2 baseline, not Argon2id; algorithm suitability and Worker-runtime performance still require security review before authentication can be enabled.
 
 ## Not active yet
 
-There is currently no registration endpoint, login endpoint, live user database, email verification sender, public password reset flow, or deployed session service in this application directory. The D1 schema and adapter are ready for isolated validation and subsequent binding to a dedicated GAMGAM database. This README is not evidence of a working account service.
+There is no public registration endpoint, email-verification sender, or public password-reset flow. The dedicated D1 database and schema are deployed and verified. Login/session/logout routes exist in the Worker but remain disabled until all security and first-party-origin gates are explicitly configured and browser-tested. This README is not evidence of a publicly usable account service.
 
 ## Implementation prerequisites
 
@@ -67,7 +67,7 @@ See [ADR 0003 — Central GAMGAM identity](../../docs/decisions/0003-central-gam
 - Runtime binding name reserved by the adapter: `GAMGAM_ACCOUNT_DB`.
 - The schema stores only password hashes and SHA-256 base64url token/session/code digests; it does not store plaintext passwords or raw bearer secrets.
 - Email verification and password reset use D1 `batch()` so token consumption and account/credential updates are committed together.
-- No remote database has been created or bound by this change. Apply the migration only to a newly created, dedicated GAMGAM D1 database after checking the free-tier account limits and confirming no billing change is required.
+- The dedicated `gamgam-account-db` database is now resolved by exact name, migrated, and schema-verified by the GitHub Actions deployment workflow. No billing or paid plan was enabled by that workflow.
 - Local adapter tests run with the repository's Node 22 test workflow; they do not contact Cloudflare.
 
 
