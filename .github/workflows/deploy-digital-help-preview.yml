@@ -1,4 +1,4 @@
-name: Publish GAMGAM Main, Play, Digital Help, and AI preview
+name: Publish GAMGAM Main, Play, Digital Help, AI, and Mail preview
 
 on:
   push:
@@ -31,26 +31,32 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Assemble Main, Play, Help, and AI under separate routes
+      - name: Assemble Main, Play, Help, AI, and Mail under separate routes
         run: |
           set -euo pipefail
           rm -rf _site
-          mkdir -p _site/help _site/play _site/ai _site/data
+          mkdir -p _site/help _site/play _site/ai _site/mail _site/data
           cp -R apps/gamgam-main/. _site/
           cp -R apps/digital-help/. _site/help/
           cp -R apps/gamgam-play/. _site/play/
           cp -R apps/gamgam-ai/web/. _site/ai/
+          cp -R apps/gamgam-mail/. _site/mail/
           python3 -m pip install --disable-pip-version-check curl_cffi
           python3 -m py_compile scripts/build_news_feed.py
           python3 -m unittest discover -s tests/gamgam-main -p 'test_*.py'
           node --test tests/gamgam-main/main-portal.test.js
           node --test tests/gamgam-ai/*.test.mjs
           node --test tests/gamgam-play/*.test.js
+          node --check apps/gamgam-mail/server/fake-mail-adapter.mjs
+          node --check apps/gamgam-mail/mail-demo-model.mjs
+          node --input-type=module --check < apps/gamgam-mail/app.js
+          node --test tests/gamgam-mail/*.test.mjs
           python3 scripts/build_news_feed.py --output _site/data/news.json
           test -s _site/index.html
           test -s _site/help/index.html
           test -s _site/play/index.html
           test -s _site/ai/index.html
+          test -s _site/mail/index.html
           test -s _site/play/catalog.json
           test -s _site/data/news.json
 
