@@ -14,7 +14,7 @@ This file is the implementation gate for the central GAMGAM identity service. It
 ## Required gates before any public authentication route
 
 ### 1. Password credentials
-- A standalone Web Crypto PBKDF2-HMAC-SHA-256 adapter is present (600,000 iterations, random 16-byte salt, 32-byte derived key, versioned encoding); it is not wired into authentication.
+- The Worker uses a Web Crypto PBKDF2-HMAC-SHA-256 adapter (600,000 iterations, random 16-byte salt, 32-byte derived key, versioned encoding); its suitability and cost in the actual Workers runtime remain unapproved.
 - Explicitly treat PBKDF2 as the current compatibility baseline, not Argon2id. Review whether a vetted Argon2id implementation can run safely in the target Workers runtime before production approval.
 - Verify the implementation against published test vectors and malformed-input cases, and benchmark its cost in the actual Workers runtime.
 - Use a per-password random salt and an explicit, versioned algorithm/parameter identifier.
@@ -70,9 +70,10 @@ A gate is not complete because a route exists or a deployment succeeds. Completi
 - Implemented, but gated: `POST /api/auth/login`, `GET /api/auth/session`, and `POST /api/auth/logout`.
 - Login uses the D1 account/credential/session repositories and the real PBKDF2 verifier with the valid dummy hash for unknown email.
 - Login is blocked unless a Cloudflare distributed rate-limit binding is present. Each attempt consumes separate IP-wide and normalized-account buckets; the account identifier is SHA-256 hashed before use as a limiter key. The route also requires an exact allowed Origin and JSON request body.
-- Session secrets are sent only in Secure, HttpOnly, host-only cookies; logout uses a separate CSRF cookie/header pair. Session and CSRF cookies use `SameSite=Lax` for the intended same-site first-party deployment. Responses use no-store.
+- Session secrets are sent only in Secure, HttpOnly, host-only cookies; logout uses a separate CSRF cookie/header pair. Login returns the CSRF token only to the exact allowed web origin, and session lookup re-issues it after a page refresh when needed. Session and CSRF cookies use `SameSite=Lax` for the intended same-site first-party deployment. Responses use no-store.
 - The effective authentication gate requires all five: `GAMGAM_AUTH_ENABLED=true`, `GAMGAM_AUTH_SCHEMA_READY=true`, `GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY=true`, the dedicated `GAMGAM_ACCOUNT_DB` binding, and `GAMGAM_AUTH_RATE_LIMITER.limit()`. Without all five, `/health` reports authentication disabled and auth routes return 503.
 - No rate-limit binding or enable flag is configured in this PR. Do not enable public authentication yet.
 - GitHub Pages and the current `workers.dev` endpoint are cross-site. Third-party-cookie blocking makes the browser session unverified; establish a first-party same-site origin and test real browser cookie behavior before activation.
 - Registration, verification-email sending, password reset HTTP routes, and public signup remain out of scope until a real sender and abuse controls are configured.
+- A Chromium browser test now exercises same-site cross-origin login, cookie persistence, session restoration, CSRF-protected logout, and anonymous state after logout using a fake authentication service; it does not exercise live D1 or the production domain.
 - This PR does not change Cloudflare, D1 data, DNS, billing, or deploy settings.
