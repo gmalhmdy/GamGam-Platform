@@ -144,3 +144,20 @@ test("auth routes reject an untrusted browser origin", async () => {
   assert.equal(response.status, 403);
   assert.equal((await response.json()).code, "ORIGIN_NOT_ALLOWED");
 });
+
+
+test("authentication stays disabled until schema and first-party origin are explicitly approved", async () => {
+  const env = {
+    GAMGAM_AUTH_ENABLED: "true",
+    GAMGAM_ACCOUNT_DB: databaseWithTables(REQUIRED),
+    GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
+  };
+  const health = await worker.fetch(request("/health"), env);
+  assert.equal((await health.json()).authentication_enabled, false);
+  const login = await worker.fetch(request("/api/auth/login", {
+    method: "POST",
+    origin: "https://gmalhmdy.github.io"
+  }), env);
+  assert.equal(login.status, 503);
+  assert.equal((await login.json()).code, "AUTHENTICATION_DISABLED");
+});
