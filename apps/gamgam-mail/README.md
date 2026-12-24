@@ -1,6 +1,6 @@
 # GAMGAM Mail
 
-This application directory contains two separate parts:
+GAMGAM Mail is being built as a private mailbox application connected to the central GAMGAM identity. The current public page remains a synthetic preview, not a live email service.
 
 ## Arabic web preview
 
@@ -11,7 +11,7 @@ Open through the GAMGAM Pages preview at `/mail/`.
 - Folder navigation and search operate on in-memory demo data.
 - Draft saving and send simulation do not contact SMTP, a provider, or any network endpoint.
 - File selection is not uploaded or retained.
-- No login is connected. GAMGAM Account currently has no deployed registration/session endpoints.
+- No live login is connected to this preview. The Account Worker has gated login/session/logout routes, but public authentication remains disabled.
 - Do not collect real passwords, private messages, or attachments in this preview.
 
 ## Server-side fake adapter
@@ -19,17 +19,33 @@ Open through the GAMGAM Pages preview at `/mail/`.
 `server/fake-mail-adapter.mjs` is a test-only provider-neutral contract implementation.
 
 - No provider API, DNS, SMTP, network, or external delivery.
-- No durable storage and no GAMGAM Account D1 integration.
+- No durable storage.
 - Every mailbox operation is owner-scoped through a trusted server context.
 - The simulated send operation requires explicit confirmation and returns `simulated_not_delivered`.
 - Attachment checks accept metadata only, not file bytes.
 
-## Production activation gates
+## D1 inbound-storage foundation
 
-Do not present GAMGAM Mail as an active mailbox until:
-1. GAMGAM Account registration, authentication, and server-side session validation are deployed and tested.
-2. A free provider is approved after checking Egypt eligibility, current terms, data location, and no-card/no-billing requirements.
-3. Domain DNS is inspected read-only, and exact MX/SPF/DKIM/DMARC changes are approved before any edit.
-4. Real inbound and outbound delivery, attachments, spam, search, export, and recovery tests pass.
+The first persistent-storage slice is now implemented in code:
 
-No provider, DNS, billing, R2, or production credentials are configured by this application.
+- Migration: `migrations/0001_mail_storage.sql`.
+- Repository: `server/d1-mail-repository.mjs`.
+- Dedicated binding name reserved: `GAMGAM_MAIL_DB`.
+- A mailbox is unique per GAMGAM Account subject and its address is unique case-insensitively.
+- Inbound message ingestion accepts only active mailboxes, stores bounded plain-text content, and uses the provider message ID for idempotent retries.
+- Listing, message reads, read-state changes, and folder moves are scoped in SQL to the validated owner subject.
+- Message list responses omit message bodies; full bodies are returned only by the owner-scoped message lookup.
+- The repository does not authenticate browser input. Its `ownerSubject` must come from a validated GAMGAM Account session. Inbound ingestion must be called only after a trusted provider webhook/signature has been verified.
+
+**Not deployed or active:** no D1 Mail database has been created or migrated, no Worker/API route is connected, no provider webhook is configured, and no mailbox address is provisioned. This code does not receive email by itself. It also does not parse MIME, store attachment bytes, or send outbound email. No Cloudflare resources, DNS records, billing, or production credentials are changed by this implementation.
+
+## Remaining activation gates
+
+1. Establish a same-site first-party Account session path that Mail can validate without exposing session secrets to the browser or trusting a browser-supplied subject.
+2. Approve and provision a dedicated free-plan GAMGAM Mail D1 database, then apply the migration and verify readiness.
+3. Select an inbound provider or Cloudflare Email Routing path and implement authenticated webhook/Email Worker ingestion plus safe MIME parsing.
+4. Define attachment storage, limits, malware handling, retention, export, and deletion before accepting attachments.
+5. Select an outbound provider only after confirming free eligibility in Egypt and no-card/no-billing terms. Until then, outbound delivery remains disabled.
+6. Test real inbound delivery, owner isolation, duplicate webhook retries, spam handling, search, export, and recovery before declaring the mailbox live.
+
+GAMGAM Mail must never use Nakla infrastructure, databases, credentials, or data.
