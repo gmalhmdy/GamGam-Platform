@@ -1,0 +1,45 @@
+name: GAMGAM Account browser authentication checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/gamgam-account/**"
+      - "tests/gamgam-account/**"
+      - ".github/workflows/account-browser-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/gamgam-account/**"
+      - "tests/gamgam-account/**"
+      - ".github/workflows/account-browser-checks.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gamgam-account-browser-\${{ github.workflow }}-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-auth-lifecycle:
+    name: Test same-site login, session and logout in Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install temporary Playwright test dependency
+        run: npm install --no-save --package-lock=false playwright@1.57.0
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run real-browser account authentication test
+        run: node --test tests/gamgam-account/browser/*.test.mjs
