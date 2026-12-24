@@ -107,11 +107,23 @@ function hasExplicitHttpsOrigin(env) {
   }
 }
 
-function mailApiEnabled(env) {
-  return env.GAMGAM_MAIL_ENABLED === "true" &&
-    env.GAMGAM_MAIL_SCHEMA_READY === "true" &&
-    hasExplicitHttpsOrigin(env) &&
-    typeof env.GAMGAM_MAIL_DB?.prepare === "function";
+function mailApiEnabled(env, requestUrl) {
+  if (env.GAMGAM_MAIL_ENABLED !== "true" ||
+      env.GAMGAM_MAIL_SCHEMA_READY !== "true" ||
+      !hasExplicitHttpsOrigin(env) ||
+      !env.GAMGAM_ACCOUNT_ORIGIN ||
+      typeof env.GAMGAM_MAIL_DB?.prepare !== "function") return false;
+  try {
+    const web = new URL(env.GAMGAM_WEB_ORIGIN);
+    const account = new URL(env.GAMGAM_ACCOUNT_ORIGIN);
+    const request = new URL(requestUrl);
+    return account.protocol === "https:" &&
+      account.origin === env.GAMGAM_ACCOUNT_ORIGIN &&
+      account.hostname === "account." + web.hostname &&
+      request.origin === account.origin;
+  } catch {
+    return false;
+  }
 }
 
 function base64url(bytes) {
@@ -330,7 +342,7 @@ export function createAccountWorker({ createAuthenticationService = authService 
       if (!authEnabled(env)) {
         return json(503, { status: "disabled", code: "AUTHENTICATION_DISABLED" }, origin, webOrigin);
       }
-      if (!mailApiEnabled(env)) {
+      if (!mailApiEnabled(env, request.url)) {
         return json(503, { status: "disabled", code: "MAIL_API_NOT_READY" }, origin, webOrigin);
       }
       if (request.method !== "GET" && request.method !== "POST") {
@@ -357,7 +369,20 @@ export function createAccountWorker({ createAuthenticationService = authService 
         if (!account) {
           return json(401, { status: "error", code: "AUTHENTICATION_REQUIRED" }, origin, webOrigin);
         }
-        return await handleAccountBoundMailRequest(request, env, account);
+        const mailResponse = await handleAccountBoundMailRequest(request, env, account);
+        const headers = new Headers(mailResponse.headers);
+        if (origin && origin === webOrigin) {
+          headers.set("access-control-allow-origin", webOrigin);
+          headers.set("access-control-allow-credentials", "true");
+          headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+          headers.set("access-control-allow-headers", "content-type, x-gamgam-csrf");
+          headers.set("vary", "Origin");
+        }
+        return new Response(mailResponse.body, {
+          status: mailResponse.status,
+          statusText: mailResponse.statusText,
+          headers
+        });
       } catch {
         return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
       }
