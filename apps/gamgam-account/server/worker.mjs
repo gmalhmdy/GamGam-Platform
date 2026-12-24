@@ -83,6 +83,8 @@ function allowedOrigin(env) {
 
 function authEnabled(env) {
   return env.GAMGAM_AUTH_ENABLED === "true" &&
+    env.GAMGAM_AUTH_SCHEMA_READY === "true" &&
+    env.GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY === "true" &&
     Boolean(env.GAMGAM_ACCOUNT_DB) &&
     typeof env.GAMGAM_AUTH_RATE_LIMITER?.limit === "function";
 }
