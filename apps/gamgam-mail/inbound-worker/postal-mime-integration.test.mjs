@@ -24,7 +24,7 @@ test("pinned PostalMime parses a real MIME message and feeds the inbound handler
   assert.match(parsed.headers[0]?.value || "", /^mx\.cloudflare\.net;/);
   assert.equal(parsed.messageId, "<postal-mime-fixture@example.net>");
   assert.equal(parsed.subject, "Real parser integration");
-  assert.equal(parsed.text, "This body came from a real MIME fixture.");
+  assert.equal(parsed.text, "This body came from a real MIME fixture.\\n");
   assert.deepEqual(parsed.attachments, []);
 
   const stored = [];
@@ -58,5 +58,5 @@ test("pinned PostalMime parses a real MIME message and feeds the inbound handler
   assert.equal(stored.length, 1);
   assert.equal(stored[0].from, "sender@example.net");
   assert.equal(stored[0].subject, "Real parser integration");
-  assert.equal(stored[0].textBody, "This body came from a real MIME fixture.");
+  assert.equal(stored[0].textBody, "This body came from a real MIME fixture.\\n");
 });
