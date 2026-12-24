@@ -81,7 +81,8 @@ let failure;
 const seededSubjects = [];
 try {
   const deadline = Date.now() + 120_000;
-  let ready = false;\n  let lastReady = null;
+  let ready = false;
+  let lastReady = null;
   while (Date.now() < deadline) {
     if (spawnError) throw spawnError;
     if (child.exitCode !== null || child.signalCode !== null) {
@@ -101,7 +102,7 @@ try {
     }
     await sleep(500);
   }
-  assert(ready, `Local D1 did not become ready or migrations failed.\n${logs}`);
+  assert(ready, `Local D1 did not become ready after explicit migrations. Last /ready response: ${JSON.stringify(lastReady)}\n${logs}`);
 
   const verifiedEmail = `verified-${randomUUID()}@example.test`;
   const verifiedPassword = `Local-D1-${randomUUID()}-Pass!`;
