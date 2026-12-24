@@ -169,7 +169,7 @@ export default {
           status: schemaReady ? "ready" : "not_ready",
           database_connected: true,
           schema_ready: schemaReady,
-          authentication_enabled: authEnabled(env)
+          authentication_enabled: schemaReady && authEnabled(env)
         }, origin, webOrigin);
       } catch {
         return json(503, {
