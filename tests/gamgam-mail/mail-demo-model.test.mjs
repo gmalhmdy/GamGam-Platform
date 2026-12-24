@@ -16,7 +16,7 @@ test("folder listing and search are scoped to selected folder", () => {
   const state = createDemoState();
   assert.equal(listDemoMessages(state, "inbox").length, 2);
   assert.equal(listDemoMessages(state, "sent").length, 1);
-  assert.equal(listDemoMessages(state, "inbox", "GAMGAM").length, 1);
+  assert.equal(listDemoMessages(state, "inbox", "ترحيب").length, 1);
   assert.equal(listDemoMessages(state, "inbox", "not found").length, 0);
 });
 
