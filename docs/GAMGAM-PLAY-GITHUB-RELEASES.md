@@ -1,29 +1,41 @@
-# GAMGAM Play — GitHub Releases publishing checklist
+# GAMGAM Play — GitHub Releases publishing and verification
 
-This is the free, public installer distribution path. It replaces the inactive R2 upload flow.
+This is the free, public installer distribution path. It does not use R2, a paid storage service, a payment card, or billing authorization.
 
-## Before publishing
+## Verify a real release asset
 
-- [ ] Confirm the file is a real installer for the stated platform.
-- [ ] Confirm the source repository and publisher.
-- [ ] Confirm the file is safe to publish publicly.
-- [ ] For third-party apps, obtain explicit redistribution permission and record its reference.
-- [ ] Calculate SHA-256 and exact file size in bytes.
-- [ ] Keep each asset below 2 GiB.
+Use the manual GitHub Actions workflow named "Verify GAMGAM Play GitHub Release asset". It accepts a public owner/repository, a published release tag, the exact asset filename, and a supported platform.
 
-## Release and catalog
+The verifier:
+1. Fetches release metadata from the GitHub REST API.
+2. Rejects drafts, prereleases, tag mismatches, missing or duplicate assets, and assets not in the uploaded state.
+3. Requires a direct GitHub Release asset URL matching the requested repository, tag, and exact filename.
+4. Downloads the actual asset as a stream, accepts only HTTPS GitHub release download hosts, enforces the 2 GiB minus one byte limit, and checks downloaded byte count against GitHub asset metadata.
+5. Calculates SHA-256 from the downloaded bytes and produces installer.json as a short-lived workflow artifact.
 
-- [ ] Create a published GitHub Release in the app's source repository.
-- [ ] Attach the exact installer file to the release.
-- [ ] Copy the release page URL and direct asset URL.
-- [ ] Add a complete object to the app's `installers` array in its catalog.
-- [ ] Open a pull request and wait for all foundation/security checks.
-- [ ] Verify the public download URL and checksum before marking the work complete.
+No GitHub token is required for public repositories. The workflow uses read-only repository permission and does not create a Release, upload an installer, change either project, or publish catalog metadata.
 
-## Required release object
+## Required inputs
 
-See `apps/gamgam-play-distribution/README.md` for the JSON shape. The validator requires a published state, verified status, supported platform, matching GitHub repository and exact release tag, exact filename, SHA-256, and file size. Third-party entries additionally require `redistributionPermissionReference`.
+- Repository: owner/repository
+- Tag: exact published GitHub Release tag
+- Asset name: exact filename attached to that release
+- Platform: android, windows, macos, or linux
+- Version: optional display version; defaults to the tag
+- Permission reference: required for repositories other than gmalhmdy/GamGam-Platform; it must be an HTTPS reference documenting explicit redistribution permission.
 
-## Important
+The generated JSON can be reviewed and then added to the relevant application's installers array through a separate reviewed pull request. Do not copy metadata into the catalog before reviewing ownership, platform, version, and permission.
 
-GitHub Releases assets are public. This flow has no automatic malware scanner. A checksum only helps detect file changes; it does not certify the file as safe. NAKLA remains independent, and its web preview is not an Android installer.
+## Local use
+
+    node scripts/gamgam-play/verify-github-release.mjs owner/repository v1.2.3 "installer.apk" android 1.2.3 https://publisher.example/permission
+
+The command writes installer.json in the current directory and prints the same JSON to standard output.
+
+## Safety and limitations
+
+- GitHub Release assets are public. Only run this verifier for files authorized for public distribution.
+- A successful checksum confirms the bytes downloaded during verification; it does not scan for malware, prove publisher identity, or certify the installer as safe.
+- The verification result is time-specific. If an asset is replaced, rerun verification and compare the new digest before updating the catalog.
+- The test fixture uses synthetic bytes and is not an installable APK. A real installer still must be supplied and reviewed.
+- NAKLA remains an independent project. Its web preview is not an Android installer, and no NAKLA release is created by this workflow.
