@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="معاينة واجهة GAMGAM Mail — صندوق بريد عربي تجريبي ببيانات اصطناعية.">
+  <title>GAMGAM Mail — معاينة تجريبية</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mail-main">تخطي إلى البريد</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="العودة إلى GAMGAM"><span class="brand-mark">G</span><span>GAMGAM<small>من مصر إلى العالم</small></span></a>
+    <div class="topbar-title"><strong>GAMGAM Mail</strong><span>البريد الإلكتروني</span></div>
+    <a class="back-link" href="../">العودة إلى GAMGAM</a>
+  </header>
+
+  <main id="mail-main" class="mail-shell">
+    <section class="demo-banner" role="status" aria-live="polite">
+      <span class="demo-icon">i</span>
+      <div><strong>معاينة تجريبية — ليست خدمة بريد فعلية</strong><p>الرسائل المعروضة اصطناعية. الحفظ والإرسال هنا محاكاة محلية فقط؛ لا يوجد مزود بريد أو تسجيل دخول متصل.</p></div>
+      <a href="#requirements">ما الذي ينقص التشغيل؟</a>
+    </section>
+
+    <div class="mail-heading">
+      <div><p class="eyebrow">مساحة البريد</p><h1>بريدك… في مكان واحد</h1><p>واجهة عربية لصندوق الوارد والرسائل والمسودات.</p></div>
+      <button id="compose-open" class="primary-button" type="button">＋ رسالة جديدة</button>
+    </div>
+
+    <section class="mail-layout" aria-label="واجهة البريد التجريبية">
+      <aside class="sidebar">
+        <div class="account-card"><span class="account-avatar">G</span><div><strong>حساب تجريبي</strong><small id="mailbox-address">demo@gamgam.test</small></div></div>
+        <nav class="folder-nav" aria-label="مجلدات البريد">
+          <button type="button" data-folder="inbox" class="is-active" aria-current="page"><span>↙ الوارد</span><small data-count></small></button>
+          <button type="button" data-folder="sent"><span>↗ المرسلة</span><small data-count></small></button>
+          <button type="button" data-folder="drafts"><span>▤ المسودات</span><small data-count></small></button>
+          <button type="button" data-folder="spam"><span>⚑ الرسائل المزعجة</span><small data-count></small></button>
+          <button type="button" data-folder="trash"><span>⌫ المحذوفات</span><small data-count></small></button>
+        </nav>
+        <div class="sidebar-note"><strong>خصوصيتك أولًا</strong><p>لا تُستخدم رسائل حقيقية ولا تُخزّن هذه المعاينة بيانات حسابك.</p></div>
+      </aside>
+
+      <section class="message-pane" aria-label="قائمة الرسائل">
+        <div class="pane-heading"><div><h2 id="folder-title">الوارد</h2><small id="message-count">رسالتان</small></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="mail-search" type="search" placeholder="ابحث في الرسائل" aria-label="ابحث في الرسائل"></label></div>
+        <div id="message-list" class="message-list" aria-live="polite"></div>
+      </section>
+
+      <section id="message-detail" class="detail-pane" aria-label="محتوى الرسالة">
+        <div class="detail-empty"><span>✉</span><h2>اختر رسالة لقراءتها</h2><p>محتوى المعاينة اصطناعي ولا يتصل ببريد حقيقي.</p></div>
+      </section>
+    </section>
+
+    <section id="requirements" class="requirements">
+      <p class="eyebrow">قبل التشغيل الحقيقي</p><h2>ما زال أمامنا ثلاث بوابات</h2>
+      <div class="requirement-grid">
+        <article><b>01 — الهوية</b><h3>تسجيل دخول GAMGAM</h3><p>تفعيل مسارات التسجيل والجلسات والتحقق، ثم ربط صندوق كل مستخدم بهويته من الخادم.</p></article>
+        <article><b>02 — مزود البريد</b><h3>اختيار مزود مجاني</h3><p>التحقق من شروطه وأهليته في مصر وDNS وSPF وDKIM وDMARC، دون بطاقة أو فوترة.</p></article>
+        <article><b>03 — اختبارات حقيقية</b><h3>إرسال واستقبال فعلي</h3><p>اختبار الرسائل والمرفقات والبحث والتصدير والاستعادة قبل إعلان الخدمة متاحة.</p></article>
+      </div>
+      <p class="gate-note">لن نطلب كلمة مرور بريدك أو نعلن وجود صندوق فعلي قبل اجتياز هذه البوابات.</p>
+    </section>
+  </main>
+
+  <dialog id="compose-dialog" class="compose-dialog">
+    <form method="dialog" class="compose-card">
+      <div class="compose-heading"><div><p class="eyebrow">معاينة محلية</p><h2 id="compose-title">رسالة جديدة</h2></div><button id="compose-close" class="icon-button" type="button" aria-label="إغلاق">×</button></div>
+      <label>إلى <input id="compose-to" type="text" autocomplete="off" placeholder="name@example.test" required></label>
+      <label>الموضوع <input id="compose-subject" type="text" maxlength="998" placeholder="موضوع الرسالة"></label>
+      <label>نص الرسالة <textarea id="compose-body" rows="8" maxlength="100000" placeholder="اكتب رسالتك…"></textarea></label>
+      <div class="compose-footer"><label class="attachment-button">＋ مرفق تجريبي<input id="attachment-picker" type="file" hidden></label><span>لا يتم رفع الملفات</span></div>
+      <div class="compose-actions"><button id="compose-cancel" type="button" class="secondary-button">إلغاء</button><button id="compose-save" type="button" class="secondary-button">حفظ كمسودة</button><button id="compose-send" type="button" class="primary-button">إرسال تجريبي</button></div>
+    </form>
+  </dialog>
+  <p id="mail-status" class="sr-status" role="status" aria-live="polite"></p>
+  <footer><span>GAMGAM Mail</span><span>معاينة تطويرية — لا إرسال أو استقبال حقيقي</span></footer>
+</body>
+</html>
