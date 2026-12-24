@@ -1,7 +1,7 @@
 # GAMGAM Mail — Free-tier provider and foundation review
 
 - **Date:** 2026-12-24
-- **Status:** Discovery only; no provider selected for production.
+- **Status:** Discovery and architecture preparation; no provider selected for production.
 - **Scope:** GAMGAM-owned email product and its integration boundaries.
 - **Out of scope:** NAKLA systems, credentials, data, domains, and infrastructure.
 
@@ -21,10 +21,10 @@ GAMGAM Mail is intended to become a usable email service, not merely an email-ve
 
 ## Domain status gate
 
-The proposed identity `@gamgam.com` is not confirmed as owned or controlled by GAMGAM/JAMALCO. Public search surfaced a nameserver listing that includes `gamgam.com`, but this is not a live authoritative WHOIS/RDAP result and does not prove registrant identity or current MX configuration.
+The project owner has explicitly confirmed in conversation that they control `gamgam.com`. This is an owner assertion, not independent technical proof of registrar access or DNS-zone control. Current authoritative NS/MX/SPF/DKIM/DMARC state has not yet been inspected.
 
 Before using this domain:
-- Confirm that the project owner controls the registrar account and DNS zone.
+- Verify that the project owner can access the registrar account and authoritative DNS zone, without changing any records.
 - Check current registration data through [ICANN Lookup](https://lookup.icann.org/).
 - Check current NS, MX, SPF, DKIM, and DMARC records from an authoritative DNS lookup.
 - If the domain is not controlled by the project owner, do not configure it or publish addresses on it. A different domain requires explicit owner approval.
@@ -144,4 +144,4 @@ Email Routing is forwarding, not a complete mailbox service. It must not be repr
 
 ## Current gate
 
-**Blocked on domain control confirmation and provider due diligence.** No DNS changes, mailbox creation, API credentials, production mail sending, billing, or public launch are authorized by this review.
+**Domain owner confirmation received; technical DNS verification and provider due diligence remain pending.** No DNS changes, mailbox creation, API credentials, production mail sending, billing, or public launch are authorized by this review.
