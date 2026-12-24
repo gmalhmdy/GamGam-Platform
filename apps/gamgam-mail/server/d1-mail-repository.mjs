@@ -29,7 +29,7 @@ function validId(value, name = "id") {
 }
 function normalizeEmail(value, name = "email") {
   if (typeof value !== "string" || value.length > 254 ||
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value.trim())) {
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
     throw new TypeError(name + " must be a valid email address.");
   }
   return value.trim().toLowerCase();
