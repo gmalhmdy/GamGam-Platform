@@ -1,4 +1,11 @@
-const ALLOWED_ORIGIN = "https://gmalhmdy.github.io";
+import { createD1AccountRepositories } from "./d1-account-repositories.mjs";
+import { createAccountAuthenticationService } from "./authentication-service.mjs";
+import { DUMMY_PASSWORD_HASH, verifyPassword } from "./password-hasher.mjs";
+
+const DEFAULT_ALLOWED_ORIGIN = "https://gmalhmdy.github.io";
+const SESSION_COOKIE = "__Host-gamgam_session";
+const CSRF_COOKIE = "__Host-gamgam_csrf";
+const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 const REQUIRED_TABLES = Object.freeze([
   "gamgam_accounts",
   "gamgam_credentials",
@@ -7,64 +14,125 @@ const REQUIRED_TABLES = Object.freeze([
   "gamgam_authorization_codes"
 ]);
 
-function json(status, payload, origin) {
+function json(status, payload, origin, allowedOrigin, extraHeaders = {}) {
   const headers = {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
     "x-content-type-options": "nosniff",
-    "referrer-policy": "no-referrer"
+    "referrer-policy": "no-referrer",
+    ...extraHeaders
   };
-  if (origin === ALLOWED_ORIGIN) {
-    headers["access-control-allow-origin"] = ALLOWED_ORIGIN;
-    headers["access-control-allow-methods"] = "GET, OPTIONS";
-    headers["access-control-allow-headers"] = "content-type";
+  if (origin && origin === allowedOrigin) {
+    headers["access-control-allow-origin"] = allowedOrigin;
+    headers["access-control-allow-credentials"] = "true";
+    headers["access-control-allow-methods"] = "GET, POST, OPTIONS";
+    headers["access-control-allow-headers"] = "content-type, x-gamgam-csrf";
     headers["access-control-max-age"] = "600";
     headers.vary = "Origin";
   }
   return new Response(JSON.stringify(payload), { status, headers });
 }
 
+function parseCookies(header = "") {
+  const values = new Map();
+  for (const part of header.split(";")) {
+    const index = part.indexOf("=");
+    if (index <= 0) continue;
+    const key = part.slice(0, index).trim();
+    const value = part.slice(index + 1).trim();
+    if (!values.has(key)) values.set(key, value);
+  }
+  return values;
+}
+
+function cookie(name, value, maxAge, httpOnly) {
+  return `${name}=${value}; Path=/; Max-Age=${maxAge}; Secure; SameSite=None${httpOnly ? "; HttpOnly" : ""}`;
+}
+
+function equalSecret(left, right) {
+  if (typeof left !== "string" || typeof right !== "string" || left.length !== right.length) return false;
+  let difference = 0;
+  for (let index = 0; index < left.length; index += 1) {
+    difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+  return difference === 0;
+}
+
+function authService(env) {
+  if (!env.GAMGAM_ACCOUNT_DB || typeof env.GAMGAM_ACCOUNT_DB.prepare !== "function") {
+    throw new Error("ACCOUNT_DATABASE_UNAVAILABLE");
+  }
+  return createAccountAuthenticationService({
+    repositories: createD1AccountRepositories(env.GAMGAM_ACCOUNT_DB),
+    verifyPassword,
+    dummyPasswordHash: DUMMY_PASSWORD_HASH
+  });
+}
+
+function allowedOrigin(env) {
+  return typeof env.GAMGAM_WEB_ORIGIN === "string" && env.GAMGAM_WEB_ORIGIN.length > 0
+    ? env.GAMGAM_WEB_ORIGIN
+    : DEFAULT_ALLOWED_ORIGIN;
+}
+
+async function limitedLogin(env, request) {
+  const limiter = env.GAMGAM_AUTH_RATE_LIMITER;
+  if (!limiter || typeof limiter.limit !== "function") return false;
+  const address = request.headers.get("cf-connecting-ip") || "unknown";
+  const result = await limiter.limit({ key: `gamgam-account-login:${address}` });
+  return result?.success === true;
+}
+
+async function readLoginBody(request) {
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > 4096) return null;
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).length > 4096) return null;
+  try {
+    const body = JSON.parse(raw);
+    if (!body || typeof body !== "object" || Array.isArray(body) ||
+        typeof body.email !== "string" || typeof body.password !== "string") return null;
+    return { email: body.email, password: body.password };
+  } catch {
+    return null;
+  }
+}
+
 export default {
   async fetch(request, env = {}) {
     const url = new URL(request.url);
     const origin = request.headers.get("origin");
+    const webOrigin = allowedOrigin(env);
 
-    if (origin && origin !== ALLOWED_ORIGIN) {
-      return json(403, {
-        service: "GAMGAM Account API",
-        status: "error",
-        code: "ORIGIN_NOT_ALLOWED"
-      });
+    if (origin && origin !== webOrigin) {
+      return json(403, { status: "error", code: "ORIGIN_NOT_ALLOWED" }, null, webOrigin);
     }
 
     if (request.method === "OPTIONS") {
-      if (!origin) return json(403, { status: "error", code: "ORIGIN_REQUIRED" });
+      if (!origin) return json(403, { status: "error", code: "ORIGIN_REQUIRED" }, null, webOrigin);
       return new Response(null, {
         status: 204,
         headers: {
-          "access-control-allow-origin": ALLOWED_ORIGIN,
-          "access-control-allow-methods": "GET, OPTIONS",
-          "access-control-allow-headers": "content-type",
+          "access-control-allow-origin": webOrigin,
+          "access-control-allow-credentials": "true",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "access-control-allow-headers": "content-type, x-gamgam-csrf",
           "access-control-max-age": "600",
           vary: "Origin"
         }
       });
     }
 
-    if (request.method !== "GET") {
-      return json(405, { status: "error", code: "METHOD_NOT_ALLOWED" }, origin);
-    }
-
-    if (url.pathname === "/health") {
+    if (url.pathname === "/health" && request.method === "GET") {
       return json(200, {
         service: "GAMGAM Account API",
         status: "deployed",
-        authentication_enabled: false,
+        authentication_enabled: env.GAMGAM_AUTH_ENABLED === "true",
         billing_enabled: false
-      }, origin);
+      }, origin, webOrigin);
     }
 
-    if (url.pathname === "/ready") {
+    if (url.pathname === "/ready" && request.method === "GET") {
       const db = env.GAMGAM_ACCOUNT_DB;
       if (!db || typeof db.prepare !== "function") {
         return json(503, {
@@ -72,10 +140,9 @@ export default {
           status: "not_ready",
           database_connected: false,
           schema_ready: false,
-          authentication_enabled: false
-        }, origin);
+          authentication_enabled: env.GAMGAM_AUTH_ENABLED === "true"
+        }, origin, webOrigin);
       }
-
       try {
         const placeholders = REQUIRED_TABLES.map(() => "?").join(", ");
         const result = await db.prepare(
@@ -88,19 +155,109 @@ export default {
           status: schemaReady ? "ready" : "not_ready",
           database_connected: true,
           schema_ready: schemaReady,
-          authentication_enabled: false
-        }, origin);
+          authentication_enabled: env.GAMGAM_AUTH_ENABLED === "true"
+        }, origin, webOrigin);
       } catch {
         return json(503, {
           service: "GAMGAM Account API",
           status: "not_ready",
           database_connected: false,
           schema_ready: false,
-          authentication_enabled: false
-        }, origin);
+          authentication_enabled: env.GAMGAM_AUTH_ENABLED === "true"
+        }, origin, webOrigin);
       }
     }
 
-    return json(404, { status: "error", code: "NOT_FOUND" }, origin);
+    const authRoute = url.pathname.startsWith("/api/auth/");
+    if (authRoute && env.GAMGAM_AUTH_ENABLED !== "true") {
+      return json(503, { status: "disabled", code: "AUTHENTICATION_DISABLED" }, origin, webOrigin);
+    }
+
+    if (authRoute && !origin) {
+      return json(403, { status: "error", code: "ORIGIN_REQUIRED" }, origin, webOrigin);
+    }
+
+    if (url.pathname === "/api/auth/login" && request.method === "POST") {
+      if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+        return json(415, { status: "error", code: "JSON_REQUIRED" }, origin, webOrigin);
+      }
+      const credentials = await readLoginBody(request);
+      if (!credentials) return json(400, { status: "error", code: "INVALID_REQUEST" }, origin, webOrigin);
+      try {
+        if (!await limitedLogin(env, request)) {
+          return json(env.GAMGAM_AUTH_RATE_LIMITER ? 429 : 503, {
+            status: "error",
+            code: env.GAMGAM_AUTH_RATE_LIMITER ? "RATE_LIMITED" : "RATE_LIMITER_UNAVAILABLE"
+          }, origin, webOrigin);
+        }
+        const result = await authService(env).login(credentials);
+        if (!result) return json(401, {
+          status: "error",
+          code: "INVALID_CREDENTIALS",
+          message: "تعذر تسجيل الدخول. راجع البيانات أو حالة توثيق البريد."
+        }, origin, webOrigin);
+        const csrf = (() => {
+          const bytes = crypto.getRandomValues(new Uint8Array(32));
+          let binary = "";
+          for (const byte of bytes) binary += String.fromCharCode(byte);
+          return btoa(binary).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+        })();
+        return json(200, {
+          status: "authenticated",
+          account: result.account,
+          expiresAt: result.expiresAt
+        }, origin, webOrigin, {
+          "set-cookie": [
+            cookie(SESSION_COOKIE, result.sessionToken, SESSION_TTL_SECONDS, true),
+            cookie(CSRF_COOKIE, csrf, SESSION_TTL_SECONDS, false)
+          ]
+        });
+      } catch (error) {
+        if (error instanceof TypeError) {
+          return json(400, { status: "error", code: "INVALID_REQUEST" }, origin, webOrigin);
+        }
+        return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
+      }
+    }
+
+    if (url.pathname === "/api/auth/session" && request.method === "GET") {
+      try {
+        const sessionToken = parseCookies(request.headers.get("cookie") || "").get(SESSION_COOKIE);
+        if (!sessionToken) return json(200, { status: "anonymous", authenticated: false }, origin, webOrigin);
+        const account = await authService(env).authenticate(sessionToken);
+        if (!account) return json(200, { status: "anonymous", authenticated: false }, origin, webOrigin, {
+          "set-cookie": cookie(SESSION_COOKIE, "", 0, true)
+        });
+        return json(200, { status: "authenticated", authenticated: true, account }, origin, webOrigin);
+      } catch {
+        return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
+      }
+    }
+
+    if (url.pathname === "/api/auth/logout" && request.method === "POST") {
+      const cookies = parseCookies(request.headers.get("cookie") || "");
+      const csrfCookie = cookies.get(CSRF_COOKIE);
+      const csrfHeader = request.headers.get("x-gamgam-csrf");
+      if (!csrfCookie || !equalSecret(csrfCookie, csrfHeader)) {
+        return json(403, { status: "error", code: "CSRF_REJECTED" }, origin, webOrigin);
+      }
+      try {
+        const sessionToken = cookies.get(SESSION_COOKIE);
+        if (sessionToken) await authService(env).logout(sessionToken);
+        return json(200, { status: "signed_out" }, origin, webOrigin, {
+          "set-cookie": [
+            cookie(SESSION_COOKIE, "", 0, true),
+            cookie(CSRF_COOKIE, "", 0, false)
+          ]
+        });
+      } catch {
+        return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
+      }
+    }
+
+    if (request.method !== "GET") {
+      return json(405, { status: "error", code: "METHOD_NOT_ALLOWED" }, origin, webOrigin);
+    }
+    return json(404, { status: "error", code: "NOT_FOUND" }, origin, webOrigin);
   }
 };
