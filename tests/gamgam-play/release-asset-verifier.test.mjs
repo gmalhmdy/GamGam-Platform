@@ -114,3 +114,22 @@ test("rejects a downloaded stream that exceeds the configured limit", async () =
   changedRelease.assets[0].size = 20;
   await assert.rejects(verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, maxBytes: 10, fetchImpl: mockFetch(changedRelease, streamResponse(large)) }), /outside the allowed limit/);
 });
+
+test("blocks an untrusted redirect before requesting the redirect target", async () => {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(String(url));
+    if (String(url).startsWith("https://api.github.com/")) return { ok: true, status: 200, json: async () => release() };
+    return {
+      ok: false,
+      status: 302,
+      headers: new Headers({ location: "https://evil.example/payload.apk" }),
+      body: null,
+    };
+  };
+  await assert.rejects(
+    verifyGitHubReleaseAsset({ repository, tag, fileName, platform: "android", permissionReference, fetchImpl }),
+    /untrusted host/,
+  );
+  assert.equal(calls.length, 2);
+});
