@@ -75,9 +75,12 @@ test("unknown email uses the dummy hash and returns the same failure shape", asy
   assert.equal(calls.verify[0].hash, dummyHash);
 });
 
-test("wrong password and unverified or disabled accounts cannot sign in", async () => {
+test("wrong password, unverified, pending and disabled accounts cannot sign in", async () => {
   assert.equal(await setup({ passwordMatches: false }).service.login({
     email: "person@example.com", password: "wrong-password"
+  }), null);
+  assert.equal(await setup({ verifiedAt: null }).service.login({
+    email: "person@example.com", password: "correct-password"
   }), null);
   assert.equal(await setup({ status: "pending_verification" }).service.login({
     email: "person@example.com", password: "correct-password"

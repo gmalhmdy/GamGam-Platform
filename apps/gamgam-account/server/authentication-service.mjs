@@ -10,7 +10,6 @@ import { normalizeAccountEmail } from "./account-record-store.mjs";
 
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 const TOKEN_BYTES = 32;
-const SUBJECT_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
 
 function requireFunction(value, name) {
   if (typeof value !== "function") throw new TypeError(name + " must be a function.");
@@ -86,7 +85,12 @@ export function createAccountAuthenticationService(options) {
       const credential = account ? await repositories.credentials.findBySubject(account.subject) : null;
       const candidateHash = credential?.hash ?? options.dummyPasswordHash;
       const passwordMatches = await verifyPassword(password, candidateHash);
-      if (!account || account.status !== "active" || !credential || !passwordMatches) {
+
+      // The account store enforces this invariant for D1 writes, but the
+      // authentication boundary must fail closed even for legacy or test
+      // repositories that return an inconsistent active/unverified record.
+      if (!account || account.status !== "active" || account.emailVerifiedAt == null ||
+          !credential || !passwordMatches) {
         return null;
       }
 
