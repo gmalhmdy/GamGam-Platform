@@ -28,7 +28,7 @@ jobs:
         run: bash scripts/ci/validate-foundation.sh
 
       - name: Set up Node.js for dependency-free application checks
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
