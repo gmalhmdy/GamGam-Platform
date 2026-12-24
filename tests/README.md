@@ -1,6 +1,6 @@
 # Verification workspace
 
-Dependency-free Digital Help checks live in `tests/digital-help/`.
+Dependency-free checks cover Digital Help and the GAMGAM Mail fake adapter.
 
 Run from the repository root with Node.js 22 or later:
 
@@ -8,9 +8,14 @@ Run from the repository root with Node.js 22 or later:
 node --test tests/digital-help/*.test.js
 node --check apps/digital-help/wifi-guide.js
 node --check apps/digital-help/app.js
+node --check apps/digital-help/security/security.js
+node --test tests/gamgam-mail/*.test.mjs
+node --check apps/gamgam-mail/server/fake-mail-adapter.mjs
 ```
 
-These are source-level checks. They do not replace browser/device testing, content approval, accessibility review, or end-to-end testing.
+The GAMGAM Mail suite uses synthetic in-memory mailboxes only. It does not contact a provider, query DNS, send email, or persist messages.
+
+These are source-level checks. They do not replace browser/device testing, content approval, accessibility review, provider interoperability, deliverability, or end-to-end testing.
 
 Planned future test areas:
 - `integration/`: verify interactions across modules and external dependencies.

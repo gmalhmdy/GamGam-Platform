@@ -56,6 +56,11 @@ jobs:
       - name: Run GAMGAM Account protocol tests
         run: node --test tests/gamgam-account/*.test.mjs
 
+      - name: Check and test GAMGAM Mail fake adapter
+        run: |
+          node --check apps/gamgam-mail/server/fake-mail-adapter.mjs
+          node --test tests/gamgam-mail/*.test.mjs
+
       - name: Validate GAMGAM Account D1 migration with SQLite
         run: python3 -m unittest discover -s tests/gamgam-account -p 'test_*.py'
 
