@@ -206,3 +206,63 @@ test("Mail API rejects non-first-party origins before reading a session", async 
     state.database.close();
   }
 });
+
+test("Mail API rejects an oversized streaming JSON body without Content-Length before changing D1", async () => {
+  const state = await setup();
+  try {
+    const body = JSON.stringify({ unread: false, padding: "x".repeat(4096) });
+    const requestWithoutLength = new Request(
+      `https://account.gamgam.com/api/mail/messages/${state.messageId}/read`,
+      {
+        method: "POST",
+        headers: {
+          origin: "https://gamgam.com",
+          cookie: `__Host-gamgam_session=${SESSION}; __Host-gamgam_csrf=${CSRF}`,
+          "x-gamgam-csrf": CSRF,
+          "content-type": "application/json"
+        },
+        body
+      }
+    );
+    assert.equal(requestWithoutLength.headers.has("content-length"), false);
+    const response = await state.worker.fetch(requestWithoutLength, state.env);
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).code, "INVALID_REQUEST");
+    const detail = await state.worker.fetch(
+      request(`/api/mail/messages/${state.messageId}`), state.env
+    );
+    assert.equal((await detail.json()).message.unread, true);
+  } finally {
+    state.database.close();
+  }
+});
+
+test("Mail API accepts a valid JSON request exactly at the byte limit", async () => {
+  const state = await setup();
+  try {
+    const prefix = JSON.stringify({ unread: false });
+    const body = prefix + " ".repeat(2048 - new TextEncoder().encode(prefix).byteLength);
+    assert.equal(new TextEncoder().encode(body).byteLength, 2048);
+    const exactRequest = new Request(
+      `https://account.gamgam.com/api/mail/messages/${state.messageId}/read`,
+      {
+        method: "POST",
+        headers: {
+          origin: "https://gamgam.com",
+          cookie: `__Host-gamgam_session=${SESSION}; __Host-gamgam_csrf=${CSRF}`,
+          "x-gamgam-csrf": CSRF,
+          "content-type": "application/json"
+        },
+        body
+      }
+    );
+    const response = await state.worker.fetch(exactRequest, state.env);
+    assert.equal(response.status, 200);
+    const detail = await state.worker.fetch(
+      request(`/api/mail/messages/${state.messageId}`), state.env
+    );
+    assert.equal((await detail.json()).message.unread, false);
+  } finally {
+    state.database.close();
+  }
+});
