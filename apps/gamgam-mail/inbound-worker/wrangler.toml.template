@@ -1,0 +1,13 @@
+name = "gamgam-mail-inbound"
+main = "index.mjs"
+compatibility_date = "2026-12-24"
+workers_dev = false
+
+[[d1_databases]]
+binding = "GAMGAM_MAIL_DB"
+database_name = "gamgam-mail-db"
+database_id = "__GAMGAM_MAIL_D1_DATABASE_ID__"
+migrations_dir = "../migrations"
+
+[observability]
+enabled = true

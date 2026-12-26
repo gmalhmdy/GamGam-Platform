@@ -1,6 +1,7 @@
 import { createD1AccountRepositories } from "./d1-account-repositories.mjs";
 import { createAccountAuthenticationService } from "./authentication-service.mjs";
 import { DUMMY_PASSWORD_HASH, verifyPassword } from "./password-hasher.mjs";
+import { handleAccountBoundMailRequest } from "../../gamgam-mail/server/account-bound-mail-api.mjs";
 
 const DEFAULT_ALLOWED_ORIGIN = "https://gmalhmdy.github.io";
 const SESSION_COOKIE = "__Host-gamgam_session";
@@ -92,6 +93,37 @@ function authEnabled(env) {
     env.GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY === "true" &&
     typeof env.GAMGAM_ACCOUNT_DB?.prepare === "function" &&
     typeof env.GAMGAM_AUTH_RATE_LIMITER?.limit === "function";
+}
+
+function hasExplicitHttpsOrigin(env) {
+  if (typeof env.GAMGAM_WEB_ORIGIN !== "string" || !env.GAMGAM_WEB_ORIGIN) return false;
+  try {
+    const parsed = new URL(env.GAMGAM_WEB_ORIGIN);
+    return parsed.protocol === "https:" &&
+      parsed.origin === env.GAMGAM_WEB_ORIGIN &&
+      !parsed.username && !parsed.password;
+  } catch {
+    return false;
+  }
+}
+
+function mailApiEnabled(env, requestUrl) {
+  if (env.GAMGAM_MAIL_ENABLED !== "true" ||
+      env.GAMGAM_MAIL_SCHEMA_READY !== "true" ||
+      !hasExplicitHttpsOrigin(env) ||
+      !env.GAMGAM_ACCOUNT_ORIGIN ||
+      typeof env.GAMGAM_MAIL_DB?.prepare !== "function") return false;
+  try {
+    const web = new URL(env.GAMGAM_WEB_ORIGIN);
+    const account = new URL(env.GAMGAM_ACCOUNT_ORIGIN);
+    const request = new URL(requestUrl);
+    return account.protocol === "https:" &&
+      account.origin === env.GAMGAM_ACCOUNT_ORIGIN &&
+      account.hostname === "account." + web.hostname &&
+      request.origin === account.origin;
+  } catch {
+    return false;
+  }
 }
 
 function base64url(bytes) {
@@ -300,6 +332,56 @@ export function createAccountWorker({ createAuthenticationService = authService 
             cookie(SESSION_COOKIE, "", 0, true),
             cookie(CSRF_COOKIE, "", 0, false)
           ]
+        });
+      } catch {
+        return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
+      }
+    }
+
+    if (url.pathname === "/api/mail" || url.pathname.startsWith("/api/mail/")) {
+      if (!authEnabled(env)) {
+        return json(503, { status: "disabled", code: "AUTHENTICATION_DISABLED" }, origin, webOrigin);
+      }
+      if (!mailApiEnabled(env, request.url)) {
+        return json(503, { status: "disabled", code: "MAIL_API_NOT_READY" }, origin, webOrigin);
+      }
+      if (request.method !== "GET" && request.method !== "POST") {
+        return json(405, { status: "error", code: "METHOD_NOT_ALLOWED" }, origin, webOrigin);
+      }
+      if (request.method === "POST") {
+        const cookies = parseCookies(request.headers.get("cookie") || "");
+        const csrfCookie = cookies.get(CSRF_COOKIE);
+        const csrfHeader = request.headers.get("x-gamgam-csrf");
+        if (!origin || origin !== webOrigin) {
+          return json(403, { status: "error", code: "ORIGIN_REQUIRED" }, origin, webOrigin);
+        }
+        if (!csrfCookie || !equalSecret(csrfCookie, csrfHeader)) {
+          return json(403, { status: "error", code: "CSRF_REJECTED" }, origin, webOrigin);
+        }
+      }
+      try {
+        const cookies = parseCookies(request.headers.get("cookie") || "");
+        const sessionToken = cookies.get(SESSION_COOKIE);
+        if (!sessionToken) {
+          return json(401, { status: "error", code: "AUTHENTICATION_REQUIRED" }, origin, webOrigin);
+        }
+        const account = await createAuthenticationService(env).authenticate(sessionToken);
+        if (!account) {
+          return json(401, { status: "error", code: "AUTHENTICATION_REQUIRED" }, origin, webOrigin);
+        }
+        const mailResponse = await handleAccountBoundMailRequest(request, env, account);
+        const headers = new Headers(mailResponse.headers);
+        if (origin && origin === webOrigin) {
+          headers.set("access-control-allow-origin", webOrigin);
+          headers.set("access-control-allow-credentials", "true");
+          headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+          headers.set("access-control-allow-headers", "content-type, x-gamgam-csrf");
+          headers.set("vary", "Origin");
+        }
+        return new Response(mailResponse.body, {
+          status: mailResponse.status,
+          statusText: mailResponse.statusText,
+          headers
         });
       } catch {
         return json(503, { status: "error", code: "AUTHENTICATION_UNAVAILABLE" }, origin, webOrigin);
