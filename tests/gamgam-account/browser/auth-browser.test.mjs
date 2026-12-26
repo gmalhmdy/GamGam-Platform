@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
+import { createServer as createHttpsServer } from "node:https";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createAccountWorker } from "../../../apps/gamgam-account/server/worker.mjs";
 import { chromium } from "playwright";
 
@@ -25,8 +30,8 @@ async function close(server) {
   });
 }
 
-function createWorkerHttpServer(worker, env) {
-  return createServer(async (incoming, outgoing) => {
+function createWorkerHttpServer(worker, env, serverFactory = createServer) {
+  return serverFactory(async (incoming, outgoing) => {
     try {
       const headers = new Headers();
       const forwardedHeaders = ["origin", "content-type", "cookie", "x-gamgam-csrf", "cf-connecting-ip"];
@@ -84,12 +89,22 @@ test("Chromium preserves same-site account cookies across login, refresh and log
     }
   };
 
-  const appServer = createServer((_request, response) => {
+  const certificateDirectory = mkdtempSync(join(tmpdir(), "gamgam-browser-tls-"));
+  const keyPath = join(certificateDirectory, "localhost.key");
+  const certificatePath = join(certificateDirectory, "localhost.crt");
+  execFileSync("openssl", [
+    "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+    "-keyout", keyPath, "-out", certificatePath, "-days", "1",
+    "-subj", "/CN=app.gamgam.localhost",
+    "-addext", "subjectAltName=DNS:app.gamgam.localhost,DNS:account.gamgam.localhost"
+  ]);
+  const tlsOptions = { key: readFileSync(keyPath), cert: readFileSync(certificatePath) };
+  const appServer = createHttpsServer(tlsOptions, (_request, response) => {
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     response.end("<!doctype html><title>GAMGAM browser auth test</title><main>GAMGAM</main>");
   });
   const appPort = await listen(appServer);
-  const appOrigin = "http://app.gamgam.localhost:" + appPort;
+  const appOrigin = "https://app.gamgam.localhost:" + appPort;
   const env = {
     GAMGAM_AUTH_ENABLED: "true",
     GAMGAM_AUTH_SCHEMA_READY: "true",
@@ -99,19 +114,20 @@ test("Chromium preserves same-site account cookies across login, refresh and log
     GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } }
   };
   const worker = createAccountWorker({ createAuthenticationService: () => service });
-  const accountServer = createWorkerHttpServer(worker, env);
+  const accountServer = createWorkerHttpServer(worker, env, (handler) => createHttpsServer(tlsOptions, handler));
   const accountPort = await listen(accountServer);
-  const accountOrigin = "http://account.gamgam.localhost:" + accountPort;
+  const accountOrigin = "https://account.gamgam.localhost:" + accountPort;
 
   let browser;
   t.after(async () => {
     if (browser) await browser.close();
     await close(accountServer);
     await close(appServer);
+    rmSync(certificateDirectory, { recursive: true, force: true });
   });
 
   browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext();
+  const context = await browser.newContext({ ignoreHTTPSErrors: true });
   const page = await context.newPage();
   await page.goto(appOrigin);
 

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createAccountWorker } from "../../apps/gamgam-account/server/worker.mjs";
 
-const ORIGIN = "https://gmalhmdy.github.io";
+const ORIGIN = "https://gamgam.com";
 const SESSION_TOKEN = "S".repeat(43);
 const ACCOUNT = Object.freeze({
   subject: "acct_test_01",
@@ -14,6 +14,7 @@ function enabledEnv(createAuthenticationService) {
     GAMGAM_AUTH_ENABLED: "true",
     GAMGAM_AUTH_SCHEMA_READY: "true",
     GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY: "true",
+    GAMGAM_WEB_ORIGIN: ORIGIN,
     GAMGAM_ACCOUNT_DB: { prepare() {} },
     GAMGAM_AUTH_RATE_LIMITER: { async limit() { return { success: true }; } },
     createAuthenticationService

@@ -87,10 +87,26 @@ function allowedOrigin(env) {
     : DEFAULT_ALLOWED_ORIGIN;
 }
 
+function hasExplicitWebOrigin(env) {
+  if (typeof env.GAMGAM_WEB_ORIGIN !== "string" || env.GAMGAM_WEB_ORIGIN.length === 0) {
+    return false;
+  }
+  try {
+    const configured = new URL(env.GAMGAM_WEB_ORIGIN);
+    return configured.protocol === "https:" &&
+      configured.origin === env.GAMGAM_WEB_ORIGIN &&
+      configured.username === "" &&
+      configured.password === "";
+  } catch {
+    return false;
+  }
+}
+
 function authEnabled(env) {
   return env.GAMGAM_AUTH_ENABLED === "true" &&
     env.GAMGAM_AUTH_SCHEMA_READY === "true" &&
     env.GAMGAM_AUTH_FIRST_PARTY_ORIGIN_READY === "true" &&
+    hasExplicitWebOrigin(env) &&
     typeof env.GAMGAM_ACCOUNT_DB?.prepare === "function" &&
     typeof env.GAMGAM_AUTH_RATE_LIMITER?.limit === "function";
 }
