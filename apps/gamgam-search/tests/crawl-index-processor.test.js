@@ -3,7 +3,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { extractHtmlMetadata } = require("../src/html-metadata");
-const { createCrawlIndexProcessor } = require("../src/crawl-index-processor");
+const { createCrawlIndexProcessor, createSafeCrawlIndexProcessor } = require("../src/crawl-index-processor");
+const { parseRobotsTxt } = require("../src/robots-policy");
 
 const registry = {
   schemaVersion: 1,
@@ -100,4 +101,49 @@ test("crawl processor skips noindex pages and rejects hosts outside the approved
   );
   assert.equal(fetches, 1);
   assert.equal(writes, 0);
+});
+
+
+test("safe crawl processor composes kill-switch, robots, host budget and pinned fetch before indexing", async () => {
+  let budgetCalls = 0;
+  let indexed;
+  const processor = createSafeCrawlIndexProcessor({
+    registry,
+    index: { async upsert(record) { indexed = record; return { status: "indexed" }; } },
+    getCrawlerControl: async () => ({ enabled: true, reason: "test-approved" }),
+    consumeHostBudget: async () => { budgetCalls += 1; return true; },
+    now: () => Date.parse("2026-12-27T13:00:00.000Z"),
+    fetchOptions: {
+      resolver: async () => [{ address: "93.184.216.34", family: 4 }],
+      robotsPolicy: parseRobotsTxt(""),
+      request: async (url, pinned) => {
+        assert.equal(url.hostname, "publisher.example");
+        assert.equal(pinned.address, "93.184.216.34");
+        return {
+          statusCode: 200,
+          headers: { "content-type": "text/html; charset=utf-8" },
+          body: Buffer.from('<html lang="ar"><head><title>خبر آمن</title></head><body>محتوى مختصر</body></html>')
+        };
+      }
+    }
+  });
+
+  const result = await processor({ url: "https://publisher.example/story" });
+  assert.equal(result.status, "indexed");
+  assert.equal(indexed.title, "خبر آمن");
+  assert.equal(indexed.publisher, "ناشر تجريبي");
+  assert.equal(budgetCalls, 1);
+});
+
+test("safe crawl processor fails closed when durable control or host budget is missing", () => {
+  assert.throws(() => createSafeCrawlIndexProcessor({
+    registry,
+    index: { async upsert() {} },
+    consumeHostBudget: async () => true
+  }), /durable-crawler-control-callback-required/);
+  assert.throws(() => createSafeCrawlIndexProcessor({
+    registry,
+    index: { async upsert() {} },
+    getCrawlerControl: async () => ({ enabled: true })
+  }), /durable-host-budget-callback-required/);
 });
