@@ -23,7 +23,7 @@ The evaluator is pure and does not deliver notifications. Before production, con
 
 ## Mandatory production gates
 
-1. A dedicated GAMGAM Search D1 database exists, with migrations 0001–0003 reviewed and applied only after explicit approval.
+1. A dedicated GAMGAM Search D1 database exists, with migrations 0001–0004 reviewed and applied only after explicit approval. Migration 0004 creates the page metadata and normalized term tables.
 2. A deployment adapter is proven compatible with the queue's SQL and D1 semantics using integration tests against the actual target runtime.
 3. The crawler runs only in a runtime that guarantees DNS destination pinning and redirect revalidation. Cloudflare Workers' current Node compatibility wrapper does not satisfy the existing custom-lookup contract.
 4. The worker composes durable control, queue, host budget, robots policy, telemetry, and safe-fetch. The kill switch is checked before every outbound request.
@@ -31,7 +31,8 @@ The evaluator is pure and does not deliver notifications. Before production, con
 6. Alert delivery, retention, backups, restore, operator access, and emergency-stop procedures are tested.
 7. Source permissions, terms, robots rules, scope, rate limits, and removal handling are reviewed per publisher. Keep the source registry empty until then.
 8. A no-network dry run and a controlled staging test pass; production enablement requires a separate explicit operator decision.
-9. The runtime provider, data-plane connection, availability, and recurring costs are evaluated and approved separately. Do not provision a paid service by implication.
+9. The query API is mounted only after the dedicated D1 binding is verified. Configure `ALLOWED_ORIGINS` as an exact comma-separated origin allowlist; never use a wildcard. Add request-rate/abuse controls before public exposure, and keep query responses `no-store`.
+10. The runtime provider, data-plane connection, availability, and recurring costs are evaluated and approved separately. Do not provision a paid service by implication.
 
 ## Emergency stop
 
