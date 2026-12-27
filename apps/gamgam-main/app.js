@@ -159,24 +159,155 @@ for (const link of document.querySelectorAll("[data-topic]")) {
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("site-search");
 const searchStatus = document.getElementById("search-status");
+const webSearchResults = document.getElementById("web-search-results");
+const searchApiMeta = document.querySelector('meta[name="gamgam-search-api"]');
 const priceStatus = document.getElementById("price-status");
-searchForm.addEventListener("submit", (event) => {
+let searchAbortController = null;
+
+function searchApiEndpoint() {
+  const configured = searchApiMeta && searchApiMeta.content.trim();
+  if (!configured) return "";
+  try {
+    const base = new URL(configured);
+    return base.protocol === "https:" ? new URL("/v1/search", base).href : "";
+  } catch {
+    return "";
+  }
+}
+
+function clearWebSearchResults() {
+  if (searchAbortController) searchAbortController.abort();
+  searchAbortController = null;
+  if (webSearchResults) {
+    webSearchResults.replaceChildren();
+    webSearchResults.hidden = true;
+  }
+}
+
+function renderWebSearchResults(payload, page) {
+  if (!webSearchResults) return;
+  webSearchResults.replaceChildren();
+  webSearchResults.hidden = false;
+  const heading = document.createElement("h2");
+  heading.className = "search-results-heading";
+  heading.textContent = "نتائج GAMGAM Search: " + Number(payload.total || 0);
+  webSearchResults.append(heading);
+
+  const results = Array.isArray(payload.results) ? payload.results : [];
+  if (!results.length) {
+    const empty = document.createElement("p");
+    empty.className = "search-results-empty";
+    empty.textContent = "لم نعثر على صفحات مطابقة في فهرس GAMGAM الحالي.";
+    webSearchResults.append(empty);
+  }
+
+  for (const item of results) {
+    const url = safePublisherUrl(item && item.url);
+    if (!item || !item.title || !url || !url.startsWith("https:")) continue;
+    const card = document.createElement("article");
+    card.className = "search-result-card";
+    const title = document.createElement("h3");
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.title;
+    title.append(link);
+    const publisher = document.createElement("p");
+    publisher.className = "search-result-publisher";
+    publisher.textContent = (item.publisher || "الناشر الأصلي") + " · " + (item.language || "لغة غير محددة");
+    const excerpt = document.createElement("p");
+    excerpt.className = "search-result-excerpt";
+    excerpt.textContent = typeof item.excerpt === "string" ? item.excerpt : "";
+    const indexed = document.createElement("small");
+    indexed.textContent = "وقت الفهرسة: " + safeDate(item.indexedAt);
+    card.append(title, publisher, excerpt, indexed);
+    webSearchResults.append(card);
+  }
+
+  if (payload.hasMore === true) {
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "search-results-next";
+    next.textContent = "عرض نتائج إضافية";
+    next.addEventListener("click", () => loadWebSearchPage(page + 1));
+    webSearchResults.append(next);
+  }
+}
+
+async function loadWebSearchPage(page) {
+  const endpoint = searchApiEndpoint();
+  const query = searchInput.value.trim();
+  if (!endpoint || !query) return false;
+  if (searchAbortController) searchAbortController.abort();
+  searchAbortController = new AbortController();
+  const controller = searchAbortController;
+  webSearchResults.hidden = false;
+  webSearchResults.replaceChildren();
+  searchStatus.textContent = "جارٍ البحث في فهرس GAMGAM Search…";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "content-type": "application/json", "accept": "application/json" },
+      body: JSON.stringify({ query, page, limit: 10 }),
+      cache: "no-store",
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error("search-service-unavailable");
+    const payload = await response.json();
+    if (payload.status !== "ok" || !Array.isArray(payload.results)) {
+      throw new Error("invalid-search-response");
+    }
+    if (controller !== searchAbortController) return true;
+    renderWebSearchResults(payload, page);
+    searchStatus.textContent = "بحث GAMGAM Search: " + Number(payload.total || 0) + " نتيجة مفهرسة، مع روابط الناشرين الأصليين.";
+    return true;
+  } catch (error) {
+    if (error && error.name === "AbortError") return true;
+    if (controller !== searchAbortController) return true;
+    webSearchResults.replaceChildren();
+    const message = document.createElement("p");
+    message.className = "search-results-empty";
+    message.textContent = "تعذر الاتصال بمحرك GAMGAM Search. لم نعرض نتائج غير مؤكدة؛ يمكنك البحث داخل موجز الأخبار المحمّل.";
+    webSearchResults.append(message);
+    searchStatus.textContent = "خدمة البحث الشامل غير متاحة حاليًا.";
+    return true;
+  }
+}
+
+searchForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  activeQuery = searchInput.value.trim().toLocaleLowerCase("ar");
+  const query = searchInput.value.trim();
+  if (!query) {
+    searchStatus.textContent = "اكتب كلمة أو موضوعًا للبحث أولًا.";
+    return;
+  }
+  if (searchApiEndpoint()) {
+    activeQuery = "";
+    setFilter("all");
+    await loadWebSearchPage(1);
+    return;
+  }
+  clearWebSearchResults();
+  activeQuery = query.toLocaleLowerCase("ar");
   setFilter("all");
   const matches = [...newsGrid.querySelectorAll(".news-card[data-category]")].filter((card) => !card.hidden).length;
-  searchStatus.textContent = activeQuery
-    ? newsGrid.dataset.loaded === "true"
-      ? "نتائج البحث داخل موجز أخبار GAMGAM: " + matches + ". البحث الشامل في مواقع الإنترنت لم يُربط بعد."
-      : "جاري تحميل الأخبار للبحث فيها. البحث الشامل في مواقع الإنترنت لم يُربط بعد."
-    : "اكتب كلمة أو موضوعًا للبحث أولًا.";
+  searchStatus.textContent = newsGrid.dataset.loaded === "true"
+    ? "نتائج البحث داخل موجز أخبار GAMGAM: " + matches + ". البحث الشامل في مواقع الإنترنت لم يُربط بعد."
+    : "جاري تحميل الأخبار للبحث فيها. البحث الشامل في مواقع الإنترنت لم يُربط بعد.";
 });
 
 searchInput.addEventListener("input", () => {
-  if (!searchInput.value.trim() && activeQuery) {
-    activeQuery = "";
-    applyCardVisibility();
-    searchStatus.textContent = "تم إظهار أخبار الموجز مرة أخرى.";
+  if (!searchInput.value.trim()) {
+    if (activeQuery) {
+      activeQuery = "";
+      applyCardVisibility();
+      searchStatus.textContent = "تم إظهار أخبار الموجز مرة أخرى.";
+    }
+    if (webSearchResults && !webSearchResults.hidden) {
+      clearWebSearchResults();
+      searchStatus.textContent = "اكتب كلمة أو موضوعًا للبحث أولًا.";
+    }
   }
 });
 
