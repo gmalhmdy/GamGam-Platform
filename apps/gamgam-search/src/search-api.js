@@ -42,7 +42,7 @@ function createSearchApi({ db, allowedOrigins = [] } = {}) {
         const response = new Response(null, { status: 204, headers: new Headers(JSON_HEADERS) });
         response.headers.set("access-control-allow-origin", origin);
         response.headers.set("vary", "Origin");
-        response.headers.set("access-control-allow-methods", "GET, OPTIONS");
+        response.headers.set("access-control-allow-methods", "POST, OPTIONS");
         response.headers.set("access-control-allow-headers", "Accept, Content-Type");
         response.headers.set("access-control-max-age", "600");
         return response;
@@ -61,21 +61,32 @@ function createSearchApi({ db, allowedOrigins = [] } = {}) {
       if (url.pathname !== "/v1/search") {
         return jsonResponse({ error: "not-found" }, 404, origin);
       }
-      if (request.method !== "GET") {
+      if (request.method !== "POST") {
         return jsonResponse({ error: "method-not-allowed" }, 405, origin);
       }
       if (!service) return jsonResponse({ error: "search-index-unavailable" }, 503, origin);
+      if (!String(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+        return jsonResponse({ error: "json-content-type-required" }, 415, origin);
+      }
 
       try {
+        const rawBody = await request.text();
+        if (rawBody.length > 4096) {
+          return jsonResponse({ error: "request-body-too-large" }, 413, origin);
+        }
+        const body = JSON.parse(rawBody);
+        if (!body || typeof body !== "object" || Array.isArray(body)) {
+          return jsonResponse({ error: "invalid-search-request" }, 400, origin);
+        }
         const result = await service.search({
-          query: url.searchParams.get("q"),
-          language: url.searchParams.get("lang"),
-          page: url.searchParams.get("page"),
-          limit: url.searchParams.get("limit")
+          query: body.query,
+          language: body.language,
+          page: body.page,
+          limit: body.limit
         });
         return jsonResponse({ status: "ok", ...result }, 200, origin);
       } catch (error) {
-        if (error instanceof SearchInputError) {
+        if (error instanceof SearchInputError || error instanceof SyntaxError) {
           return jsonResponse({ error: "invalid-search-request" }, 400, origin);
         }
         return jsonResponse({ error: "search-temporarily-unavailable" }, 503, origin);
