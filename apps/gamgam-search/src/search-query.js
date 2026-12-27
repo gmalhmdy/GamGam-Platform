@@ -8,30 +8,32 @@ const MAX_QUERY_LENGTH = 160;
 const MAX_QUERY_TERMS = 8;
 const LANGUAGE_TAG = /^[a-z]{2,3}(?:-[A-Z]{2})?$/;
 
+class SearchInputError extends Error {}
+
 function parseSearchInput(input = {}) {
   const rawQuery = String(input.query ?? "");
   if (!rawQuery.trim() || rawQuery.length > MAX_QUERY_LENGTH) {
-    throw new TypeError("query-required-or-too-long");
+    throw new SearchInputError("query-required-or-too-long");
   }
   const terms = [...new Set(tokenizeSearchText(rawQuery))];
   if (!terms.length || terms.length > MAX_QUERY_TERMS || terms.some(term => term.length > 64)) {
-    throw new TypeError("query-term-count-out-of-range");
+    throw new SearchInputError("query-term-count-out-of-range");
   }
 
   const language = input.language == null || input.language === ""
     ? null
     : String(input.language);
   if (language && !LANGUAGE_TAG.test(language)) {
-    throw new TypeError("invalid-language-filter");
+    throw new SearchInputError("invalid-language-filter");
   }
 
   const page = input.page == null ? 1 : Number(input.page);
   const limit = input.limit == null ? DEFAULT_LIMIT : Number(input.limit);
   if (!Number.isSafeInteger(page) || page < 1 || page > 1000) {
-    throw new TypeError("invalid-page");
+    throw new SearchInputError("invalid-page");
   }
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > MAX_LIMIT) {
-    throw new TypeError("invalid-limit");
+    throw new SearchInputError("invalid-limit");
   }
   return Object.freeze({
     query: rawQuery.trim(),
