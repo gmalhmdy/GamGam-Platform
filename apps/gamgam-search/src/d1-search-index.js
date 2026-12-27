@@ -64,10 +64,10 @@ function createD1SearchIndex(db, options = {}) {
         indexedAtMs, updatedAtMs
       ),
       db.prepare("DELETE FROM gamgam_search_terms WHERE page_id = ?").bind(record.canonicalUrl),
-      ...terms.map(row => db.prepare(`
+      db.prepare(`
         INSERT INTO gamgam_search_terms (page_id, term, field, frequency)
-        VALUES (?, ?, ?, ?)
-      `).bind(record.canonicalUrl, row.term, row.field, row.frequency))
+        VALUES ${terms.map(() => "(?, ?, ?, ?)").join(", ")}
+      `).bind(...terms.flatMap(row => [record.canonicalUrl, row.term, row.field, row.frequency]))
     ];
     await db.batch(statements);
     return Object.freeze({
