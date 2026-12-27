@@ -219,8 +219,12 @@ test("HTTP API exposes health and bounded search, denies unknown origins and set
     assert.equal(denied.status, 403);
 
     const response = await api.fetch(new Request(
-      "https://search.gamgam.com/v1/search?q=إطلاق%20محرك&lang=ar",
-      { headers: { origin: "https://gamgam.com" } }
+      "https://search.gamgam.com/v1/search",
+      {
+        method: "POST",
+        headers: { origin: "https://gamgam.com", "content-type": "application/json" },
+        body: JSON.stringify({ query: "إطلاق محرك", language: "ar" })
+      }
     ));
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("cache-control"), "no-store");
@@ -230,7 +234,11 @@ test("HTTP API exposes health and bounded search, denies unknown origins and set
     assert.equal(body.total, 1);
     assert.equal(body.results[0].publisher, "ناشر تجريبي");
 
-    const invalid = await api.fetch(new Request("https://search.gamgam.com/v1/search?q="));
+    const invalid = await api.fetch(new Request("https://search.gamgam.com/v1/search", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ query: "" })
+    }));
     assert.equal(invalid.status, 400);
 
     const preflight = await api.fetch(new Request("https://search.gamgam.com/v1/search", {
@@ -238,7 +246,7 @@ test("HTTP API exposes health and bounded search, denies unknown origins and set
       headers: { origin: "https://gamgam.com" }
     }));
     assert.equal(preflight.status, 204);
-    assert.equal(preflight.headers.get("access-control-allow-methods"), "GET, OPTIONS");
+    assert.equal(preflight.headers.get("access-control-allow-methods"), "POST, OPTIONS");
   } finally {
     state.close();
   }
