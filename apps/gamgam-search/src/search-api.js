@@ -1,6 +1,6 @@
 "use strict";
 
-const { createSearchQueryService } = require("./search-query");
+const { createSearchQueryService, SearchInputError } = require("./search-query");
 
 const JSON_HEADERS = Object.freeze({
   "content-type": "application/json; charset=utf-8",
@@ -39,7 +39,9 @@ function createSearchApi({ db, allowedOrigins = [] } = {}) {
 
       if (request.method === "OPTIONS") {
         if (!origin) return jsonResponse({ error: "origin-required" }, 400);
-        const response = jsonResponse({ ok: true }, 204, origin);
+        const response = new Response(null, { status: 204, headers: new Headers(JSON_HEADERS) });
+        response.headers.set("access-control-allow-origin", origin);
+        response.headers.set("vary", "Origin");
         response.headers.set("access-control-allow-methods", "GET, OPTIONS");
         response.headers.set("access-control-allow-headers", "Accept, Content-Type");
         response.headers.set("access-control-max-age", "600");
@@ -73,7 +75,7 @@ function createSearchApi({ db, allowedOrigins = [] } = {}) {
         });
         return jsonResponse({ status: "ok", ...result }, 200, origin);
       } catch (error) {
-        if (error instanceof TypeError) {
+        if (error instanceof SearchInputError) {
           return jsonResponse({ error: "invalid-search-request" }, 400, origin);
         }
         return jsonResponse({ error: "search-temporarily-unavailable" }, 503, origin);
