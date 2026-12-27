@@ -2,6 +2,7 @@
 
 const { findEnabledSourceForUrl } = require("./source-registry");
 const { extractHtmlMetadata } = require("./html-metadata");
+const { fetchSafePage } = require("./safe-fetch");
 
 function createCrawlIndexProcessor({ registry, index, fetchPage, now = Date.now } = {}) {
   if (!registry || !Array.isArray(registry.sources)) {
@@ -53,4 +54,31 @@ function createCrawlIndexProcessor({ registry, index, fetchPage, now = Date.now 
   };
 }
 
-module.exports = { createCrawlIndexProcessor };
+function createSafeCrawlIndexProcessor({
+  registry,
+  index,
+  getCrawlerControl,
+  consumeHostBudget,
+  fetchOptions = {},
+  now = Date.now
+} = {}) {
+  if (typeof getCrawlerControl !== "function") {
+    throw new TypeError("durable-crawler-control-callback-required");
+  }
+  if (typeof consumeHostBudget !== "function") {
+    throw new TypeError("durable-host-budget-callback-required");
+  }
+  return createCrawlIndexProcessor({
+    registry,
+    index,
+    now,
+    fetchPage: (url) => fetchSafePage(url, {
+      ...fetchOptions,
+      registry,
+      getCrawlerControl,
+      consumeHostBudget
+    })
+  });
+}
+
+module.exports = { createCrawlIndexProcessor, createSafeCrawlIndexProcessor };
