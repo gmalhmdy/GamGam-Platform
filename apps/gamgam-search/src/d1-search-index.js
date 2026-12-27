@@ -1,6 +1,7 @@
 "use strict";
 
 const { createIndexRecord } = require("./index-record");
+const { canonicalizeUrl } = require("./url-policy");
 const { tokenizeSearchText } = require("./arabic");
 
 const MAX_TERMS_PER_FIELD = 100;
@@ -78,37 +79,28 @@ function createD1SearchIndex(db, options = {}) {
   }
 
   async function remove(canonicalUrl) {
-    const record = createIndexRecord({
-      sourceId: "removal-check",
-      publisher: "Removal",
-      language: "en",
-      url: canonicalUrl,
-      title: "Removal check",
-      crawledAt: new Date(0).toISOString(),
-      indexedAt: new Date(0).toISOString()
-    });
+    const safeUrl = canonicalizeUrl(canonicalUrl);
     await db.batch([
-      db.prepare("DELETE FROM gamgam_search_terms WHERE page_id = ?").bind(record.canonicalUrl),
-      db.prepare("DELETE FROM gamgam_search_pages WHERE canonical_url = ?").bind(record.canonicalUrl)
+      db.prepare("DELETE FROM gamgam_search_terms WHERE page_id = ?").bind(safeUrl),
+      db.prepare("DELETE FROM gamgam_search_pages WHERE canonical_url = ?").bind(safeUrl)
     ]);
-    return Object.freeze({ canonicalUrl: record.canonicalUrl, status: "removed" });
+    return Object.freeze({ canonicalUrl: safeUrl, status: "removed" });
   }
 
   async function removeSource(sourceId) {
     if (typeof sourceId !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sourceId)) {
       throw new TypeError("valid-source-id-required");
     }
-    const rows = await db.prepare(
-      "SELECT page_id FROM gamgam_search_pages WHERE source_id = ?"
-    ).bind(sourceId).all();
-    const ids = (rows && rows.results || []).map(row => row.page_id);
-    if (!ids.length) return Object.freeze({ sourceId, removed: 0 });
-    const statements = ids.flatMap(id => [
-      db.prepare("DELETE FROM gamgam_search_terms WHERE page_id = ?").bind(id),
-      db.prepare("DELETE FROM gamgam_search_pages WHERE page_id = ?").bind(id)
+    const count = await db.prepare(
+      "SELECT COUNT(*) AS total FROM gamgam_search_pages WHERE source_id = ?"
+    ).bind(sourceId).first();
+    const removed = Number(count && count.total || 0);
+    if (!removed) return Object.freeze({ sourceId, removed: 0 });
+    await db.batch([
+      db.prepare("DELETE FROM gamgam_search_terms WHERE page_id IN (SELECT page_id FROM gamgam_search_pages WHERE source_id = ?)").bind(sourceId),
+      db.prepare("DELETE FROM gamgam_search_pages WHERE source_id = ?").bind(sourceId)
     ]);
-    await db.batch(statements);
-    return Object.freeze({ sourceId, removed: ids.length });
+    return Object.freeze({ sourceId, removed });
   }
 
   return Object.freeze({ upsert, remove, removeSource });
