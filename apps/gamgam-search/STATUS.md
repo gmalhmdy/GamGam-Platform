@@ -14,7 +14,7 @@ A follow-on implementation branch, `feat/gamgam-search-persistent-index-api`, ad
 - Migration `0004_persistent_search_index.sql` creates the public page metadata table and normalized term table.
 - `src/d1-search-index.js` adds atomic D1 upsert, canonical URL deduplication, and page/source removal operations.
 - `src/html-metadata.js` extracts bounded title, description, language, and same-host canonical URL metadata from HTML.
-- `src/crawl-index-processor.js` validates the source, skips noindex pages, and passes attributed metadata to the index adapter through a guarded fetch callback.
+- `src/crawl-index-processor.js` validates the source, skips noindex pages, and passes attributed metadata to the index adapter. Its `createSafeCrawlIndexProcessor` helper composes with `fetchSafePage` and requires durable crawler-control and host-budget callbacks.
 - `src/search-query.js` adds Arabic-aware all-term matching, deterministic title-weighted ranking, language filtering, and bounded pagination.
 - `src/search-api.js` adds a testable HTTP handler for `POST /v1/search` and `GET /health`, with exact-origin CORS, no-store responses, and query text in a JSON body.
 - GAMGAM Main now has optional API client support, safe result rendering, and pagination. The meta setting is blank by default, preserving the current local-news fallback until an API is actually deployed.
