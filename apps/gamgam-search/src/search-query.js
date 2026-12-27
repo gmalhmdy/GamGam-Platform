@@ -122,6 +122,7 @@ function createSearchQueryService(db) {
 module.exports = {
   createSearchQueryService,
   parseSearchInput,
+  SearchInputError,
   DEFAULT_LIMIT,
   MAX_LIMIT,
   MAX_QUERY_LENGTH,
