@@ -1,0 +1,91 @@
+# GAMGAM Search — current implementation and readiness
+
+- **Review date:** 2026-12-27
+- **Repository:** `gmalhmdy/GamGam-Platform`
+- **Reviewed branch:** `main`
+- **Reviewed commit:** `10fa30ebdef9908d443e9e0d2f4a835e0e987a93`
+- **Decision reference:** [ADR 0005 — GAMGAM-owned web search engine](../../docs/decisions/0005-gamgam-owned-search-engine.md)
+- **Runtime decision:** [ADR 0006 — crawler runtime and DNS-pinning boundary](../../docs/decisions/0006-gamgam-search-crawler-runtime-boundary.md)
+
+## Executive status
+
+**Status: pre-production foundation only. GAMGAM does not yet provide live, general web search.**
+
+The repository contains meaningful security, crawl-policy, queue, host-budget, telemetry, and test foundations. However, the end-to-end path required for a working search engine is not complete: there is no populated approved source registry, no deployed crawler, no connected persistent page index, no public query API, and no verified integration of the main search box with an owned web-search service.
+
+The existing GAMGAM Main search box filters news cards already loaded into the page. Its UI explicitly states that broad web search has not been connected. This must not be described as live web search.
+
+## What is present in the repository
+
+The following are confirmed in the reviewed `apps/gamgam-search` implementation:
+
+- URL syntax validation and canonicalization, including HTTPS-only policy and rejection of embedded credentials, IP literals, local names, and non-default ports.
+- Exact-host source registry validation, including publisher, language, permission status, robots status, enabled/paused state, and bounded crawl intervals.
+- Robots policy parsing and evaluation, including allow/disallow precedence, crawl delay, sitemap collection, and fail-closed handling for relevant errors.
+- A Node.js HTTPS safe-fetch adapter designed to validate DNS answers, pin the selected public address, preserve TLS hostname verification, and revalidate redirects.
+- Per-host crawl budget adapter and SQL migration.
+- Durable crawl queue, lease/reclaim handling, and emergency control/kill-switch logic.
+- Bounded structured telemetry and a health-alert evaluator. The evaluator does not itself deliver notifications.
+- Arabic-aware query normalization/tokenization foundations.
+- A bounded index-record validation contract with canonical URL, title, publisher, source ID, language, excerpt, and timestamps.
+- Tests for individual policies/adapters and a Node.js 24 SQLite compatibility harness for the queue, host budget, telemetry, and worker composition.
+
+These components are a foundation; their presence does not establish a deployed or operational search service.
+
+## Confirmed gaps
+
+| Capability | Current evidence | Readiness |
+|---|---|---|
+| Approved crawl sources | `source-registry.json` has an empty `sources` array | Not configured |
+| Crawler transport | Node.js safe-fetch module exists; not deployed | Not running |
+| Durable queue/control | Adapters and migrations exist; no production binding | Not deployed |
+| Host budget and telemetry | Adapters/migrations exist; no production D1 database is provisioned or migrated | Not deployed |
+| Page extraction pipeline | No complete production extraction-to-index pipeline is connected | Missing |
+| Persistent searchable page index | Index-record validator exists; no connected persistent page index is evidenced | Missing |
+| Query API and ranking | No production GAMGAM-owned query endpoint is evidenced | Missing |
+| Main web-search integration | Main app filters loaded news cards locally | Not connected |
+| Product-wide integration | No verified common search integration across GAMGAM products | Not connected |
+| Live operation and monitoring | No scheduled crawler, production alert delivery, or live crawl evidence | Not deployed |
+
+## Runtime compatibility blocker
+
+The current safe-fetch transport depends on Node.js DNS lookup and a custom HTTPS lookup callback to pin the validated destination IP. The repository's ADR 0006 records that Cloudflare Workers' current Node compatibility implementation does not provide the required `dns.lookup` and custom request `lookup` behavior.
+
+**Do not deploy the crawler unchanged to Cloudflare Workers. Do not replace destination pinning with an ordinary unpinned Fetch request or a DNS preflight followed by Fetch.** That would remove a core SSRF/DNS-rebinding protection.
+
+A target runtime and its database/data-plane connection must be selected and tested separately. No paid runtime or recurring service is approved by this status document.
+
+## Test evidence
+
+- PR [#138](https://github.com/gmalhmdy/GamGam-Platform/pull/138) is merged.
+- Its reported GitHub checks completed successfully: Foundation checks, GAMGAM Search tests, and Security baseline checks.
+- The repository documents the command:
+  `node --test apps/gamgam-search/tests/*.test.js`
+- The runtime compatibility harness command is:
+  `node --test apps/gamgam-search/tests/d1-runtime-compatibility.test.js`
+
+**Test boundary:** the SQLite harness is not a Cloudflare D1 deployment test. It does not prove Workers compatibility, distributed D1 behavior, production concurrency, or a live crawler. Passing tests must not be represented as proof of production readiness.
+
+## Required implementation sequence
+
+1. **Complete the index pipeline:** define the persistent page-index schema and retention/removal behavior; connect safe page fetching, permitted content extraction, canonicalization, deduplication, and index-record persistence.
+2. **Build the owned query service:** implement a GAMGAM-owned query API over the index, with Arabic-aware matching, deterministic baseline ranking, pagination, safe excerpts, and publisher attribution.
+3. **Integrate the main search UI:** replace local-news-only search behavior with the owned query API while retaining a clear distinction between news filtering and full web search until end-to-end verification passes.
+4. **Connect GAMGAM products through controlled adapters:** expose only the content each product is authorized to share. Private Mail, account, and user files must remain owner-scoped and require the current user's authorization; a global search must never expose another user's private content.
+5. **Resolve and test the crawler runtime:** prove DNS destination pinning, TLS hostname verification, redirect revalidation, durable queue/control, and database connectivity in the actual target runtime. Run no-network tests first, then a controlled staging test.
+6. **Approve sources individually:** keep the registry empty until publisher permission, terms, robots directives, scope, rate limits, and removal procedures are reviewed. Start with a controlled pilot; global/multilingual architecture is the target, not a claim of whole-internet coverage.
+7. **Verify operations and quality:** test Arabic query cases, spelling variants, duplicates, stale and removed pages, malicious URLs/content, empty results, pagination, mobile/RTL/accessibility, privacy, low bandwidth, monitoring, recovery, and measured capacity.
+
+## Safety, privacy, and cost constraints
+
+- Keep the source registry empty and crawler control disabled until the required reviews and explicit operator approval are complete.
+- Do not crawl sites without reviewed permission/scope or contrary to applicable law, site terms, or robots directives.
+- Do not store or republish full protected articles by default; retain only the discovery fields and permitted excerpts defined by ADR 0005.
+- Do not forward user queries to an external search engine as a substitute for GAMGAM's owned index.
+- Keep private product data isolated by account and enforce authorization on every query.
+- Do not provision paid infrastructure, enable billing, purchase APIs, or create recurring costs without separate explicit approval.
+- Do not claim live web search, global coverage, or product-wide integration until deployed end-to-end tests and real query verification demonstrate it.
+
+## Current release statement
+
+GAMGAM Search has an implemented and tested pre-production foundation. It is **not yet a live general web search engine**, and it is **not yet the shared search service for every GAMGAM product**. The next engineering milestone is the persistent index pipeline, followed by the owned query API and product integration.
