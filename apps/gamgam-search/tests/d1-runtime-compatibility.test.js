@@ -13,7 +13,8 @@ const { runSearchWorkerOnce } = require("../src/search-worker");
 const MIGRATIONS = [
   "0001_host_crawl_budgets.sql",
   "0002_crawler_control_and_queue.sql",
-  "0003_search_worker_telemetry.sql"
+  "0003_search_worker_telemetry.sql",
+  "0004_persistent_search_index.sql"
 ];
 
 function createSQLiteD1Contract(db) {
@@ -78,7 +79,7 @@ test("all Search migrations apply in order and remain safe to reapply", () => {
   }
   assert.equal(db.prepare("SELECT COUNT(*) AS count FROM gamgam_search_crawler_control").get().count, 1);
   assert.equal(db.prepare("SELECT enabled FROM gamgam_search_crawler_control WHERE singleton_id=1").get().enabled, 0);
-  assert.equal(db.prepare("SELECT COUNT(*) AS count FROM sqlite_master WHERE type='table' AND name LIKE 'gamgam_search_%'").get().count, 4);
+  assert.equal(db.prepare("SELECT COUNT(*) AS count FROM sqlite_master WHERE type='table' AND name LIKE 'gamgam_search_%'").get().count, 6);
   close();
 });
 
