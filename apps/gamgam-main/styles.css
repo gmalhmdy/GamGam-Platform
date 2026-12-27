@@ -58,3 +58,16 @@
 .arab-currency-name{color:var(--gold2);font-size:.95rem}
 .arab-currency-row span{font-size:.82rem;color:#e4eaf2}
 .arab-currency-row small{font-size:.7rem;color:var(--muted);line-height:1.6}
+
+
+/* GAMGAM-owned web search results; all content is inserted as text, never HTML. */
+.search-results{display:grid;gap:10px;margin-top:16px}
+.search-results[hidden]{display:none}
+.search-results-heading{font-size:1.05rem;color:var(--gold2);margin:4px 0}
+.search-result-card{padding:14px 16px;border:1px solid #34445d;border-radius:10px;background:#142640}
+.search-result-card h3{font-size:.98rem;margin:0 0 5px}
+.search-result-card h3 a:hover,.search-result-card h3 a:focus-visible{color:var(--gold2);text-decoration:underline}
+.search-result-publisher,.search-result-card small{display:block;color:var(--muted);font-size:.72rem;margin:4px 0}
+.search-result-excerpt,.search-results-empty{color:#d2dbe6;font-size:.82rem;margin:5px 0}
+.search-results-next{justify-self:start;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#17243a;font-weight:bold;padding:8px 16px;cursor:pointer}
+.search-results-next:hover{background:var(--gold2)}
