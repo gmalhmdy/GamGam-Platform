@@ -31,8 +31,9 @@ The evaluator is pure and does not deliver notifications. Before production, con
 6. Alert delivery, retention, backups, restore, operator access, and emergency-stop procedures are tested.
 7. Source permissions, terms, robots rules, scope, rate limits, and removal handling are reviewed per publisher. Keep the source registry empty until then.
 8. A no-network dry run and a controlled staging test pass; production enablement requires a separate explicit operator decision.
-9. The query API is mounted only after the dedicated D1 binding is verified. Configure `ALLOWED_ORIGINS` as an exact comma-separated origin allowlist; never use a wildcard. Add request-rate/abuse controls before public exposure, and keep query responses `no-store`.
-10. The runtime provider, data-plane connection, availability, and recurring costs are evaluated and approved separately. Do not provision a paid service by implication.
+9. The query API is mounted only after the dedicated D1 binding is verified. It accepts search queries through `POST` JSON bodies so query text is not placed in URL paths; configure `ALLOWED_ORIGINS` as an exact comma-separated origin allowlist and never use a wildcard. Add request-rate/abuse controls before public exposure, and keep query responses `no-store`.
+10. Configure the GAMGAM Main `meta[name="gamgam-search-api"]` value only after the Worker is deployed and verified. Keep it empty until then; the portal will continue to use its existing local-news search.
+11. The runtime provider, data-plane connection, availability, and recurring costs are evaluated and approved separately. Do not provision a paid service by implication.
 
 ## Emergency stop
 
