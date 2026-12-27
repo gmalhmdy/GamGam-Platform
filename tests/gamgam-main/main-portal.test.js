@@ -188,3 +188,18 @@ test("Main portal links to the independent GAMGAM Play route", () => {
   assert.ok(html.includes('href="mail/"'));
   assert.ok(html.includes('href="play/"'));
 });
+
+
+test("Main portal can use the owned Search API when explicitly configured and otherwise keeps local-news fallback", () => {
+  assert.match(html, /name="gamgam-search-api" content=""/);
+  assert.match(html, /id="web-search-results"/);
+  assert.match(js, /function searchApiEndpoint\(\)/);
+  assert.match(js, /new URL\("\/v1\/search", base\)/);
+  assert.match(js, /method: "POST"/);
+  assert.match(js, /cache: "no-store"/);
+  assert.match(js, /JSON\.stringify\(\{ query, page, limit: 10 \}\)/);
+  assert.match(js, /link\.rel = "noopener noreferrer"/);
+  assert.match(js, /link\.textContent = item\.title/);
+  assert.match(js, /searchApiEndpoint\(\)\)/);
+  assert.match(js, /البحث الشامل في مواقع الإنترنت لم يُربط بعد/);
+});
