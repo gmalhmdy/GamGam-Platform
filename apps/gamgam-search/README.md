@@ -52,3 +52,7 @@ Apply the telemetry migration only to a dedicated GAMGAM Search database after e
 
 
 Operational readiness and alert thresholds are documented in `apps/gamgam-search/OPERATIONS.md`. The alert policy is a pure evaluator and does not send notifications.
+
+## Current implementation status
+
+See [STATUS.md](./STATUS.md) for the repository review dated 2026-12-27, confirmed implementation evidence, production blockers, test boundaries, and the next engineering sequence. The status document distinguishes the implemented pre-production foundation from live web search and product-wide integration.
