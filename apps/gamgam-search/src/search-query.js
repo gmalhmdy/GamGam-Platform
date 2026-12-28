@@ -55,8 +55,8 @@ function createSearchQueryService(db) {
     const placeholders = parsed.terms.map(() => "?").join(", ");
     const languageClause = parsed.language ? " AND p.language = ?" : "";
     const filterValues = parsed.language
-      ? [...parsed.terms, parsed.language, parsed.terms.length]
-      : [...parsed.terms, parsed.terms.length];
+      ? [...parsed.terms, parsed.language]
+      : [...parsed.terms];
 
     const rowsSql = `
       SELECT
@@ -68,14 +68,15 @@ function createSearchQueryService(db) {
         p.excerpt AS excerpt,
         p.crawled_at_ms AS crawledAtMs,
         p.indexed_at_ms AS indexedAtMs,
+        COUNT(DISTINCT t.term) AS matchedTerms,
         SUM(CASE WHEN t.field = 'title' THEN 8 ELSE 2 END * t.frequency) AS score
       FROM gamgam_search_pages p
       INNER JOIN gamgam_search_terms t ON t.page_id = p.page_id
       WHERE p.status = 'active'
         AND t.term IN (${placeholders})${languageClause}
       GROUP BY p.page_id
-      HAVING COUNT(DISTINCT t.term) = ?
-      ORDER BY score DESC, p.crawled_at_ms DESC, p.canonical_url ASC
+      HAVING COUNT(DISTINCT t.term) > 0
+      ORDER BY matchedTerms DESC, score DESC, p.crawled_at_ms DESC, p.canonical_url ASC
       LIMIT ? OFFSET ?
     `;
     const countSql = `
@@ -86,7 +87,7 @@ function createSearchQueryService(db) {
         WHERE p.status = 'active'
           AND t.term IN (${placeholders})${languageClause}
         GROUP BY p.page_id
-        HAVING COUNT(DISTINCT t.term) = ?
+        HAVING COUNT(DISTINCT t.term) > 0
       ) matched
     `;
 
@@ -103,6 +104,7 @@ function createSearchQueryService(db) {
       excerpt: row.excerpt,
       crawledAt: new Date(row.crawledAtMs).toISOString(),
       indexedAt: new Date(row.indexedAtMs).toISOString(),
+      matchedTerms: Number(row.matchedTerms),
       score: Number(row.score)
     }));
     const total = Number(countResult && countResult.total || 0);
