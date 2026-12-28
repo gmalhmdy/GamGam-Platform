@@ -22,9 +22,9 @@ This directory contains the executable foundation of the GAMGAM-owned web search
 
 ## Security boundary — still not a live crawler
 
-The safe-fetch adapter is a low-level Node.js transport module. The HTML extractor and crawl-to-index processor are implemented, including a tested composition helper that calls `fetchSafePage`; however, no runnable scheduled worker or compatible crawler runtime is deployed. The persistent index adapter and query handler exist as separate D1-backed components, and PR #169 has added a merged query-only Worker entry point. No database is deployed, no page has been crawled or indexed by a live GAMGAM service, and no Worker is serving the API. Main UI support is optional/configurable but remains disabled because its API setting is blank. The source registry remains empty, so no site is currently approved for fetching through the product.
+The safe-fetch adapter is a low-level Node.js transport module. The HTML extractor and crawl-to-index processor are implemented, including a tested composition helper that calls `fetchSafePage`; however, no runnable scheduled worker or compatible crawler runtime is deployed. The persistent index adapter and query handler exist as separate D1-backed components, and PR #169 has added a merged query-only Worker entry point. A dedicated free-tier staging D1 database (`gamgamsearchdb`) has been created manually. Migrations 0001–0003 were executed through the Cloudflare dashboard and migration 0004 is still pending confirmation. This is external staging state, not a production deployment: no page has been crawled or indexed by a live GAMGAM service, and no Worker is serving the API. Main UI support is optional/configurable but remains disabled because its API setting is blank. The source registry remains empty, so no site is currently approved for fetching through the product.
 
-Robots policy is fetched and evaluated before each page request. Its cache is currently process-local and is not shared across workers. The D1 budget adapter and SQL migration provide an atomic shared host pacing primitive, but they are not bound to a deployed database and have not been applied to any D1 instance. A deployment must explicitly apply the migration and inject the adapter as `consumeHostBudget`. The emergency kill switch and durable queue/retry/dead-letter adapters are implemented but remain unbound to any deployed database. A single-job worker runner and expiring telemetry adapter are implemented as testable components; no scheduled trigger, deployed crawler worker, alert delivery, distributed robots cache, or live index pipeline exists. The telemetry schema is migration 0003 and the persistent index schema is migration 0004; neither has been applied to a D1 instance.
+Robots policy is fetched and evaluated before each page request. Its cache is currently process-local and is not shared across workers. The staging D1 database has received migrations 0001 (host budgets), 0002 (crawler control and queue), and 0003 (worker telemetry) through the Cloudflare dashboard. Migration 0004 (persistent page/term index) has not yet been confirmed as applied. These manual SQL executions are not evidence of a production binding or a deployed Worker. Before any future Wrangler-managed migration run, reconcile the migration ledger with the manually created schema to avoid treating already-created objects as untracked pending migrations. The adapters remain unbound to a deployed Worker; no scheduled trigger, deployed crawler worker, alert delivery, distributed robots cache, or live index pipeline exists.
 
 The crawler safe-fetch adapter must run only in a Node.js runtime where HTTPS requests can use a custom pinned DNS lookup. Do not port it to a runtime whose network API cannot guarantee destination pinning, and do not replace it with an ordinary unpinned fetch call.
 
@@ -42,12 +42,10 @@ Run from repository root:
 
 The queue and telemetry adapters are constructed with the dedicated GAMGAM Search D1 binding. The single-job runner receives the queue, telemetry adapter, and a page processor that must call `fetchSafePage` with `queue.readControl`; do not replace durable control with a process-local flag. The queue remains paused until the singleton control row is deliberately enabled by an authorized operator. Do not attach a scheduled trigger or deploy this runner before the production runtime, DNS-pinning transport, monitoring alerts, and operational runbook are reviewed.
 
-Apply the host-budget migration only to a dedicated GAMGAM Search database after deployment review:
+Migration sequence for a fresh dedicated GAMGAM Search database is 0001, 0002, 0003, then 0004. Migration 0002 is required for the crawler control and durable queue; do not skip it. The existing `gamgamsearchdb` staging database has 0001–0003 executed manually and 0004 pending confirmation. Do not replay these blindly or treat dashboard SQL execution as Wrangler migration bookkeeping.
 
     apps/gamgam-search/migrations/0001_host_crawl_budgets.sql
-
-Apply the telemetry and index migrations only to a dedicated GAMGAM Search database after explicit deployment approval:
-
+    apps/gamgam-search/migrations/0002_crawler_control_and_queue.sql
     apps/gamgam-search/migrations/0003_search_worker_telemetry.sql
     apps/gamgam-search/migrations/0004_persistent_search_index.sql
 
