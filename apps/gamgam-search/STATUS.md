@@ -1,101 +1,103 @@
 # GAMGAM Search — current implementation and readiness
 
-- **Review date:** 2026-12-27
+- **Review date:** 2026-12-28
 - **Repository:** `gmalhmdy/GamGam-Platform`
 - **Reviewed branch:** `main`
-- **Reviewed commit:** `10fa30ebdef9908d443e9e0d2f4a835e0e987a93`
+- **Reviewed commit:** `daea814805f1a9a0f205f5784677fd4f6e21fa55`
+- **Merged milestones:** [PR #167](https://github.com/gmalhmdy/GamGam-Platform/pull/167), [PR #169](https://github.com/gmalhmdy/GamGam-Platform/pull/169)
 - **Decision reference:** [ADR 0005 — GAMGAM-owned web search engine](../../docs/decisions/0005-gamgam-owned-search-engine.md)
-- **Runtime decision:** [ADR 0006 — crawler runtime and DNS-pinning boundary](../../docs/decisions/0006-gamgam-search-crawler-runtime-boundary.md)
-
-## Implementation update — PR candidate
-
-A follow-on implementation branch, `feat/gamgam-search-persistent-index-api`, adds the first persistent index and query-service code:
-
-- Migration `0004_persistent_search_index.sql` creates the public page metadata table and normalized term table.
-- `src/d1-search-index.js` adds atomic D1 upsert, canonical URL deduplication, and page/source removal operations.
-- `src/html-metadata.js` extracts bounded title, description, language, and same-host canonical URL metadata from HTML.
-- `src/crawl-index-processor.js` validates the source, skips noindex pages, and passes attributed metadata to the index adapter. Its `createSafeCrawlIndexProcessor` helper composes with `fetchSafePage` and requires durable crawler-control and host-budget callbacks.
-- `src/search-query.js` adds Arabic-aware all-term matching, deterministic title-weighted ranking, language filtering, and bounded pagination.
-- `src/search-api.js` adds a testable HTTP handler for `POST /v1/search` and `GET /health`, with exact-origin CORS, no-store responses, and query text in a JSON body.
-- GAMGAM Main now has optional API client support, safe result rendering, and pagination. The meta setting is blank by default, preserving the current local-news fallback until an API is actually deployed.
-- `tests/search-index-api.test.js` covers index writes, term replacement, search, removal, API responses, and origin policy. The D1 SQLite compatibility harness includes migration 0004.
-
-**This is code in an unmerged PR candidate, not a deployed service.** The migration has not been applied to D1, no page has been crawled or indexed in production, the API has no Worker entry point or deployment binding, and the Main API setting remains disabled. No private product adapters are connected. GitHub Actions results must be checked before calling these changes tested.
+- **Crawler runtime decision:** [ADR 0006 — crawler runtime and DNS-pinning boundary](../../docs/decisions/0006-gamgam-search-crawler-runtime-boundary.md)
 
 ## Executive status
 
-**Status: pre-production foundation only. GAMGAM does not yet provide live, general web search.**
+**Status: query-service code is merged; live search is not deployed. GAMGAM does not yet provide live, general web search.**
 
-The repository contains meaningful security, crawl-policy, queue, host-budget, telemetry, persistent-index, and query-service foundations. However, the end-to-end path required for a working search engine is not complete: there is no populated approved source registry, no deployed crawler, no D1 index deployment, no deployed query API, and no verified integration of the main search box with an owned web-search service.
+The repository contains a security-conscious crawl foundation, persistent-index schema and adapter, HTML metadata extraction, a query service/API, and a query-only Worker entry point. PR #169 is merged. GitHub Actions for merge commit `daea814` completed successfully: Search/news tests, repository hygiene, foundation checks, portal preview build, and portal preview deployment job.
 
-The existing GAMGAM Main search box filters news cards already loaded into the page. Its UI explicitly states that broad web search has not been connected. This must not be described as live web search.
+These checks validate repository automation and test suites; they do not mean that a dedicated D1 database or query Worker has been provisioned, migrated, deployed, or exercised against live Cloudflare infrastructure.
 
-## What is present in the repository
+The GAMGAM Main search box still uses its local-news fallback because its owned-search API setting is blank. There is no live indexed web corpus, approved source registry, or product-wide search integration.
 
-The following are confirmed in the reviewed `apps/gamgam-search` implementation:
+## Implemented in the repository
 
-- URL syntax validation and canonicalization, including HTTPS-only policy and rejection of embedded credentials, IP literals, local names, and non-default ports.
-- Exact-host source registry validation, including publisher, language, permission status, robots status, enabled/paused state, and bounded crawl intervals.
-- Robots policy parsing and evaluation, including allow/disallow precedence, crawl delay, sitemap collection, and fail-closed handling for relevant errors.
-- A Node.js HTTPS safe-fetch adapter designed to validate DNS answers, pin the selected public address, preserve TLS hostname verification, and revalidate redirects.
-- Per-host crawl budget adapter and SQL migration.
-- Durable crawl queue, lease/reclaim handling, and emergency control/kill-switch logic.
-- Bounded structured telemetry and a health-alert evaluator. The evaluator does not itself deliver notifications.
-- Arabic-aware query normalization/tokenization foundations.
-- A bounded index-record validation contract with canonical URL, title, publisher, source ID, language, excerpt, and timestamps.
-- Tests for individual policies/adapters and a Node.js 24 SQLite compatibility harness for the queue, host budget, telemetry, and worker composition.
+- Strict HTTPS URL validation and canonicalization; reject IP literals, local names, embedded credentials, and non-default ports.
+- Exact-host source registry validation with explicit publisher permission, robots status, enabled state, and bounded crawl interval.
+- Robots policy parser/evaluator with allow/disallow precedence, crawl delay, sitemap collection, and fail-closed handling.
+- Node.js HTTPS safe-fetch adapter designed to validate DNS answers, pin the selected public IP into TLS, preserve hostname verification, and revalidate redirects.
+- Durable crawl queue, lease/reclaim, emergency control/kill switch, per-host budget adapter, and bounded telemetry/health evaluator.
+- Arabic-aware query normalization/tokenization.
+- Migration `0004`, D1 page/term index adapter, bounded HTML metadata extraction, and safe crawl-to-index composition helper.
+- D1-backed query service and HTTP API: `POST /v1/search`, `GET /health`, exact-origin CORS, bounded JSON input, and `no-store` responses.
+- Optional GAMGAM Main API client support; it remains disabled until an explicit HTTPS endpoint is configured.
+- Query-only Worker entry point at `apps/gamgam-search/src/query-worker.js`. It mounts the existing API handler, fails closed with 503 when `GAMGAM_SEARCH_DB` is absent, and does not import the crawler transport.
+- Query Worker tests for missing D1 binding, health readiness with a responding mock binding, and rejection of unapproved CORS origins.
 
-These components are a foundation; their presence does not establish a deployed or operational search service.
+## GitHub verification — merge commit daea814
 
-## Confirmed gaps
+All five check runs completed successfully:
+
+| Check | Result |
+|---|---|
+| Test GAMGAM Search and news feed | Success |
+| Check repository hygiene | Success |
+| Validate repository foundation | Success |
+| Build and upload combined portal preview | Success |
+| Deploy combined portal preview | Success |
+
+The portal preview workflow's successful job is a GitHub Actions preview/deployment workflow result. It is not evidence that the Search Worker or a D1 database was deployed.
+
+## Confirmed production gaps
 
 | Capability | Current evidence | Readiness |
 |---|---|---|
 | Approved crawl sources | `source-registry.json` has an empty `sources` array | Not configured |
 | Crawler transport | Node.js safe-fetch module exists; not deployed | Not running |
 | Durable queue/control | Adapters and migrations exist; no production binding | Not deployed |
-| Host budget and telemetry | Adapters/migrations exist; no production D1 database is provisioned or migrated | Not deployed |
-| Page extraction pipeline | Safe-fetch-to-index composition helper and metadata extractor are implemented; no live crawler or production pipeline is deployed | Pre-production code |
+| Host budget and telemetry | Adapters/migrations exist; no dedicated production D1 provisioned or migrated | Not deployed |
 | Persistent searchable page index | D1 schema and adapter are merged; no database is migrated or connected | Implemented in repository; not deployed |
-| Query API and ranking | D1 query service and HTTP handler are merged; query-only Worker entry point is proposed in PR #169 | API implemented; Worker entry point under review |
-| Main web-search integration | Main app supports the future API when an explicit HTTPS endpoint is configured; setting is blank | UI code only |
+| Query API | Handler and query-only Worker entry point are merged | Code complete; runtime deployment unverified |
+| Main web-search integration | Main app supports future API when explicit HTTPS endpoint is configured; setting is blank | Not connected |
 | Product-wide integration | No verified common search integration across GAMGAM products | Not connected |
-| Live operation and monitoring | No scheduled crawler, production alert delivery, or live crawl evidence | Not deployed |
+| Live operation and monitoring | No Search Worker deployment, scheduled crawler, production alert delivery, or live crawl evidence | Not deployed |
 
-## Runtime compatibility blocker
+## Runtime boundaries
 
-The current safe-fetch transport depends on Node.js DNS lookup and a custom HTTPS lookup callback to pin the validated destination IP. The repository's ADR 0006 records that Cloudflare Workers' current Node compatibility implementation does not provide the required `dns.lookup` and custom request `lookup` behavior.
+### Query-only Worker
 
-**Do not deploy the crawler unchanged to Cloudflare Workers. Do not replace destination pinning with an ordinary unpinned Fetch request or a DNS preflight followed by Fetch.** That would remove a core SSRF/DNS-rebinding protection.
+The query-only Worker uses CommonJS `require()` to load repository modules. Cloudflare's current JavaScript module registry supports CommonJS modules; the new registry is the default for compatibility dates on or after 2026-11-17. Node.js compatibility is enabled by default for compatibility dates on or after 2026-08-04. A future Worker configuration must pin a compatible date (at least 2026-11-17), and the entry point must still be validated in the actual Workers runtime before deployment. See [Cloudflare Node.js compatibility](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) and [compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/).
 
-A target runtime and its database/data-plane connection must be selected and tested separately. No paid runtime or recurring service is approved by this status document.
+The Worker also requires a dedicated `GAMGAM_SEARCH_DB` D1 binding and an exact-origin `ALLOWED_ORIGINS` value. No Wrangler configuration, database ID, binding, secret, DNS record, or deployment was created by PR #169.
 
-## Test evidence
+### Crawler
 
-- PR [#138](https://github.com/gmalhmdy/GamGam-Platform/pull/138) is merged.
-- Its reported GitHub checks completed successfully: Foundation checks, GAMGAM Search tests, and Security baseline checks.
-- The repository documents the command:
+The crawler's safe-fetch transport has a separate security requirement: Node.js DNS lookup and a custom HTTPS lookup callback to pin the validated destination IP and revalidate redirects. Do not deploy the crawler unchanged to Cloudflare Workers. Do not replace destination pinning with ordinary unpinned Fetch or DNS preflight followed by Fetch. The query-only Worker does not solve this crawler-runtime boundary.
+
+## Test evidence and limits
+
+- PR #138, #167, and #169 are merged.
+- All five GitHub Actions check runs on merge commit `daea814` succeeded.
+- The repository's documented full test command is:
   `node --test apps/gamgam-search/tests/*.test.js`
-- The runtime compatibility harness command is:
-  `node --test apps/gamgam-search/tests/d1-runtime-compatibility.test.js`
+- The SQLite compatibility harness tests SQL/adapters using Node.js SQLite; it is not a Cloudflare D1 deployment test.
+- Query Worker CI tests use a mock D1 binding. They do not prove a real Cloudflare Workers + D1 integration.
 
-**Test boundary:** the SQLite harness is not a Cloudflare D1 deployment test. It does not prove Workers compatibility, distributed D1 behavior, production concurrency, or a live crawler. Passing tests must not be represented as proof of production readiness.
+Passing repository checks must not be represented as proof of production readiness.
 
-## Required implementation sequence
+## Required next sequence
 
-1. **Complete the crawl-to-index pipeline:** connect safe page fetching, permitted content extraction, canonicalization, deduplication, and the new D1 index adapter; define retention and source-revocation behavior.
-2. **Validate and deploy the owned query service:** mount the new D1 query handler in a reviewed Worker/runtime entry point, configure exact origins and abuse controls, then verify it against a migrated staging database and only then set the Main portal API URL.
-3. **Integrate the main search UI:** replace local-news-only search behavior with the owned query API while retaining a clear distinction between news filtering and full web search until end-to-end verification passes.
-4. **Connect GAMGAM products through controlled adapters:** expose only the content each product is authorized to share. Private Mail, account, and user files must remain owner-scoped and require the current user's authorization; a global search must never expose another user's private content.
-5. **Resolve and test the crawler runtime:** prove DNS destination pinning, TLS hostname verification, redirect revalidation, durable queue/control, and database connectivity in the actual target runtime. Run no-network tests first, then a controlled staging test.
-6. **Approve sources individually:** keep the registry empty until publisher permission, terms, robots directives, scope, rate limits, and removal procedures are reviewed. Start with a controlled pilot; global/multilingual architecture is the target, not a claim of whole-internet coverage.
-7. **Verify operations and quality:** test Arabic query cases, spelling variants, duplicates, stale and removed pages, malicious URLs/content, empty results, pagination, mobile/RTL/accessibility, privacy, low bandwidth, monitoring, recovery, and measured capacity.
+1. **Validate the query-only Worker in Cloudflare's actual runtime** with a dedicated staging D1 database, after explicit approval to create that database and apply migrations 0001–0004.
+2. Add and test edge request-rate/abuse controls and exact HTTPS origin configuration before any public query endpoint is exposed.
+3. Verify health and real search queries against the migrated staging D1 database; test missing binding, unavailable database, CORS, malformed input, pagination, Arabic matching, and no-store behavior.
+4. Only after staging passes, propose a separate explicit deployment decision for a production Worker and the Main portal API URL. Keep the Main endpoint blank until then.
+5. Resolve and test the crawler runtime independently: prove DNS destination pinning, TLS hostname verification, redirect revalidation, durable queue/control, and database connectivity in the actual target runtime.
+6. Keep the source registry empty until publisher permission, terms, robots directives, scope, rate limits, and removal procedures are reviewed individually.
+7. Connect GAMGAM products only through controlled adapters. Private Mail, account, and user files must remain owner-scoped and must never leak into public web search.
 
 ## Safety, privacy, and cost constraints
 
-- Keep the source registry empty and crawler control disabled until the required reviews and explicit operator approval are complete.
+- Keep the source registry empty and crawler control disabled until required reviews and explicit operator approval are complete.
 - Do not crawl sites without reviewed permission/scope or contrary to applicable law, site terms, or robots directives.
-- Do not store or republish full protected articles by default; retain only the discovery fields and permitted excerpts defined by ADR 0005.
+- Do not store or republish full protected articles by default; retain only discovery fields and permitted excerpts.
 - Do not forward user queries to an external search engine as a substitute for GAMGAM's owned index.
 - Keep private product data isolated by account and enforce authorization on every query.
 - Do not provision paid infrastructure, enable billing, purchase APIs, or create recurring costs without separate explicit approval.
@@ -103,17 +105,4 @@ A target runtime and its database/data-plane connection must be selected and tes
 
 ## Current release statement
 
-GAMGAM Search has a pre-production foundation plus an unmerged implementation candidate for persistent indexing and querying. It is **not yet a live general web search engine**, and it is **not yet the shared search service for every GAMGAM product**. The next engineering milestone is the crawl-to-index pipeline, runtime/deployment validation, and then main UI/product integration.
-
-
-## Implementation update after PR #167 and query Worker milestone
-
-This section supersedes earlier statements in this document that described the persistent index and query handler as an unmerged candidate.
-
-- PR #167 was merged into `main` as merge commit `983fe3f`. The persistent index migration 0004, D1 index adapter, HTML metadata extraction, crawl-to-index composition helper, query service, HTTP API, and optional Main client support are now part of the default branch.
-- Open PR #169 on branch `feat/gamgam-search-query-worker-entrypoint` proposes `src/query-worker.js` as a query-only Worker entry point and `tests/query-worker.test.js`. It delegates to the existing API handler, fails closed if `GAMGAM_SEARCH_DB` is absent, and does not import the crawler transport.
-- The Worker entry point expects the `nodejs_compat` flag, a dedicated `GAMGAM_SEARCH_DB` binding, and an exact-origin `ALLOWED_ORIGINS` configuration. No Worker configuration containing a made-up database ID is committed.
-- This milestone does not create a D1 database, apply migrations, set secrets or variables, configure DNS, deploy a Worker, populate the source registry, enable the crawler, or set the Main portal API endpoint.
-- Proposed Query Worker tests cover missing-binding fail-closed behavior, D1 health readiness, and exact-origin CORS rejection. At the time of this update, GitHub Actions had not yet reported runs for the PR head; do not mark the branch as passing until those checks complete.
-
-**Current release statement:** the persistent index and query-only Worker entry point exist in repository code, but there is still no deployed query service, migrated D1 database, indexed live web page, approved crawl source, or product-wide search integration. The crawler runtime/DNS-pinning blocker remains unresolved. Do not describe GAMGAM Search as live general web search until a separately approved staging deployment and end-to-end evidence exist.
+GAMGAM Search has a substantial pre-production code foundation and a merged query-only Worker entry point. **It is not yet a live general web search engine and is not yet the shared search service for every GAMGAM product.** The next safe milestone is an explicitly approved staging D1 setup and real Cloudflare Worker runtime verification. Crawler deployment remains a separate unresolved runtime/security decision.
