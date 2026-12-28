@@ -7,11 +7,26 @@
 - **Decision reference:** [ADR 0005 — GAMGAM-owned web search engine](../../docs/decisions/0005-gamgam-owned-search-engine.md)
 - **Runtime decision:** [ADR 0006 — crawler runtime and DNS-pinning boundary](../../docs/decisions/0006-gamgam-search-crawler-runtime-boundary.md)
 
+## Implementation update — PR candidate
+
+A follow-on implementation branch, `feat/gamgam-search-persistent-index-api`, adds the first persistent index and query-service code:
+
+- Migration `0004_persistent_search_index.sql` creates the public page metadata table and normalized term table.
+- `src/d1-search-index.js` adds atomic D1 upsert, canonical URL deduplication, and page/source removal operations.
+- `src/html-metadata.js` extracts bounded title, description, language, and same-host canonical URL metadata from HTML.
+- `src/crawl-index-processor.js` validates the source, skips noindex pages, and passes attributed metadata to the index adapter. Its `createSafeCrawlIndexProcessor` helper composes with `fetchSafePage` and requires durable crawler-control and host-budget callbacks.
+- `src/search-query.js` adds Arabic-aware all-term matching, deterministic title-weighted ranking, language filtering, and bounded pagination.
+- `src/search-api.js` adds a testable HTTP handler for `POST /v1/search` and `GET /health`, with exact-origin CORS, no-store responses, and query text in a JSON body.
+- GAMGAM Main now has optional API client support, safe result rendering, and pagination. The meta setting is blank by default, preserving the current local-news fallback until an API is actually deployed.
+- `tests/search-index-api.test.js` covers index writes, term replacement, search, removal, API responses, and origin policy. The D1 SQLite compatibility harness includes migration 0004.
+
+**This is code in an unmerged PR candidate, not a deployed service.** The migration has not been applied to D1, no page has been crawled or indexed in production, the API has no Worker entry point or deployment binding, and the Main API setting remains disabled. No private product adapters are connected. GitHub Actions results must be checked before calling these changes tested.
+
 ## Executive status
 
 **Status: pre-production foundation only. GAMGAM does not yet provide live, general web search.**
 
-The repository contains meaningful security, crawl-policy, queue, host-budget, telemetry, and test foundations. However, the end-to-end path required for a working search engine is not complete: there is no populated approved source registry, no deployed crawler, no connected persistent page index, no public query API, and no verified integration of the main search box with an owned web-search service.
+The repository contains meaningful security, crawl-policy, queue, host-budget, telemetry, persistent-index, and query-service foundations. However, the end-to-end path required for a working search engine is not complete: there is no populated approved source registry, no deployed crawler, no D1 index deployment, no deployed query API, and no verified integration of the main search box with an owned web-search service.
 
 The existing GAMGAM Main search box filters news cards already loaded into the page. Its UI explicitly states that broad web search has not been connected. This must not be described as live web search.
 
@@ -41,9 +56,9 @@ These components are a foundation; their presence does not establish a deployed 
 | Durable queue/control | Adapters and migrations exist; no production binding | Not deployed |
 | Host budget and telemetry | Adapters/migrations exist; no production D1 database is provisioned or migrated | Not deployed |
 | Page extraction pipeline | No complete production extraction-to-index pipeline is connected | Missing |
-| Persistent searchable page index | Index-record validator exists; no connected persistent page index is evidenced | Missing |
-| Query API and ranking | No production GAMGAM-owned query endpoint is evidenced | Missing |
-| Main web-search integration | Main app filters loaded news cards locally | Not connected |
+| Persistent searchable page index | D1 schema and adapter are implemented on an unmerged branch; no database is migrated or connected | Code candidate only |
+| Query API and ranking | D1 query service and HTTP handler are implemented on an unmerged branch; no Worker entry point or deployment exists | Code candidate only |
+| Main web-search integration | Main app supports the future API when an explicit HTTPS endpoint is configured; setting is blank | UI code only |
 | Product-wide integration | No verified common search integration across GAMGAM products | Not connected |
 | Live operation and monitoring | No scheduled crawler, production alert delivery, or live crawl evidence | Not deployed |
 
@@ -68,8 +83,8 @@ A target runtime and its database/data-plane connection must be selected and tes
 
 ## Required implementation sequence
 
-1. **Complete the index pipeline:** define the persistent page-index schema and retention/removal behavior; connect safe page fetching, permitted content extraction, canonicalization, deduplication, and index-record persistence.
-2. **Build the owned query service:** implement a GAMGAM-owned query API over the index, with Arabic-aware matching, deterministic baseline ranking, pagination, safe excerpts, and publisher attribution.
+1. **Complete the crawl-to-index pipeline:** connect safe page fetching, permitted content extraction, canonicalization, deduplication, and the new D1 index adapter; define retention and source-revocation behavior.
+2. **Validate and deploy the owned query service:** mount the new D1 query handler in a reviewed Worker/runtime entry point, configure exact origins and abuse controls, then verify it against a migrated staging database and only then set the Main portal API URL.
 3. **Integrate the main search UI:** replace local-news-only search behavior with the owned query API while retaining a clear distinction between news filtering and full web search until end-to-end verification passes.
 4. **Connect GAMGAM products through controlled adapters:** expose only the content each product is authorized to share. Private Mail, account, and user files must remain owner-scoped and require the current user's authorization; a global search must never expose another user's private content.
 5. **Resolve and test the crawler runtime:** prove DNS destination pinning, TLS hostname verification, redirect revalidation, durable queue/control, and database connectivity in the actual target runtime. Run no-network tests first, then a controlled staging test.
@@ -88,4 +103,4 @@ A target runtime and its database/data-plane connection must be selected and tes
 
 ## Current release statement
 
-GAMGAM Search has an implemented and tested pre-production foundation. It is **not yet a live general web search engine**, and it is **not yet the shared search service for every GAMGAM product**. The next engineering milestone is the persistent index pipeline, followed by the owned query API and product integration.
+GAMGAM Search has a pre-production foundation plus an unmerged implementation candidate for persistent indexing and querying. It is **not yet a live general web search engine**, and it is **not yet the shared search service for every GAMGAM product**. The next engineering milestone is the crawl-to-index pipeline, runtime/deployment validation, and then main UI/product integration.

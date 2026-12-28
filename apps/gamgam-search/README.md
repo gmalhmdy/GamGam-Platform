@@ -22,9 +22,9 @@ This directory contains the executable foundation of the GAMGAM-owned web search
 
 ## Security boundary — still not a live crawler
 
-The safe-fetch adapter is a low-level Node.js transport module. It is not connected to a scheduler, durable queue, index store, extraction pipeline, or public search API. The source registry remains empty, so no site is currently approved for fetching through the product.
+The safe-fetch adapter is a low-level Node.js transport module. The HTML extractor and crawl-to-index processor are implemented, including a tested composition helper that calls `fetchSafePage`; however, no runnable scheduled worker or compatible crawler runtime is deployed. The persistent index adapter and query handler exist as separate D1-backed components, but no database is deployed, no page has been crawled or indexed by a live GAMGAM service, and no Worker is serving the API. Main UI support is optional/configurable but remains disabled because its API setting is blank. The source registry remains empty, so no site is currently approved for fetching through the product.
 
-Robots policy is fetched and evaluated before each page request. Its cache is currently process-local and not shared across workers. The D1 budget adapter and SQL migration now provide an atomic shared host pacing primitive, but they are not bound to a deployed database and have not been applied to any D1 instance. A deployment must explicitly apply the migration and inject the adapter as `consumeHostBudget`. The emergency kill switch and durable queue/retry/dead-letter adapters are implemented but remain unbound to any deployed database. A single-job worker runner and expiring telemetry adapter are implemented as testable components; no scheduled trigger, deployed worker, alert delivery, distributed robots cache, or live index pipeline exists. The telemetry schema is a third migration and has not been applied to a D1 instance.
+Robots policy is fetched and evaluated before each page request. Its cache is currently process-local and not shared across workers. The D1 budget adapter and SQL migration now provide an atomic shared host pacing primitive, but they are not bound to a deployed database and have not been applied to any D1 instance. A deployment must explicitly apply the migration and inject the adapter as `consumeHostBudget`. The emergency kill switch and durable queue/retry/dead-letter adapters are implemented but remain unbound to any deployed database. A single-job worker runner and expiring telemetry adapter are implemented as testable components; no scheduled trigger, deployed worker, alert delivery, distributed robots cache, or live index pipeline exists. The telemetry schema is migration 0003 and the persistent index schema is migration 0004; neither has been applied to a D1 instance.
 
 The adapter must run only in a Node.js runtime where HTTPS requests can use a custom pinned DNS lookup. Do not port it to a runtime whose network API cannot guarantee destination pinning, and do not replace it with an ordinary unpinned fetch call.
 
@@ -46,9 +46,12 @@ Apply the host-budget migration only to a dedicated GAMGAM Search database after
 
     apps/gamgam-search/migrations/0001_host_crawl_budgets.sql
 
-Apply the telemetry migration only to a dedicated GAMGAM Search database after explicit deployment approval:
+Apply the telemetry and index migrations only to a dedicated GAMGAM Search database after explicit deployment approval:
 
     apps/gamgam-search/migrations/0003_search_worker_telemetry.sql
+    apps/gamgam-search/migrations/0004_persistent_search_index.sql
+
+The query handler can be mounted by a future Worker entry point with `createSearchApi({ db: env.GAMGAM_SEARCH_DB, allowedOrigins: env.ALLOWED_ORIGINS })`. `ALLOWED_ORIGINS` must be a comma-separated exact-origin allowlist. Do not expose the handler publicly until the D1 binding, origin allowlist, abuse controls, and deployment checks are configured.
 
 
 Operational readiness and alert thresholds are documented in `apps/gamgam-search/OPERATIONS.md`. The alert policy is a pure evaluator and does not send notifications.
