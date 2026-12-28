@@ -14,7 +14,8 @@ const MIGRATIONS = [
   "0001_host_crawl_budgets.sql",
   "0002_crawler_control_and_queue.sql",
   "0003_search_worker_telemetry.sql",
-  "0004_persistent_search_index.sql"
+  "0004_persistent_search_index.sql",
+  "0005_explicit_text_primary_key_not_null.sql"
 ];
 
 function createSQLiteD1Contract(db) {
@@ -80,6 +81,16 @@ test("all Search migrations apply in order and remain safe to reapply", () => {
   assert.equal(db.prepare("SELECT COUNT(*) AS count FROM gamgam_search_crawler_control").get().count, 1);
   assert.equal(db.prepare("SELECT enabled FROM gamgam_search_crawler_control WHERE singleton_id=1").get().enabled, 0);
   assert.equal(db.prepare("SELECT COUNT(*) AS count FROM sqlite_master WHERE type='table' AND name LIKE 'gamgam_search_%'").get().count, 6);
+  const jobsInfo = db.prepare("PRAGMA table_info(gamgam_search_crawl_jobs)").all();
+  const eventsInfo = db.prepare("PRAGMA table_info(gamgam_search_worker_events)").all();
+  assert.equal(jobsInfo.find(column => column.name === "job_id").notnull, 1);
+  assert.equal(eventsInfo.find(column => column.name === "event_id").notnull, 1);
+  assert.throws(() => db.prepare(
+    "INSERT INTO gamgam_search_crawl_jobs (job_id,dedupe_key,host,url,status,max_attempts,available_at_ms,created_at_ms,updated_at_ms) VALUES (NULL,'null-job','example.com','https://example.com','queued',3,1,1,1)"
+  ).run(), /NOT NULL/);
+  assert.throws(() => db.prepare(
+    "INSERT INTO gamgam_search_worker_events (event_id,event_type,severity,occurred_at_ms,expires_at_ms) VALUES (NULL,'worker.started','info',1,2)"
+  ).run(), /NOT NULL/);
   close();
 });
 
