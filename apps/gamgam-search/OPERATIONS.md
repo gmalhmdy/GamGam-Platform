@@ -4,7 +4,7 @@
 
 This runbook describes a **pre-production, non-crawling** service. The source registry must remain empty, the crawler control row must remain disabled, and no scheduled trigger may be attached until every gate below has been reviewed and explicitly approved.
 
-A dedicated free-tier staging D1 database (`gamgamsearchdb`) was created manually outside this repository change. Migrations 0001–0003 were executed through the Cloudflare dashboard; migration 0004 remains pending confirmation. This does not create a production database binding or deploy a Worker. No credentials, secrets, endpoints, alert destinations, or paid resources are created by this repository change.
+A dedicated free-tier staging D1 database (`gamgamsearchdb`) was created manually outside this repository change. Migrations 0001–0003 were executed through the Cloudflare dashboard; migrations 0004–0005 remain pending confirmation. This does not create a production database binding or deploy a Worker. No credentials, secrets, endpoints, alert destinations, or paid resources are created by this repository change.
 
 **Crawler runtime boundary:** the current safe-fetch transport depends on Node.js DNS `lookup` and a custom HTTPS `lookup` callback to pin the destination IP. The crawler must not be deployed to Cloudflare Workers or changed to ordinary unpinned Fetch. See [ADR 0006](../../docs/decisions/0006-gamgam-search-crawler-runtime-boundary.md).
 
@@ -23,7 +23,7 @@ The evaluator is pure and does not deliver notifications. Before production, con
 
 ## Mandatory production gates
 
-1. A dedicated GAMGAM Search D1 database exists, with migrations 0001–0004 reviewed and applied only after explicit approval. The current free-tier staging database has 0001–0003 executed manually; 0004 is still pending confirmation. Migration 0004 creates the page metadata and normalized term tables. Reconcile any manually executed schema with the migration ledger before switching to Wrangler-managed deployments.
+1. A dedicated GAMGAM Search D1 database exists, with migrations 0001–0005 reviewed and applied only after explicit approval. The current free-tier staging database has 0001–0003 executed manually; 0004–0005 are still pending confirmation. Migration 0004 creates the page metadata and normalized term tables. Reconcile any manually executed schema with the migration ledger before switching to Wrangler-managed deployments.
 2. A deployment adapter is proven compatible with the queue's SQL and D1 semantics using integration tests against the actual target runtime.
 3. The crawler runs only in a runtime that guarantees DNS destination pinning and redirect revalidation. Cloudflare Workers' current network API does not satisfy the existing custom-lookup contract.
 4. The worker composes durable control, queue, host budget, robots policy, telemetry, and safe-fetch. The kill switch is checked before every outbound request.
@@ -53,7 +53,7 @@ PR #169 merged `src/query-worker.js`, which mounts the existing `createSearchApi
 
 The entry point uses CommonJS modules. For Cloudflare Workers, pin a compatibility date of `2026-11-17` or later to use the current JavaScript module registry. Node.js compatibility is enabled by default for compatibility dates on or after `2026-08-04`; older dates require the documented compatibility flag. See [Cloudflare Node.js compatibility](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) and [compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/). The repository has not yet been validated against an actual deployed Worker runtime.
 
-Before a future staging deployment, an operator must explicitly approve and provision a dedicated D1 database, apply migrations 0001–0004 to that database, and configure these Worker settings:
+Before a future staging deployment, an operator must explicitly approve and provision a dedicated D1 database, apply migrations 0001–0005 to that database, and configure these Worker settings:
 
 - Compatibility date: `2026-11-17` or later (required for the current module registry used by the CommonJS entry point).
 - D1 binding: `GAMGAM_SEARCH_DB`, pointing only to the dedicated GAMGAM Search database.
