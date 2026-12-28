@@ -51,7 +51,7 @@ Apply the telemetry and index migrations only to a dedicated GAMGAM Search datab
     apps/gamgam-search/migrations/0003_search_worker_telemetry.sql
     apps/gamgam-search/migrations/0004_persistent_search_index.sql
 
-The query handler can be mounted by a future Worker entry point with `createSearchApi({ db: env.GAMGAM_SEARCH_DB, allowedOrigins: env.ALLOWED_ORIGINS })`. `ALLOWED_ORIGINS` must be a comma-separated exact-origin allowlist. Do not expose the handler publicly until the D1 binding, origin allowlist, abuse controls, and deployment checks are configured.
+`src/query-worker.js` is the query-only Worker entry point. It mounts `createSearchApi` with `env.GAMGAM_SEARCH_DB` and `env.ALLOWED_ORIGINS`; it fails closed with HTTP 503 when the D1 binding is absent. Configure the Worker with the `nodejs_compat` compatibility flag, a dedicated `GAMGAM_SEARCH_DB` D1 binding, and a comma-separated exact-origin `ALLOWED_ORIGINS` value. Do not deploy or expose it until the dedicated database has been approved and migrations 0001–0004 have been applied, exact origins and abuse controls are configured, and a real D1 staging test passes. This entry point does not import or run the crawler.
 
 
 Operational readiness and alert thresholds are documented in `apps/gamgam-search/OPERATIONS.md`. The alert policy is a pure evaluator and does not send notifications.
@@ -59,3 +59,8 @@ Operational readiness and alert thresholds are documented in `apps/gamgam-search
 ## Current implementation status
 
 See [STATUS.md](./STATUS.md) for the repository review dated 2026-12-27, confirmed implementation evidence, production blockers, test boundaries, and the next engineering sequence. The status document distinguishes the implemented pre-production foundation from live web search and product-wide integration.
+
+
+## Query Worker entry point
+
+The query-only Worker entry point is `src/query-worker.js`. It serves the existing HTTP handler without importing the crawler's Node.js DNS-pinning transport. See `OPERATIONS.md` for the non-deploying configuration and staging gates. The Worker entry point is covered by `tests/query-worker.test.js`.
