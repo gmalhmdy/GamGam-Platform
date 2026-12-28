@@ -140,10 +140,15 @@ test("query service performs Arabic-aware all-term matching, ranking, language f
 
     const service = createSearchQueryService(state.db);
     const arabic = await service.search({ query: "إطلاق محرك البحث", language: "ar", limit: 1 });
-    assert.equal(arabic.total, 1);
+    assert.equal(arabic.total, 2);
     assert.equal(arabic.results.length, 1);
     assert.equal(arabic.results[0].publisher, "ناشر تجريبي");
-    assert.equal(arabic.hasMore, false);
+    assert.equal(arabic.results[0].matchedTerms, 3);
+    assert.equal(arabic.hasMore, true);
+
+    const partial = await service.search({ query: "إطلاق غيرموجود", language: "ar" });
+    assert.equal(partial.total, 1);
+    assert.equal(partial.results[0].matchedTerms, 1);
 
     const english = await service.search({ query: "independent search", language: "en" });
     assert.equal(english.total, 1);
@@ -190,7 +195,9 @@ test("removing a page or source removes its terms and prevents stale results", a
     assert.equal((await service.search({ query: "محرك بحث" })).total, 2);
 
     await state.index.remove("https://publisher.example/story/1#fragment");
-    assert.equal((await service.search({ query: "اطلاق محرك" })).total, 0);
+    const remaining = await service.search({ query: "اطلاق محرك" });
+    assert.equal(remaining.total, 1);
+    assert.equal(remaining.results[0].matchedTerms, 1);
 
     const removed = await state.index.removeSource("second-source");
     assert.equal(removed.removed, 1);
