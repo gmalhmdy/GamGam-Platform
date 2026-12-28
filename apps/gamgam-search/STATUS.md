@@ -14,7 +14,7 @@
 
 The repository contains a security-conscious crawl foundation, persistent-index schema and adapter, HTML metadata extraction, a query service/API, and a query-only Worker entry point. PR #169 is merged. GitHub Actions for merge commit `daea814` completed successfully: Search/news tests, repository hygiene, foundation checks, portal preview build, and portal preview deployment job.
 
-These checks validate repository automation and test suites; they do not mean that a dedicated D1 database or query Worker has been provisioned, migrated, deployed, or exercised against live Cloudflare infrastructure.
+These checks validate repository automation and test suites; they do not mean that a production D1 database or query Worker has been deployed or exercised against live Cloudflare infrastructure. A separate free-tier staging D1 database (`gamgamsearchdb`) was created manually; migrations 0001–0003 were executed through the dashboard, while 0004 remains pending confirmation.
 
 The GAMGAM Main search box still uses its local-news fallback because its owned-search API setting is blank. There is no live indexed web corpus, approved source registry, or product-wide search integration.
 
@@ -53,8 +53,8 @@ The portal preview workflow's successful job is a GitHub Actions preview/deploym
 | Approved crawl sources | `source-registry.json` has an empty `sources` array | Not configured |
 | Crawler transport | Node.js safe-fetch module exists; not deployed | Not running |
 | Durable queue/control | Adapters and migrations exist; no production binding | Not deployed |
-| Host budget and telemetry | Adapters/migrations exist; no dedicated production D1 provisioned or migrated | Not deployed |
-| Persistent searchable page index | D1 schema and adapter are merged; no database is migrated or connected | Implemented in repository; not deployed |
+| Host budget and telemetry | Dedicated staging D1 exists; migrations 0001–0003 executed manually; no production Worker binding | Staging schema only; not deployed |
+| Persistent searchable page index | D1 schema and adapter are merged; migration 0004 is pending confirmation on staging; no pages indexed | Implemented in repository; not deployed |
 | Query API | Handler and query-only Worker entry point are merged | Code complete; runtime deployment unverified |
 | Main web-search integration | Main app supports future API when explicit HTTPS endpoint is configured; setting is blank | Not connected |
 | Product-wide integration | No verified common search integration across GAMGAM products | Not connected |
@@ -105,4 +105,4 @@ Passing repository checks must not be represented as proof of production readine
 
 ## Current release statement
 
-GAMGAM Search has a substantial pre-production code foundation and a merged query-only Worker entry point. **It is not yet a live general web search engine and is not yet the shared search service for every GAMGAM product.** The next safe milestone is an explicitly approved staging D1 setup and real Cloudflare Worker runtime verification. Crawler deployment remains a separate unresolved runtime/security decision.
+GAMGAM Search has a substantial pre-production code foundation and a merged query-only Worker entry point. **It is not yet a live general web search engine and is not yet the shared search service for every GAMGAM product.** The next safe milestone is confirming migration 0004 on the existing staging D1, reconciling migration bookkeeping, and then performing real Cloudflare Worker runtime verification. Crawler deployment remains a separate unresolved runtime/security decision.
