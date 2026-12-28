@@ -57,7 +57,7 @@ These components are a foundation; their presence does not establish a deployed 
 | Host budget and telemetry | Adapters/migrations exist; no production D1 database is provisioned or migrated | Not deployed |
 | Page extraction pipeline | Safe-fetch-to-index composition helper and metadata extractor are implemented; no live crawler or production pipeline is deployed | Pre-production code |
 | Persistent searchable page index | D1 schema and adapter are merged; no database is migrated or connected | Implemented in repository; not deployed |
-| Query API and ranking | D1 query service, HTTP handler, and query-only Worker entry point are merged; no Worker deployment exists | Implemented in repository; not deployed |
+| Query API and ranking | D1 query service and HTTP handler are merged; query-only Worker entry point is proposed in PR #169 | API implemented; Worker entry point under review |
 | Main web-search integration | Main app supports the future API when an explicit HTTPS endpoint is configured; setting is blank | UI code only |
 | Product-wide integration | No verified common search integration across GAMGAM products | Not connected |
 | Live operation and monitoring | No scheduled crawler, production alert delivery, or live crawl evidence | Not deployed |
@@ -111,9 +111,9 @@ GAMGAM Search has a pre-production foundation plus an unmerged implementation ca
 This section supersedes earlier statements in this document that described the persistent index and query handler as an unmerged candidate.
 
 - PR #167 was merged into `main` as merge commit `983fe3f`. The persistent index migration 0004, D1 index adapter, HTML metadata extraction, crawl-to-index composition helper, query service, HTTP API, and optional Main client support are now part of the default branch.
-- A follow-on branch, `feat/gamgam-search-query-worker-entrypoint`, adds `src/query-worker.js` as a query-only Worker entry point and `tests/query-worker.test.js`. It delegates to the existing API handler, fails closed if `GAMGAM_SEARCH_DB` is absent, and does not import the crawler transport.
+- Open PR #169 on branch `feat/gamgam-search-query-worker-entrypoint` proposes `src/query-worker.js` as a query-only Worker entry point and `tests/query-worker.test.js`. It delegates to the existing API handler, fails closed if `GAMGAM_SEARCH_DB` is absent, and does not import the crawler transport.
 - The Worker entry point expects the `nodejs_compat` flag, a dedicated `GAMGAM_SEARCH_DB` binding, and an exact-origin `ALLOWED_ORIGINS` configuration. No Worker configuration containing a made-up database ID is committed.
 - This milestone does not create a D1 database, apply migrations, set secrets or variables, configure DNS, deploy a Worker, populate the source registry, enable the crawler, or set the Main portal API endpoint.
-- Query Worker tests cover missing-binding fail-closed behavior, D1 health readiness, and exact-origin CORS rejection. GitHub Actions must complete before this branch is treated as passing.
+- Proposed Query Worker tests cover missing-binding fail-closed behavior, D1 health readiness, and exact-origin CORS rejection. At the time of this update, GitHub Actions had not yet reported runs for the PR head; do not mark the branch as passing until those checks complete.
 
 **Current release statement:** the persistent index and query-only Worker entry point exist in repository code, but there is still no deployed query service, migrated D1 database, indexed live web page, approved crawl source, or product-wide search integration. The crawler runtime/DNS-pinning blocker remains unresolved. Do not describe GAMGAM Search as live general web search until a separately approved staging deployment and end-to-end evidence exist.
