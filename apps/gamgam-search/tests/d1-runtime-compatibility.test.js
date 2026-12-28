@@ -73,6 +73,36 @@ function setup() {
   };
 }
 
+test("migration 0005 preserves legacy rows that have NULL text primary keys", () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    for (const file of MIGRATIONS.slice(0, 4)) {
+      db.exec(fs.readFileSync(path.join(__dirname, "../migrations", file), "utf8"));
+    }
+    db.prepare(
+      "INSERT INTO gamgam_search_crawl_jobs (job_id,dedupe_key,host,url,status,max_attempts,available_at_ms,created_at_ms,updated_at_ms) VALUES (NULL,'legacy-null-job','legacy.example','https://legacy.example/item','queued',3,1,1,1)"
+    ).run();
+    db.prepare(
+      "INSERT INTO gamgam_search_worker_events (event_id,event_type,severity,occurred_at_ms,expires_at_ms) VALUES (NULL,'worker.started','info',1,2)"
+    ).run();
+
+    db.exec(fs.readFileSync(path.join(__dirname, "../migrations", "0005_explicit_text_primary_key_not_null.sql"), "utf8"));
+
+    const job = db.prepare("SELECT job_id,dedupe_key,host FROM gamgam_search_crawl_jobs").get();
+    const event = db.prepare("SELECT event_id,event_type,severity FROM gamgam_search_worker_events").get();
+    assert.match(job.job_id, /^legacy-job-[a-f0-9]{32}$/);
+    assert.equal(job.dedupe_key, "legacy-null-job");
+    assert.equal(job.host, "legacy.example");
+    assert.match(event.event_id, /^legacy-event-[a-f0-9]{32}$/);
+    assert.equal(event.event_type, "worker.started");
+    assert.equal(event.severity, "info");
+    assert.equal(db.prepare("SELECT COUNT(*) AS count FROM gamgam_search_crawl_jobs").get().count, 1);
+    assert.equal(db.prepare("SELECT COUNT(*) AS count FROM gamgam_search_worker_events").get().count, 1);
+  } finally {
+    db.close();
+  }
+});
+
 test("all Search migrations apply in order and remain safe to reapply", () => {
   const { db, close } = setup();
   for (const file of MIGRATIONS) {
