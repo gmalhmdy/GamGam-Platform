@@ -60,7 +60,7 @@ jobs:
             "$REPOSITORY" "$RELEASE_TAG" "$ASSET_NAME" "$PLATFORM" \
             "$APP_VERSION" "$PERMISSION_REFERENCE"
       - name: Upload verified installer metadata
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: verified-installer-metadata
           path: installer.json
