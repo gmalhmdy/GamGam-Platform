@@ -46,3 +46,18 @@ Inspect only bounded event codes and aggregate queue counters. Requeue or discar
 ## Scale and cost
 
 Start with one bounded worker and measured low-volume staging tests. Benchmark queue claim latency, host fairness, lock contention, and storage growth before selecting shards or adding workers. Do not enable paid Cloudflare features, create recurring services, or increase plan limits without explicit approval.
+
+
+## Query-only Worker entry point (no deployment performed)
+
+The repository now includes `src/query-worker.js`, which mounts the existing `createSearchApi` handler and deliberately does not import the crawler transport.
+
+Before a future staging deployment, an operator must explicitly approve and provision a dedicated D1 database, apply migrations 0001–0004 to that database, and configure these Worker settings:
+
+- Compatibility flag: `nodejs_compat` (the entry point uses the repository's CommonJS modules).
+- D1 binding: `GAMGAM_SEARCH_DB`, pointing only to the dedicated GAMGAM Search database.
+- Variable: `ALLOWED_ORIGINS`, a comma-separated list of exact HTTPS origins; never use `*`.
+
+The Worker returns 503 when the D1 binding is absent. The HTTP handler rejects unlisted browser origins and keeps responses `no-store`. This is not a substitute for request-rate/abuse controls at the edge. Add and test those controls before public exposure.
+
+Do not attach a crawler schedule, populate the source registry, enable the crawler control row, deploy a crawler, or configure the Main portal API URL as part of this query-only milestone. First verify the query Worker against a dedicated staging D1 database after explicit operator approval. No database, secret, DNS record, binding, or deployed Worker is created by these repository changes.
