@@ -25,7 +25,8 @@ INSERT INTO gamgam_search_crawl_jobs_new (
   available_at_ms, lease_until_ms, lease_token, last_error, created_at_ms, updated_at_ms
 )
 SELECT
-  job_id, dedupe_key, host, url, status, attempts, max_attempts,
+  COALESCE(job_id, 'legacy-job-' || lower(hex(randomblob(16)))),
+  dedupe_key, host, url, status, attempts, max_attempts,
   available_at_ms, lease_until_ms, lease_token, last_error, created_at_ms, updated_at_ms
 FROM gamgam_search_crawl_jobs;
 DROP TABLE gamgam_search_crawl_jobs;
@@ -55,7 +56,8 @@ INSERT INTO gamgam_search_worker_events_new (
   event_id, event_type, severity, error_code, job_id, occurred_at_ms, expires_at_ms
 )
 SELECT
-  event_id, event_type, severity, error_code, job_id, occurred_at_ms, expires_at_ms
+  COALESCE(event_id, 'legacy-event-' || lower(hex(randomblob(16)))),
+  event_type, severity, error_code, job_id, occurred_at_ms, expires_at_ms
 FROM gamgam_search_worker_events;
 DROP TABLE gamgam_search_worker_events;
 ALTER TABLE gamgam_search_worker_events_new RENAME TO gamgam_search_worker_events;
