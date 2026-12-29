@@ -1,7 +1,7 @@
 # GAMGAM Scalable Infrastructure Architecture v1.0
 
-**Status:** Architecture proposal for review; documentation only.  
-**Scope:** GAMGAM/JAMALCO ecosystem only. NAKLA is explicitly excluded.  
+**Status:** Architecture proposal for review; documentation only.
+**Scope:** GAMGAM/JAMALCO ecosystem only. NAKLA is explicitly excluded.
 **Provider posture:** Vendor-neutral. No provider, paid tier, cloud resource, database, DNS, production setting, or deployment is selected or changed by this document.
 
 ## 1. Architectural intent
