@@ -1,7 +1,7 @@
 # JAMALCO Governance Charter — Version 1.0
 
-**Status:** Initial governance proposal for review  
-**Applies to:** JAMALCO initiatives and the GAMGAM digital ecosystem  
+**Status:** Initial governance proposal for review
+**Applies to:** JAMALCO initiatives and the GAMGAM digital ecosystem
 **Date:** 2026-12-29
 
 ## 1. Identity and direction
