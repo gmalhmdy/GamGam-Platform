@@ -16,6 +16,7 @@ async function createPage(browser, { chatResponse } = {}) {
   await page.route(apiBase + "/health", (route) => route.fulfill({
     status: 200,
     contentType: "application/json",
+    headers: { "access-control-allow-origin": "*" },
     body: JSON.stringify({
       service: "GAMGAM AI API",
       status: "ready",
@@ -26,6 +27,7 @@ async function createPage(browser, { chatResponse } = {}) {
   await page.route(apiBase + "/api/ai/v1/chat", (route) => route.fulfill({
     status: chatResponse?.status ?? 200,
     contentType: "application/json",
+    headers: { "access-control-allow-origin": "*" },
     body: JSON.stringify(chatResponse?.body ?? {
       status: "completed",
       answer: "أهلًا! أقدر أساعدك في سؤالك."
@@ -47,7 +49,7 @@ test("GAMGAM AI browser chat works on a mobile viewport without simulated replie
     assert.equal(await page.locator("html").getAttribute("lang"), "ar");
     const input = page.locator("#message");
     await input.fill("اشرح لي يعني إيه ذكاء اصطناعي؟");
-    assert.equal(await page.locator("#counter").textContent(), "34 / 6000");
+    assert.equal(await page.locator("#counter").textContent(), "30 / 6000");
     await page.getByRole("button", { name: "إرسال الرسالة" }).click();
     await page.getByText("أهلًا! أقدر أساعدك في سؤالك.").waitFor();
     assert.equal(await page.locator(".user-message .message-body").textContent(), "اشرح لي يعني إيه ذكاء اصطناعي؟");
