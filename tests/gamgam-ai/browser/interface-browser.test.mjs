@@ -84,8 +84,10 @@ test("GAMGAM AI browser chat explains quota exhaustion and marks the response as
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await createPage(browser, {
-      status: 429,
-      body: { status: "error", error: { code: "QUOTA_EXCEEDED" } }
+      chatResponse: {
+        status: 429,
+        body: { status: "error", error: { code: "QUOTA_EXCEEDED" } }
+      }
     });
     await page.locator("#message").fill("اختبار الحصة المجانية");
     await page.getByRole("button", { name: "إرسال الرسالة" }).click();
