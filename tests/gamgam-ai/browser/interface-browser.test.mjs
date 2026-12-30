@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const root = new URL("../../../apps/gamgam-ai/web/", import.meta.url);
-const apiBase = "https://gamgam-ai-api.gmalhmdy201077.workers.dev";
+// Keep this host identical to API_BASE in apps/gamgam-ai/web/app.js.
+const apiBase = "https://gamgam-ai-api.gmalhmedy201077.workers.dev";
 
 async function createPage(browser, { chatResponse } = {}) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
