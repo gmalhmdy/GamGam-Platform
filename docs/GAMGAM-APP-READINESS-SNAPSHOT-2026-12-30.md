@@ -1,7 +1,7 @@
 # GAMGAM — Application Readiness Snapshot
 
-**Review date:** 2026-12-30  
-**Base:** `main`  
+**Review date:** 2026-12-30
+**Base:** `main`
 **Purpose:** Reconcile the delivery queue with repository evidence before starting another application. This snapshot does not change the approved application order or enable any service.
 
 ## Executive decision
