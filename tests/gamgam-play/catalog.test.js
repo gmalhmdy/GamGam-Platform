@@ -515,7 +515,9 @@ test("GAMGAM AI is the first planned product and is not falsely marked available
   assert.match(ai.development.nextStep, /الخصوصية/);
   const charterPath = path.join(__dirname, "../../docs/GAMGAM-AI-PRODUCT-CHARTER.md");
   const charter = fs.readFileSync(charterPath, "utf8");
-  assert.match(charter, /لا توجد خدمة ذكاء اصطناعي متصلة/);
+  assert.match(charter, /Cloudflare Workers AI/);
+  assert.match(charter, /Z\.ai GLM-4\.7-Flash/);
+  assert.match(charter, /لا يوجد مزود STT أو TTS مختار أو متصل/);
   assert.match(charter, /لا تفعيل لخدمة مدفوعة/);
   assert.match(charter, /عدم تخزين نصوص المحادثات/);
 });
