@@ -13,30 +13,42 @@ async function createPage(browser, { chatResponse } = {}) {
     readFile(new URL("app.js", root), "utf8"),
     readFile(new URL("styles.css", root), "utf8")
   ]);
-  await page.route(apiBase + "/health", (route) => route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    headers: { "access-control-allow-origin": "*" },
-    body: JSON.stringify({
-      service: "GAMGAM AI API",
-      status: "ready",
-      provider_connected: true,
-      billing_enabled: false
-    })
-  }));
-  await page.route(apiBase + "/api/ai/v1/chat", (route) => route.fulfill({
-    status: chatResponse?.status ?? 200,
-    contentType: "application/json",
-    headers: { "access-control-allow-origin": "*" },
-    body: JSON.stringify(chatResponse?.body ?? {
-      status: "completed",
-      answer: "أهلًا! أقدر أساعدك في سؤالك."
-    })
-  }));
+
+  // Keep browser acceptance tests fully offline: mock fetch before app.js runs.
+  // This avoids CORS/opaque-origin differences caused by loading markup with setContent().
   await page.setContent(html
     .replace('<link rel="stylesheet" href="styles.css">', "")
     .replace('<script defer src="app.js"></script>', ""));
   await page.addStyleTag({ content: css });
+  await page.evaluate(({ apiBase, chatResponse }) => {
+    window.fetch = async (input) => {
+      const url = String(input);
+      if (url === apiBase + "/health") {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            service: "GAMGAM AI API",
+            status: "ready",
+            provider_connected: true,
+            billing_enabled: false
+          })
+        };
+      }
+      if (url === apiBase + "/api/ai/v1/chat") {
+        const status = chatResponse?.status ?? 200;
+        return {
+          ok: status >= 200 && status < 300,
+          status,
+          json: async () => chatResponse?.body ?? {
+            status: "completed",
+            answer: "أهلًا! أقدر أساعدك في سؤالك."
+          }
+        };
+      }
+      throw new Error("Unexpected network request in offline browser test: " + url);
+    };
+  }, { apiBase, chatResponse });
   await page.addScriptTag({ content: app });
   await page.locator("#service-status").waitFor();
   await page.waitForFunction(() =>
@@ -67,7 +79,7 @@ test("GAMGAM AI browser chat works on a mobile viewport with a controlled API re
   }
 });
 
-test("GAMGAM AI browser chat explains quota exhaustion and keeps the message unsent on retry", async () => {
+test("GAMGAM AI browser chat explains quota exhaustion and marks the response as an error", async () => {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await createPage(browser, {
