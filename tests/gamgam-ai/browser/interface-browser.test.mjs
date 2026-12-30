@@ -33,15 +33,19 @@ async function createPage(browser, { chatResponse } = {}) {
       answer: "أهلًا! أقدر أساعدك في سؤالك."
     })
   }));
-  await page.setContent(html.replace(/<link rel="stylesheet" href="styles.css">/, "")
-    .replace(/<script defer src="app.js"><\/script>/, ""));
+  await page.setContent(html
+    .replace('<link rel="stylesheet" href="styles.css">', "")
+    .replace('<script defer src="app.js"></script>', ""));
   await page.addStyleTag({ content: css });
   await page.addScriptTag({ content: app });
-  await page.getByText("الخادم متصل").waitFor();
+  await page.locator("#service-status").waitFor();
+  await page.waitForFunction(() =>
+    document.querySelector("#service-status")?.textContent.includes("الخادم متصل")
+  );
   return page;
 }
 
-test("GAMGAM AI browser chat works on a mobile viewport without simulated replies", async () => {
+test("GAMGAM AI browser chat works on a mobile viewport with a controlled API response", async () => {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await createPage(browser);
