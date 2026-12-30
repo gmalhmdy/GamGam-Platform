@@ -10,6 +10,11 @@
 - [ ] Test the deployed interface on a mobile browser and desktop browser, including offline, quota-exhausted, and provider-unavailable states.
 - [ ] Confirm no prompt or response content is written to application logs or persistent storage.
 
+## Automated coverage
+
+- Chromium browser tests exercise the mobile text-chat flow, language/RTL presentation, new-chat reset, and quota-exhausted UI using a mocked API response. These tests do not call the live model and do not consume the shared Workers AI allocation.
+- Worker unit tests exercise request validation, model binding, safe errors, quota mapping, CORS behavior, and prompt-language instructions with a mocked AI binding. They do not prove live model answer quality.
+
 ## Explicitly outside text v1 / not complete
 
 - Account-linked persistent conversation history and cross-device synchronization.
