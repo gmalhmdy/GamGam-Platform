@@ -1,8 +1,8 @@
 # GAMGAM Video — Product Charter (Planning Draft)
 
-**Status:** Planning draft only — not an implementation or launch approval.  
-**Owner:** GAMGAM / JAMALCO  
-**Date:** 2026-12-30  
+**Status:** Planning draft only — not an implementation or launch approval.
+**Owner:** GAMGAM / JAMALCO
+**Date:** 2026-12-30
 **Delivery position:** Application 7 in the approved GAMGAM-owned application sequence. GAMGAM AI remains the active implementation track until its acceptance gates are closed.
 
 ## 1. Product intent
