@@ -68,6 +68,9 @@ jobs:
       - name: Install Chromium for GAMGAM Account browser tests
         run: npx playwright install --with-deps chromium
 
+      - name: Run GAMGAM AI Chromium browser acceptance tests
+        run: node --test tests/gamgam-ai/browser/*.test.mjs
+
       - name: Run GAMGAM Account Chromium browser tests
         run: node --test tests/gamgam-account/browser/*.test.mjs
 
