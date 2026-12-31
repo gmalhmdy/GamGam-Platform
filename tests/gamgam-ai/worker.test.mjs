@@ -92,6 +92,10 @@ test("chat calls the selected model with the expanded complete-answer budget", a
   const systemPrompt = capturedInput.messages[0].content;
   assert.match(systemPrompt, /natural, clear Egyptian Arabic/);
   assert.match(systemPrompt, /exactly that number/);
+  assert.match(systemPrompt, /computer systems designed and trained using data/);
+  assert.match(systemPrompt, /Do not call it a supercomputer/);
+  assert.match(systemPrompt, /Distinguish model training from using a trained model/);
+  assert.match(systemPrompt, /clear realistic example such as spam filtering/);
   assert.match(systemPrompt, /Finish the answer before stopping/);
 });
 
