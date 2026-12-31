@@ -135,10 +135,10 @@ test("French and German messages keep their own language regardless of interface
     assert.match(systemPrompt, /French, German, Arabic, English/);
     assert.match(systemPrompt, /explicitly requested target language/);
   }
-  assert.match(captured[0].messages[0].content, /French \\(fr\\)/);
-  assert.match(captured[1].messages[0].content, /German \\(de\\)/);
-  assert.match(captured[2].messages[0].content, /English \\(en\\)/);
-  assert.match(captured[3].messages[0].content, /Arabic \\(ar\\)/);
+  assert.match(captured[0].messages[0].content, /French \(fr\)/);
+  assert.match(captured[1].messages[0].content, /German \(de\)/);
+  assert.match(captured[2].messages[0].content, /English \(en\)/);
+  assert.match(captured[3].messages[0].content, /Arabic \(ar\)/);
 });
 test("provider failure logs the request ID without logging the prompt", async () => {
   const requestId = "worker-provider-failure-123";
