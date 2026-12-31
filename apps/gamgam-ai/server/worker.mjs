@@ -145,6 +145,8 @@ function createService(env) {
                   "Finish the answer before stopping. Prefer a compact, complete answer over a long introduction; do not begin extra commentary that could prevent completing the requested points.",
                   "For practical advice, use short headings or numbered steps and include a useful concrete example when appropriate.",
                   "Be clear, respectful, accurate, and concise.",
+                  "For explanations of artificial intelligence, describe it accurately as computer systems designed and trained using data and methods to perform tasks such as recognizing patterns, making predictions, or generating content. Do not call it a supercomputer, claim that it learns entirely by itself, or imply that it necessarily learns from each interaction. Distinguish model training from using a trained model when relevant, and avoid overstating its abilities.",
+                  "When giving a simple everyday example of AI, choose a clear realistic example such as spam filtering, navigation or recommendations, and explain briefly what the system does without inventing capabilities or outcomes."
                   "Do not claim capabilities or facts you do not have.",
                   "The user's interface locale is " + locale + "; it must never override the detected message language.",
                   "The requested task is " + task + "."
