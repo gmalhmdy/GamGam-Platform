@@ -16,7 +16,14 @@ const enabledEnv = {
   }
 };
 
-test("message language detection ignores interface locale and recognizes supported scripts", () => {\n  assert.deepEqual(detectMessageLanguage("Explain artificial intelligence in simple terms and give me one practical everyday example."), { code: "en", name: "English" });\n  assert.deepEqual(detectMessageLanguage("Bonjour, comment allez-vous ?"), { code: "fr", name: "French" });\n  assert.deepEqual(detectMessageLanguage("Guten Morgen, wie geht es Ihnen?"), { code: "de", name: "German" });\n  assert.deepEqual(detectMessageLanguage("اشرح الذكاء الاصطناعي ببساطة"), { code: "ar", name: "Arabic" });\n});\n\ntest("health endpoint reports the configured model without enabling billing", async () => {
+test("message language detection ignores interface locale and recognizes supported scripts", () => {
+  assert.deepEqual(detectMessageLanguage("Explain artificial intelligence in simple terms and give me one practical everyday example."), { code: "en", name: "English" });
+  assert.deepEqual(detectMessageLanguage("Bonjour, comment allez-vous ?"), { code: "fr", name: "French" });
+  assert.deepEqual(detectMessageLanguage("Guten Morgen, wie geht es Ihnen?"), { code: "de", name: "German" });
+  assert.deepEqual(detectMessageLanguage("اشرح الذكاء الاصطناعي ببساطة"), { code: "ar", name: "Arabic" });
+});
+
+test("health endpoint reports the configured model without enabling billing", async () => {
   const response = await worker.fetch(new Request("https://ai.example/health"), enabledEnv);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
@@ -102,7 +109,9 @@ test("French and German messages keep their own language regardless of interface
 
   for (const [message, locale] of [
     ["Bonjour, comment allez-vous ?", "ar-EG"],
-    ["Guten Morgen, wie geht es Ihnen?", "en-US"]
+    ["Guten Morgen, wie geht es Ihnen?", "en-US"],
+    ["Explain artificial intelligence in simple terms and give me one practical everyday example.", "ar-EG"],
+    ["اشرح الذكاء الاصطناعي ببساطة", "en-US"]
   ]) {
     const response = await worker.fetch(new Request("https://ai.example/api/ai/v1/chat", {
       method: "POST",
@@ -117,14 +126,19 @@ test("French and German messages keep their own language regardless of interface
     assert.equal(response.status, 200);
   }
 
-  assert.equal(captured.length, 2);
+  assert.equal(captured.length, 4);
   for (const input of captured) {
     const systemPrompt = input.messages[0].content;
-    assert.match(systemPrompt, /same language/);\n    assert.match(systemPrompt, /mandatory and takes priority/);
+    assert.match(systemPrompt, /same language/);
+    assert.match(systemPrompt, /mandatory and takes priority/);
     assert.match(systemPrompt, /do not let the browser or interface locale override/);
     assert.match(systemPrompt, /French, German, Arabic, English/);
     assert.match(systemPrompt, /explicitly requested target language/);
   }
+  assert.match(captured[0].messages[0].content, /French \\(fr\\)/);
+  assert.match(captured[1].messages[0].content, /German \\(de\\)/);
+  assert.match(captured[2].messages[0].content, /English \\(en\\)/);
+  assert.match(captured[3].messages[0].content, /Arabic \\(ar\\)/);
 });
 test("provider failure logs the request ID without logging the prompt", async () => {
   const requestId = "worker-provider-failure-123";
