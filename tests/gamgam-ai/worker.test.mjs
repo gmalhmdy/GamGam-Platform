@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "../../apps/gamgam-ai/server/worker.mjs";
+import worker, { detectMessageLanguage } from "../../apps/gamgam-ai/server/worker.mjs";
 
 const pagesOrigin = "https://gmalhmdy.github.io";
 const enabledEnv = {
@@ -16,7 +16,7 @@ const enabledEnv = {
   }
 };
 
-test("health endpoint reports the configured model without enabling billing", async () => {
+test("message language detection ignores interface locale and recognizes supported scripts", () => {\n  assert.deepEqual(detectMessageLanguage("Explain artificial intelligence in simple terms and give me one practical everyday example."), { code: "en", name: "English" });\n  assert.deepEqual(detectMessageLanguage("Bonjour, comment allez-vous ?"), { code: "fr", name: "French" });\n  assert.deepEqual(detectMessageLanguage("Guten Morgen, wie geht es Ihnen?"), { code: "de", name: "German" });\n  assert.deepEqual(detectMessageLanguage("اشرح الذكاء الاصطناعي ببساطة"), { code: "ar", name: "Arabic" });\n});\n\ntest("health endpoint reports the configured model without enabling billing", async () => {
   const response = await worker.fetch(new Request("https://ai.example/health"), enabledEnv);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
@@ -120,7 +120,7 @@ test("French and German messages keep their own language regardless of interface
   assert.equal(captured.length, 2);
   for (const input of captured) {
     const systemPrompt = input.messages[0].content;
-    assert.match(systemPrompt, /same language/);
+    assert.match(systemPrompt, /same language/);\n    assert.match(systemPrompt, /mandatory and takes priority/);
     assert.match(systemPrompt, /do not let the browser or interface locale override/);
     assert.match(systemPrompt, /French, German, Arabic, English/);
     assert.match(systemPrompt, /explicitly requested target language/);
