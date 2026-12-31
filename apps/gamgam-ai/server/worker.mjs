@@ -5,6 +5,44 @@ const DEFAULT_ALLOWED_ORIGIN = "https://gmalhmdy.github.io";
 const MODEL_ID = "@cf/zai-org/glm-4.7-flash";
 const MAX_OUTPUT_TOKENS = 512;
 
+const LANGUAGE_WORDS = {
+  en: new Set(["the","and","is","are","you","your","what","how","why","please","explain","give","me","one","with","for","from","this","that","in","of","to","a","an","simple","terms","example","everyday"]),
+  fr: new Set(["bonjour","merci","comment","vous","êtes","etre","je","suis","avec","pour","une","des","les","est","dans","que","quoi","pourquoi","expliquer"]),
+  de: new Set(["hallo","guten","morgen","danke","bitte","wie","geht","ihnen","ich","und","ist","sind","der","die","das","ein","eine","mit","für","nicht","was","warum"]),
+  es: new Set(["hola","gracias","cómo","como","estás","estas","que","qué","por","para","una","uno","los","las","del","con","es","son","explica","dame"]),
+  it: new Set(["ciao","grazie","come","stai","sono","che","per","una","uno","con","del","della","il","la","gli","spiega"]),
+  pt: new Set(["olá","obrigado","obrigada","como","você","voce","está","esta","que","para","uma","com","não","nao","explica"]),
+  nl: new Set(["hallo","dank","jij","je","het","een","van","voor","niet","hoe","waarom","wat"]),
+  tr: new Set(["merhaba","teşekkür","nasıl","için","bir","ve","değil","nedir","açıkla"]),
+  pl: new Set(["cześć","dzień","dobry","dziękuję","jak","jest","się","nie","proszę","dlaczego"])
+};
+const LANGUAGE_NAMES = { ar:"Arabic", en:"English", fr:"French", de:"German", es:"Spanish", it:"Italian", pt:"Portuguese", nl:"Dutch", tr:"Turkish", pl:"Polish", ru:"Russian", uk:"Ukrainian", el:"Greek", he:"Hebrew", hi:"Hindi", ja:"Japanese", ko:"Korean", zh:"Chinese" };
+
+export function detectMessageLanguage(message) {
+  const text = String(message || "");
+  const counts = [
+    ["ar",(text.match(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g)||[]).length],
+    ["ru",(text.match(/[\u0400-\u04FF]/g)||[]).length],
+    ["el",(text.match(/[\u0370-\u03FF]/g)||[]).length],
+    ["he",(text.match(/[\u0590-\u05FF]/g)||[]).length],
+    ["hi",(text.match(/[\u0900-\u097F]/g)||[]).length],
+    ["ja",(text.match(/[\u3040-\u30FF]/g)||[]).length],
+    ["ko",(text.match(/[\uAC00-\uD7AF]/g)||[]).length],
+    ["zh",(text.match(/[\u4E00-\u9FFF]/g)||[]).length]
+  ].sort((a,b)=>b[1]-a[1]);
+  const latinCount = (text.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g)||[]).length;
+  if (counts[0][1] >= 2 && counts[0][1] >= latinCount) return {code:counts[0][0],name:LANGUAGE_NAMES[counts[0][0]]};
+  if (latinCount > 0) {
+    const words = text.toLocaleLowerCase().match(/[\p{L}]+/gu) || [];
+    const scores = Object.entries(LANGUAGE_WORDS).map(([code,dictionary])=>({code,score:words.reduce((sum,word)=>sum+(dictionary.has(word)?1:0),0)})).sort((a,b)=>b.score-a.score);
+    const winner = scores[0];
+    if (winner && winner.score > 0) return {code:winner.code,name:LANGUAGE_NAMES[winner.code]};
+    return {code:"en",name:"English"};
+  }
+  if (counts[0][1] > 0) return {code:counts[0][0],name:LANGUAGE_NAMES[counts[0][0]]};
+  return {code:"en",name:"English"};
+}
+
 function corsHeaders(origin, allowedOrigin) {
   if (!origin || origin !== allowedOrigin) return {};
   return {
@@ -86,6 +124,7 @@ function createService(env) {
     },
     provider: {
       async generate({ requestId, message, locale, task, maxOutputTokens }) {
+        const detectedLanguage = detectMessageLanguage(message);
         let result;
         try {
           result = await env.AI.run(MODEL_ID, {
@@ -94,6 +133,8 @@ function createService(env) {
                 role: "system",
                 content: [
                   "You are GAMGAM AI, a helpful multilingual assistant for users around the world.",
+                  "The detected language of the user message is " + detectedLanguage.name + " (" + detectedLanguage.code + "). Reply in " + detectedLanguage.name + " unless the user explicitly requests a different target language for translation or another output.",
+                  "This language instruction is mandatory and takes priority over the browser, interface locale, and any default language tendency.",
                   "Identify the language of the user's message and reply in that same language whenever the model supports it; do not let the browser or interface locale override the message language.",
                   "Support French, German, Arabic, English, and other languages supported by the model. Preserve the user's script, spelling conventions, and natural level of formality.",
                   "For mixed-language messages, reply in the dominant language unless the user asks for another language. For translation requests, use the explicitly requested target language.",
@@ -105,7 +146,7 @@ function createService(env) {
                   "For practical advice, use short headings or numbered steps and include a useful concrete example when appropriate.",
                   "Be clear, respectful, accurate, and concise.",
                   "Do not claim capabilities or facts you do not have.",
-                  "The user's interface locale is " + locale + "; use it only for interface context, not to choose the reply language.",
+                  "The user's interface locale is " + locale + "; it must never override the detected message language.",
                   "The requested task is " + task + "."
                 ].join(" ")
               },
