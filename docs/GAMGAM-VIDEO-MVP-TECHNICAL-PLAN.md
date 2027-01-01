@@ -1,7 +1,7 @@
 # GAMGAM Video — MVP Technical Plan (Pre-Implementation)
 
-**Status:** Engineering proposal for review; not an implementation, product-owner decision, or launch approval.  
-**Owner:** GAMGAM / JAMALCO  
+**Status:** Engineering proposal for review; not an implementation, product-owner decision, or launch approval.
+**Owner:** GAMGAM / JAMALCO
 **Related charter:** [GAMGAM Video Product Charter](../products/GAMGAM-VIDEO-PRODUCT-CHARTER.md)
 
 ## 1. Current repository finding
