@@ -1,5 +1,6 @@
 import { createD1AccountRepositories } from "./d1-account-repositories.mjs";
 import { createAccountAuthenticationService } from "./authentication-service.mjs";
+import { normalizeAccountEmail } from "./account-record-store.mjs";
 import { DUMMY_PASSWORD_HASH, verifyPassword } from "./password-hasher.mjs";
 import { handleAccountBoundMailRequest } from "../../gamgam-mail/server/account-bound-mail-api.mjs";
 
@@ -153,7 +154,7 @@ async function limitedLogin(env, request, email) {
   if (!limiter || typeof limiter.limit !== "function") return false;
 
   const address = request.headers.get("cf-connecting-ip") || "unknown";
-  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedEmail = normalizeAccountEmail(email);
   const emailDigest = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(normalizedEmail)
