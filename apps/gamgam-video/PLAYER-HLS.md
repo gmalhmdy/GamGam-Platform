@@ -3,8 +3,8 @@
 ## Playback
 - The player accepts only catalog records that are approved, public, and have complete cleared-rights evidence.
 - HLS manifests must use same-origin absolute paths below `/media/` and end in `.m3u8`. External media URLs, protocol-relative URLs, traversal, query strings, and fragments are rejected.
-- Safari/iOS use the browser's native HLS implementation when available.
-- Browsers without native HLS use the pinned open-source hls.js ESM build (version 1.6.15). This library is player code only; it does not host, proxy, store, or deliver GAMGAM video files. Video manifests, segments, posters, and source files remain on JAMALCO-controlled infrastructure.
+- Safari/iOS use native HLS when Managed Media Source is available; other browsers use hls.js where Media Source Extensions are supported.
+- Browsers without native HLS use the pinned open-source hls.js ESM build (version 1.7.5). This library is player code only; it does not host, proxy, store, or deliver GAMGAM video files. Video manifests, segments, posters, and source files remain on JAMALCO-controlled infrastructure.
 - If the hls.js module cannot be loaded, playback reports a clear unsupported/unavailable state; it never falls back to an external video host.
 
 ## Catalog playback fields
