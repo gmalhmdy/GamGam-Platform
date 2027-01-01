@@ -148,7 +148,7 @@ const updatesGuide = `
   <h3>مصادر الدعم الرسمية</h3>
   <ul class="source-list">
     <li><a href="https://support.google.com/googleplay/answer/113412" target="_blank" rel="noopener noreferrer">مساعدة Google Play: تحديث التطبيقات على Android</a></li>
-    <li><a href="https://support.google.com/googleplay/answer/7513003" target="_blank" rel="noopener noreferrer">مساعدة Google Play: إصلاح مشكلات تنزيل التطبيقات</a></li>
+    <li><a href="https://support.google.com/googleplay/answer/14122894" target="_blank" rel="noopener noreferrer">مساعدة Google Play: إصلاح مشكلات تنزيل التطبيقات</a></li>
   </ul>
   <p><small>حالة المحتوى: مسودة للمراجعة. يلزم اختبار الخطوات على أجهزة Android فعلية وبإصدارات مختلفة قبل اعتماد الدليل للنشر.</small></p>
 `;
