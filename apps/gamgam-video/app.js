@@ -44,7 +44,7 @@ function setPlayerMessage(message) {
 
 async function attachHls(video, path) {
   const nativeHls = video.canPlayType("application/vnd.apple.mpegurl");
-  if (nativeHls === "probably" || nativeHls === "maybe") {
+  if (nativeHls && "ManagedMediaSource" in window) {
     video.src = path;
     setPlayerMessage("تم تجهيز التشغيل الأصلي لـ HLS في المتصفح.");
     return;
@@ -52,12 +52,12 @@ async function attachHls(video, path) {
   setPlayerMessage("جارٍ تجهيز مشغل HLS لهذا المتصفح…");
   try {
     // hls.js is player code only; video manifests and segments stay on JAMALCO origin.
-    const { default: Hls } = await import("https://cdn.jsdelivr.net/npm/hls.js@1.6.15/+esm");
+    const { default: Hls } = await import("https://cdn.jsdelivr.net/npm/hls.js@1.7.5/+esm");
     if (!Hls || !Hls.isSupported()) {
       setPlayerMessage("هذا المتصفح لا يدعم HLS. جرّب Safari أو متصفحًا يدعم Media Source Extensions.");
       return;
     }
-    const engine = new Hls({ enableWorker: true, lowLatencyMode: false, backBufferLength: 30 });
+    const engine = new Hls({ enableWorker: true, workerPath: "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.worker.js", lowLatencyMode: false, backBufferLength: 30 });
     activeHls = engine;
     engine.attachMedia(video);
     engine.on(Hls.Events.MEDIA_ATTACHED, () => engine.loadSource(path));
