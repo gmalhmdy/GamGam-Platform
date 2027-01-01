@@ -69,7 +69,7 @@ test("HLS paths must be relative to the JAMALCO media origin and traversal-safe"
     "/media/../private/master.m3u8",
     "/media/master.m3u8?token=secret",
     "/media/master.m3u8#fragment",
-    "/media\\\\..\\\\private\\\\master.m3u8",
+    "/media\\..\\private\\master.m3u8",
     "/uploads/master.m3u8",
     "/media/master.mp4",
   ]) {
