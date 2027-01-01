@@ -21,6 +21,7 @@ test("message language detection ignores interface locale and recognizes support
   assert.deepEqual(detectMessageLanguage("Bonjour, comment allez-vous ?"), { code: "fr", name: "French" });
   assert.deepEqual(detectMessageLanguage("Guten Morgen, wie geht es Ihnen?"), { code: "de", name: "German" });
   assert.deepEqual(detectMessageLanguage("اشرح الذكاء الاصطناعي ببساطة"), { code: "ar", name: "Arabic" });
+  assert.deepEqual(detectMessageLanguage("人工知能について簡単に説明してください。"), { code: "ja", name: "Japanese" });
 });
 
 test("health endpoint reports the configured model without enabling billing", async () => {
@@ -95,6 +96,9 @@ test("chat calls the selected model with the expanded complete-answer budget", a
   assert.match(systemPrompt, /computer systems designed and trained using data/);
   assert.match(systemPrompt, /Do not call it a supercomputer/);
   assert.match(systemPrompt, /Distinguish model training from using a trained model/);
+  assert.match(systemPrompt, /training for a particular model version is generally completed before that version is deployed/);
+  assert.match(systemPrompt, /Do not claim that training can only happen once/);
+  assert.match(systemPrompt, /online or continual learning/);
   assert.match(systemPrompt, /clear realistic example such as spam filtering/);
   assert.match(systemPrompt, /Finish the answer before stopping/);
 });
