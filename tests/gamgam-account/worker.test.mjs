@@ -314,7 +314,7 @@ test("login rate limiting uses the shared email normalizer and rejects invalid a
     },
     body: JSON.stringify({ email: "  PERSON@EXAMPLE.COM  ", password: "password" })
   }), env);
-  assert.equal(valid.status, 503);
+  assert.equal(valid.status, 400);
   assert.equal(keys.length, 2);
   assert.equal(keys[0], "gamgam-account-login:ip:203.0.113.11");
   assert.match(keys[1], /^gamgam-account-login:account:[A-Za-z0-9_-]{43}$/);
