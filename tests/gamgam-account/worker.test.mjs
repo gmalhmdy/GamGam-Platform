@@ -290,3 +290,32 @@ test("authentication routes reject unsupported HTTP methods", async () => {
   assert.equal(response.status, 405);
   assert.equal((await response.json()).code, "METHOD_NOT_ALLOWED");
 });
+
+
+test("login rate limiting uses the shared email normalizer and rejects invalid addresses before limiter calls", async () => {
+  const keys = [];
+  const env = enabledAuthEnv(async ({ key }) => {
+    keys.push(key);
+    return { success: true };
+  });
+  const invalid = await worker.fetch(loginRequest({
+    body: JSON.stringify({ email: "not-an-email", password: "password" })
+  }), env);
+  assert.equal(invalid.status, 400);
+  assert.equal((await invalid.json()).code, "INVALID_REQUEST");
+  assert.equal(keys.length, 0);
+
+  const valid = await worker.fetch(new Request("https://account.example/api/auth/login", {
+    method: "POST",
+    headers: {
+      origin: "https://gamgam.com",
+      "content-type": "application/json",
+      "cf-connecting-ip": "203.0.113.11"
+    },
+    body: JSON.stringify({ email: "  PERSON@EXAMPLE.COM  ", password: "password" })
+  }), env);
+  assert.equal(valid.status, 503);
+  assert.equal(keys.length, 2);
+  assert.equal(keys[0], "gamgam-account-login:ip:203.0.113.11");
+  assert.match(keys[1], /^gamgam-account-login:account:[A-Za-z0-9_-]{43}$/);
+});
