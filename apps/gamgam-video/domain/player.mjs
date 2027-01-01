@@ -4,10 +4,10 @@ export function isSafeSelfHostedAssetPath(value) {
   return typeof value === "string" &&
     value.startsWith("/media/") &&
     !value.includes("..") &&
-    !value.includes("\\\\") &&
-    !/[?#\\s]/.test(value) &&
+    !value.includes("\\") &&
+    !/[?#\s]/.test(value) &&
     !/^[a-z][a-z0-9+.-]*:/i.test(value) &&
-    /\\.(?:jpg|jpeg|png|webp)$/i.test(value);
+    /\.(?:jpg|jpeg|png|webp)$/i.test(value);
 }
 
 export function getPublicPlayableVideos(records) {
