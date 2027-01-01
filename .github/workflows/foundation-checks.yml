@@ -32,6 +32,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check GAMGAM Video JavaScript syntax
+        run: node --check apps/gamgam-video/app.js
+
+      - name: Run GAMGAM Video domain tests
+        run: node --test tests/gamgam-video/*.test.mjs
+
       - name: Check Digital Help JavaScript syntax
         run: |
           node --check apps/digital-help/wifi-guide.js

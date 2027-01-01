@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+  <meta name="description" content="GAMGAM Video — مشاهدة الفيديوهات المنشورة بحقوق موثقة ضمن منظومة GAMGAM.">
+  <title>GAMGAM Video — الفيديو</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="العودة إلى GAMGAM الرئيسية"><span class="mark">G</span><span>GAMGAM <b>Video</b><small>من مصر إلى العالم</small></span></a>
+    <a class="back-link" href="../">العودة إلى GAMGAM الرئيسية</a>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">منصة الفيديو المملوكة لـ JAMALCO</p>
+      <h1 id="page-title">شاهد المحتوى، من مصدر موثوق.</h1>
+      <p>GAMGAM Video مساحة مستقلة لاكتشاف ومشاهدة الفيديوهات التي تملك GAMGAM حق نشرها أو لديها إذن موثق بنشرها.</p>
+      <p class="ownership-note">الكود والكتالوج وحقوق إدارة المحتوى تحت سيطرة JAMALCO. لا نعتمد على منصة فيديو خارجية لاستضافة مكتبتنا.</p>
+    </section>
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">المكتبة</p><h2 id="catalog-title">الفيديوهات المنشورة</h2></div>
+        <span id="catalog-status" class="status" role="status" aria-live="polite">جارٍ التحقق من الكتالوج…</span>
+      </div>
+      <div id="video-list" class="video-list" aria-live="polite" aria-busy="true"></div>
+      <noscript><p class="notice">يلزم تفعيل JavaScript لعرض كتالوج الفيديو.</p></noscript>
+    </section>
+  </main>
+  <footer><span>GAMGAM Video</span><span>منتج تابع لـ JAMALCO</span></footer>
+</body>
+</html>
