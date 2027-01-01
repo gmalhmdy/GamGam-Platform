@@ -97,7 +97,7 @@ Prices below are USD public list prices checked on 2027-01-01. They are not quot
 These are arithmetic examples, not usage forecasts:
 
 - **Cloudflare Stream:** 1,000 minutes of stored capacity = $5/month; 10,000 minutes delivered = $10; indicative total = **$15/month** before taxes or other account-specific charges.
-- **Bunny Stream:** 100 GB stored in Frankfurt = about $1/month; 100 GB delivered to Middle East & Africa on Standard network = about $6; with the published $1 monthly minimum, indicative total = **about $7–$8/month** depending on how the minimum is applied to actual usage and billing details. This excludes any optional paid features. Encoded renditions, MP4 fallback, originals, thumbnails, and captions increase storage.
+- **Bunny Stream:** 100 GB stored in Frankfurt = about $1/month; 100 GB delivered to Middle East & Africa on Standard network = about $6; with the published $1 monthly minimum (a floor, not an additional fee), indicative total = **about $7/month**. Actual billing depends on measured encoded storage and delivered bytes. This excludes any optional paid features. Encoded renditions, MP4 fallback, originals, thumbnails, and captions increase storage.
 - **R2:** 100 GB-month Standard storage less the 10 GB-month free allowance = 90 × $0.0185 = **$1.665/month** in storage, before operations. Egress is free, but this figure excludes the separate media processing, adaptive packaging, application playback controls, compute, monitoring, and any required delivery architecture. It is therefore not comparable to an end-to-end managed video price.
 
 ### Cost behavior and safeguards
