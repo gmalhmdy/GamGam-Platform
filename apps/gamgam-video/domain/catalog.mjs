@@ -35,7 +35,7 @@ export function hasClearedRights(rights) {
 export function isSafeSelfHostedHlsPath(value) {
   if (typeof value !== "string" || !value.startsWith("/media/")) return false;
   if (!value.endsWith(".m3u8")) return false;
-  if (value.includes("..") || value.includes("\\") || /[?#\\s]/.test(value)) return false;
+  if (value.includes("..") || value.includes("\\") || /[?#\s]/.test(value)) return false;
   return !/^[a-z][a-z0-9+.-]*:/i.test(value);
 }
 
