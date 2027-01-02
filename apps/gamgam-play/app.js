@@ -129,6 +129,22 @@ function createCard(entry, region) {
   const publisher = document.createElement("div");
   publisher.className = "publisher";
   publisher.textContent = "الناشر: " + (entry.publisher || "غير محدد");
+  const publisherClassLabels = {
+    jamalco_owned: "تطبيق مملوك لـ JAMALCO",
+    third_party_authorized: "ناشر خارجي — إعادة التوزيع بإذن موثق",
+    open_source: "مشروع مفتوح المصدر — الترخيص موثق",
+    official_link_only: "ناشر خارجي — روابط رسمية فقط",
+  };
+  const publisherClass = document.createElement("div");
+  publisherClass.className = "publisher-class";
+  publisherClass.textContent = publisherClassLabels[entry.publisherClass] || "تصنيف الناشر قيد المراجعة";
+  details.append(publisherClass);
+  if (entry.publisherClass === "official_link_only") {
+    const rights = document.createElement("p");
+    rights.className = "source-note";
+    rights.textContent = "GAMGAM Play يفتح المصدر الرسمي فقط؛ لا يستضيف هذا التطبيق ولا يعيد توزيع ملفاته. ترخيص إعادة التوزيع غير معتمد."; 
+    details.append(rights);
+  }
 
   const platform = document.createElement("div");
   platform.className = "platform";
