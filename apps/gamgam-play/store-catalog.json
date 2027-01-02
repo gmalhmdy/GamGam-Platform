@@ -36,7 +36,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "زر GAMGAM يفتح صفحة الناشر الرسمية لا ملف APK مستضافًا لدى GAMGAM.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "signal",
@@ -63,7 +67,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تطبيق سطح المكتب يحتاج ربطه بتطبيق الهاتف وفق تعليمات Signal.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "vlc",
@@ -89,7 +97,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "يفتح مركز التنزيل الرسمي متعدد الأنظمة؛ لا نستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "firefox",
@@ -116,7 +128,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة Mozilla تتيح اختيار أنظمة أخرى؛ تحقق من توافق الإصدار مع جهازك.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "whatsapp",
@@ -143,7 +159,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة WhatsApp الرسمية تعرض خيارات الهاتف والكمبيوتر والويب.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "chatgpt",
@@ -170,7 +190,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة OpenAI الرسمية تربط تطبيقات Android وiOS وتنزيلات سطح المكتب.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "canva",
@@ -197,7 +221,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة Canva الرسمية تعرض تطبيق Android وروابط منصات أخرى.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "discord",
@@ -223,7 +251,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة Discord الرسمية تعرض تنزيلات الكمبيوتر وروابط متاجر الهاتف.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "chrome",
@@ -250,7 +282,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة Google الرسمية تعرض Chrome للكمبيوتر والهاتف.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "spotify",
@@ -277,7 +313,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "مركز تنزيل Spotify الرسمي يعرض إصدارات Mac وWindows وiOS وAndroid وLinux.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "zoom",
@@ -305,7 +345,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "مركز تنزيل Zoom الرسمي؛ اختر إصدار جهازك من الصفحة.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "facebook",
@@ -330,7 +374,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة Meta الرسمية؛ اختر متجر جهازك عند توفر خيار التنزيل.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "tiktok",
@@ -355,7 +403,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "صفحة TikTok الرسمية للتنزيل؛ خيارات التوفر قد تختلف حسب البلد والجهاز.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "instagram",
@@ -380,7 +432,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "الموقع الرسمي لخدمة Instagram؛ لا نستضيف ملفات تثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "cib-mobile",
@@ -409,19 +465,25 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.cibeg.ddc1.digitalbanking.live",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/cib-mobile-banking-app/id6618151705",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "bm-online",
@@ -450,19 +512,25 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.BanqueMisr.MobileBanking",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/bm-online/id1462899730",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "nbe-mobile",
@@ -491,19 +559,25 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.ofss.obdx.and.nbe.com.eg",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/nbe-mobile/id1596302687",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "nbk-egypt-mobile",
@@ -532,19 +606,25 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.nbk.mobilegateway.egy",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/nbk-egypt-mobile-banking/id6752990919",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "alexbank-mobile",
@@ -573,19 +653,25 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=hr.asseco.android.intesa.isbd.mbanking.alex",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/alexbank-mobile-banking/id1246718290",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "patch-my-pc-updater",
@@ -607,7 +693,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "الإصدار المنزلي مجاني ومخصص للاستخدام غير التجاري؛ يدعم Windows 64-bit في الإصدار الحالي.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "unigetui",
@@ -632,7 +722,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "يعرض تحديثات الحزم من مصادر متعددة؛ راجع اسم الناشر ومصدر كل حزمة قبل تثبيتها.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "ninite-updater",
@@ -654,7 +748,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تذكر صفحة Ninite أن Updater مجاني، ويغطي قائمة البرامج المدعومة فقط وليس كل برامج الكمبيوتر.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "microsoft-defender",
@@ -680,7 +778,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تطبيق Microsoft Defender المشار إليه هنا يتطلب Microsoft 365 Personal أو Family؛ لا تخلطه بحماية Microsoft Defender Antivirus المدمجة في Windows.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "malwarebytes",
@@ -706,7 +808,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "الميزات تختلف حسب النظام والخطة؛ النسخة المجانية لا تعادل الحماية الفورية المدفوعة.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "avast-one",
@@ -731,7 +837,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تختلف المزايا والتوفر حسب النظام والبلد؛ على Android يتم الانتقال إلى تطبيق Avast One وفق صفحة الشركة.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "potplayer",
@@ -754,7 +864,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "kodi",
@@ -780,7 +894,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "brave-browser",
@@ -807,7 +925,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "google-gemini",
@@ -832,7 +954,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "microsoft-copilot",
@@ -858,7 +984,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "gimp",
@@ -883,7 +1013,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "inkscape",
@@ -908,7 +1042,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "soundcloud",
@@ -933,7 +1071,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "deezer",
@@ -960,7 +1102,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "google-meet",
@@ -985,7 +1131,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "microsoft-teams",
@@ -1013,7 +1163,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "libreoffice",
@@ -1038,7 +1192,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "onlyoffice",
@@ -1066,7 +1224,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "wps-office",
@@ -1094,7 +1256,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "google-drive",
@@ -1121,7 +1287,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "dropbox",
@@ -1149,7 +1319,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "onedrive",
@@ -1176,7 +1350,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "krita",
@@ -1201,7 +1379,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "shotcut",
@@ -1226,7 +1408,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "kdenlive",
@@ -1251,7 +1437,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "khan-academy",
@@ -1276,7 +1466,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "duolingo",
@@ -1301,7 +1495,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "coursera",
@@ -1326,7 +1524,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "google-maps",
@@ -1351,7 +1553,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "here-wego",
@@ -1376,7 +1582,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "osmand",
@@ -1400,7 +1610,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "visual-studio-code",
@@ -1425,7 +1639,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "github-desktop",
@@ -1449,7 +1667,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "git",
@@ -1474,7 +1696,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "bitwarden",
@@ -1502,7 +1728,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "keepassxc",
@@ -1527,7 +1757,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "proton-pass",
@@ -1555,7 +1789,11 @@
       "downloadMode": "publisher_page",
       "availability": "available",
       "notes": "تنتقل إلى الصفحة الرسمية للناشر؛ GAMGAM لا يستضيف ملفات التثبيت.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "vodafone-cash",
@@ -1583,20 +1821,26 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.emeint.android.myservices",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/ana-vodafone/id437564823",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "notes": "Vodafone Cash خدمة محفظة داخل Ana Vodafone وليست تطبيقًا منفصلًا باسم Vodafone Cash.",
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "orange-cash",
@@ -1624,20 +1868,26 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.orange.mobinilandme",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/orange-max-it-egypt/id942568333",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "notes": "الاسم الحالي Orange Cash؛ كان يُشار إلى الشركة سابقًا باسم موبينيل. المحفظة داخل Orange Max it وليست تطبيقًا منفصلًا.",
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "etisalat-money",
@@ -1665,20 +1915,26 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.etisalat.flous",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/etisalat-cash-%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D9%83%D8%A7%D8%B4/id1123428821",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "notes": "اسم التطبيق في المتاجر e& money، وهو تطبيق المحفظة المعروف سابقًا باتصالات كاش.",
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "we-pay",
@@ -1706,20 +1962,26 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.TE.WEWallet",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/we-pay-eg/id1485158275",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "notes": "يتطلب التسجيل في خدمة WE Pay وفق شروط الشركة.",
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "instapay-egypt",
@@ -1747,20 +2009,26 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.egyptianbanks.instapay",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/instapay-egypt/id1592108795",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "notes": "التطبيق الرسمي من EBC؛ لا تطلب GAMGAM أرقام الحسابات أو كلمات المرور أو رموز التحقق.",
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "myfawry",
@@ -1788,20 +2056,26 @@
           "platform": "android",
           "url": "https://play.google.com/store/apps/details?id=com.fawry.myfawry",
           "sourceHost": "play.google.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         },
         {
           "platform": "ios",
           "url": "https://apps.apple.com/eg/app/myfawry/id1462911630",
           "sourceHost": "apps.apple.com",
-          "region": "EG"
+          "region": "EG",
+          "deliveryMode": "official_store"
         }
       ],
       "notes": "myFawry هو التطبيق الاستهلاكي؛ شبكة فوري ونقاط الدفع خدمات أوسع وليست تطبيقًا واحدًا.",
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "meeza",
@@ -1827,7 +2101,11 @@
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "available"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     },
     {
       "id": "payby",
@@ -1853,7 +2131,11 @@
       "catalogVisibility": "global",
       "regionalAvailability": {
         "EG": "unverified"
-      }
+      },
+      "publisherClass": "official_link_only",
+      "deliveryMode": "official_download_page",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     }
   ]
 }
