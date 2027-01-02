@@ -29,7 +29,11 @@
       "installers": [],
       "availability": "preview",
       "notes": "رابط نسخة الويب مستمد من حقل homepage في مستودع نقلة. لم يتم التحقق من إتاحته الحية في هذه المراجعة. لا يوجد APK Android أو تنزيل مباشر معتمد حتى الآن.",
-      "catalogVisibility": "global"
+      "catalogVisibility": "global",
+      "publisherClass": "official_link_only",
+      "deliveryMode": "web_open",
+      "licenseStatus": "not_assessed",
+      "redistributionPermission": "not_granted"
     }
   ]
 }

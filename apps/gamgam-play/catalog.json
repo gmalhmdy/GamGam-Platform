@@ -11,8 +11,12 @@
       "category": "portal",
       "publisher": "GAMGAM / JAMALCO",
       "appType": "web",
-      "platforms": ["web"],
-      "languages": ["ar"],
+      "platforms": [
+        "web"
+      ],
+      "languages": [
+        "ar"
+      ],
       "destinations": [
         {
           "platform": "web",
@@ -27,7 +31,9 @@
         "checkedAt": "2026-12-17",
         "source": "GAMGAM main portal page confirmed live by the owner",
         "reviewer": "GAMGAM"
-      }
+      },
+      "publisherClass": "jamalco_owned",
+      "deliveryMode": "web_open"
     },
     {
       "id": "gamgam-search",
@@ -59,7 +65,8 @@
       },
       "limitations": [
         "Not a full web search engine; live search provider is not connected."
-      ]
+      ],
+      "publisherClass": "jamalco_owned"
     },
     {
       "id": "gamgam-help",
@@ -91,7 +98,8 @@
       },
       "limitations": [
         "Five guides are drafts; the sixth topic is a placeholder; device and content acceptance are incomplete."
-      ]
+      ],
+      "publisherClass": "jamalco_owned"
     },
     {
       "id": "gamgam-share",
@@ -113,7 +121,8 @@
       "development": {
         "priority": 5,
         "nextStep": "إعداد ميثاق النشر والتفاعل والخصوصية والإبلاغ والإشراف."
-      }
+      },
+      "publisherClass": "jamalco_owned"
     },
     {
       "id": "gamgam-video",
@@ -135,7 +144,8 @@
       "development": {
         "priority": 6,
         "nextStep": "تحديد حقوق المحتوى والرفع والمعالجة والتخزين والتكاليف قبل بناء MVP."
-      }
+      },
+      "publisherClass": "jamalco_owned"
     },
     {
       "id": "gamgam-ai",
@@ -157,7 +167,8 @@
       "development": {
         "priority": 1,
         "nextStep": "تنفيذ ميثاق GAMGAM AI أولًا: اعتماد نطاق MVP والخصوصية ومقارنة المزودين والتكلفة قبل أي تكامل أو إنفاق."
-      }
+      },
+      "publisherClass": "jamalco_owned"
     },
     {
       "id": "gamgam-account",
@@ -179,7 +190,8 @@
       "development": {
         "priority": 4,
         "nextStep": "تصميم الهوية والجلسات والاسترداد والأمان والتفويض؛ وهو أساس الخدمات التي تحتاج حسابًا."
-      }
+      },
+      "publisherClass": "jamalco_owned"
     }
   ],
   "developmentPolicy": {
