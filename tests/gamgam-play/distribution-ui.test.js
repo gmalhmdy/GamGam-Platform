@@ -50,3 +50,26 @@ test("no NAKLA installer is advertised until a real authorized release exists", 
   assert.equal(nakla.preview.type, "web");
   assert.equal(nakla.preview.verificationStatus, "declared_unverified");
 });
+
+
+test("multi-publisher catalog declares publisher class and exact link-only delivery rights", () => {
+  const owned = JSON.parse(fs.readFileSync(path.join(appDir, "catalog.json"), "utf8"));
+  const external = JSON.parse(fs.readFileSync(path.join(appDir, "store-catalog.json"), "utf8"));
+  const previews = JSON.parse(fs.readFileSync(path.join(appDir, "preview-catalog.json"), "utf8"));
+  for (const entry of owned.entries) {
+    assert.equal(entry.publisherClass, "jamalco_owned", entry.id);
+  }
+  for (const entry of external.entries) {
+    assert.equal(entry.publisherClass, "official_link_only", entry.id);
+    assert.equal(entry.deliveryMode, "official_download_page", entry.id);
+    assert.equal(entry.licenseStatus, "not_assessed", entry.id);
+    assert.equal(entry.redistributionPermission, "not_granted", entry.id);
+    for (const destination of entry.officialDownloads || []) assert.equal(destination.deliveryMode, "official_store", entry.id);
+  }
+  for (const entry of previews.entries) {
+    assert.equal(entry.publisherClass, "official_link_only", entry.id);
+    assert.equal(entry.redistributionPermission, "not_granted", entry.id);
+  }
+  assert.match(script, /publisherClassLabels/);
+  assert.match(script, /ترخيص إعادة التوزيع غير معتمد/);
+});
