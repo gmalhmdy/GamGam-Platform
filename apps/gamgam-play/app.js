@@ -142,7 +142,7 @@ function createCard(entry, region) {
   if (entry.publisherClass === "official_link_only") {
     const rights = document.createElement("p");
     rights.className = "source-note";
-    rights.textContent = "GAMGAM Play يفتح المصدر الرسمي فقط؛ لا يستضيف هذا التطبيق ولا يعيد توزيع ملفاته. ترخيص إعادة التوزيع غير معتمد."; 
+    rights.textContent = "GAMGAM Play يفتح المصدر الرسمي فقط؛ لا يستضيف هذا التطبيق ولا يعيد توزيع ملفاته. ترخيص إعادة التوزيع غير معتمد.";
     details.append(rights);
   }
 
