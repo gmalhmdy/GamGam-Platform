@@ -1,7 +1,7 @@
 # GAMGAM Play — Multi-Publisher Distribution Policy
 
-**Status:** Proposed implementation baseline; requires review before merge.  
-**Owner:** JAMALCO  
+**Status:** Proposed implementation baseline; requires review before merge.
+**Owner:** JAMALCO
 **Scope:** GAMGAM-owned applications, third-party publisher applications, and open-source applications.
 
 ## 1. Product direction
